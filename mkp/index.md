@@ -112,6 +112,16 @@ $$K_e=\frac1h\begin{pmatrix}1&-1\\-1&1\end{pmatrix},\qquad \vec f_e=\frac{gh}2\b
 
 Globální matici dostaneme tak, že příspěvky všech prvků přičteme na řádky a sloupce odpovídající jejich uzlům. Kde se dva prvky potkávají ve společném uzlu, příspěvky se sečtou, odtud diagonální prvek $\frac 1h+\frac 1h=\frac 2h$.
 
+**Příklad.** Pro čtyři prvky z obrázku u stříšek ($L=4\,\mathrm m$, $h=1\,\mathrm m$, uzly $x_0,\dots,x_4$) a výpočet momentu, kdy $g=q$, dostaneme sečtením čtyř matic prvků
+
+$$K=\frac1h\begin{pmatrix}1&-1&0&0&0\\-1&1+1&-1&0&0\\0&-1&1+1&-1&0\\0&0&-1&1+1&-1\\0&0&0&-1&1\end{pmatrix},\qquad \vec f=qh\begin{pmatrix}1/2\\1\\1\\1\\1/2\end{pmatrix}.$$
+
+V krajních uzlech je moment nulový, $m_0=m_4=0$. Vyškrtneme proto první a poslední řádek i sloupec a zbude soustava tří rovnic pro tři neznámé
+
+$$\frac1h\begin{pmatrix}2&-1&0\\-1&2&-1\\0&-1&2\end{pmatrix}\begin{pmatrix}m_1\\m_2\\m_3\end{pmatrix}=qh\begin{pmatrix}1\\1\\1\end{pmatrix}.$$
+
+Jejím řešením je $m_1=m_3=\frac32qh^2=3\,\mathrm{kN\,m}$ a $m_2=2qh^2=4\,\mathrm{kN\,m}$. To jsou právě hodnoty v uzlech lomené čáry na pravém obrázku u stříšek.
+
 ### Vlastnosti matice
 
 * **Symetrie.** Matice $K$ je symetrická, protože $K_{ij}=K_{ji}$.
