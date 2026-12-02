@@ -180,7 +180,7 @@ Obrázek z demonstračního souboru programu FlexPDE (Lite verze zdarma) řeší
 
 Výše popsaná myšlenka je základem **metody konečných diferencí.** Bohužel je tato metoda 
 poměrně omezená nutností, mít ekvidistantní rozložení uzlů. Proto se v
-praxi používají vyspělejší metody, metoda konečných prvků nebo metoda
+praxi používají vyspělejší metody, [metoda konečných prvků](../mkp/index.md) nebo metoda
 konečných objemů. Základní myšlenka je stejná (parciální diferenciální
 rovnice se převede na soustavu lineárních rovnic) a praktické
 provedení zpravidla matematicky triviální, protože vše potřebné pro

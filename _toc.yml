@@ -24,6 +24,7 @@ parts:
     numbered: False
     chapters:
     - file: tomograf/index.md
+    - file: mkp/index.md
   - caption: Opakování a úvod
     numbered: False
     chapters:

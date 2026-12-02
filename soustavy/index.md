@@ -468,7 +468,7 @@ Jak vidno, vypočtenou hodnotu $x_1$ ihned použijeme pro výpočet $x_2$. Obě 
 
 ## Využití soustav lineárních rovnic
 
-Viz [případová studie](../tomograf/index.md) věnovaná akustickému tomografu.
+Viz případové studie věnované [akustickému tomografu](../tomograf/index.md) a [metodě konečných prvků](../mkp/index.md).
 
 ## Shrnutí, hlavní myšlenky
 
