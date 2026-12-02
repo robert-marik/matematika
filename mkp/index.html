@@ -1,0 +1,855 @@
+
+<!DOCTYPE html>
+
+
+<html lang="cs" data-content_root="../" >
+
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" /><meta name="viewport" content="width=device-width, initial-scale=1" />
+
+    <meta property="article:modified_time" content="2026-12-02T10:55:30+01:00" />
+    <title>Metoda konečných prvků &#8212; Matematika</title>
+  
+  
+  
+  <script data-cfasync="false">
+    document.documentElement.dataset.mode = localStorage.getItem("mode") || "";
+    document.documentElement.dataset.theme = localStorage.getItem("theme") || "";
+  </script>
+  
+  <!-- Loaded before other Sphinx assets -->
+  <link href="../_static/styles/theme.css?digest=dfe6caa3a7d634c4db9b" rel="stylesheet" />
+<link href="../_static/styles/bootstrap.css?digest=dfe6caa3a7d634c4db9b" rel="stylesheet" />
+<link href="../_static/styles/pydata-sphinx-theme.css?digest=dfe6caa3a7d634c4db9b" rel="stylesheet" />
+
+  
+  <link href="../_static/vendor/fontawesome/6.5.2/css/all.min.css?digest=dfe6caa3a7d634c4db9b" rel="stylesheet" />
+  <link rel="preload" as="font" type="font/woff2" crossorigin href="../_static/vendor/fontawesome/6.5.2/webfonts/fa-solid-900.woff2" />
+<link rel="preload" as="font" type="font/woff2" crossorigin href="../_static/vendor/fontawesome/6.5.2/webfonts/fa-brands-400.woff2" />
+<link rel="preload" as="font" type="font/woff2" crossorigin href="../_static/vendor/fontawesome/6.5.2/webfonts/fa-regular-400.woff2" />
+
+    <link rel="stylesheet" type="text/css" href="../_static/pygments.css?v=03e43079" />
+    <link rel="stylesheet" type="text/css" href="../_static/styles/sphinx-book-theme.css?v=eba8b062" />
+    <link rel="stylesheet" type="text/css" href="../_static/togglebutton.css?v=13237357" />
+    <link rel="stylesheet" type="text/css" href="../_static/copybutton.css?v=76b2166b" />
+    <link rel="stylesheet" type="text/css" href="../_static/mystnb.4510f1fc1dee50b3e5859aac5469c37c29e427902b24a333a5f9fcb2f0b3ac41.css?v=be8a1c11" />
+    <link rel="stylesheet" type="text/css" href="../_static/proof.css?v=ca93fcec" />
+    <link rel="stylesheet" type="text/css" href="../_static/sphinx-design.min.css?v=95c83b7e" />
+    <link rel="stylesheet" type="text/css" href="../_static/custom.css?v=e99fe4b9" />
+  
+  <!-- Pre-loaded scripts that we'll load fully later -->
+  <link rel="preload" as="script" href="../_static/scripts/bootstrap.js?digest=dfe6caa3a7d634c4db9b" />
+<link rel="preload" as="script" href="../_static/scripts/pydata-sphinx-theme.js?digest=dfe6caa3a7d634c4db9b" />
+  <script src="../_static/vendor/fontawesome/6.5.2/js/all.min.js?digest=dfe6caa3a7d634c4db9b"></script>
+
+    <script src="../_static/documentation_options.js?v=4cdba38b"></script>
+    <script src="../_static/doctools.js?v=9bcbadda"></script>
+    <script src="../_static/sphinx_highlight.js?v=dc90522c"></script>
+    <script src="../_static/clipboard.min.js?v=a7894cd8"></script>
+    <script src="../_static/copybutton.js?v=f281be69"></script>
+    <script src="../_static/scripts/sphinx-book-theme.js?v=887ef09a"></script>
+    <script>let toggleHintShow = 'Click to show';</script>
+    <script>let toggleHintHide = 'Click to hide';</script>
+    <script>let toggleOpenOnPrint = 'true';</script>
+    <script src="../_static/togglebutton.js?v=4a39c7ea"></script>
+    <script src="../_static/translations.js?v=22e1c300"></script>
+    <script>var togglebuttonSelector = '.toggle, .admonition.dropdown';</script>
+    <script src="../_static/design-tabs.js?v=f930bc37"></script>
+    <script>window.MathJax = {"options": {"processHtmlClass": "tex2jax_process|mathjax_process|math|output_area"}}</script>
+    <script defer="defer" src="https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-mml-chtml.js"></script>
+    <script>DOCUMENTATION_OPTIONS.pagename = 'mkp/index';</script>
+    <script src="../_static/custom.js?v=74b03a85"></script>
+    <link rel="index" title="Rejstřík" href="../genindex.html" />
+    <link rel="search" title="Vyhledávání" href="../search.html" />
+    <link rel="next" title="Úvod" href="../cviceni/cviceni00.html" />
+    <link rel="prev" title="Matematika akustického tomografu" href="../tomograf/index.html" />
+  <meta name="viewport" content="width=device-width, initial-scale=1"/>
+  <meta name="docsearch:language" content="cs"/>
+    <meta name="docbuild:last-update" content="02.12.2026"/>
+  </head>
+  
+  
+  <body data-bs-spy="scroll" data-bs-target=".bd-toc-nav" data-offset="180" data-bs-root-margin="0px 0px -60%" data-default-mode="">
+
+  
+  
+  <div id="pst-skip-link" class="skip-link d-print-none"><a href="#main-content">Přejít k hlavnímu obsahu</a></div>
+  
+  <div id="pst-scroll-pixel-helper"></div>
+  
+  <button type="button" class="btn rounded-pill" id="pst-back-to-top">
+    <i class="fa-solid fa-arrow-up"></i>Zpět na začátek</button>
+
+  
+  <input type="checkbox"
+          class="sidebar-toggle"
+          id="pst-primary-sidebar-checkbox"/>
+  <label class="overlay overlay-primary" for="pst-primary-sidebar-checkbox"></label>
+  
+  <input type="checkbox"
+          class="sidebar-toggle"
+          id="pst-secondary-sidebar-checkbox"/>
+  <label class="overlay overlay-secondary" for="pst-secondary-sidebar-checkbox"></label>
+  
+  <div class="search-button__wrapper">
+    <div class="search-button__overlay"></div>
+    <div class="search-button__search-container">
+<form class="bd-search d-flex align-items-center"
+      action="../search.html"
+      method="get">
+  <i class="fa-solid fa-magnifying-glass"></i>
+  <input type="search"
+         class="form-control"
+         name="q"
+         id="search-input"
+         placeholder="Search..."
+         aria-label="Search..."
+         autocomplete="off"
+         autocorrect="off"
+         autocapitalize="off"
+         spellcheck="false"/>
+  <span class="search-button__kbd-shortcut"><kbd class="kbd-shortcut__modifier">Ctrl</kbd>+<kbd>K</kbd></span>
+</form></div>
+  </div>
+
+  <div class="pst-async-banner-revealer d-none">
+  <aside id="bd-header-version-warning" class="d-none d-print-none" aria-label="Version warning"></aside>
+</div>
+
+  
+    <header class="bd-header navbar navbar-expand-lg bd-navbar d-print-none">
+    </header>
+  
+
+  <div class="bd-container">
+    <div class="bd-container__inner bd-page-width">
+      
+      
+      
+      <div class="bd-sidebar-primary bd-sidebar">
+        
+
+  
+  <div class="sidebar-header-items sidebar-primary__section">
+    
+    
+    
+    
+  </div>
+  
+    <div class="sidebar-primary-items__start sidebar-primary__section">
+        <div class="sidebar-primary-item">
+
+  
+    
+  
+
+<a class="navbar-brand logo" href="../intro.html">
+  
+  
+  
+  
+  
+  
+    <p class="title logo__title">Matematika</p>
+  
+</a></div>
+        <div class="sidebar-primary-item">
+<form class="bd-search d-flex align-items-center"
+      action="../search.html"
+      method="get">
+  <i class="fa-solid fa-magnifying-glass"></i>
+  <input type="search"
+         class="form-control"
+         name="q"
+         id="search-input"
+         placeholder="Search..."
+         aria-label="Search..."
+         autocomplete="off"
+         autocorrect="off"
+         autocapitalize="off"
+         spellcheck="false"/>
+  <span class="search-button__kbd-shortcut"><kbd class="kbd-shortcut__modifier">Ctrl</kbd>+<kbd>K</kbd></span>
+</form></div>
+        <div class="sidebar-primary-item"><nav class="bd-links bd-docs-nav" aria-label="Main">
+    <div class="bd-toc-item navbar-nav active">
+        <p aria-level="2" class="caption" role="heading"><span class="caption-text">Přednášky</span></p>
+<ul class="nav bd-sidenav">
+<li class="toctree-l1"><a class="reference internal" href="../derivace_I/index.html">1. Derivace funkce</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../derivace_II/index.html">2. Derivace a lineární aproximace</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../derivace_III/index.html">3. Derivace a další užitečné nástroje</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../integraly/index.html">4. Integrál, integrál a integrál</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../integraly2/index.html">5. Integrály pro pokročilé</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../ode/index.html">6. Diferenciální rovnice</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../matice/index.html">7. Lineární algebra (operace s vektory a maticemi)</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../inverzni_matice/index.html">8. Inverzní matice, determinanty</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../soustavy/index.html">9. Soustavy lineárních rovnic</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../vektorove_pole/index.html">10. Vektorová pole, tok, zákony zachování</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../dvojny_integral/index.html">11. Dvojný integrál</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../numerika/index.html">12. Vybrané postupy numerické matematiky</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../shrnuti/index.html">13. Shrnutí za předmět Matematika</a></li>
+</ul>
+<p aria-level="2" class="caption" role="heading"><span class="caption-text">Případové studie</span></p>
+<ul class="current nav bd-sidenav">
+<li class="toctree-l1"><a class="reference internal" href="../tomograf/index.html">Matematika akustického tomografu</a></li>
+<li class="toctree-l1 current active"><a class="current reference internal" href="#">Metoda konečných prvků</a></li>
+</ul>
+<p aria-level="2" class="caption" role="heading"><span class="caption-text">Opakování a úvod</span></p>
+<ul class="nav bd-sidenav">
+<li class="toctree-l1"><a class="reference internal" href="../cviceni/cviceni00.html">Úvod</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../symboly.html">Přehled symbolů</a></li>
+</ul>
+<p aria-level="2" class="caption" role="heading"><span class="caption-text">Cvičení</span></p>
+<ul class="nav bd-sidenav">
+<li class="toctree-l1"><a class="reference internal" href="../cviceni/cviceni01.html">1. Výpočet derivací</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../cviceni/cviceni02.html">2. Využití derivací v matematických modelech</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../cviceni/cviceni03.html">3. Výpočet derivací, lineární aproximace</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../cviceni/cviceni04.html">4. Lokální extrémy</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../cviceni/cviceni05.html">5. Integrály I</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../cviceni/cviceni06.html">6. Integrály II</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../cviceni/cviceni07.html">7. Diferenciální rovnice</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../cviceni/cviceni08.html">8. Matice</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../cviceni/cviceni09.html">9. Determinanty, soustavy rovnic</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../cviceni/cviceni10.html">10. Vlastní čísla a směry</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../cviceni/cviceni11.html">11. Parciální derivace, rovnice vedení tepla</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../cviceni/cviceni12.html">12. Dvojný integrál</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../cviceni/cviceni13.html">13. Shrnutí</a></li>
+</ul>
+
+    </div>
+</nav></div>
+    </div>
+  
+  
+  <div class="sidebar-primary-items__end sidebar-primary__section">
+  </div>
+  
+  <div id="rtd-footer-container"></div>
+
+
+      </div>
+      
+      <main id="main-content" class="bd-main" role="main">
+        
+        
+
+<div class="sbt-scroll-pixel-helper"></div>
+
+          <div class="bd-content">
+            <div class="bd-article-container">
+              
+              <div class="bd-header-article d-print-none">
+<div class="header-article-items header-article__inner">
+  
+    <div class="header-article-items__start">
+      
+        <div class="header-article-item"><button class="sidebar-toggle primary-toggle btn btn-sm" title="Toggle primary sidebar" data-bs-placement="bottom" data-bs-toggle="tooltip">
+  <span class="fa-solid fa-bars"></span>
+</button></div>
+      
+    </div>
+  
+  
+    <div class="header-article-items__end">
+      
+        <div class="header-article-item">
+
+<div class="article-header-buttons">
+
+
+<script>
+document.write(`
+  <button class="btn btn-sm nav-link pst-navbar-icon theme-switch-button" title="světlý/tmavý" aria-label="světlý/tmavý" data-bs-placement="bottom" data-bs-toggle="tooltip">
+    <i class="theme-switch fa-solid fa-sun fa-lg" data-mode="light"></i>
+    <i class="theme-switch fa-solid fa-moon fa-lg" data-mode="dark"></i>
+    <i class="theme-switch fa-solid fa-circle-half-stroke fa-lg" data-mode="auto"></i>
+  </button>
+`);
+</script>
+
+
+<script>
+document.write(`
+  <button class="btn btn-sm pst-navbar-icon search-button search-button__button" title="Vyhledávání" aria-label="Vyhledávání" data-bs-placement="bottom" data-bs-toggle="tooltip">
+    <i class="fa-solid fa-magnifying-glass fa-lg"></i>
+  </button>
+`);
+</script>
+<button class="sidebar-toggle secondary-toggle btn btn-sm" title="Toggle secondary sidebar" data-bs-placement="bottom" data-bs-toggle="tooltip">
+    <span class="fa-solid fa-list"></span>
+</button>
+</div></div>
+      
+    </div>
+  
+</div>
+</div>
+              
+              
+
+<div id="jb-print-docs-body" class="onlyprint">
+    <h1>Metoda konečných prvků</h1>
+    <!-- Table of contents -->
+    <div id="print-main-content">
+        <div id="jb-print-toc">
+            
+            <div>
+                <h2> Obsah </h2>
+            </div>
+            <nav aria-label="Page">
+                <ul class="visible nav section-nav flex-column">
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#rovnice-nosniku">Rovnice nosníku</a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#galerkinova-metoda">Galerkinova metoda</a><ul class="nav section-nav flex-column">
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#slaba-formulace">Slabá formulace</a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#po-castech-linearni-funkce">Po částech lineární funkce</a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#galerkinova-podminka">Galerkinova podmínka</a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#matice-soustavy">Matice soustavy</a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#vlastnosti-matice">Vlastnosti matice</a></li>
+</ul>
+</li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#vypocet-pruhybu-nosniku">Výpočet průhybu nosníku</a><ul class="nav section-nav flex-column">
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#co-dostaneme">Co dostaneme</a></li>
+</ul>
+</li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#rozsireni-na-2d-a-3d">Rozšíření na 2D a 3D</a><ul class="nav section-nav flex-column">
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#strisky-nad-trojuhelniky">Stříšky nad trojúhelníky</a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#stena-z-trojuhelniku">Stěna z trojúhelníků</a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#trojrozmerna-telesa">Trojrozměrná tělesa</a></li>
+</ul>
+</li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#shrnuti-hlavni-myslenky">Shrnutí, hlavní myšlenky</a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#prehled-symbolu">Přehled symbolů</a></li>
+</ul>
+            </nav>
+        </div>
+    </div>
+</div>
+
+              
+                
+<div id="searchbox"></div>
+                <article class="bd-article">
+                  
+  <section class="tex2jax_ignore mathjax_ignore" id="metoda-konecnych-prvku">
+<h1>Metoda konečných prvků<a class="headerlink" href="#metoda-konecnych-prvku" title="Link to this heading">#</a></h1>
+<div class="admonition-motivace admonition">
+<p class="admonition-title">Motivace</p>
+<ul class="simple">
+<li><p>Kolik se prohne dřevěný trám pod zatížením, kde je nejvíce namáhán a jakou silou tlačí na podpory? Pro jednoduchý nosník umíme odpověď najít ručně řešením diferenciální rovnice. Stačí však složitější tvar, proměnný průřez, otvor nebo spoj a ruční výpočet selže. Inženýři v takové situaci sáhnou po programu založeném na <em>metodě konečných prvků</em> (MKP, anglicky <em>finite element method</em>, FEM).</p></li>
+<li><p>Ukážeme si, že jádrem této metody je <em>Galerkinova metoda</em>: neznámou funkci nahradíme po částech lineární funkcí a z diferenciální rovnice se stane soustava lineárních rovnic. Potkáme se s derivacemi, s integrály, s maticovým zápisem soustavy, s hodností matice a s metodami řešení soustav z předchozích přednášek.</p></li>
+<li><p>Začneme nosníkem, kde je vše vidět na malých maticích, a poté si ukážeme, že u dvourozměrných a trojrozměrných těles se postup nemění. Mění se jen velikost matic.</p></li>
+</ul>
+</div>
+<p>Všechny obrázky v této případové studii vytvořil skript <a class="reference download internal" download="" href="../_downloads/ec77ee036d0a99929348bf022ffb5f6b/simulace.py"><code class="xref download docutils literal notranslate"><span class="pre">simulace.py</span></code></a>, který používá jen knihovny <code class="docutils literal notranslate"><span class="pre">numpy</span></code> a <code class="docutils literal notranslate"><span class="pre">matplotlib</span></code>.</p>
+<section id="rovnice-nosniku">
+<h2>Rovnice nosníku<a class="headerlink" href="#rovnice-nosniku" title="Link to this heading">#</a></h2>
+<p>Uvažujme vodorovný nosník délky <span class="math notranslate nohighlight">\(\displaystyle L\)</span> zatížený svislým spojitým zatížením <span class="math notranslate nohighlight">\(\displaystyle q(x)\)</span>, které udává sílu připadající na jeden metr délky. Svislý posun bodu nosníku v místě <span class="math notranslate nohighlight">\(\displaystyle x\)</span> označíme <span class="math notranslate nohighlight">\(\displaystyle w(x)\)</span> a budeme mu říkat <em>průhyb</em>, kladný směr je dolů. Pro malé průhyby platí <em>Eulerova–Bernoulliho rovnice</em></p>
+<div class="math notranslate nohighlight" id="equation-mkp1">
+<span class="eqno">(9)<a class="headerlink" href="#equation-mkp1" title="Link to this equation">#</a></span>\[\bigl(EI\,w''(x)\bigr)''=q(x).\]</div>
+<p>Součin <span class="math notranslate nohighlight">\(\displaystyle EI\)</span> se nazývá <em>ohybová tuhost</em>. Modul pružnosti <span class="math notranslate nohighlight">\(\displaystyle E\)</span> popisuje materiál, moment setrvačnosti průřezu <span class="math notranslate nohighlight">\(\displaystyle I\)</span> jeho tvar, pro obdélník šířky <span class="math notranslate nohighlight">\(\displaystyle b\)</span> a výšky <span class="math notranslate nohighlight">\(\displaystyle h\)</span> je <span class="math notranslate nohighlight">\(\displaystyle I=\frac{bh^3}{12}\)</span>. Moment setrvačnosti roste se třetí mocninou výšky, a proto se trámy kladou na výšku (viz též příklad o nosníku maximální tuhosti v přednášce o lokálních extrémech). Výraz</p>
+<div class="math notranslate nohighlight">
+\[M(x)=-EI\,w''(x)\]</div>
+<p>je <em>ohybový moment</em>, ze kterého se počítá napětí v materiálu a tedy i to, zda nosník vydrží.</p>
+<p>Rovnice <a class="reference internal" href="#equation-mkp1">(9)</a> je čtvrtého řádu. Pomocí momentu ji rozdělíme na dvě rovnice druhého řádu,</p>
+<div class="math notranslate nohighlight" id="equation-mkp2">
+<span class="eqno">(10)<a class="headerlink" href="#equation-mkp2" title="Link to this equation">#</a></span>\[-M''(x)=q(x),\qquad -w''(x)=\frac{M(x)}{EI}.\]</div>
+<p>Budeme se zabývat <em>prostě podepřeným</em> nosníkem, který na obou koncích leží na podpoře. Tam je nulový průhyb i moment, <span class="math notranslate nohighlight">\(\displaystyle w(0)=w(L)=0\)</span> a <span class="math notranslate nohighlight">\(\displaystyle M(0)=M(L)=0\)</span>. Obě rovnice <a class="reference internal" href="#equation-mkp2">(10)</a> pak můžeme řešit postupně: z první určíme moment, dosadíme jej do druhé a určíme průhyb. Obě úlohy mají stejný tvar</p>
+<div class="math notranslate nohighlight" id="equation-mkp3">
+<span class="eqno">(11)<a class="headerlink" href="#equation-mkp3" title="Link to this equation">#</a></span>\[-u''(x)=g(x),\qquad u(0)=u(L)=0,\]</div>
+<p>jen pokaždé s jinou pravou stranou. Stejnou rovnici jsme potkali v přednášce o numerických metodách u stacionárního vedení tepla v tyči. Stačí tedy umět řešit úlohu <a class="reference internal" href="#equation-mkp3">(11)</a>.</p>
+<p>Jako příklad vezmeme smrkový trám průřezu <span class="math notranslate nohighlight">\(\displaystyle 10\times 20\,\mathrm{cm}\)</span> prostě podepřený na rozpětí <span class="math notranslate nohighlight">\(\displaystyle L=4\,\mathrm m\)</span> se zatížením <span class="math notranslate nohighlight">\(\displaystyle q=2\,\mathrm{kN}/\mathrm m\)</span>. Pro smrk podél vláken je <span class="math notranslate nohighlight">\(\displaystyle E\approx 10\,\mathrm{GPa}\)</span>, ohybová tuhost je tedy <span class="math notranslate nohighlight">\(\displaystyle EI=6{,}67\cdot 10^5\,\mathrm{N\,m^2}\)</span>. Pro konstantní <span class="math notranslate nohighlight">\(\displaystyle q\)</span> a <span class="math notranslate nohighlight">\(\displaystyle EI\)</span> lze rovnice <a class="reference internal" href="#equation-mkp2">(10)</a> integrovat a integrační konstanty určit z okrajových podmínek. Dostaneme</p>
+<div class="math notranslate nohighlight">
+\[M(x)=\frac{q\,x(L-x)}{2},\qquad w(x)=\frac{q\,x\,(L^3-2Lx^2+x^3)}{24EI}.\]</div>
+<p>Největší moment je uprostřed a činí <span class="math notranslate nohighlight">\(\displaystyle \frac{qL^2}{8}=4\,\mathrm{kN\,m}\)</span>, největší průhyb je <span class="math notranslate nohighlight">\(\displaystyle \frac{5qL^4}{384EI}=10\,\mathrm{mm}\)</span>. Tento výsledek budeme používat ke kontrole numerického řešení.</p>
+<figure class="align-default" id="id1">
+<img alt="../_images/obr_nosnik.png" src="../_images/obr_nosnik.png" />
+<figcaption>
+<p><span class="caption-number">Obr. 25 </span><span class="caption-text">Prostě podepřený trám se spojitým zatížením, jeho průhyb a ohybový moment (přesné řešení).</span><a class="headerlink" href="#id1" title="Link to this image">#</a></p>
+</figcaption>
+</figure>
+</section>
+<section id="galerkinova-metoda">
+<h2>Galerkinova metoda<a class="headerlink" href="#galerkinova-metoda" title="Link to this heading">#</a></h2>
+<section id="slaba-formulace">
+<h3>Slabá formulace<a class="headerlink" href="#slaba-formulace" title="Link to this heading">#</a></h3>
+<p>Rovnici <a class="reference internal" href="#equation-mkp3">(11)</a> vynásobíme libovolnou funkcí <span class="math notranslate nohighlight">\(\displaystyle v(x)\)</span>, která je nulová na koncích intervalu, a integrujeme od <span class="math notranslate nohighlight">\(\displaystyle 0\)</span> do <span class="math notranslate nohighlight">\(\displaystyle L\)</span>. Funkci <span class="math notranslate nohighlight">\(\displaystyle v\)</span> budeme říkat <em>testovací funkce</em>. Dostaneme</p>
+<div class="math notranslate nohighlight">
+\[-\int_0^L u''(x)\,v(x)\,\mathrm dx=\int_0^L g(x)\,v(x)\,\mathrm dx.\]</div>
+<p>Na levé straně se zbavíme druhé derivace. Vyjdeme ze vzorce pro derivaci součinu,</p>
+<div class="math notranslate nohighlight">
+\[\bigl(u'v\bigr)'=u''v+u'v'.\]</div>
+<p>Integrujeme od <span class="math notranslate nohighlight">\(\displaystyle 0\)</span> do <span class="math notranslate nohighlight">\(\displaystyle L\)</span>. Integrál z derivace je podle Newtonovy–Leibnizovy formule rozdílem hodnot na koncích intervalu, a proto</p>
+<div class="math notranslate nohighlight">
+\[u'(L)\,v(L)-u'(0)\,v(0)=\int_0^L u''v\,\mathrm dx+\int_0^L u'v'\,\mathrm dx.\]</div>
+<p>Levá strana je nulová, protože <span class="math notranslate nohighlight">\(\displaystyle v(0)=v(L)=0\)</span>. Odtud <span class="math notranslate nohighlight">\(\displaystyle -\int_0^L u''v\,\mathrm dx=\int_0^L u'v'\,\mathrm dx\)</span>. Tomuto obratu se říká <em>integrace per partes</em>. Dostáváme rovnost</p>
+<div class="math notranslate nohighlight" id="equation-mkp4">
+<span class="eqno">(12)<a class="headerlink" href="#equation-mkp4" title="Link to this equation">#</a></span>\[\int_0^L u'(x)\,v'(x)\,\mathrm dx=\int_0^L g(x)\,v(x)\,\mathrm dx,\]</div>
+<p>která musí platit pro každou testovací funkci <span class="math notranslate nohighlight">\(\displaystyle v\)</span>. Tomuto zápisu se říká <em>slabá formulace</em> úlohy. Původní rovnice požaduje rovnost v každém bodě, slabá formulace jen rovnost „v průměru“, váženém libovolnou funkcí <span class="math notranslate nohighlight">\(\displaystyle v\)</span>. Výhodou je, že ve <a class="reference internal" href="#equation-mkp4">(12)</a> vystupuje jen první derivace. Řešení proto nemusí mít druhou derivaci, stačí, aby bylo spojité a mělo po částech první derivaci. Tím se otevírá cesta k po částech lineárním funkcím.</p>
+</section>
+<section id="po-castech-linearni-funkce">
+<h3>Po částech lineární funkce<a class="headerlink" href="#po-castech-linearni-funkce" title="Link to this heading">#</a></h3>
+<p>Interval <span class="math notranslate nohighlight">\(\displaystyle [0,L]\)</span> rozdělíme na <span class="math notranslate nohighlight">\(\displaystyle n\)</span> úseků délky <span class="math notranslate nohighlight">\(\displaystyle h=\frac Ln\)</span>, kterým říkáme <em>konečné prvky</em>. Jejich hranice <span class="math notranslate nohighlight">\(\displaystyle x_0=0,x_1,\dots,x_n=L\)</span> jsou <em>uzly</em>. Každému uzlu přiřadíme funkci <span class="math notranslate nohighlight">\(\displaystyle \varphi_i(x)\)</span>, která má v uzlu <span class="math notranslate nohighlight">\(\displaystyle x_i\)</span> hodnotu <span class="math notranslate nohighlight">\(\displaystyle 1\)</span>, ve všech ostatních uzlech hodnotu <span class="math notranslate nohighlight">\(\displaystyle 0\)</span> a mezi uzly je lineární. Pro svůj tvar se jí říká <em>stříška</em>. Je nenulová jen na dvou prvcích sousedících s uzlem <span class="math notranslate nohighlight">\(\displaystyle x_i\)</span>.</p>
+<p>Každou po částech lineární funkci se zlomy v uzlech lze zapsat jako součet stříšek,</p>
+<div class="math notranslate nohighlight">
+\[u_h(x)=u_0\varphi_0(x)+u_1\varphi_1(x)+\cdots+u_n\varphi_n(x),\]</div>
+<p>a koeficient <span class="math notranslate nohighlight">\(\displaystyle u_i\)</span> je přímo hodnota funkce v uzlu <span class="math notranslate nohighlight">\(\displaystyle x_i\)</span>. Okrajové podmínky <span class="math notranslate nohighlight">\(\displaystyle u(0)=u(L)=0\)</span> znamenají <span class="math notranslate nohighlight">\(\displaystyle u_0=u_n=0\)</span>.</p>
+<figure class="align-default" id="id2">
+<img alt="../_images/obr_strisky.png" src="../_images/obr_strisky.png" />
+<figcaption>
+<p><span class="caption-number">Obr. 26 </span><span class="caption-text">Bázové funkce pro čtyři prvky (vlevo) a po částech lineární funkce složená ze stříšek vynásobených hodnotami v uzlech (vpravo).</span><a class="headerlink" href="#id2" title="Link to this image">#</a></p>
+</figcaption>
+</figure>
+</section>
+<section id="galerkinova-podminka">
+<h3>Galerkinova podmínka<a class="headerlink" href="#galerkinova-podminka" title="Link to this heading">#</a></h3>
+<p>Neznámou funkci <span class="math notranslate nohighlight">\(\displaystyle u\)</span> nahradíme funkcí <span class="math notranslate nohighlight">\(\displaystyle u_h\)</span> a slabou formulaci <a class="reference internal" href="#equation-mkp4">(12)</a> nebudeme požadovat pro všechny testovací funkce, ale jen pro stříšky ve vnitřních uzlech, <span class="math notranslate nohighlight">\(\displaystyle v=\varphi_i\)</span>, <span class="math notranslate nohighlight">\(\displaystyle i=1,\dots,n-1\)</span>. Dosazením dostaneme pro každé <span class="math notranslate nohighlight">\(\displaystyle i\)</span></p>
+<div class="math notranslate nohighlight">
+\[\sum_{j=0}^{n}\left(\int_0^L\varphi_i'\varphi_j'\,\mathrm dx\right)u_j=\int_0^L g\,\varphi_i\,\mathrm dx.\]</div>
+<p>To je soustava <span class="math notranslate nohighlight">\(\displaystyle n-1\)</span> lineárních rovnic pro <span class="math notranslate nohighlight">\(\displaystyle n-1\)</span> neznámých hodnot <span class="math notranslate nohighlight">\(\displaystyle u_1,\dots,u_{n-1}\)</span>.</p>
+<div class="proof definition admonition" id="definition-0">
+<p class="admonition-title"><span>Definice </span> (Galerkinova metoda s po částech lineárními funkcemi)</p>
+<section class="definition-content" id="proof-content">
+<p>Přibližným řešením úlohy <a class="reference internal" href="#equation-mkp3">(11)</a> nazýváme funkci <span class="math notranslate nohighlight">\(\displaystyle u_h=\sum u_j\varphi_j\)</span>, jejíž hodnoty v uzlech jsou řešením soustavy</p>
+<div class="math notranslate nohighlight" id="equation-mkp5">
+<span class="eqno">(13)<a class="headerlink" href="#equation-mkp5" title="Link to this equation">#</a></span>\[K\vec u=\vec f,\qquad K_{ij}=\int_0^L\varphi_i'(x)\varphi_j'(x)\,\mathrm dx,\quad f_i=\int_0^L g(x)\varphi_i(x)\,\mathrm dx.\]</div>
+</section>
+</div><p>Galerkinova metoda tedy nehledá řešení mezi všemi funkcemi, ale jen mezi funkcemi, které umíme popsat konečně mnoha čísly. A požadavek „rovnice platí“ nahradí stejným počtem podmínek, kolik je neznámých. Tak se z diferenciální rovnice stane soustava lineárních rovnic.</p>
+</section>
+<section id="matice-soustavy">
+<h3>Matice soustavy<a class="headerlink" href="#matice-soustavy" title="Link to this heading">#</a></h3>
+<p>Integrály ve <a class="reference internal" href="#equation-mkp5">(13)</a> se počítají snadno. Na každém prvku je stříška lineární, její derivace je konstantní, rovna <span class="math notranslate nohighlight">\(\displaystyle \frac 1h\)</span> nebo <span class="math notranslate nohighlight">\(\displaystyle -\frac 1h\)</span>. Integrál <span class="math notranslate nohighlight">\(\displaystyle \int\varphi_i'\varphi_j'\,\mathrm dx\)</span> je nenulový jen tehdy, když se stříšky <span class="math notranslate nohighlight">\(\displaystyle \varphi_i\)</span> a <span class="math notranslate nohighlight">\(\displaystyle \varphi_j\)</span> překrývají, tedy pro <span class="math notranslate nohighlight">\(\displaystyle j=i-1\)</span>, <span class="math notranslate nohighlight">\(\displaystyle j=i\)</span> a <span class="math notranslate nohighlight">\(\displaystyle j=i+1\)</span>. Vychází</p>
+<div class="math notranslate nohighlight">
+\[K_{ii}=\frac 2h,\qquad K_{i,i\pm1}=-\frac 1h,\]</div>
+<p>a pro konstantní pravou stranu <span class="math notranslate nohighlight">\(\displaystyle g\)</span> je <span class="math notranslate nohighlight">\(\displaystyle f_i=g\,h\)</span> (plocha pod stříškou je <span class="math notranslate nohighlight">\(\displaystyle h\)</span>). Matice <span class="math notranslate nohighlight">\(\displaystyle K\)</span> je <em>třídiagonální</em>. Každá rovnice soustavy má tvar</p>
+<div class="math notranslate nohighlight">
+\[\frac{-u_{i-1}+2u_i-u_{i+1}}{h}=f_i.\]</div>
+<p>Na pravidelné síti jsme tak dostali stejné rovnice jako metodou konečných diferencí v přednášce o numerických metodách. Galerkinova metoda však pracuje stejně dobře s nestejně dlouhými prvky, kde konečné diference selhávají, a jak uvidíme, i s trojúhelníky ve 2D a čtyřstěny ve 3D.</p>
+<p>V programech se matice nesestavuje řádek po řádku, ale prvek po prvku. Na jednom prvku jsou nenulové jen dvě stříšky, příspěvek prvku je tedy matice <span class="math notranslate nohighlight">\(\displaystyle 2\times 2\)</span></p>
+<div class="math notranslate nohighlight">
+\[\begin{split}K_e=\frac1h\begin{pmatrix}1&amp;-1\\-1&amp;1\end{pmatrix},\qquad \vec f_e=\frac{gh}2\begin{pmatrix}1\\1\end{pmatrix}.\end{split}\]</div>
+<p>Globální matici dostaneme tak, že příspěvky všech prvků přičteme na řádky a sloupce odpovídající jejich uzlům. Kde se dva prvky potkávají ve společném uzlu, příspěvky se sečtou, odtud diagonální prvek <span class="math notranslate nohighlight">\(\displaystyle \frac 1h+\frac 1h=\frac 2h\)</span>.</p>
+<p><strong>Příklad.</strong> Pro čtyři prvky z obrázku u stříšek (<span class="math notranslate nohighlight">\(\displaystyle L=4\,\mathrm m\)</span>, <span class="math notranslate nohighlight">\(\displaystyle h=1\,\mathrm m\)</span>, uzly <span class="math notranslate nohighlight">\(\displaystyle x_0,\dots,x_4\)</span>) a výpočet momentu, kdy <span class="math notranslate nohighlight">\(\displaystyle g=q\)</span>, dostaneme sečtením čtyř matic prvků</p>
+<div class="math notranslate nohighlight">
+\[\begin{split}K=\frac1h\begin{pmatrix}1&amp;-1&amp;0&amp;0&amp;0\\-1&amp;1+1&amp;-1&amp;0&amp;0\\0&amp;-1&amp;1+1&amp;-1&amp;0\\0&amp;0&amp;-1&amp;1+1&amp;-1\\0&amp;0&amp;0&amp;-1&amp;1\end{pmatrix},\qquad \vec f=qh\begin{pmatrix}1/2\\1\\1\\1\\1/2\end{pmatrix}.\end{split}\]</div>
+<p>V krajních uzlech je moment nulový, <span class="math notranslate nohighlight">\(\displaystyle m_0=m_4=0\)</span>. Vyškrtneme proto první a poslední řádek i sloupec a zbude soustava tří rovnic pro tři neznámé</p>
+<div class="math notranslate nohighlight">
+\[\begin{split}\frac1h\begin{pmatrix}2&amp;-1&amp;0\\-1&amp;2&amp;-1\\0&amp;-1&amp;2\end{pmatrix}\begin{pmatrix}m_1\\m_2\\m_3\end{pmatrix}=qh\begin{pmatrix}1\\1\\1\end{pmatrix}.\end{split}\]</div>
+<p>Jejím řešením je <span class="math notranslate nohighlight">\(\displaystyle m_1=m_3=\frac32qh^2=3\,\mathrm{kN\,m}\)</span> a <span class="math notranslate nohighlight">\(\displaystyle m_2=2qh^2=4\,\mathrm{kN\,m}\)</span>. To jsou právě hodnoty v uzlech lomené čáry na pravém obrázku u stříšek.</p>
+</section>
+<section id="vlastnosti-matice">
+<h3>Vlastnosti matice<a class="headerlink" href="#vlastnosti-matice" title="Link to this heading">#</a></h3>
+<ul class="simple">
+<li><p><strong>Symetrie.</strong> Matice <span class="math notranslate nohighlight">\(\displaystyle K\)</span> je symetrická, protože <span class="math notranslate nohighlight">\(\displaystyle K_{ij}=K_{ji}\)</span>.</p></li>
+<li><p><strong>Řídkost.</strong> Každý uzel je spojen jen se sousedy. V jednom řádku jsou nejvýše tři nenulová čísla bez ohledu na to, kolik je prvků.</p></li>
+<li><p><strong>Singularita bez okrajových podmínek.</strong> Pro 10 prvků je úplná matice typu <span class="math notranslate nohighlight">\(\displaystyle 11\times 11\)</span>, ale její hodnost je jen <span class="math notranslate nohighlight">\(\displaystyle 10\)</span>. Součet každého řádku je nulový: přičteme-li ke všem <span class="math notranslate nohighlight">\(\displaystyle u_j\)</span> stejné číslo, derivace se nezmění. Pro průhyb to znamená posunout nosník jako celek, bez ohybu. Podle Frobeniovy věty by soustava neměla jediné řešení.</p></li>
+</ul>
+<p>Okrajové podmínky singularitu odstraní. Neznámé <span class="math notranslate nohighlight">\(\displaystyle u_0\)</span> a <span class="math notranslate nohighlight">\(\displaystyle u_n\)</span> jsou nulové, a proto z matice i vektoru pravých stran vyškrtneme odpovídající řádky a sloupce. Zbylá matice je regulární, a dokonce <em>pozitivně definitní</em>, tj. <span class="math notranslate nohighlight">\(\displaystyle \vec u^TK\vec u=\int (u_h')^2\,\mathrm dx&gt;0\)</span> pro každý nenulový vektor <span class="math notranslate nohighlight">\(\displaystyle \vec u\)</span>.</p>
+<figure class="align-default" id="id3">
+<img alt="../_images/obr_matice.png" src="../_images/obr_matice.png" />
+<figcaption>
+<p><span class="caption-number">Obr. 27 </span><span class="caption-text">Struktura matice soustavy. Vlevo nosník s 10 prvky (třídiagonální matice), vpravo dvourozměrná stěna z kapitoly o rozšíření do 2D. Každý bod je nenulový prvek.</span><a class="headerlink" href="#id3" title="Link to this image">#</a></p>
+</figcaption>
+</figure>
+</section>
+</section>
+<section id="vypocet-pruhybu-nosniku">
+<h2>Výpočet průhybu nosníku<a class="headerlink" href="#vypocet-pruhybu-nosniku" title="Link to this heading">#</a></h2>
+<p>Pro nosník řešíme úlohu <a class="reference internal" href="#equation-mkp3">(11)</a> dvakrát se stejnou maticí <span class="math notranslate nohighlight">\(\displaystyle K\)</span>.</p>
+<ol class="arabic simple">
+<li><p><strong>Moment.</strong> Pravá strana je <span class="math notranslate nohighlight">\(\displaystyle g=q\)</span>, řešíme <span class="math notranslate nohighlight">\(\displaystyle K\vec m=\vec f\)</span>, kde <span class="math notranslate nohighlight">\(\displaystyle f_i=\int q\,\varphi_i\,\mathrm dx\)</span>.</p></li>
+<li><p><strong>Průhyb.</strong> Pravá strana je <span class="math notranslate nohighlight">\(\displaystyle g=\frac{M}{EI}\)</span>, kde za <span class="math notranslate nohighlight">\(\displaystyle M\)</span> dosadíme vypočtenou po částech lineární funkci <span class="math notranslate nohighlight">\(\displaystyle \sum m_j\varphi_j\)</span>. Pravá strana soustavy je pak <span class="math notranslate nohighlight">\(\displaystyle \frac 1{EI}\sum_j\bigl(\int\varphi_i\varphi_j\,\mathrm dx\bigr)m_j\)</span>, tedy <span class="math notranslate nohighlight">\(\displaystyle \frac 1{EI}G\vec m\)</span>, kde <span class="math notranslate nohighlight">\(\displaystyle G\)</span> je další třídiagonální matice s prvky <span class="math notranslate nohighlight">\(\displaystyle G_{ii}=\frac{2h}3\)</span> a <span class="math notranslate nohighlight">\(\displaystyle G_{i,i\pm1}=\frac h6\)</span>. Řešíme <span class="math notranslate nohighlight">\(\displaystyle K\vec w=\frac1{EI}G\vec m\)</span>.</p></li>
+</ol>
+<p><strong>Příklad.</strong> Pro dva prvky, <span class="math notranslate nohighlight">\(\displaystyle h=\frac L2\)</span>, zbude po zavedení okrajových podmínek jediná neznámá v uzlu uprostřed. První krok dává <span class="math notranslate nohighlight">\(\displaystyle \frac 2h\,m_1=qh\)</span>, tedy <span class="math notranslate nohighlight">\(\displaystyle m_1=\frac{qh^2}2=\frac{qL^2}8=4\,\mathrm{kN\,m}\)</span>, přesně jako analytické řešení. Druhý krok dává
+<div class="math notranslate nohighlight">
+\[\frac 2h\,w_1=\frac1{EI}\cdot\frac{2h}3\,m_1=\frac{qh^3}{3EI},\qquad w_1=\frac{qh^4}{6EI}=\frac{qL^4}{96EI}=8\,\mathrm{mm}.\]</div>
+
+Správná hodnota je <span class="math notranslate nohighlight">\(\displaystyle 10\,\mathrm{mm}\)</span>, dva prvky jsou tedy hrubá aproximace.</p>
+<p>Soustava s třídiagonální maticí se řeší Gaussovou eliminací, při které se nuly mimo pás nemění. Eliminace proto vyžaduje jen několik operací na řádek a i milion neznámých je vyřešen okamžitě.</p>
+<div class="proof algorithm dropdown admonition" id="algorithm-1">
+<p class="admonition-title"><span class="caption-number">Volitelný obsah 5 </span> (Metoda konečných prvků pro nosník v Pythonu)</p>
+<section class="algorithm-content" id="proof-content">
+<h3 class="rubric">Metoda konečných prvků pro nosník v Pythonu</h3>
+<div class="highlight-python notranslate"><div class="highlight"><pre><span></span><span class="n">Ke</span> <span class="o">=</span> <span class="n">np</span><span class="o">.</span><span class="n">array</span><span class="p">([[</span><span class="mi">1</span><span class="p">,</span> <span class="o">-</span><span class="mi">1</span><span class="p">],</span> <span class="p">[</span><span class="o">-</span><span class="mi">1</span><span class="p">,</span> <span class="mi">1</span><span class="p">]])</span> <span class="o">/</span> <span class="n">h</span>        <span class="c1"># matice prvku</span>
+<span class="n">Ge</span> <span class="o">=</span> <span class="n">h</span> <span class="o">/</span> <span class="mi">6</span> <span class="o">*</span> <span class="n">np</span><span class="o">.</span><span class="n">array</span><span class="p">([[</span><span class="mi">2</span><span class="p">,</span> <span class="mi">1</span><span class="p">],</span> <span class="p">[</span><span class="mi">1</span><span class="p">,</span> <span class="mi">2</span><span class="p">]])</span>
+<span class="n">fe</span> <span class="o">=</span> <span class="n">q</span> <span class="o">*</span> <span class="n">h</span> <span class="o">/</span> <span class="mi">2</span> <span class="o">*</span> <span class="n">np</span><span class="o">.</span><span class="n">array</span><span class="p">([</span><span class="mi">1</span><span class="p">,</span> <span class="mi">1</span><span class="p">])</span>
+<span class="n">K</span><span class="p">,</span> <span class="n">G</span><span class="p">,</span> <span class="n">f</span> <span class="o">=</span> <span class="n">np</span><span class="o">.</span><span class="n">zeros</span><span class="p">((</span><span class="n">n</span><span class="o">+</span><span class="mi">1</span><span class="p">,</span> <span class="n">n</span><span class="o">+</span><span class="mi">1</span><span class="p">)),</span> <span class="n">np</span><span class="o">.</span><span class="n">zeros</span><span class="p">((</span><span class="n">n</span><span class="o">+</span><span class="mi">1</span><span class="p">,</span> <span class="n">n</span><span class="o">+</span><span class="mi">1</span><span class="p">)),</span> <span class="n">np</span><span class="o">.</span><span class="n">zeros</span><span class="p">(</span><span class="n">n</span><span class="o">+</span><span class="mi">1</span><span class="p">)</span>
+<span class="k">for</span> <span class="n">e</span> <span class="ow">in</span> <span class="nb">range</span><span class="p">(</span><span class="n">n</span><span class="p">):</span>                           <span class="c1"># sestavení</span>
+    <span class="n">idx</span> <span class="o">=</span> <span class="nb">slice</span><span class="p">(</span><span class="n">e</span><span class="p">,</span> <span class="n">e</span> <span class="o">+</span> <span class="mi">2</span><span class="p">)</span>                    <span class="c1"># uzly e a e+1</span>
+    <span class="n">K</span><span class="p">[</span><span class="n">idx</span><span class="p">,</span> <span class="n">idx</span><span class="p">]</span> <span class="o">+=</span> <span class="n">Ke</span>
+    <span class="n">G</span><span class="p">[</span><span class="n">idx</span><span class="p">,</span> <span class="n">idx</span><span class="p">]</span> <span class="o">+=</span> <span class="n">Ge</span>
+    <span class="n">f</span><span class="p">[</span><span class="n">idx</span><span class="p">]</span> <span class="o">+=</span> <span class="n">fe</span>
+<span class="n">vn</span> <span class="o">=</span> <span class="n">np</span><span class="o">.</span><span class="n">arange</span><span class="p">(</span><span class="mi">1</span><span class="p">,</span> <span class="n">n</span><span class="p">)</span>                         <span class="c1"># vnitřní uzly</span>
+<span class="n">m</span><span class="p">,</span> <span class="n">w</span> <span class="o">=</span> <span class="n">np</span><span class="o">.</span><span class="n">zeros</span><span class="p">(</span><span class="n">n</span><span class="o">+</span><span class="mi">1</span><span class="p">),</span> <span class="n">np</span><span class="o">.</span><span class="n">zeros</span><span class="p">(</span><span class="n">n</span><span class="o">+</span><span class="mi">1</span><span class="p">)</span>
+<span class="n">m</span><span class="p">[</span><span class="n">vn</span><span class="p">]</span> <span class="o">=</span> <span class="n">np</span><span class="o">.</span><span class="n">linalg</span><span class="o">.</span><span class="n">solve</span><span class="p">(</span><span class="n">K</span><span class="p">[</span><span class="n">np</span><span class="o">.</span><span class="n">ix_</span><span class="p">(</span><span class="n">vn</span><span class="p">,</span> <span class="n">vn</span><span class="p">)],</span> <span class="n">f</span><span class="p">[</span><span class="n">vn</span><span class="p">])</span>                <span class="c1"># moment</span>
+<span class="n">w</span><span class="p">[</span><span class="n">vn</span><span class="p">]</span> <span class="o">=</span> <span class="n">np</span><span class="o">.</span><span class="n">linalg</span><span class="o">.</span><span class="n">solve</span><span class="p">(</span><span class="n">K</span><span class="p">[</span><span class="n">np</span><span class="o">.</span><span class="n">ix_</span><span class="p">(</span><span class="n">vn</span><span class="p">,</span> <span class="n">vn</span><span class="p">)],</span> <span class="p">(</span><span class="n">G</span> <span class="o">@</span> <span class="n">m</span><span class="p">)[</span><span class="n">vn</span><span class="p">]</span> <span class="o">/</span> <span class="n">EI</span><span class="p">)</span>     <span class="c1"># průhyb</span>
+<span class="n">reakce</span> <span class="o">=</span> <span class="p">(</span><span class="n">K</span> <span class="o">@</span> <span class="n">m</span> <span class="o">-</span> <span class="n">f</span><span class="p">)[[</span><span class="mi">0</span><span class="p">,</span> <span class="n">n</span><span class="p">]]</span>                 <span class="c1"># vyškrtnuté rovnice</span>
+</pre></div>
+</div>
+</section>
+</div><section id="co-dostaneme">
+<h3>Co dostaneme<a class="headerlink" href="#co-dostaneme" title="Link to this heading">#</a></h3>
+<p>Řešením jsou hodnoty momentu a průhybu v uzlech, mezi uzly je řešení lineární.</p>
+<ul class="simple">
+<li><p><strong>Moment</strong> určuje napětí v nosníku. Z něj se posuzuje, zda nosník vydrží.</p></li>
+<li><p><strong>Průhyb</strong> se porovnává s normou, která předepisuje, jak moc se nosník smí prohnout.</p></li>
+<li><p><strong>Reakce v podporách.</strong> Řádky soustavy, které jsme při zavedení okrajových podmínek vyškrtli, nejsou zbytečné. Dosadíme-li do nich vypočtené momenty, rozdíl <span class="math notranslate nohighlight">\(\displaystyle K\vec m-\vec f\)</span> v krajním uzlu je posouvající síla, kterou na nosník působí podpora. Vychází <span class="math notranslate nohighlight">\(\displaystyle 4\,\mathrm{kN}\)</span> v každé podpoře, polovina celkového zatížení <span class="math notranslate nohighlight">\(\displaystyle qL=8\,\mathrm{kN}\)</span>.</p></li>
+</ul>
+<figure class="align-default" id="id4">
+<img alt="../_images/obr_reseni.png" src="../_images/obr_reseni.png" />
+<figcaption>
+<p><span class="caption-number">Obr. 28 </span><span class="caption-text">Ohybový moment a průhyb vypočtené metodou konečných prvků pro 2, 4 a 8 prvků ve srovnání s přesným řešením.</span><a class="headerlink" href="#id4" title="Link to this image">#</a></p>
+</figcaption>
+</figure>
+<div class="pst-scrollable-table-container"><table class="table">
+<thead>
+<tr class="row-odd"><th class="head"><p>Počet prvků</p></th>
+<th class="head"><p>Chyba momentu v uzlech</p></th>
+<th class="head"><p>Průhyb uprostřed</p></th>
+<th class="head"><p>Největší chyba průhybu</p></th>
+</tr>
+</thead>
+<tbody>
+<tr class="row-even"><td><p>2</p></td>
+<td><p>0</p></td>
+<td><p>8,000 mm</p></td>
+<td><p>20 %</p></td>
+</tr>
+<tr class="row-odd"><td><p>4</p></td>
+<td><p>0</p></td>
+<td><p>9,500 mm</p></td>
+<td><p>5 %</p></td>
+</tr>
+<tr class="row-even"><td><p>8</p></td>
+<td><p>0</p></td>
+<td><p>9,875 mm</p></td>
+<td><p>1,25 %</p></td>
+</tr>
+<tr class="row-odd"><td><p>16</p></td>
+<td><p>0</p></td>
+<td><p>9,969 mm</p></td>
+<td><p>0,31 %</p></td>
+</tr>
+<tr class="row-even"><td><p>32</p></td>
+<td><p>0</p></td>
+<td><p>9,992 mm</p></td>
+<td><p>0,08 %</p></td>
+</tr>
+</tbody>
+</table>
+</div>
+<p>Moment vychází v uzlech přesně. To je zvláštnost jednorozměrné úlohy <a class="reference internal" href="#equation-mkp3">(11)</a>, ve 2D a 3D tomu tak není. Mezi uzly se však přesný parabolický průběh nahrazuje lomenou čarou. Při výpočtu průhybu proto už pracujeme s nepřesnou pravou stranou a průhyb je zatížen chybou. Při každém zdvojnásobení počtu prvků klesne chyba na čtvrtinu, tedy úměrně <span class="math notranslate nohighlight">\(\displaystyle h^2\)</span>. To je obecná vlastnost metody: jemnější síť dává přesnější výsledek za cenu větší soustavy rovnic.</p>
+<div class="proof algorithm dropdown admonition" id="algorithm-2">
+<p class="admonition-title"><span class="caption-number">Volitelný obsah 6 </span> (Souvislost s minimem energie a obecnější nosníky)</p>
+<section class="algorithm-content" id="proof-content">
+<h3 class="rubric">Souvislost s minimem energie a obecnější nosníky</h3>
+<p>Soustava <a class="reference internal" href="#equation-mkp5">(13)</a> je zároveň podmínkou minima funkce
+<div class="math notranslate nohighlight">
+\[\Pi(u_h)=\frac12\int_0^L (u_h')^2\,\mathrm dx-\int_0^L g\,u_h\,\mathrm dx=\frac12\vec u^TK\vec u-\vec f^T\vec u,\]</div>
+
+protože položením derivací podle všech <span class="math notranslate nohighlight">\(\displaystyle u_i\)</span> rovných nule dostaneme právě <span class="math notranslate nohighlight">\(\displaystyle K\vec u=\vec f\)</span>. V mechanice je <span class="math notranslate nohighlight">\(\displaystyle \Pi\)</span> potenciální energie a Galerkinova metoda hledá mezi po částech lineárními funkcemi tu s nejmenší energií. Galerkinova metoda je však obecnější, funguje i pro rovnice, ke kterým žádná energie neexistuje.</p>
+<p>Postupné řešení dvou rovnic <a class="reference internal" href="#equation-mkp2">(10)</a> je možné jen tehdy, když jsou okrajové podmínky pro moment známé, jako u prostě podepřeného nosníku. U vetknutého nosníku nebo nosníku na více podporách se obě rovnice musí řešit současně. Soustava je pak dvakrát větší, ale stále lineární. Jinou možností je přímo pro rovnici čtvrtého řádu <a class="reference internal" href="#equation-mkp1">(9)</a> použít místo stříšek kubické polynomy, které zachovávají spojitost první derivace.</p>
+</section>
+</div></section>
+</section>
+<section id="rozsireni-na-2d-a-3d">
+<h2>Rozšíření na 2D a 3D<a class="headerlink" href="#rozsireni-na-2d-a-3d" title="Link to this heading">#</a></h2>
+<section id="strisky-nad-trojuhelniky">
+<h3>Stříšky nad trojúhelníky<a class="headerlink" href="#strisky-nad-trojuhelniky" title="Link to this heading">#</a></h3>
+<p>Ve dvou rozměrech má rovnice <a class="reference internal" href="#equation-mkp3">(11)</a> tvar <span class="math notranslate nohighlight">\(\displaystyle -\Delta u=g\)</span>, kde <span class="math notranslate nohighlight">\(\displaystyle \Delta u=\frac{\partial^2u}{\partial x^2}+\frac{\partial^2u}{\partial y^2}\)</span> je Laplaceův operátor. Popisuje například stacionární rozložení teploty v desce. Oblast rozdělíme na trojúhelníky a stříškou bude funkce, která má v jednom vrcholu hodnotu <span class="math notranslate nohighlight">\(\displaystyle 1\)</span>, v ostatních vrcholech <span class="math notranslate nohighlight">\(\displaystyle 0\)</span> a na každém trojúhelníku je lineární funkcí souřadnic <span class="math notranslate nohighlight">\(\displaystyle x\)</span>, <span class="math notranslate nohighlight">\(\displaystyle y\)</span>. Její graf je jehlan nad trojúhelníky, které mají daný vrchol společný. Úprava pomocí derivace součinu se nahradí její vícerozměrnou obdobou (Greenovou větou) a matice soustavy je</p>
+<div class="math notranslate nohighlight">
+\[K_{ij}=\iint\nabla\varphi_i\cdot\nabla\varphi_j\,\mathrm dx\,\mathrm dy.\]</div>
+<p>Jinak se nemění nic. Gradient lineární funkce je na trojúhelníku konstantní, integrály se proto opět počítají snadno, prvek přispívá maticí <span class="math notranslate nohighlight">\(\displaystyle 3\times 3\)</span> a <span class="math notranslate nohighlight">\(\displaystyle K_{ij}\)</span> je nenulové jen pro vrcholy, které leží na společném trojúhelníku.</p>
+</section>
+<section id="stena-z-trojuhelniku">
+<h3>Stěna z trojúhelníků<a class="headerlink" href="#stena-z-trojuhelniku" title="Link to this heading">#</a></h3>
+<p>Pružnost tělesa popisuje soustava rovnic pro posuny ve vodorovném a svislém směru, Galerkinova metoda se však použije úplně stejně. Ukážeme si to na konzole délky <span class="math notranslate nohighlight">\(\displaystyle 2\,\mathrm m\)</span> a průřezu <span class="math notranslate nohighlight">\(\displaystyle 10\times 20\,\mathrm{cm}\)</span>, vetknuté na levém konci a zatížené na pravém konci silou <span class="math notranslate nohighlight">\(\displaystyle 1\,\mathrm{kN}\)</span>. Budeme ji modelovat jako tenkou stěnu v rovině <span class="math notranslate nohighlight">\(\displaystyle xy\)</span>.</p>
+<ul class="simple">
+<li><p><strong>Neznámé.</strong> V každém uzlu sítě jsou dva posuny, vodorovný <span class="math notranslate nohighlight">\(\displaystyle u\)</span> a svislý <span class="math notranslate nohighlight">\(\displaystyle v\)</span>, oba aproximujeme po částech lineárními funkcemi nad trojúhelníky.</p></li>
+<li><p><strong>Matice prvku.</strong> Místo součinu gradientů vystupují ve slabé formulaci deformace (parciální derivace posunů) a materiálové konstanty (modul pružnosti a Poissonovo číslo). Trojúhelník má tři uzly po dvou neznámých, matice prvku je typu <span class="math notranslate nohighlight">\(\displaystyle 6\times 6\)</span>.</p></li>
+<li><p><strong>Sestavení a řešení.</strong> Přesně jako u nosníku. Matice prvků se sečtou do globální matice, ve vetknutí se odstraní neznámé s nulovým posunem a vyřeší se soustava <span class="math notranslate nohighlight">\(\displaystyle K\vec u=\vec f\)</span>.</p></li>
+</ul>
+<figure class="align-default" id="id5">
+<img alt="../_images/obr_2d.png" src="../_images/obr_2d.png" />
+<figcaption>
+<p><span class="caption-number">Obr. 29 </span><span class="caption-text">Konzola modelovaná jako stěna z trojúhelníků. Nahoře deformovaná síť obarvená podle napětí ve směru osy nosníku (horní vlákna jsou tažena, dolní tlačena), šedě nedeformovaný tvar. Dole průhyb konce pro různě jemné sítě ve srovnání s teorií nosníku.</span><a class="headerlink" href="#id5" title="Link to this image">#</a></p>
+</figcaption>
+</figure>
+<div class="pst-scrollable-table-container"><table class="table">
+<thead>
+<tr class="row-odd"><th class="head"><p>Síť</p></th>
+<th class="head"><p>Počet neznámých</p></th>
+<th class="head"><p>Průhyb konce</p></th>
+<th class="head"><p>Podíl vůči teorii nosníku</p></th>
+</tr>
+</thead>
+<tbody>
+<tr class="row-even"><td><p><span class="math notranslate nohighlight">\(\displaystyle 10\times 1\)</span></p></td>
+<td><p>40</p></td>
+<td><p>0,93 mm</p></td>
+<td><p>23 %</p></td>
+</tr>
+<tr class="row-odd"><td><p><span class="math notranslate nohighlight">\(\displaystyle 20\times 2\)</span></p></td>
+<td><p>120</p></td>
+<td><p>2,17 mm</p></td>
+<td><p>54 %</p></td>
+</tr>
+<tr class="row-even"><td><p><span class="math notranslate nohighlight">\(\displaystyle 40\times 4\)</span></p></td>
+<td><p>400</p></td>
+<td><p>3,31 mm</p></td>
+<td><p>83 %</p></td>
+</tr>
+<tr class="row-odd"><td><p><span class="math notranslate nohighlight">\(\displaystyle 80\times 8\)</span></p></td>
+<td><p>1440</p></td>
+<td><p>3,82 mm</p></td>
+<td><p>95 %</p></td>
+</tr>
+<tr class="row-even"><td><p><span class="math notranslate nohighlight">\(\displaystyle 120\times 12\)</span></p></td>
+<td><p>3120</p></td>
+<td><p>3,93 mm</p></td>
+<td><p>98 %</p></td>
+</tr>
+</tbody>
+</table>
+</div>
+<p>Teorie nosníku dává průhyb konce <span class="math notranslate nohighlight">\(\displaystyle \frac{FL^3}{3EI}=4\,\mathrm{mm}\)</span>. Hrubá síť je výrazně tužší než skutečnost. Lineární trojúhelník neumí plynule ohnout, a proto se ohybu brání víc, než by měl. Teprve se zjemňováním sítě se výsledek blíží správné hodnotě. Kvalita výsledku tedy závisí na síti, a proto se v praxi výpočet opakuje na jemnější síti a sleduje se, zda se výsledek ještě mění. Pro obdélníkovou stěnu známe výsledek z teorie nosníku a výpočet slouží jen jako kontrola. Skutečný přínos metody je v tom, že stejný postup funguje pro téměř libovolný tvar tělesa, například s otvorem, zářezem nebo spojem, zatímco analytické řešení umíme najít jen pro speciální tvary.</p>
+<p>Pro jednoduchost jsme materiál považovali za izotropní. Dřevo má ve směru vláken a napříč nimi velmi odlišné vlastnosti. Do metody konečných prvků se to promítne jen změnou materiálových konstant v matici prvku, postup zůstává stejný.</p>
+</section>
+<section id="trojrozmerna-telesa">
+<h3>Trojrozměrná tělesa<a class="headerlink" href="#trojrozmerna-telesa" title="Link to this heading">#</a></h3>
+<p>Ve 3D se těleso rozdělí na čtyřstěny, stříšky jsou lineární funkce nad čtyřstěny, v každém uzlu jsou tři neznámé posuny a matice prvku je typu <span class="math notranslate nohighlight">\(\displaystyle 12\times 12\)</span>. Jinak se nemění nic: slabá formulace, matice prvků, sestavení, okrajové podmínky, soustava <span class="math notranslate nohighlight">\(\displaystyle K\vec u=\vec f\)</span>. Z posunů se derivováním spočítají deformace a napětí, které se zobrazují barevně.</p>
+<figure class="align-default" id="id6">
+<img alt="../_images/nosnik_3bodovy.png" src="../_images/nosnik_3bodovy.png" />
+<figcaption>
+<p><span class="caption-number">Obr. 30 </span><span class="caption-text">Trojrozměrný model tříbodového ohybu nosníku. Barevně je napětí ve směru osy nosníku.</span><a class="headerlink" href="#id6" title="Link to this image">#</a></p>
+</figcaption>
+</figure>
+<p>Jemná trojrozměrná síť má snadno statisíce až miliony neznámých. Matice <span class="math notranslate nohighlight">\(\displaystyle K\)</span> má pak bilion prvků a ani by se nevešla do paměti počítače, kdybychom ukládali všechny. Nenulových je však jen nepatrný zlomek, protože stříšky se překrývají jen u sousedních uzlů. Už u malé stěny z obrázku se strukturou matice je nenulových prvků jen <span class="math notranslate nohighlight">\(\displaystyle 7{,}7\,\%\)</span> a s rostoucí sítí tento podíl dále klesá. Ukládají se proto jen nenulové prvky a soustava se řeší buď přímou metodou, která šetří řídkou strukturu, nebo iteračními metodami. Ty jsou příbuzné Jacobiho a Gaussově–Seidelově metodě z přednášky o soustavách rovnic: v každém kroku se jen násobí matice vektorem, a to je u řídké matice levné. Pro symetrické pozitivně definitní matice se nejčastěji používá <em>metoda sdružených gradientů</em>. Dalším způsobem, jak výpočet zkrátit, je využít symetrii úlohy a počítat jen část tělesa, jak jsme viděli u využití parity funkcí při technických výpočtech.</p>
+</section>
+</section>
+<section id="shrnuti-hlavni-myslenky">
+<h2>Shrnutí, hlavní myšlenky<a class="headerlink" href="#shrnuti-hlavni-myslenky" title="Link to this heading">#</a></h2>
+
+<div class='obtekat'>
+<figure class="align-default" id="id7">
+<img alt="../_images/message.jpg" src="../_images/message.jpg" />
+<figcaption>
+<p><span class="caption-number">Obr. 31 </span><span class="caption-text">A jaká je hlavní message? Zdroj: pixabay.com</span><a class="headerlink" href="#id7" title="Link to this image">#</a></p>
+</figcaption>
+</figure>
+</div>
+
+<ul class="simple">
+<li><p>Ohyb prostě podepřeného nosníku lze rozdělit na dvě rovnice druhého řádu, <span class="math notranslate nohighlight">\(\displaystyle -M''=q\)</span> a <span class="math notranslate nohighlight">\(\displaystyle -w''=M/EI\)</span>, které mají stejný tvar a řeší se postupně.</p></li>
+<li><p>Galerkinova metoda rovnici vynásobí testovací funkcí, integruje a pomocí derivace součinu převede druhou derivaci na součin prvních derivací. Ve vzniklé slabé formulaci stačí první derivace, a proto lze řešení hledat mezi po částech lineárními funkcemi.</p></li>
+<li><p>Po částech lineární funkce je součtem stříšek vynásobených hodnotami v uzlech. Požadavek, aby slabá formulace platila pro všechny stříšky, vede na soustavu lineárních rovnic <span class="math notranslate nohighlight">\(\displaystyle K\vec u=\vec f\)</span>, kde <span class="math notranslate nohighlight">\(\displaystyle K_{ij}=\int\varphi_i'\varphi_j'\,\mathrm dx\)</span>.</p></li>
+<li><p>Matice <span class="math notranslate nohighlight">\(\displaystyle K\)</span> se sestavuje sečtením malých matic jednotlivých prvků. Je symetrická a řídká, v 1D třídiagonální. Bez okrajových podmínek je singulární, po jejich zavedení pozitivně definitní a soustava má právě jedno řešení.</p></li>
+<li><p>Řešením jsou hodnoty v uzlech, z vyškrtnutých rovnic získáme reakce v podporách. Jemnější síť dává přesnější výsledek, ale větší soustavu.</p></li>
+<li><p>Ve 2D a 3D jsou stříšky lineární funkce nad trojúhelníky a čtyřstěny a postup se nemění. Soustavy s miliony neznámých se řeší díky tomu, že je matice řídká.</p></li>
+</ul>
+</section>
+<section id="prehled-symbolu">
+<h2>Přehled symbolů<a class="headerlink" href="#prehled-symbolu" title="Link to this heading">#</a></h2>
+<div class="pst-scrollable-table-container"><table class="table">
+<thead>
+<tr class="row-odd"><th class="head"><p>Symbol</p></th>
+<th class="head"><p>Význam</p></th>
+<th class="head"><p>Poznámka</p></th>
+</tr>
+</thead>
+<tbody>
+<tr class="row-even"><td><p><span class="math notranslate nohighlight">\(\displaystyle L\)</span></p></td>
+<td><p>délka nosníku</p></td>
+<td><p></p></td>
+</tr>
+<tr class="row-odd"><td><p><span class="math notranslate nohighlight">\(\displaystyle w(x)\)</span></p></td>
+<td><p>průhyb</p></td>
+<td><p>kladný dolů</p></td>
+</tr>
+<tr class="row-even"><td><p><span class="math notranslate nohighlight">\(\displaystyle q(x)\)</span></p></td>
+<td><p>spojité zatížení</p></td>
+<td><p>síla na jednotku délky</p></td>
+</tr>
+<tr class="row-odd"><td><p><span class="math notranslate nohighlight">\(\displaystyle E\)</span></p></td>
+<td><p>modul pružnosti</p></td>
+<td><p></p></td>
+</tr>
+<tr class="row-even"><td><p><span class="math notranslate nohighlight">\(\displaystyle I\)</span></p></td>
+<td><p>moment setrvačnosti průřezu</p></td>
+<td><p></p></td>
+</tr>
+<tr class="row-odd"><td><p><span class="math notranslate nohighlight">\(\displaystyle M(x)\)</span></p></td>
+<td><p>ohybový moment, <span class="math notranslate nohighlight">\(\displaystyle M=-EIw''\)</span></p></td>
+<td><p></p></td>
+</tr>
+<tr class="row-even"><td><p><span class="math notranslate nohighlight">\(\displaystyle u\)</span>, <span class="math notranslate nohighlight">\(\displaystyle g\)</span></p></td>
+<td><p>neznámá funkce a pravá strana v úloze <span class="math notranslate nohighlight">\(\displaystyle -u''=g\)</span></p></td>
+<td><p></p></td>
+</tr>
+<tr class="row-odd"><td><p><span class="math notranslate nohighlight">\(\displaystyle v\)</span></p></td>
+<td><p>testovací funkce</p></td>
+<td><p>ve 2D svislý posun</p></td>
+</tr>
+<tr class="row-even"><td><p><span class="math notranslate nohighlight">\(\displaystyle n\)</span>, <span class="math notranslate nohighlight">\(\displaystyle h\)</span></p></td>
+<td><p>počet prvků, délka prvku</p></td>
+<td><p></p></td>
+</tr>
+<tr class="row-odd"><td><p><span class="math notranslate nohighlight">\(\displaystyle x_i\)</span></p></td>
+<td><p>uzly</p></td>
+<td><p></p></td>
+</tr>
+<tr class="row-even"><td><p><span class="math notranslate nohighlight">\(\displaystyle \varphi_i\)</span></p></td>
+<td><p>stříška příslušná uzlu <span class="math notranslate nohighlight">\(\displaystyle x_i\)</span></p></td>
+<td><p>bázová funkce</p></td>
+</tr>
+<tr class="row-odd"><td><p><span class="math notranslate nohighlight">\(\displaystyle K\)</span>, <span class="math notranslate nohighlight">\(\displaystyle \vec f\)</span></p></td>
+<td><p>matice soustavy a vektor pravých stran</p></td>
+<td><p>v mechanice matice tuhosti a vektor zatížení</p></td>
+</tr>
+<tr class="row-even"><td><p><span class="math notranslate nohighlight">\(\displaystyle G\)</span></p></td>
+<td><p>matice s prvky <span class="math notranslate nohighlight">\(\displaystyle \int\varphi_i\varphi_j\,\mathrm dx\)</span></p></td>
+<td><p></p></td>
+</tr>
+<tr class="row-odd"><td><p><span class="math notranslate nohighlight">\(\displaystyle \vec m\)</span>, <span class="math notranslate nohighlight">\(\displaystyle \vec w\)</span></p></td>
+<td><p>hodnoty momentu a průhybu v uzlech</p></td>
+<td><p></p></td>
+</tr>
+</tbody>
+</table>
+</div>
+<p><strong>Upozornění</strong> Velká část dokumentu byla vygenerována pomocí LLM Claude Opus 5.5. Za správnost odpovídá autor.</p>
+</section>
+</section>
+
+
+                </article>
+              
+
+              
+              
+              
+              
+                <footer class="prev-next-footer d-print-none">
+                  
+<div class="prev-next-area">
+    <a class="left-prev"
+       href="../tomograf/index.html"
+       title="předchozí stránka">
+      <i class="fa-solid fa-angle-left"></i>
+      <div class="prev-next-info">
+        <p class="prev-next-subtitle">předchozí</p>
+        <p class="prev-next-title">Matematika akustického tomografu</p>
+      </div>
+    </a>
+    <a class="right-next"
+       href="../cviceni/cviceni00.html"
+       title="další stránka">
+      <div class="prev-next-info">
+        <p class="prev-next-subtitle">další</p>
+        <p class="prev-next-title">Úvod</p>
+      </div>
+      <i class="fa-solid fa-angle-right"></i>
+    </a>
+</div>
+                </footer>
+              
+            </div>
+            
+            
+              
+                <div class="bd-sidebar-secondary bd-toc"><div class="sidebar-secondary-items sidebar-secondary__inner">
+
+
+  <div class="sidebar-secondary-item">
+  <div class="page-toc tocsection onthispage">
+    <i class="fa-solid fa-list"></i> Obsah
+  </div>
+  <nav class="bd-toc-nav page-toc">
+    <ul class="visible nav section-nav flex-column">
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#rovnice-nosniku">Rovnice nosníku</a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#galerkinova-metoda">Galerkinova metoda</a><ul class="nav section-nav flex-column">
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#slaba-formulace">Slabá formulace</a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#po-castech-linearni-funkce">Po částech lineární funkce</a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#galerkinova-podminka">Galerkinova podmínka</a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#matice-soustavy">Matice soustavy</a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#vlastnosti-matice">Vlastnosti matice</a></li>
+</ul>
+</li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#vypocet-pruhybu-nosniku">Výpočet průhybu nosníku</a><ul class="nav section-nav flex-column">
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#co-dostaneme">Co dostaneme</a></li>
+</ul>
+</li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#rozsireni-na-2d-a-3d">Rozšíření na 2D a 3D</a><ul class="nav section-nav flex-column">
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#strisky-nad-trojuhelniky">Stříšky nad trojúhelníky</a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#stena-z-trojuhelniku">Stěna z trojúhelníků</a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#trojrozmerna-telesa">Trojrozměrná tělesa</a></li>
+</ul>
+</li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#shrnuti-hlavni-myslenky">Shrnutí, hlavní myšlenky</a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#prehled-symbolu">Přehled symbolů</a></li>
+</ul>
+  </nav></div>
+
+</div></div>
+              
+            
+          </div>
+          <footer class="bd-footer-content">
+            
+<div class="bd-footer-content__inner container">
+  
+  <div class="footer-item">
+    
+<p class="component-author">
+Autor Robert Mařík
+</p>
+
+  </div>
+  
+  <div class="footer-item">
+    
+
+  </div>
+  
+  <div class="footer-item">
+    <p class="last-updated">
+  Aktualizováno dne 02.12.2026.
+  <br/>
+</p>
+  </div>
+  
+  <div class="footer-item">
+    
+<div class="extra_footer">
+  <p>
+<a href="https://creativecommons.org/licenses/by-nc-sa/4.0/"><img src="https://licensebuttons.net/l/by-nc-sa/3.0/88x31.png"></a>
+  All content on this site (unless otherwise specified) is licensed under the <a href="https://creativecommons.org/licenses/by-nc-sa/4.0/">CC BY-NC-SA 4.0 license</a>
+</p>
+<p><script src="https://utteranc.es/client.js"
+ repo="robert-marik/matematika" 
+ issue-term="pathname" 
+ label="comment" 
+ theme="github-light" 
+ crossorigin="anonymous" 
+  async> 
+ </script> 
+ </p>
+</div>
+  </div>
+  
+</div>
+          </footer>
+        
+
+      </main>
+    </div>
+  </div>
+  
+  <!-- Scripts loaded after <body> so the DOM is not blocked -->
+  <script src="../_static/scripts/bootstrap.js?digest=dfe6caa3a7d634c4db9b"></script>
+<script src="../_static/scripts/pydata-sphinx-theme.js?digest=dfe6caa3a7d634c4db9b"></script>
+
+  <footer class="bd-footer">
+  </footer>
+  </body>
+</html>
