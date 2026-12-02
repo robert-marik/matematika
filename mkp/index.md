@@ -238,7 +238,7 @@ Konzola modelovaná jako stěna z trojúhelníků. Nahoře deformovaná síť ob
 | $80\times 8$ | 1440 | 3,82 mm | 95 % |
 | $120\times 12$ | 3120 | 3,93 mm | 98 % |
 
-Teorie nosníku dává průhyb konce $\frac{FL^3}{3EI}=4\,\mathrm{mm}$. Hrubá síť je výrazně tužší než skutečnost. Lineární trojúhelník neumí plynule ohnout, a proto se ohybu brání víc, než by měl. Teprve se zjemňováním sítě se výsledek blíží správné hodnotě. Kvalita výsledku tedy závisí na síti, a proto se v praxi výpočet opakuje na jemnější síti a sleduje se, zda se výsledek ještě mění. Odměnou za větší výpočet je informace, kterou model nosníku nedává: rozložení napětí v celé stěně.
+Teorie nosníku dává průhyb konce $\frac{FL^3}{3EI}=4\,\mathrm{mm}$. Hrubá síť je výrazně tužší než skutečnost. Lineární trojúhelník neumí plynule ohnout, a proto se ohybu brání víc, než by měl. Teprve se zjemňováním sítě se výsledek blíží správné hodnotě. Kvalita výsledku tedy závisí na síti, a proto se v praxi výpočet opakuje na jemnější síti a sleduje se, zda se výsledek ještě mění. Pro obdélníkovou stěnu známe výsledek z teorie nosníku a výpočet slouží jen jako kontrola. Skutečný přínos metody je v tom, že stejný postup funguje pro téměř libovolný tvar tělesa, například s otvorem, zářezem nebo spojem, zatímco analytické řešení umíme najít jen pro speciální tvary.
 
 Pro jednoduchost jsme materiál považovali za izotropní. Dřevo má ve směru vláken a napříč nimi velmi odlišné vlastnosti. Do metody konečných prvků se to promítne jen změnou materiálových konstant v matici prvku, postup zůstává stejný.
 
