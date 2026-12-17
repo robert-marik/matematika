@@ -602,9 +602,9 @@ vodní skok související s tímto přechodem k dispozici jenom ve speciálních
 koryto obdélníkového tvaru.
 
 (derivace-strain)=
-### Deformace prutu při tahu a tlaku (stavebnictví, dřevostavby)
+### Deformace prutu při tahu a tlaku (pružnost a pevnost)
 
-Uvažujme přímý prut (trám, sloupek, táhlo), jehož osa leží na ose $x$,
+Uvažujme přímý prut (trám, sloupek, lano, kmen stromu, stonek rostliny, kost), jehož osa leží na ose $x$,
 a namáhejme jej ve směru osy tahem nebo tlakem. Bod, který byl před
 zatížením v místě $x$, se po zatížení posune do místa $x+u(x)$. Funkce
 $u(x)$ se nazývá *posunutí*.
