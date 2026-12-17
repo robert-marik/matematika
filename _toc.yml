@@ -19,6 +19,7 @@ parts:
     - file: vektorove_pole/index.md
     - file: dvojny_integral/index.md
     - file: numerika/index.md
+    - file: mechanika/index.md
     - file: shrnuti/index.md
   - caption: Případové studie
     numbered: False

@@ -601,6 +601,81 @@ V praxi je
 vodní skok související s tímto přechodem k dispozici jenom ve speciálních případech, jako například
 koryto obdélníkového tvaru.
 
+(derivace-strain)=
+### Deformace prutu při tahu a tlaku (stavebnictví, dřevostavby)
+
+Uvažujme přímý prut (trám, sloupek, táhlo), jehož osa leží na ose $x$,
+a namáhejme jej ve směru osy tahem nebo tlakem. Bod, který byl před
+zatížením v místě $x$, se po zatížení posune do místa $x+u(x)$. Funkce
+$u(x)$ se nazývá *posunutí*.
+
+Krátký úsek prutu mezi body $x$ a $x+\Delta x$ měl před zatížením
+délku $\Delta x$ a po zatížení se prodloužil o $u(x+\Delta x)-u(x)$.
+Prodloužení vztahujeme k původní délce a dostáváme *relativní
+prodloužení* úseku
+$$\frac{u(x+\Delta x)-u(x)}{\Delta x}.$$
+To je přesně podíl z definice derivace. Pro $\Delta x\to 0$ dostáváme
+relativní prodloužení v bodě $x$, které se nazývá *deformace*
+(poměrné prodloužení, anglicky *strain*)
+$$\varepsilon=\frac{\mathrm du}{\mathrm dx}.$$
+Kladná deformace znamená prodloužení (tah), záporná zkrácení (tlak).
+Deformace je bezrozměrná, protože dělíme délku délkou.
+
+**Proč deformace a ne posunutí?** Na první pohled by se zdálo, že
+deformaci prutu nejlépe popíšeme tím, o kolik se jednotlivé body
+posunuly. Pro posouzení namáhání materiálu je však posunutí nevhodné.
+
+* *Posunutí celého prutu jako celku materiál nenamáhá.* Pokud prut jen
+  posuneme o $5\,\mathrm{cm}$, je $u(x)=5\,\mathrm{cm}$ všude, ale
+  materiál se nijak nenatáhl ani nestlačil. Derivace konstanty je nula,
+  a deformace tedy správně vychází nulová. Namáhání nezpůsobuje
+  posunutí, ale jeho *nerovnoměrnost*, a tu měří derivace.
+* *Posunutí závisí na volbě vztažného bodu.* Posunutí měříme vzhledem k
+  nějakému pevnému bodu, například k místu uchycení prutu. Přesuneme-li
+  uchycení na druhý konec, změní se posunutí všech bodů, ale namáhání
+  materiálu zůstane stejné. Deformace se nezmění, protože přičtení
+  konstanty k funkci nemění derivaci.
+* *Posunutí se sčítá po délce, deformace je místní veličina.* Posunutí
+  konce prutu je součtem prodloužení všech jeho částí, a proto závisí
+  na délce prutu. Deformace popisuje stav materiálu v daném místě a
+  dává se přímo do souvislosti s napětím a s pevností materiálu
+  (Hookův zákon $\sigma=E\varepsilon$, kde $E$ je modul pružnosti).
+  Materiál se poruší tam, kde je deformace (napětí) příliš velká, ne
+  tam, kde je velké posunutí.
+
+Například dva smrkové sloupky stejného průřezu, jeden vysoký
+$1\,\mathrm m$ a druhý $3\,\mathrm m$, zatížíme stejnou silou tak, že
+v obou je deformace $\varepsilon=-2\cdot 10^{-4}$. Vrchol kratšího
+sloupku klesne o $0{,}2\,\mathrm{mm}$, vrchol delšího o
+$0{,}6\,\mathrm{mm}$. Posunutí jsou různá, ale materiál obou sloupků je
+namáhán úplně stejně. To vystihuje deformace, nikoliv posunutí.
+
+```{figure} obr_tah_sloupky.png
+Smrkové sloupky výšky $1\,\mathrm m$ a $3\,\mathrm m$ se stejným průřezem a stejným zatížením, výpočet metodou konečných prvků. Vlevo je barevně vyznačeno posunutí, vpravo deformace. Posunutí roste od paty sloupku k vrcholu a u delšího sloupku je třikrát větší. Deformace je v obou sloupcích všude stejná, protože materiál je všude namáhán stejně. Čárkovaně je tvar před zatížením, posunutí jsou pro názornost zvětšena.
+```
+
+Ještě názornější je prut, který se uprostřed zužuje. Zatížíme-li jej
+tahem, posunutí roste od uchyceného konce k taženému konci, kde je
+největší. Kde se ale prut přetrhne? V zúžení, protože tam je stejná
+síla rozložena do menšího průřezu a materiál je nejvíce protažen. Na
+grafu posunutí to poznáme podle toho, že je v zúžení nejstrmější,
+tedy podle největší derivace. Ze stejného důvodu mají zkušební tělesa
+pro zkoušky v tahu uprostřed zúženou část, aby se přetrhla právě tam,
+a ne v čelistech zkušebního stroje.
+
+```{figure} obr_tah_zuzeni.png
+Smrkový prut se zúžením uprostřed namáhaný tahem, výpočet metodou konečných prvků. Nahoře je barevně vyznačeno posunutí, uprostřed deformace, dole jejich průběh podél osy prutu. Posunutí je největší na taženém konci, deformace v zúžení. Deformace je směrnice tečny ke grafu posunutí. V zúžení je navíc deformace na povrchu větší než na ose. Tento jev (koncentrace napětí) jednorozměrný model nezachytí.
+```
+
+Oba obrázky vytvořil skript {download}`simulace.py <../mechanika/simulace.py>` z přednášky o mechanice kontinua.
+
+Situace je stejná jako u vedení tepla. Teplo neteče kvůli vysoké
+teplotě, ale kvůli rozdílům teplot, tedy kvůli derivaci teploty podle
+polohy. Podobně materiál není namáhán kvůli posunutí, ale kvůli
+derivaci posunutí podle polohy. Naopak, známe-li deformaci v každém
+místě prutu, posunutí dopočítáme integrací. K tomu se vrátíme v
+přednášce o mechanice kontinua.
+
 ## Výpočet derivace
 
 https://youtu.be/-k_roagRII0

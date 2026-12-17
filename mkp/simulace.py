@@ -32,12 +32,12 @@ def uloz(fig, jmeno):
 # 1D: prostě podepřený smrkový trám se spojitým zatížením
 # ----------------------------------------------------------------------
 
-L = 4.0                    # rozpětí [m]
-B, H = 0.10, 0.20          # průřez [m]
-E = 10e9                   # modul pružnosti smrku podél vláken [Pa]
-I = B * H**3 / 12          # moment setrvačnosti průřezu [m^4]
+L = 4.0                    # rozpětí v m
+B, H = 0.10, 0.20          # průřez v m
+E = 10e9                   # modul pružnosti smrku podél vláken v Pa
+I = B * H**3 / 12          # moment setrvačnosti průřezu v m^4
 EI = E * I
-Q = 2000.0                 # spojité zatížení [N/m]
+Q = 2000.0                 # spojité zatížení v N/m
 
 
 def w_presne(x):
@@ -105,9 +105,9 @@ def obr_nosnik():
     a.set_title("trám 10 × 20 cm, rozpětí 4 m")
     ax[1].plot(x, 1000 * w_presne(x))
     ax[1].invert_yaxis()
-    ax[1].set(title="průhyb w(x) [mm]", xlabel="x [m]")
+    ax[1].set(title="průhyb w(x) / mm", xlabel="x / m")
     ax[2].plot(x, M_presne(x) / 1000, color="C1")
-    ax[2].set(title="ohybový moment M(x) [kN·m]", xlabel="x [m]")
+    ax[2].set(title="ohybový moment M(x) / kN·m", xlabel="x / m")
     for a in ax[1:]:
         a.grid(alpha=0.3)
     uloz(fig, "obr_nosnik.png")
@@ -122,7 +122,7 @@ def obr_strisky():
         y[i] = 1
         ax[0].plot(uzly, y, lw=2 if i == 2 else 1, color="C0" if i == 2 else "0.6")
     ax[0].text(uzly[2], 1.05, r"$\varphi_2$", ha="center", color="C0")
-    ax[0].set(title="bázové funkce (stříšky)", xlabel="x [m]", ylim=(-0.1, 1.25), xticks=uzly)
+    ax[0].set(title="bázové funkce (stříšky)", xlabel="x / m", ylim=(-0.1, 1.25), xticks=uzly)
     x = np.linspace(0, L, 200)
     ax[1].plot(x, M_presne(x) / 1000, "k", lw=3, alpha=0.3, label="M(x)")
     m = M_presne(uzly)
@@ -131,7 +131,7 @@ def obr_strisky():
         y[i] = m[i] / 1000
         ax[1].plot(uzly, y, ":", color="0.5")
     ax[1].plot(uzly, m / 1000, "o-", color="C1", label=r"$\sum m_j\varphi_j(x)$")
-    ax[1].set(title="po částech lineární funkce jako součet stříšek", xlabel="x [m]", xticks=uzly)
+    ax[1].set(title="po částech lineární funkce jako součet stříšek", xlabel="x / m", xticks=uzly)
     ax[1].legend(fontsize=8)
     for a in ax:
         a.grid(alpha=0.3)
@@ -148,9 +148,9 @@ def obr_reseni():
         uzly = np.linspace(0, L, n + 1)
         ax[0].plot(uzly, m / 1000, "o-", ms=3, label=f"{n} prvky" if n < 5 else f"{n} prvků")
         ax[1].plot(uzly, 1000 * w, "o-", ms=3, label=f"{n} prvky" if n < 5 else f"{n} prvků")
-    ax[0].set(title="ohybový moment [kN·m]", xlabel="x [m]")
+    ax[0].set(title="ohybový moment / kN·m", xlabel="x / m")
     ax[1].invert_yaxis()
-    ax[1].set(title="průhyb [mm]", xlabel="x [m]")
+    ax[1].set(title="průhyb / mm", xlabel="x / m")
     for a in ax:
         a.legend(fontsize=8)
         a.grid(alpha=0.3)
@@ -158,7 +158,7 @@ def obr_reseni():
 
 
 def tabulka_1d():
-    print("\n1D: prvky | chyba M v uzlech | průhyb uprostřed [mm] | chyba průhybu [%]")
+    print("\n1D: prvky | chyba M v uzlech | průhyb uprostřed v mm | chyba průhybu v %")
     for n in (2, 4, 8, 16, 32):
         m, w, R = res_1d(n)
         uzly = np.linspace(0, L, n + 1)
@@ -174,9 +174,9 @@ def tabulka_1d():
 # 2D: konzola jako stěna z trojúhelníkových prvků (rovinná napjatost)
 # ----------------------------------------------------------------------
 
-L2, H2, B2 = 2.0, 0.20, 0.10   # délka, výška, tloušťka stěny [m]
+L2, H2, B2 = 2.0, 0.20, 0.10   # délka, výška, tloušťka stěny v m
 NU = 0.3                       # Poissonovo číslo
-F2 = 1000.0                    # síla na volném konci [N]
+F2 = 1000.0                    # síla na volném konci v N
 D2 = E / (1 - NU**2) * np.array([[1, NU, 0], [NU, 1, 0], [0, 0, (1 - NU) / 2]])
 
 
@@ -232,7 +232,7 @@ W_NOSNIK_2D = F2 * L2**3 / (3 * E * B2 * H2**3 / 12)
 
 def obr_2d():
     print(f"\n2D: průhyb konce podle teorie nosníku {1000 * W_NOSNIK_2D:.3f} mm")
-    print("  síť | neznámých | průhyb [mm] | podíl")
+    print("  síť | neznámých | průhyb v mm | podíl")
     sit_list = [(10, 1), (20, 2), (40, 4), (80, 8), (120, 12)]
     vysl = []
     for nx, ny in sit_list:
@@ -251,7 +251,7 @@ def obr_2d():
     pc = PolyCollection(def_uzly[troj], array=sigma / 1e6, cmap="coolwarm", edgecolor="k", lw=0.3)
     pc.set_clim(-np.abs(sigma).max() / 1e6, np.abs(sigma).max() / 1e6)
     a.add_collection(pc)
-    fig.colorbar(pc, ax=a, label=r"$\sigma_x$ [MPa]")
+    fig.colorbar(pc, ax=a, label=r"$\sigma_x$ / MPa")
     a.set_xlim(-0.05, L2 + 0.05)
     a.set_ylim(-0.35, 0.15)
     a.set_aspect("equal")
@@ -260,7 +260,7 @@ def obr_2d():
     n_n, ww = np.array(vysl).T
     a.semilogx(n_n, 1000 * ww, "o-", label="MKP, trojúhelníky")
     a.axhline(1000 * W_NOSNIK_2D, color="k", ls="--", label="teorie nosníku")
-    a.set(xlabel="počet neznámých", ylabel="průhyb konce [mm]", ylim=(0, 4.5))
+    a.set(xlabel="počet neznámých", ylabel="průhyb konce / mm", ylim=(0, 4.5))
     a.legend(fontsize=8)
     a.grid(alpha=0.3)
     fig.tight_layout()

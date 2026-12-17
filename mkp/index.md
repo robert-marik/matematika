@@ -220,7 +220,7 @@ Jinak se nemění nic. Gradient lineární funkce je na trojúhelníku konstantn
 
 ### Stěna z trojúhelníků
 
-Pružnost tělesa popisuje soustava rovnic pro posuny ve vodorovném a svislém směru, Galerkinova metoda se však použije úplně stejně. Ukážeme si to na konzole délky $2\,\mathrm m$ a průřezu $10\times 20\,\mathrm{cm}$, vetknuté na levém konci a zatížené na pravém konci silou $1\,\mathrm{kN}$. Budeme ji modelovat jako tenkou stěnu v rovině $xy$.
+Pružnost tělesa popisuje soustava rovnic pro posuny ve vodorovném a svislém směru (jejich odvození je v [přednášce o mechanice kontinua](../mechanika/index.md)), Galerkinova metoda se však použije úplně stejně. Ukážeme si to na konzole délky $2\,\mathrm m$ a průřezu $10\times 20\,\mathrm{cm}$, vetknuté na levém konci a zatížené na pravém konci silou $1\,\mathrm{kN}$. Budeme ji modelovat jako tenkou stěnu v rovině $xy$.
 
 * **Neznámé.** V každém uzlu sítě jsou dva posuny, vodorovný $u$ a svislý $v$, oba aproximujeme po částech lineárními funkcemi nad trojúhelníky.
 * **Matice prvku.** Místo součinu gradientů vystupují ve slabé formulaci deformace (parciální derivace posunů) a materiálové konstanty (modul pružnosti a Poissonovo číslo). Trojúhelník má tři uzly po dvou neznámých, matice prvku je typu $6\times 6$.
