@@ -35,7 +35,7 @@ $$\varepsilon(x)=\frac{\mathrm du}{\mathrm dx}.$$ (mk1)
 
 Deformace je bezrozměrná veličina, protože dělíme délku délkou. Kladná deformace znamená prodloužení (tah), záporná zkrácení (tlak). Hodnoty u stavebních materiálů jsou malé, řádově $10^{-4}$ až $10^{-3}$. Často se proto udávají v procentech nebo v promile.
 
-Všimněte si, že posunutí samo o sobě o namáhání nic neříká. Posuneme-li celý prut o stejnou vzdálenost, je $u$ konstantní, deformace je nulová a materiál není namáhán. Namáhání způsobuje až *nerovnoměrnost* posunutí, a tu měří derivace. Je to stejná situace jako u vedení tepla, kde tok tepla nezpůsobuje teplota, ale její nerovnoměrnost, tedy gradient. Další důvody, proč je deformace pro popis namáhání vhodnější než posunutí, jsme uvedli v části {ref}`derivace-strain`.
+Všimněte si, že posunutí samo o sobě o namáhání nic neříká. Posuneme-li celý prut o stejnou vzdálenost, je $u$ konstantní, deformace je nulová a materiál není namáhán. Namáhání způsobuje až *nerovnoměrnost* posunutí, a tu měří derivace. Je to stejná situace jako u vedení tepla, kde tok tepla nezpůsobuje teplota, ale její nerovnoměrnost, tedy gradient. Další důvody, proč je deformace pro popis namáhání vhodnější než posunutí, jsme uvedli v části {ref}`derivace-strain`. Tam jsou i výsledky výpočtu v programu ANSYS pro {ref}`prut v tahu <fig-posun-prut>` a pro {ref}`zkušební tyč se zúženou částí <fig-posun-kost>`. Ukazují, že posunutí se po délce prutu sčítá, kdežto deformace popisuje namáhání materiálu v daném místě.
 
 ### Napětí a Hookův zákon
 

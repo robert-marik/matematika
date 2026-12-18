@@ -651,6 +651,7 @@ $0{,}6\,\mathrm{mm}$. Posunutí jsou různá, ale materiál obou sloupků je
 namáhán úplně stejně. To vystihuje deformace, nikoliv posunutí.
 
 ```{figure} obr_posun_prut.png
+:name: fig-posun-prut
 Ocelový prut délky $1\,\mathrm m$ a průřezu $1\,\mathrm{cm^2}$ uchycený vlevo a tažený vpravo silou $10\,\mathrm{kN}$, výpočet metodou konečných prvků. Prut je rozdělen na deset prvků. Každý prvek se prodlouží o stejný kus, a proto je deformace všude stejná. Posunutí se ale směrem od uchycení sčítá a na konci prutu je největší. U dvakrát delšího prutu by se posunutí konce zdvojnásobilo, deformace by zůstala stejná.
 ```
 
@@ -667,6 +668,7 @@ přístrojem zvaným extenzometr. Měří se tedy deformace, nikoliv
 posunutí čelistí.
 
 ```{figure} obr_posun_kost.png
+:name: fig-posun-kost
 Ocelová zkušební tyč v tahu, výpočet metodou konečných prvků. Shora: barevně vyznačené posunutí, barevně vyznačená deformace, posunutí podél osy tyče a deformace podél osy tyče. Posunutí je největší na taženém konci, deformace v zúžené části (šedě v grafech), kde je průřez poloviční a deformace dvojnásobná. Deformace je směrnice tečny ke grafu posunutí. Čárkovaně je výsledek jednorozměrného modelu s proměnným průřezem.
 ```
 
