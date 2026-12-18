@@ -1,8 +1,7 @@
 """Simulace k přednášce o mechanice kontinua.
 
 Skript vygeneruje všechny obrázky použité v textu (soubory obr_*.png
-ve stejné složce, obrázky k tahu prutu obr_tah_*.png do ../derivace_I)
-a vypíše čísla, která jsou v textu citována.
+ve stejné složce) a vypíše čísla, která jsou v textu citována.
 
 Spuštění:   python simulace.py
 
@@ -338,125 +337,6 @@ def obr_pruhyby(vysl):
     uloz(fig, "obr_pruhyby.png")
 
 
-# ----------------------------------------------------------------------
-# MKP: tah a tlak prutu, posunutí versus deformace
-# (obrázky do přednášky o derivaci, ukládají se do ../derivace_I)
-# ----------------------------------------------------------------------
-
-SLOZKA_DER = os.path.join("..", "derivace_I")
-
-
-def res_prut(L, h, F, nx, ny, zuzeni=0.0):
-    """Smrkový prut L x h x h (vlákna podél osy x) namáhaný osovou silou.
-
-    Konec x = 0 je uchycen (nulový posun ve směru osy, příčně se může
-    volně stahovat), na konec x = L působí síla F (kladná = tah)
-    rovnoměrně rozložená po výšce průřezu. Je-li zuzeni > 0, výška
-    průřezu se uprostřed plynule zmenší na (1 - zuzeni) h.
-    Vrací uzly, trojúhelníky, posuny uzlů (n x 2) a deformace v trojúhelnících.
-    """
-    uzly, troj = sit(L, nx, ny, h)
-    uzly[:, 1] *= 1 - zuzeni * np.exp(-((uzly[:, 0] - L / 2) / (0.1 * L)) ** 2)
-    vlevo = np.where(np.isclose(uzly[:, 0], 0))[0]
-    vpravo = np.where(np.isclose(uzly[:, 0], L))[0]
-    stred = vlevo[np.isclose(uzly[vlevo, 1], 0)]
-    vahy = np.ones(ny + 1)
-    vahy[[0, -1]] = 0.5                              # krajní uzly nesou polovinu
-    f = np.zeros(2 * len(uzly))
-    f[2 * vpravo] = F * vahy / vahy.sum()
-    u, eps = res_mkp(uzly, troj, D_orto(), f, np.concatenate([2 * vlevo, 2 * stred + 1]), tloustka=h)
-    return uzly, troj, u.reshape(-1, 2), eps
-
-
-def kresli_sit(a, body, troj, hodnoty, clim, cmap="viridis", lw=0.1):
-    pc = PolyCollection(body[troj], array=hodnoty, cmap=cmap, edgecolor="k", lw=lw)
-    pc.set_clim(*clim)
-    a.add_collection(pc)
-    return pc
-
-
-def obr_tah_sloupky():
-    """Dva smrkové sloupky 10 x 10 cm, 1 m a 3 m, tlačené silou 20 kN."""
-    F, h, meritko = -20e3, 0.1, 500
-    fig, ax = plt.subplots(1, 2, figsize=(6.5, 4.6))
-    for a, co in zip(ax, ["u", "eps"]):
-        for posun, (L, nx) in zip([0.0, 0.5], [(1.0, 40), (3.0, 120)]):
-            uzly, troj, u, eps = res_prut(L, h, F, nx, 4)
-            assert np.allclose(eps[:, 0], F / (h * h * E_L))         # všude -2e-4
-            assert np.isclose(u[:, 0].min(), F * L / (h * h * E_L))  # vrchol: -0,2 mm a -0,6 mm
-            # osa prutu x je svislá: kreslíme (y, x)
-            puvodni = np.column_stack([uzly[:, 1] + posun, uzly[:, 0]])
-            nove = puvodni + meritko * u[:, ::-1]
-            a.fill(*puvodni[[0, nx * 5, nx * 5 + 4, 4]].T, fc="none", ec="0.6", ls="--", lw=0.8)
-            if co == "u":
-                pc = kresli_sit(a, nove, troj, 1e3 * u[troj, 0].mean(axis=1), (-0.6, 0), lw=0.05)
-            else:
-                pc = kresli_sit(a, nove, troj, 1e4 * eps[:, 0], (-4, 0), cmap="magma", lw=0.05)
-            a.text(posun, -0.15, f"{L:.0f} m".replace(".", ","), ha="center")
-        a.set_xlim(-0.15, 0.65)
-        a.set_ylim(-0.25, 3.15)
-        a.set_aspect("equal")
-        a.axis("off")
-        if co == "u":
-            fig.colorbar(pc, ax=a, label="posunutí $u$ / mm")
-            a.set_title("posunutí: závisí na délce sloupku")
-        else:
-            fig.colorbar(pc, ax=a, label=r"deformace $\varepsilon=u'$ / $10^{-4}$")
-            a.set_title("deformace: v obou sloupcích stejná")
-    fig.suptitle(f"smrkové sloupky 10 × 10 cm, tlak 20 kN, posunutí zvětšena {meritko}×")
-    uloz(fig, os.path.join(SLOZKA_DER, "obr_tah_sloupky.png"))
-
-
-def obr_tah_zuzeni():
-    """Smrkový prut se zúžením uprostřed tažený silou 20 kN."""
-    L, h, F, nx, ny, zuzeni, meritko = 1.0, 0.1, 20e3, 100, 10, 0.5, 200
-    uzly, troj, u, eps = res_prut(L, h, F, nx, ny, zuzeni)
-    xt = uzly[troj, 0].mean(axis=1)
-    # nejvíce se posune tažený konec, největší deformace je v zúžení
-    assert np.isclose(uzly[u[:, 0].argmax(), 0], L)
-    assert abs(xt[eps[:, 0].argmax()] - L / 2) < 0.05
-    osa = np.isclose(uzly[:, 1], 0)
-    x, ux = uzly[osa, 0], u[osa, 0]
-    eps_osa = np.gradient(ux, x)
-    # průměr deformace přes nejužší průřez odpovídá 1D teorii F / (E A); na povrchu je
-    # deformace vyšší, na ose nižší (soustředění napětí v zúžení)
-    eps_1d = F / (E_L * h * h * (1 - zuzeni))
-    eps_stred = eps[np.abs(xt - L / 2) < L / nx / 2, 0]
-    assert abs(eps_stred.mean() / eps_1d - 1) < 0.05
-    print(f"\nPrut se zúžením: posunutí konce {1e3 * ux[-1]:.3f} mm, deformace v zúžení: "
-          f"průměr {eps_stred.mean():.2e} (1D teorie {eps_1d:.2e}), na ose {eps_osa.max():.2e}, "
-          f"na povrchu {eps_stred.max():.2e}; deformace mimo zúžení {eps_osa[0]:.2e}")
-
-    fig = plt.figure(figsize=(9, 6.2))
-    gs = fig.add_gridspec(3, 1, height_ratios=[1, 1, 1.3])
-    nove = uzly + meritko * u
-    for i, (hodnoty, clim, cmap, popis) in enumerate([
-            (1e3 * u[troj, 0].mean(axis=1), (0, 1e3 * ux[-1]), "viridis", "posunutí $u$ / mm"),
-            (1e4 * eps[:, 0], (0, 1e4 * eps[:, 0].max()), "magma", r"deformace $\varepsilon$ / $10^{-4}$")]):
-        a = fig.add_subplot(gs[i])
-        a.fill(*uzly[[0, nx * (ny + 1), nx * (ny + 1) + ny, ny]].T, fc="none", ec="0.6", ls="--", lw=0.8)
-        pc = kresli_sit(a, nove, troj, hodnoty, clim, cmap)
-        a.set_xlim(-0.02, L + 0.06)
-        a.set_ylim(-0.07, 0.07)
-        a.set_aspect("equal")
-        a.axis("off")
-        fig.colorbar(pc, ax=a, label=popis, fraction=0.03)
-    a = fig.add_subplot(gs[2])
-    a.plot(x, 1e3 * ux, color="C0")
-    a.set(xlabel="poloha $x$ / m", ylabel="posunutí $u(x)$ / mm")
-    a.tick_params(axis="y", colors="C0")
-    a.yaxis.label.set_color("C0")
-    a2 = a.twinx()
-    a2.plot(x, 1e4 * eps_osa, color="C3")
-    a2.set_ylim(0, None)
-    a.set_ylim(0, None)
-    a2.set_ylabel(r"deformace $\varepsilon(x)=u'(x)$ / $10^{-4}$", color="C3")
-    a2.tick_params(axis="y", colors="C3")
-    a.grid(alpha=0.3)
-    fig.suptitle(f"smrkový prut se zúžením, tah 20 kN, posunutí zvětšena {meritko}×")
-    uloz(fig, os.path.join(SLOZKA_DER, "obr_tah_zuzeni.png"))
-
-
 if __name__ == "__main__":
     obr_prut()
     obr_deformace()
@@ -465,5 +345,3 @@ if __name__ == "__main__":
     vysl = tabulka_nosnik()
     obr_nosnik()
     obr_pruhyby(vysl)
-    obr_tah_sloupky()
-    obr_tah_zuzeni()

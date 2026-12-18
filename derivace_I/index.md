@@ -650,24 +650,27 @@ sloupku klesne o $0{,}2\,\mathrm{mm}$, vrchol delšího o
 $0{,}6\,\mathrm{mm}$. Posunutí jsou různá, ale materiál obou sloupků je
 namáhán úplně stejně. To vystihuje deformace, nikoliv posunutí.
 
-```{figure} obr_tah_sloupky.png
-Smrkové sloupky výšky $1\,\mathrm m$ a $3\,\mathrm m$ se stejným průřezem a stejným zatížením, výpočet metodou konečných prvků. Vlevo je barevně vyznačeno posunutí, vpravo deformace. Posunutí roste od paty sloupku k vrcholu a u delšího sloupku je třikrát větší. Deformace je v obou sloupcích všude stejná, protože materiál je všude namáhán stejně. Čárkovaně je tvar před zatížením, posunutí jsou pro názornost zvětšena.
+```{figure} obr_posun_prut.png
+Ocelový prut délky $1\,\mathrm m$ a průřezu $1\,\mathrm{cm^2}$ uchycený vlevo a tažený vpravo silou $10\,\mathrm{kN}$, výpočet metodou konečných prvků. Prut je rozdělen na deset prvků. Každý prvek se prodlouží o stejný kus, a proto je deformace všude stejná. Posunutí se ale směrem od uchycení sčítá a na konci prutu je největší. U dvakrát delšího prutu by se posunutí konce zdvojnásobilo, deformace by zůstala stejná.
 ```
 
-Ještě názornější je prut, který se uprostřed zužuje. Zatížíme-li jej
-tahem, posunutí roste od uchyceného konce k taženému konci, kde je
-největší. Kde se ale prut přetrhne? V zúžení, protože tam je stejná
-síla rozložena do menšího průřezu a materiál je nejvíce protažen. Na
-grafu posunutí to poznáme podle toho, že je v zúžení nejstrmější,
-tedy podle největší derivace. Ze stejného důvodu mají zkušební tělesa
-pro zkoušky v tahu uprostřed zúženou část, aby se přetrhla právě tam,
-a ne v čelistech zkušebního stroje.
+Ještě názornější je zkušební tyč pro zkoušku tahem. Uprostřed má
+zúženou část, a pro svůj tvar se jí proto říká *kost*. Při tahu
+posunutí roste od uchyceného konce k taženému konci, kde je největší.
+Kde se ale tyč přetrhne? V zúžené části, protože tam je stejná síla
+rozložena do menšího průřezu a materiál je nejvíce protažen. Na grafu
+posunutí to poznáme podle toho, že je v zúžené části nejstrmější,
+tedy podle největší derivace. Zúžená část je tam právě proto, aby se
+tyč přetrhla v ní, a ne v čelistech zkušebního stroje. Deformace je v
+zúžené části navíc konstantní, a proto se tam při zkoušce měří
+přístrojem zvaným extenzometr. Měří se tedy deformace, nikoliv
+posunutí čelistí.
 
-```{figure} obr_tah_zuzeni.png
-Smrkový prut se zúžením uprostřed namáhaný tahem, výpočet metodou konečných prvků. Nahoře je barevně vyznačeno posunutí, uprostřed deformace, dole jejich průběh podél osy prutu. Posunutí je největší na taženém konci, deformace v zúžení. Deformace je směrnice tečny ke grafu posunutí. V zúžení je navíc deformace na povrchu větší než na ose. Tento jev (koncentrace napětí) jednorozměrný model nezachytí.
+```{figure} obr_posun_kost.png
+Ocelová zkušební tyč v tahu, výpočet metodou konečných prvků. Shora: barevně vyznačené posunutí, barevně vyznačená deformace, posunutí podél osy tyče a deformace podél osy tyče. Posunutí je největší na taženém konci, deformace v zúžené části (šedě v grafech), kde je průřez poloviční a deformace dvojnásobná. Deformace je směrnice tečny ke grafu posunutí. Čárkovaně je výsledek jednorozměrného modelu s proměnným průřezem.
 ```
 
-Oba obrázky vytvořil skript {download}`simulace.py <../mechanika/simulace.py>` z přednášky o mechanice kontinua.
+Oba obrázky vytvořil skript {download}`posun_vs_strain.py <posun_vs_strain.py>` v programu ANSYS.
 
 Situace je stejná jako u vedení tepla. Teplo neteče kvůli vysoké
 teplotě, ale kvůli rozdílům teplot, tedy kvůli derivaci teploty podle
