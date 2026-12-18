@@ -1,0 +1,1153 @@
+
+<!DOCTYPE html>
+
+
+<html lang="cs" data-content_root="../" >
+
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" /><meta name="viewport" content="width=device-width, initial-scale=1" />
+
+    <meta property="article:modified_time" content="2026-12-18T22:45:46+01:00" />
+    <title>13. Mechanika kontinua &#8212; Matematika</title>
+  
+  
+  
+  <script data-cfasync="false">
+    document.documentElement.dataset.mode = localStorage.getItem("mode") || "";
+    document.documentElement.dataset.theme = localStorage.getItem("theme") || "";
+  </script>
+  
+  <!-- Loaded before other Sphinx assets -->
+  <link href="../_static/styles/theme.css?digest=dfe6caa3a7d634c4db9b" rel="stylesheet" />
+<link href="../_static/styles/bootstrap.css?digest=dfe6caa3a7d634c4db9b" rel="stylesheet" />
+<link href="../_static/styles/pydata-sphinx-theme.css?digest=dfe6caa3a7d634c4db9b" rel="stylesheet" />
+
+  
+  <link href="../_static/vendor/fontawesome/6.5.2/css/all.min.css?digest=dfe6caa3a7d634c4db9b" rel="stylesheet" />
+  <link rel="preload" as="font" type="font/woff2" crossorigin href="../_static/vendor/fontawesome/6.5.2/webfonts/fa-solid-900.woff2" />
+<link rel="preload" as="font" type="font/woff2" crossorigin href="../_static/vendor/fontawesome/6.5.2/webfonts/fa-brands-400.woff2" />
+<link rel="preload" as="font" type="font/woff2" crossorigin href="../_static/vendor/fontawesome/6.5.2/webfonts/fa-regular-400.woff2" />
+
+    <link rel="stylesheet" type="text/css" href="../_static/pygments.css?v=03e43079" />
+    <link rel="stylesheet" type="text/css" href="../_static/styles/sphinx-book-theme.css?v=eba8b062" />
+    <link rel="stylesheet" type="text/css" href="../_static/togglebutton.css?v=13237357" />
+    <link rel="stylesheet" type="text/css" href="../_static/copybutton.css?v=76b2166b" />
+    <link rel="stylesheet" type="text/css" href="../_static/mystnb.4510f1fc1dee50b3e5859aac5469c37c29e427902b24a333a5f9fcb2f0b3ac41.css?v=be8a1c11" />
+    <link rel="stylesheet" type="text/css" href="../_static/proof.css?v=ca93fcec" />
+    <link rel="stylesheet" type="text/css" href="../_static/sphinx-design.min.css?v=95c83b7e" />
+    <link rel="stylesheet" type="text/css" href="../_static/custom.css?v=e99fe4b9" />
+  
+  <!-- Pre-loaded scripts that we'll load fully later -->
+  <link rel="preload" as="script" href="../_static/scripts/bootstrap.js?digest=dfe6caa3a7d634c4db9b" />
+<link rel="preload" as="script" href="../_static/scripts/pydata-sphinx-theme.js?digest=dfe6caa3a7d634c4db9b" />
+  <script src="../_static/vendor/fontawesome/6.5.2/js/all.min.js?digest=dfe6caa3a7d634c4db9b"></script>
+
+    <script src="../_static/documentation_options.js?v=4cdba38b"></script>
+    <script src="../_static/doctools.js?v=9bcbadda"></script>
+    <script src="../_static/sphinx_highlight.js?v=dc90522c"></script>
+    <script src="../_static/clipboard.min.js?v=a7894cd8"></script>
+    <script src="../_static/copybutton.js?v=f281be69"></script>
+    <script src="../_static/scripts/sphinx-book-theme.js?v=887ef09a"></script>
+    <script>let toggleHintShow = 'Click to show';</script>
+    <script>let toggleHintHide = 'Click to hide';</script>
+    <script>let toggleOpenOnPrint = 'true';</script>
+    <script src="../_static/togglebutton.js?v=4a39c7ea"></script>
+    <script src="../_static/translations.js?v=22e1c300"></script>
+    <script>var togglebuttonSelector = '.toggle, .admonition.dropdown';</script>
+    <script src="../_static/design-tabs.js?v=f930bc37"></script>
+    <script>window.MathJax = {"options": {"processHtmlClass": "tex2jax_process|mathjax_process|math|output_area"}}</script>
+    <script defer="defer" src="https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-mml-chtml.js"></script>
+    <script>DOCUMENTATION_OPTIONS.pagename = 'mechanika/index';</script>
+    <script src="../_static/custom.js?v=74b03a85"></script>
+    <link rel="index" title="Rejstřík" href="../genindex.html" />
+    <link rel="search" title="Vyhledávání" href="../search.html" />
+    <link rel="next" title="14. Shrnutí za předmět Matematika" href="../shrnuti/index.html" />
+    <link rel="prev" title="12. Vybrané postupy numerické matematiky" href="../numerika/index.html" />
+  <meta name="viewport" content="width=device-width, initial-scale=1"/>
+  <meta name="docsearch:language" content="cs"/>
+    <meta name="docbuild:last-update" content="18.12.2026"/>
+  </head>
+  
+  
+  <body data-bs-spy="scroll" data-bs-target=".bd-toc-nav" data-offset="180" data-bs-root-margin="0px 0px -60%" data-default-mode="">
+
+  
+  
+  <div id="pst-skip-link" class="skip-link d-print-none"><a href="#main-content">Přejít k hlavnímu obsahu</a></div>
+  
+  <div id="pst-scroll-pixel-helper"></div>
+  
+  <button type="button" class="btn rounded-pill" id="pst-back-to-top">
+    <i class="fa-solid fa-arrow-up"></i>Zpět na začátek</button>
+
+  
+  <input type="checkbox"
+          class="sidebar-toggle"
+          id="pst-primary-sidebar-checkbox"/>
+  <label class="overlay overlay-primary" for="pst-primary-sidebar-checkbox"></label>
+  
+  <input type="checkbox"
+          class="sidebar-toggle"
+          id="pst-secondary-sidebar-checkbox"/>
+  <label class="overlay overlay-secondary" for="pst-secondary-sidebar-checkbox"></label>
+  
+  <div class="search-button__wrapper">
+    <div class="search-button__overlay"></div>
+    <div class="search-button__search-container">
+<form class="bd-search d-flex align-items-center"
+      action="../search.html"
+      method="get">
+  <i class="fa-solid fa-magnifying-glass"></i>
+  <input type="search"
+         class="form-control"
+         name="q"
+         id="search-input"
+         placeholder="Search..."
+         aria-label="Search..."
+         autocomplete="off"
+         autocorrect="off"
+         autocapitalize="off"
+         spellcheck="false"/>
+  <span class="search-button__kbd-shortcut"><kbd class="kbd-shortcut__modifier">Ctrl</kbd>+<kbd>K</kbd></span>
+</form></div>
+  </div>
+
+  <div class="pst-async-banner-revealer d-none">
+  <aside id="bd-header-version-warning" class="d-none d-print-none" aria-label="Version warning"></aside>
+</div>
+
+  
+    <header class="bd-header navbar navbar-expand-lg bd-navbar d-print-none">
+    </header>
+  
+
+  <div class="bd-container">
+    <div class="bd-container__inner bd-page-width">
+      
+      
+      
+      <div class="bd-sidebar-primary bd-sidebar">
+        
+
+  
+  <div class="sidebar-header-items sidebar-primary__section">
+    
+    
+    
+    
+  </div>
+  
+    <div class="sidebar-primary-items__start sidebar-primary__section">
+        <div class="sidebar-primary-item">
+
+  
+    
+  
+
+<a class="navbar-brand logo" href="../intro.html">
+  
+  
+  
+  
+  
+  
+    <p class="title logo__title">Matematika</p>
+  
+</a></div>
+        <div class="sidebar-primary-item">
+<form class="bd-search d-flex align-items-center"
+      action="../search.html"
+      method="get">
+  <i class="fa-solid fa-magnifying-glass"></i>
+  <input type="search"
+         class="form-control"
+         name="q"
+         id="search-input"
+         placeholder="Search..."
+         aria-label="Search..."
+         autocomplete="off"
+         autocorrect="off"
+         autocapitalize="off"
+         spellcheck="false"/>
+  <span class="search-button__kbd-shortcut"><kbd class="kbd-shortcut__modifier">Ctrl</kbd>+<kbd>K</kbd></span>
+</form></div>
+        <div class="sidebar-primary-item"><nav class="bd-links bd-docs-nav" aria-label="Main">
+    <div class="bd-toc-item navbar-nav active">
+        <p aria-level="2" class="caption" role="heading"><span class="caption-text">Přednášky</span></p>
+<ul class="current nav bd-sidenav">
+<li class="toctree-l1"><a class="reference internal" href="../derivace_I/index.html">1. Derivace funkce</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../derivace_II/index.html">2. Derivace a lineární aproximace</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../derivace_III/index.html">3. Derivace a další užitečné nástroje</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../integraly/index.html">4. Integrál, integrál a integrál</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../integraly2/index.html">5. Integrály pro pokročilé</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../ode/index.html">6. Diferenciální rovnice</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../matice/index.html">7. Lineární algebra (operace s vektory a maticemi)</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../inverzni_matice/index.html">8. Inverzní matice, determinanty</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../soustavy/index.html">9. Soustavy lineárních rovnic</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../vektorove_pole/index.html">10. Vektorová pole, tok, zákony zachování</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../dvojny_integral/index.html">11. Dvojný integrál</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../numerika/index.html">12. Vybrané postupy numerické matematiky</a></li>
+<li class="toctree-l1 current active"><a class="current reference internal" href="#">13. Mechanika kontinua</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../shrnuti/index.html">14. Shrnutí za předmět Matematika</a></li>
+</ul>
+<p aria-level="2" class="caption" role="heading"><span class="caption-text">Případové studie</span></p>
+<ul class="nav bd-sidenav">
+<li class="toctree-l1"><a class="reference internal" href="../tomograf/index.html">Matematika akustického tomografu</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../mkp/index.html">Metoda konečných prvků</a></li>
+</ul>
+<p aria-level="2" class="caption" role="heading"><span class="caption-text">Opakování a úvod</span></p>
+<ul class="nav bd-sidenav">
+<li class="toctree-l1"><a class="reference internal" href="../cviceni/cviceni00.html">Úvod</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../symboly.html">Přehled symbolů</a></li>
+</ul>
+<p aria-level="2" class="caption" role="heading"><span class="caption-text">Cvičení</span></p>
+<ul class="nav bd-sidenav">
+<li class="toctree-l1"><a class="reference internal" href="../cviceni/cviceni01.html">1. Výpočet derivací</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../cviceni/cviceni02.html">2. Využití derivací v matematických modelech</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../cviceni/cviceni03.html">3. Výpočet derivací, lineární aproximace</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../cviceni/cviceni04.html">4. Lokální extrémy</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../cviceni/cviceni05.html">5. Integrály I</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../cviceni/cviceni06.html">6. Integrály II</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../cviceni/cviceni07.html">7. Diferenciální rovnice</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../cviceni/cviceni08.html">8. Matice</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../cviceni/cviceni09.html">9. Determinanty, soustavy rovnic</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../cviceni/cviceni10.html">10. Vlastní čísla a směry</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../cviceni/cviceni11.html">11. Parciální derivace, rovnice vedení tepla</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../cviceni/cviceni12.html">12. Dvojný integrál</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../cviceni/cviceni13.html">13. Shrnutí</a></li>
+</ul>
+
+    </div>
+</nav></div>
+    </div>
+  
+  
+  <div class="sidebar-primary-items__end sidebar-primary__section">
+  </div>
+  
+  <div id="rtd-footer-container"></div>
+
+
+      </div>
+      
+      <main id="main-content" class="bd-main" role="main">
+        
+        
+
+<div class="sbt-scroll-pixel-helper"></div>
+
+          <div class="bd-content">
+            <div class="bd-article-container">
+              
+              <div class="bd-header-article d-print-none">
+<div class="header-article-items header-article__inner">
+  
+    <div class="header-article-items__start">
+      
+        <div class="header-article-item"><button class="sidebar-toggle primary-toggle btn btn-sm" title="Toggle primary sidebar" data-bs-placement="bottom" data-bs-toggle="tooltip">
+  <span class="fa-solid fa-bars"></span>
+</button></div>
+      
+    </div>
+  
+  
+    <div class="header-article-items__end">
+      
+        <div class="header-article-item">
+
+<div class="article-header-buttons">
+
+
+<script>
+document.write(`
+  <button class="btn btn-sm nav-link pst-navbar-icon theme-switch-button" title="světlý/tmavý" aria-label="světlý/tmavý" data-bs-placement="bottom" data-bs-toggle="tooltip">
+    <i class="theme-switch fa-solid fa-sun fa-lg" data-mode="light"></i>
+    <i class="theme-switch fa-solid fa-moon fa-lg" data-mode="dark"></i>
+    <i class="theme-switch fa-solid fa-circle-half-stroke fa-lg" data-mode="auto"></i>
+  </button>
+`);
+</script>
+
+
+<script>
+document.write(`
+  <button class="btn btn-sm pst-navbar-icon search-button search-button__button" title="Vyhledávání" aria-label="Vyhledávání" data-bs-placement="bottom" data-bs-toggle="tooltip">
+    <i class="fa-solid fa-magnifying-glass fa-lg"></i>
+  </button>
+`);
+</script>
+<button class="sidebar-toggle secondary-toggle btn btn-sm" title="Toggle secondary sidebar" data-bs-placement="bottom" data-bs-toggle="tooltip">
+    <span class="fa-solid fa-list"></span>
+</button>
+</div></div>
+      
+    </div>
+  
+</div>
+</div>
+              
+              
+
+<div id="jb-print-docs-body" class="onlyprint">
+    <h1>Mechanika kontinua</h1>
+    <!-- Table of contents -->
+    <div id="print-main-content">
+        <div id="jb-print-toc">
+            
+            <div>
+                <h2> Obsah </h2>
+            </div>
+            <nav aria-label="Page">
+                <ul class="visible nav section-nav flex-column">
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#tah-a-tlak-prutu">13.1. Tah a tlak prutu</a><ul class="nav section-nav flex-column">
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#deformace-jako-derivace-posunuti">13.1.1. Deformace jako derivace posunutí</a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#napeti-a-hookuv-zakon">13.1.2. Napětí a Hookův zákon</a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#rovnovaha-sil">13.1.3. Rovnováha sil</a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#priklad-kmen-stromu-pod-vlastni-tihou">13.1.4. Příklad: kmen stromu pod vlastní tíhou</a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#analogie-s-vedenim-tepla">13.1.5. Analogie s vedením tepla</a></li>
+</ul>
+</li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#deformace-ve-2d-a-3d">13.2. Deformace ve 2D a 3D</a><ul class="nav section-nav flex-column">
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#posunuti-a-jeho-derivace">13.2.1. Posunutí a jeho derivace</a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#tenzor-malych-deformaci">13.2.2. Tenzor malých deformací</a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#deformace-ve-3d">13.2.3. Deformace ve 3D</a></li>
+</ul>
+</li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#napeti">13.3. Napětí</a><ul class="nav section-nav flex-column">
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#tenzor-napeti">13.3.1. Tenzor napětí</a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#symetrie-tenzoru-napeti">13.3.2. Symetrie tenzoru napětí</a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#hlavni-napeti">13.3.3. Hlavní napětí</a></li>
+</ul>
+</li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#rovnice-staticke-rovnovahy">13.4. Rovnice statické rovnováhy</a><ul class="nav section-nav flex-column">
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#bilance-rovnic-a-neznamych">13.4.1. Bilance rovnic a neznámých</a></li>
+</ul>
+</li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#hookuv-zakon-ve-2d-a-3d">13.5. Hookův zákon ve 2D a 3D</a><ul class="nav section-nav flex-column">
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#izotropni-material">13.5.1. Izotropní materiál</a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#maticovy-zapis">13.5.2. Maticový zápis</a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#ortotropni-material-drevo">13.5.3. Ortotropní materiál, dřevo</a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#rovinna-napjatost">13.5.4. Rovinná napjatost</a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#sklonena-vlakna">13.5.5. Skloněná vlákna</a></li>
+</ul>
+</li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#zaklady-metody-konecnych-prvku">13.6. Základy metody konečných prvků</a><ul class="nav section-nav flex-column">
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#princip-virtualnich-praci">13.6.1. Princip virtuálních prací</a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#diskretizace">13.6.2. Diskretizace</a></li>
+</ul>
+</li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#ukazka-deformace-dreveneho-nosniku">13.7. Ukázka: deformace dřevěného nosníku</a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#shrnuti-hlavni-myslenky">13.8. Shrnutí, hlavní myšlenky</a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#prehled-symbolu">13.9. Přehled symbolů</a></li>
+</ul>
+            </nav>
+        </div>
+    </div>
+</div>
+
+              
+                
+<div id="searchbox"></div>
+                <article class="bd-article">
+                  
+  <section class="tex2jax_ignore mathjax_ignore" id="mechanika-kontinua">
+<h1><span class="section-number">13. </span>Mechanika kontinua<a class="headerlink" href="#mechanika-kontinua" title="Link to this heading">#</a></h1>
+<div class="admonition-motivace admonition">
+<p class="admonition-title">Motivace</p>
+<ul class="simple">
+<li><p>Dřevěný trám, sloup, kmen stromu nebo lepený spoj se pod zatížením deformují a uvnitř materiálu vznikají síly, které ho mohou porušit. Abychom mohli posoudit, zda konstrukce vydrží a kolik se prohne, potřebujeme tyto deformace a vnitřní síly popsat čísly a dát je do souvislosti s vnějším zatížením.</p></li>
+<li><p>Uvidíme, že deformace je derivace posunutí podle polohy, vztah mezi deformací a vnitřními silami je konstitutivní zákon (Hookův zákon) a rovnováha sil vede na rovnici se stejnou strukturou, jakou má rovnice kontinuity z přednášky o vektorových polích. Ve 2D a 3D se z čísel stanou matice, tedy tenzory deformace a napětí, a u anizotropního materiálu, jako je dřevo, zprostředkuje vztah mezi nimi matice tuhosti.</p></li>
+<li><p>Získané rovnice umíme řešit jen pro jednoduché tvary těles. Pro ostatní použijeme metodu konečných prvků a na jejím základě spočítáme deformaci dřevěného nosníku. Ukážeme si, že u dřeva záleží nejen na tom, jak je nosník dlouhý, ale i na tom, jak v něm vedou vlákna.</p></li>
+</ul>
+</div>
+<p>Mechanika kontinua popisuje těleso jako spojité prostředí. Neřešíme jednotlivá vlákna, buňky nebo molekuly, ale veličiny, které jsou funkcemi polohy, například posunutí, deformaci a napětí. To je stejný přístup, jaký jsme použili u transportních dějů, kde jsme vlhkost nebo teplotu také popisovali spojitou funkcí polohy a času. Všechny obrázky a čísla v této přednášce vytvořil skript <a class="reference download internal" download="" href="../_downloads/bb78d907ce0d11c53d97a8a03ded3db3/simulace.py"><code class="xref download docutils literal notranslate"><span class="pre">simulace.py</span></code></a>, který používá jen knihovny <code class="docutils literal notranslate"><span class="pre">numpy</span></code> a <code class="docutils literal notranslate"><span class="pre">matplotlib</span></code>.</p>
+<section id="tah-a-tlak-prutu">
+<h2><span class="section-number">13.1. </span>Tah a tlak prutu<a class="headerlink" href="#tah-a-tlak-prutu" title="Link to this heading">#</a></h2>
+<section id="deformace-jako-derivace-posunuti">
+<h3><span class="section-number">13.1.1. </span>Deformace jako derivace posunutí<a class="headerlink" href="#deformace-jako-derivace-posunuti" title="Link to this heading">#</a></h3>
+<p>S deformací prutu jsme se již setkali v přednášce o derivaci, viz <a class="reference internal" href="../derivace_I/index.html#derivace-strain"><span class="std std-ref">Deformace prutu při tahu a tlaku (pružnost a pevnost)</span></a>. Zopakujme si hlavní myšlenky. Uvažujme přímý prut, jehož osa leží na ose <span class="math notranslate nohighlight">\(\displaystyle x\)</span>. Prut namáháme ve směru jeho osy, tedy tahem nebo tlakem. Bod, který byl před zatížením v místě <span class="math notranslate nohighlight">\(\displaystyle x\)</span>, se po zatížení posune do místa <span class="math notranslate nohighlight">\(\displaystyle x+u(x)\)</span>. Funkci <span class="math notranslate nohighlight">\(\displaystyle u(x)\)</span> nazýváme <em>posunutí</em>. Kladné posunutí znamená posun ve směru osy <span class="math notranslate nohighlight">\(\displaystyle x\)</span>.</p>
+<p>Sledujme krátký úsek prutu mezi body <span class="math notranslate nohighlight">\(\displaystyle x\)</span> a <span class="math notranslate nohighlight">\(\displaystyle x+\Delta x\)</span>. Před zatížením měl délku <span class="math notranslate nohighlight">\(\displaystyle \Delta x\)</span>, po zatížení má délku</p>
+<div class="math notranslate nohighlight">
+\[\bigl(x+\Delta x+u(x+\Delta x)\bigr)-\bigl(x+u(x)\bigr)=\Delta x+u(x+\Delta x)-u(x).\]</div>
+<p>Úsek se tedy prodloužil o <span class="math notranslate nohighlight">\(\displaystyle u(x+\Delta x)-u(x)\)</span>. Absolutní prodloužení nemá velkou vypovídací hodnotu, protože dvakrát delší úsek se za stejných podmínek prodlouží dvakrát více. Proto jej vztahujeme k původní délce a pracujeme s <em>relativním prodloužením</em></p>
+<div class="math notranslate nohighlight">
+\[\frac{u(x+\Delta x)-u(x)}{\Delta x}.\]</div>
+<p>To je přesně podíl, který známe z definice derivace. Pro <span class="math notranslate nohighlight">\(\displaystyle \Delta x\to 0\)</span> dostáváme relativní prodloužení v bodě <span class="math notranslate nohighlight">\(\displaystyle x\)</span>.</p>
+<div class="proof definition admonition" id="definition-0">
+<p class="admonition-title"><span>Definice </span> (Deformace)</p>
+<section class="definition-content" id="proof-content">
+<p><em>Deformací</em> (poměrným prodloužením, anglicky <em>strain</em>) prutu v místě <span class="math notranslate nohighlight">\(\displaystyle x\)</span> nazýváme derivaci posunutí podle polohy,</p>
+<div class="math notranslate nohighlight" id="equation-mk1">
+<span class="eqno">(13.1)<a class="headerlink" href="#equation-mk1" title="Link to this equation">#</a></span>\[\varepsilon(x)=\frac{\mathrm du}{\mathrm dx}.\]</div>
+</section>
+</div><p>Deformace je bezrozměrná veličina, protože dělíme délku délkou. Kladná deformace znamená prodloužení (tah), záporná zkrácení (tlak). Hodnoty u stavebních materiálů jsou malé, řádově <span class="math notranslate nohighlight">\(\displaystyle 10^{-4}\)</span> až <span class="math notranslate nohighlight">\(\displaystyle 10^{-3}\)</span>. Často se proto udávají v procentech nebo v promile.</p>
+<p>Všimněte si, že posunutí samo o sobě o namáhání nic neříká. Posuneme-li celý prut o stejnou vzdálenost, je <span class="math notranslate nohighlight">\(\displaystyle u\)</span> konstantní, deformace je nulová a materiál není namáhán. Namáhání způsobuje až <em>nerovnoměrnost</em> posunutí, a tu měří derivace. Je to stejná situace jako u vedení tepla, kde tok tepla nezpůsobuje teplota, ale její nerovnoměrnost, tedy gradient. Další důvody, proč je deformace pro popis namáhání vhodnější než posunutí, jsme uvedli v části <a class="reference internal" href="../derivace_I/index.html#derivace-strain"><span class="std std-ref">Deformace prutu při tahu a tlaku (pružnost a pevnost)</span></a>. Tam jsou i výsledky výpočtu v programu ANSYS pro <a class="reference internal" href="../derivace_I/index.html#fig-posun-prut"><span class="std std-ref">prut v tahu</span></a> a pro <a class="reference internal" href="../derivace_I/index.html#fig-posun-kost"><span class="std std-ref">zkušební tyč se zúženou částí</span></a>. Ukazují, že posunutí se po délce prutu sčítá, kdežto deformace popisuje namáhání materiálu v daném místě.</p>
+</section>
+<section id="napeti-a-hookuv-zakon">
+<h3><span class="section-number">13.1.2. </span>Napětí a Hookův zákon<a class="headerlink" href="#napeti-a-hookuv-zakon" title="Link to this heading">#</a></h3>
+<p>Vnitřní síla, kterou na sebe působí části prutu na obou stranách myšleného řezu, se nazývá <em>normálová síla</em> <span class="math notranslate nohighlight">\(\displaystyle N\)</span>. Vztažením na plochu průřezu <span class="math notranslate nohighlight">\(\displaystyle A\)</span> dostaneme <em>napětí</em></p>
+<div class="math notranslate nohighlight">
+\[\sigma=\frac NA.\]</div>
+<p>Jednotkou napětí je pascal, stejně jako u tlaku. V technické praxi se používají megapascaly, <span class="math notranslate nohighlight">\(\displaystyle 1\,\mathrm{MPa}=1\,\mathrm{N/mm^2}\)</span>. Kladné napětí je tah, záporné tlak. Napětí je pro posouzení únosnosti podstatnější než síla, protože materiál se poruší při překročení určitého napětí, nikoliv určité síly. Silnější trám unese větší sílu, ale stejné napětí.</p>
+<p>V přednášce o lineární aproximaci jsme viděli, že závislost odezvy materiálu na podnětu je možné v okolí nuly aproximovat přímou úměrností. Pro namáhání v tahu a tlaku je to <em>Hookův zákon</em></p>
+<div class="math notranslate nohighlight" id="equation-mk2">
+<span class="eqno">(13.2)<a class="headerlink" href="#equation-mk2" title="Link to this equation">#</a></span>\[\sigma=E\,\varepsilon.\]</div>
+<p>Konstanta <span class="math notranslate nohighlight">\(\displaystyle E\)</span> se nazývá <em>modul pružnosti</em> (Youngův modul). Protože je deformace bezrozměrná, má <span class="math notranslate nohighlight">\(\displaystyle E\)</span> jednotku napětí. Pro smrk ve směru vláken je <span class="math notranslate nohighlight">\(\displaystyle E\approx 10\,\mathrm{GPa}\)</span>, pro ocel <span class="math notranslate nohighlight">\(\displaystyle 210\,\mathrm{GPa}\)</span>. Hookův zákon je typickým <em>konstitutivním zákonem</em>. Dává do souvislosti podnět (napětí) a odezvu materiálu (deformaci) a konstanta úměrnosti je materiálová charakteristika.</p>
+<p><strong>Příklad.</strong> Smrkový sloupek průřezu <span class="math notranslate nohighlight">\(\displaystyle 10\times 10\,\mathrm{cm}\)</span> a výšky <span class="math notranslate nohighlight">\(\displaystyle 3\,\mathrm m\)</span> je zatížen tlakovou silou <span class="math notranslate nohighlight">\(\displaystyle 20\,\mathrm{kN}\)</span>. Napětí je <span class="math notranslate nohighlight">\(\displaystyle \sigma=-\frac{20\,000\,\mathrm N}{0{,}01\,\mathrm{m^2}}=-2\,\mathrm{MPa}\)</span>, deformace <span class="math notranslate nohighlight">\(\displaystyle \varepsilon=\frac\sigma E=-2\cdot10^{-4}\)</span> a sloupek se zkrátí o <span class="math notranslate nohighlight">\(\displaystyle 2\cdot 10^{-4}\cdot 3\,\mathrm m=0{,}6\,\mathrm{mm}\)</span>. Pevnost smrku v tlaku podél vláken je přibližně <span class="math notranslate nohighlight">\(\displaystyle 40\,\mathrm{MPa}\)</span>, sloupek je tedy daleko od porušení.</p>
+</section>
+<section id="rovnovaha-sil">
+<h3><span class="section-number">13.1.3. </span>Rovnováha sil<a class="headerlink" href="#rovnovaha-sil" title="Link to this heading">#</a></h3>
+<p>Pokud se napětí podél prutu nemění, je deformace konstantní a posunutí je lineární funkcí. Zajímavější je situace, kdy na prut působí síly rozložené po délce, například vlastní tíha nebo tření. Označme <span class="math notranslate nohighlight">\(\displaystyle f(x)\)</span> sílu působící na jednotku délky prutu (v <span class="math notranslate nohighlight">\(\displaystyle \mathrm{N/m}\)</span>, kladná ve směru osy <span class="math notranslate nohighlight">\(\displaystyle x\)</span>).</p>
+<p>Úsek prutu mezi <span class="math notranslate nohighlight">\(\displaystyle x\)</span> a <span class="math notranslate nohighlight">\(\displaystyle x+\Delta x\)</span> je v klidu, a proto je součet sil, které na něj působí, nulový. Na pravém konci na něj působí zbytek prutu silou <span class="math notranslate nohighlight">\(\displaystyle N(x+\Delta x)\)</span>, na levém konci silou <span class="math notranslate nohighlight">\(\displaystyle -N(x)\)</span> (opačný směr, protože tah na levém konci táhne doleva) a uvnitř úseku přibližně síla <span class="math notranslate nohighlight">\(\displaystyle f(x)\Delta x\)</span>. Tedy</p>
+<div class="math notranslate nohighlight">
+\[N(x+\Delta x)-N(x)+f(x)\Delta x=0.\]</div>
+<p>Po vydělení <span class="math notranslate nohighlight">\(\displaystyle \Delta x\)</span> a limitním přechodu <span class="math notranslate nohighlight">\(\displaystyle \Delta x\to0\)</span> dostáváme <em>rovnici rovnováhy</em></p>
+<div class="math notranslate nohighlight" id="equation-mk3">
+<span class="eqno">(13.3)<a class="headerlink" href="#equation-mk3" title="Link to this equation">#</a></span>\[\frac{\mathrm dN}{\mathrm dx}+f=0.\]</div>
+<p>Dosadíme-li <span class="math notranslate nohighlight">\(\displaystyle N=A\sigma=EA\varepsilon=EAu'\)</span>, dostaneme rovnici pro posunutí</p>
+<div class="math notranslate nohighlight" id="equation-mk4">
+<span class="eqno">(13.4)<a class="headerlink" href="#equation-mk4" title="Link to this equation">#</a></span>\[-\frac{\mathrm d}{\mathrm dx}\left(EA\frac{\mathrm du}{\mathrm dx}\right)=f.\]</div>
+<p>Rovnice <a class="reference internal" href="#equation-mk4">(13.4)</a> je složena ze tří ingrediencí, které uvidíme i ve 2D a 3D.</p>
+<ol class="arabic simple">
+<li><p><strong>Geometrie (kinematika):</strong> deformace je derivace posunutí, <span class="math notranslate nohighlight">\(\displaystyle \varepsilon=u'\)</span>.</p></li>
+<li><p><strong>Konstitutivní zákon:</strong> napětí je úměrné deformaci, <span class="math notranslate nohighlight">\(\displaystyle \sigma=E\varepsilon\)</span>.</p></li>
+<li><p><strong>Rovnováha:</strong> derivace vnitřní síly vyrovnává vnější zatížení, <span class="math notranslate nohighlight">\(\displaystyle N'+f=0\)</span>.</p></li>
+</ol>
+<p>K rovnici je potřeba přidat <em>okrajové podmínky</em>. Na konci, který je pevně uchycen (vetknut), je předepsáno posunutí, typicky <span class="math notranslate nohighlight">\(\displaystyle u=0\)</span>. Na konci, na který působí síla <span class="math notranslate nohighlight">\(\displaystyle F\)</span>, je předepsána normálová síla <span class="math notranslate nohighlight">\(\displaystyle N=EAu'=F\)</span>. Na volném konci je <span class="math notranslate nohighlight">\(\displaystyle N=0\)</span>.</p>
+</section>
+<section id="priklad-kmen-stromu-pod-vlastni-tihou">
+<h3><span class="section-number">13.1.4. </span>Příklad: kmen stromu pod vlastní tíhou<a class="headerlink" href="#priklad-kmen-stromu-pod-vlastni-tihou" title="Link to this heading">#</a></h3>
+<p>Kmen stromu výšky <span class="math notranslate nohighlight">\(\displaystyle L=30\,\mathrm m\)</span> budeme pro jednoduchost modelovat jako svislý válec s konstantním průřezem <span class="math notranslate nohighlight">\(\displaystyle A\)</span> a hustotou čerstvého dřeva <span class="math notranslate nohighlight">\(\displaystyle \rho=800\,\mathrm{kg/m^3}\)</span>. Osu <span class="math notranslate nohighlight">\(\displaystyle x\)</span> orientujeme svisle nahoru, u země je <span class="math notranslate nohighlight">\(\displaystyle x=0\)</span>. Tíha působí dolů, tedy <span class="math notranslate nohighlight">\(\displaystyle f=-\rho g A\)</span>. Kmen je u země uchycen, <span class="math notranslate nohighlight">\(\displaystyle u(0)=0\)</span>, a horní konec je volný, <span class="math notranslate nohighlight">\(\displaystyle N(L)=0\)</span> (tíhu koruny zanedbáme).</p>
+<p>Integrací rovnice <a class="reference internal" href="#equation-mk3">(13.3)</a> dostaneme <span class="math notranslate nohighlight">\(\displaystyle N(x)=\rho gA x+C\)</span> a z podmínky <span class="math notranslate nohighlight">\(\displaystyle N(L)=0\)</span> plyne <span class="math notranslate nohighlight">\(\displaystyle C=-\rho gAL\)</span>. Proto</p>
+<div class="math notranslate nohighlight">
+\[N(x)=-\rho g A\,(L-x),\qquad \sigma(x)=-\rho g\,(L-x),\qquad \varepsilon(x)=-\frac{\rho g}{E}\,(L-x).\]</div>
+<p>Normálová síla v místě <span class="math notranslate nohighlight">\(\displaystyle x\)</span> je tedy rovna tíze části kmene nad tímto místem, jak bychom čekali. Další integrací a s podmínkou <span class="math notranslate nohighlight">\(\displaystyle u(0)=0\)</span> vychází</p>
+<div class="math notranslate nohighlight">
+\[u(x)=-\frac{\rho g}E\left(Lx-\frac{x^2}2\right).\]</div>
+<p>Plocha průřezu <span class="math notranslate nohighlight">\(\displaystyle A\)</span> se ve výsledku vykrátila. Napětí u země je <span class="math notranslate nohighlight">\(\displaystyle \rho g L\approx 0{,}24\,\mathrm{MPa}\)</span>, deformace <span class="math notranslate nohighlight">\(\displaystyle 2{,}4\cdot 10^{-5}\)</span> a vrchol kmene klesne o <span class="math notranslate nohighlight">\(\displaystyle \frac{\rho g L^2}{2E}\approx0{,}35\,\mathrm{mm}\)</span>. Stromy se tedy pod vlastní tíhou nelámou. Nebezpečný je pro ně ohyb způsobený silným větrem, který vyvolá napětí o dva řády vyšší.</p>
+<figure class="align-default" id="id1">
+<img alt="../_images/obr_prut.png" src="../_images/obr_prut.png" />
+<figcaption>
+<p><span class="caption-number">Obr. 13.1 </span><span class="caption-text">Posunutí, deformace a napětí kmene stromu pod vlastní tíhou. Deformace je směrnice tečny ke grafu posunutí. Nahoře je graf posunutí svislý a deformace nulová, u země je graf posunutí nejvíce skloněný a deformace největší.</span><a class="headerlink" href="#id1" title="Link to this image">#</a></p>
+</figcaption>
+</figure>
+</section>
+<section id="analogie-s-vedenim-tepla">
+<h3><span class="section-number">13.1.5. </span>Analogie s vedením tepla<a class="headerlink" href="#analogie-s-vedenim-tepla" title="Link to this heading">#</a></h3>
+<p>Rovnice <a class="reference internal" href="#equation-mk4">(13.4)</a> má stejný tvar jako rovnice stacionárního vedení tepla v tyči, <span class="math notranslate nohighlight">\(\displaystyle -\bigl(\lambda T'\bigr)'=\sigma_{\text{zdroje}}\)</span>, kterou jsme řešili v přednášce o numerických metodách a v případové studii o <a class="reference internal" href="../mkp/index.html"><span class="std std-doc">metodě konečných prvků</span></a>. Obě úlohy se proto řeší stejnými postupy.</p>
+<div class="pst-scrollable-table-container"><table class="table">
+<thead>
+<tr class="row-odd"><th class="head"><p>Vedení tepla</p></th>
+<th class="head"><p>Tah a tlak prutu</p></th>
+</tr>
+</thead>
+<tbody>
+<tr class="row-even"><td><p>teplota <span class="math notranslate nohighlight">\(\displaystyle T\)</span></p></td>
+<td><p>posunutí <span class="math notranslate nohighlight">\(\displaystyle u\)</span></p></td>
+</tr>
+<tr class="row-odd"><td><p>gradient teploty <span class="math notranslate nohighlight">\(\displaystyle T'\)</span></p></td>
+<td><p>deformace <span class="math notranslate nohighlight">\(\displaystyle \varepsilon=u'\)</span></p></td>
+</tr>
+<tr class="row-even"><td><p>tok tepla <span class="math notranslate nohighlight">\(\displaystyle q=-\lambda T'\)</span></p></td>
+<td><p>napětí <span class="math notranslate nohighlight">\(\displaystyle \sigma=E u'\)</span></p></td>
+</tr>
+<tr class="row-odd"><td><p>tepelná vodivost <span class="math notranslate nohighlight">\(\displaystyle \lambda\)</span></p></td>
+<td><p>modul pružnosti <span class="math notranslate nohighlight">\(\displaystyle E\)</span></p></td>
+</tr>
+<tr class="row-even"><td><p>zdroje tepla</p></td>
+<td><p>síly rozložené po délce <span class="math notranslate nohighlight">\(\displaystyle f\)</span></p></td>
+</tr>
+<tr class="row-odd"><td><p>zadaná teplota na okraji</p></td>
+<td><p>zadané posunutí (uchycení)</p></td>
+</tr>
+<tr class="row-even"><td><p>zadaný tok na okraji</p></td>
+<td><p>zadaná síla</p></td>
+</tr>
+</tbody>
+</table>
+</div>
+<p>Rozdíl ve znaménku konstitutivního zákona (<span class="math notranslate nohighlight">\(\displaystyle q=-\lambda T'\)</span>, ale <span class="math notranslate nohighlight">\(\displaystyle \sigma=+Eu'\)</span>) je jen konvence: teplo teče proti gradientu, zatímco tah je kladný, když se prut prodlužuje. V rovnici rovnováhy <a class="reference internal" href="#equation-mk3">(13.3)</a> proto vystupuje <span class="math notranslate nohighlight">\(\displaystyle -N\)</span> v roli toku. Této analogie se budeme držet i ve více rozměrech. Napětí je v mechanice obdobou toku a rovnice rovnováhy obdobou rovnice kontinuity.</p>
+</section>
+</section>
+<section id="deformace-ve-2d-a-3d">
+<h2><span class="section-number">13.2. </span>Deformace ve 2D a 3D<a class="headerlink" href="#deformace-ve-2d-a-3d" title="Link to this heading">#</a></h2>
+<section id="posunuti-a-jeho-derivace">
+<h3><span class="section-number">13.2.1. </span>Posunutí a jeho derivace<a class="headerlink" href="#posunuti-a-jeho-derivace" title="Link to this heading">#</a></h3>
+<p>V rovině se bod <span class="math notranslate nohighlight">\(\displaystyle (x,y)\)</span> posune o vektor <span class="math notranslate nohighlight">\(\displaystyle \vec u=(u,v)\)</span>, kde <span class="math notranslate nohighlight">\(\displaystyle u(x,y)\)</span> je posunutí ve směru osy <span class="math notranslate nohighlight">\(\displaystyle x\)</span> a <span class="math notranslate nohighlight">\(\displaystyle v(x,y)\)</span> ve směru osy <span class="math notranslate nohighlight">\(\displaystyle y\)</span>. Lineární aproximací, kterou jsme si v přednášce Derivace III připravili právě pro tento účel, dostáváme pro sousední bod <span class="math notranslate nohighlight">\(\displaystyle (x+\Delta x,y+\Delta y)\)</span></p>
+<div class="math notranslate nohighlight">
+\[\begin{split}\begin{pmatrix}u(x+\Delta x,y+\Delta y)\\v(x+\Delta x,y+\Delta y)\end{pmatrix}\approx\begin{pmatrix}u(x,y)\\v(x,y)\end{pmatrix}+\begin{pmatrix}\frac{\partial u}{\partial x}&amp;\frac{\partial u}{\partial y}\\[2pt]\frac{\partial v}{\partial x}&amp;\frac{\partial v}{\partial y}\end{pmatrix}\begin{pmatrix}\Delta x\\\Delta y\end{pmatrix}.\end{split}\]</div>
+<p>Matice parciálních derivací se nazývá <em>Jacobiho matice</em> a značí se <span class="math notranslate nohighlight">\(\displaystyle \nabla\vec u\)</span>. Podobně jako v 1D, posunutí o konstantní vektor těleso nenamáhá. Celou informaci o tom, jak se okolí bodu deformuje, nese matice <span class="math notranslate nohighlight">\(\displaystyle \nabla\vec u\)</span>. Rozeberme si význam jejích prvků.</p>
+<ul class="simple">
+<li><p><strong>Protažení ve směru os.</strong> Úsečka délky <span class="math notranslate nohighlight">\(\displaystyle \Delta x\)</span> rovnoběžná s osou <span class="math notranslate nohighlight">\(\displaystyle x\)</span> se prodlouží přibližně o <span class="math notranslate nohighlight">\(\displaystyle \frac{\partial u}{\partial x}\Delta x\)</span>. Relativní prodloužení ve směru osy <span class="math notranslate nohighlight">\(\displaystyle x\)</span> je tedy <span class="math notranslate nohighlight">\(\displaystyle \varepsilon_x=\frac{\partial u}{\partial x}\)</span>, stejně jako v 1D. Podobně <span class="math notranslate nohighlight">\(\displaystyle \varepsilon_y=\frac{\partial v}{\partial y}\)</span>.</p></li>
+<li><p><strong>Zkos.</strong> Konec vodorovné úsečky se posune svisle o <span class="math notranslate nohighlight">\(\displaystyle \frac{\partial v}{\partial x}\Delta x\)</span>, úsečka se tedy pootočí proti směru hodinových ručiček o úhel přibližně <span class="math notranslate nohighlight">\(\displaystyle \frac{\partial v}{\partial x}\)</span>. Svislá úsečka se podobně pootočí po směru hodinových ručiček o úhel přibližně <span class="math notranslate nohighlight">\(\displaystyle \frac{\partial u}{\partial y}\)</span>. Pravý úhel mezi nimi se zmenší o
+<div class="math notranslate nohighlight">
+\[\gamma_{xy}=\frac{\partial u}{\partial y}+\frac{\partial v}{\partial x}.\]</div>
+
+Tato veličina se nazývá <em>zkos</em> (úhlová deformace, anglicky <em>shear strain</em>). Čtverec se zkosením mění na kosočtverec.</p></li>
+<li><p><strong>Otočení.</strong> Pokud je <span class="math notranslate nohighlight">\(\displaystyle \frac{\partial v}{\partial x}=-\frac{\partial u}{\partial y}\)</span>, otočí se obě úsečky o stejný úhel stejným směrem. Pravý úhel se nezmění, délky také ne. Okolí bodu se jen otočí jako tuhé těleso a materiál není namáhán.</p></li>
+</ul>
+<figure class="align-default" id="id2">
+<img alt="../_images/obr_deformace.png" src="../_images/obr_deformace.png" />
+<figcaption>
+<p><span class="caption-number">Obr. 13.2 </span><span class="caption-text">Čtverec (šedě) a jeho obraz po deformaci s danou Jacobiho maticí <span class="math notranslate nohighlight">\(\displaystyle \nabla\vec u\)</span> (matice zapsány po řádcích). Při otočení je Jacobiho matice nenulová, ale tenzor deformace <span class="math notranslate nohighlight">\(\displaystyle \varepsilon\)</span> je nulový. Posunutí jsou pro názornost velká, ve skutečnosti jsou deformace o několik řádů menší.</span><a class="headerlink" href="#id2" title="Link to this image">#</a></p>
+</figcaption>
+</figure>
+</section>
+<section id="tenzor-malych-deformaci">
+<h3><span class="section-number">13.2.2. </span>Tenzor malých deformací<a class="headerlink" href="#tenzor-malych-deformaci" title="Link to this heading">#</a></h3>
+<p>Otočení, které materiál nenamáhá, je potřeba z Jacobiho matice odstranit. Využijeme toho, že každou čtvercovou matici lze zapsat jako součet symetrické a antisymetrické matice,</p>
+<div class="math notranslate nohighlight">
+\[\nabla\vec u=\underbrace{\frac12\left(\nabla\vec u+(\nabla\vec u)^T\right)}_{\varepsilon}+\underbrace{\frac12\left(\nabla\vec u-(\nabla\vec u)^T\right)}_{\text{otočení}}.\]</div>
+<p>Antisymetrická část má na diagonále nuly a mimo diagonálu <span class="math notranslate nohighlight">\(\displaystyle \pm\frac12\left(\frac{\partial v}{\partial x}-\frac{\partial u}{\partial y}\right)\)</span>, což je úhel otočení. Symetrická část je <em>tenzor malých deformací</em></p>
+<div class="math notranslate nohighlight" id="equation-mk5">
+<span class="eqno">(13.5)<a class="headerlink" href="#equation-mk5" title="Link to this equation">#</a></span>\[\begin{split}\varepsilon=\begin{pmatrix}\varepsilon_x&amp;\frac12\gamma_{xy}\\[2pt]\frac12\gamma_{xy}&amp;\varepsilon_y\end{pmatrix}=\begin{pmatrix}\frac{\partial u}{\partial x}&amp;\frac12\left(\frac{\partial u}{\partial y}+\frac{\partial v}{\partial x}\right)\\[2pt]\frac12\left(\frac{\partial u}{\partial y}+\frac{\partial v}{\partial x}\right)&amp;\frac{\partial v}{\partial y}\end{pmatrix}.\end{split}\]</div>
+<p>Na diagonále jsou poměrná prodloužení, mimo diagonálu poloviny zkosů. Tento tvar jsme již viděli v přednášce o <a class="reference internal" href="../inverzni_matice/index.html"><span class="std std-doc">inverzní matici</span></a> a víme o něm dvě důležité věci. Při otočení souřadné soustavy se transformuje jako tenzor, tedy vzorcem <span class="math notranslate nohighlight">\(\displaystyle R\,\varepsilon\,R^T\)</span>. A protože je symetrický, existuje souřadná soustava, ve které je diagonální. Ve směrech vlastních vektorů (<em>hlavních směrech</em>) se materiál jen protahuje nebo zkracuje a nezkosí se. Na diagonále jsou pak <em>hlavní deformace</em>, tedy vlastní čísla.</p>
+<p>Pozor na faktor <span class="math notranslate nohighlight">\(\displaystyle \frac12\)</span>. V technické literatuře a v programech se často pracuje se zkosem <span class="math notranslate nohighlight">\(\displaystyle \gamma_{xy}\)</span>, zatímco v tenzoru vystupuje <span class="math notranslate nohighlight">\(\displaystyle \varepsilon_{xy}=\frac12\gamma_{xy}\)</span>. Je potřeba vždy ověřit, o kterou veličinu jde.</p>
+<p>Slovo <em>malých</em> v názvu připomíná, že jsme použili lineární aproximaci. Pro velká posunutí a velká otočení (ohnutý prut, kterým otáčíme o desítky stupňů) by tenzor <a class="reference internal" href="#equation-mk5">(13.5)</a> dával nesmyslné výsledky a používají se složitější míry deformace. Pro běžné stavební a nábytkové konstrukce je však lineární teorie zcela postačující.</p>
+</section>
+<section id="deformace-ve-3d">
+<h3><span class="section-number">13.2.3. </span>Deformace ve 3D<a class="headerlink" href="#deformace-ve-3d" title="Link to this heading">#</a></h3>
+<p>V prostoru má posunutí tři složky <span class="math notranslate nohighlight">\(\displaystyle \vec u=(u,v,w)\)</span> a Jacobiho matice je typu <span class="math notranslate nohighlight">\(\displaystyle 3\times 3\)</span>. Tenzor malých deformací je opět symetrická část Jacobiho matice,</p>
+<div class="math notranslate nohighlight">
+\[\begin{split}\varepsilon=\frac12\left(\nabla\vec u+(\nabla\vec u)^T\right)=\begin{pmatrix}\varepsilon_x&amp;\frac12\gamma_{xy}&amp;\frac12\gamma_{xz}\\[2pt]\frac12\gamma_{xy}&amp;\varepsilon_y&amp;\frac12\gamma_{yz}\\[2pt]\frac12\gamma_{xz}&amp;\frac12\gamma_{yz}&amp;\varepsilon_z\end{pmatrix},\end{split}\]</div>
+<p>kde <span class="math notranslate nohighlight">\(\displaystyle \varepsilon_z=\frac{\partial w}{\partial z}\)</span>, <span class="math notranslate nohighlight">\(\displaystyle \gamma_{xz}=\frac{\partial u}{\partial z}+\frac{\partial w}{\partial x}\)</span> a <span class="math notranslate nohighlight">\(\displaystyle \gamma_{yz}=\frac{\partial v}{\partial z}+\frac{\partial w}{\partial y}\)</span>. Tenzor má devět prvků, ale díky symetrii jen šest nezávislých složek: tři poměrná prodloužení a tři zkosy. V indexovém zápisu, kde souřadnice značíme <span class="math notranslate nohighlight">\(\displaystyle x_1,x_2,x_3\)</span> a posunutí <span class="math notranslate nohighlight">\(\displaystyle u_1,u_2,u_3\)</span>, je</p>
+<div class="math notranslate nohighlight">
+\[\varepsilon_{ij}=\frac12\left(\frac{\partial u_i}{\partial x_j}+\frac{\partial u_j}{\partial x_i}\right).\]</div>
+</section>
+</section>
+<section id="napeti">
+<h2><span class="section-number">13.3. </span>Napětí<a class="headerlink" href="#napeti" title="Link to this heading">#</a></h2>
+<section id="tenzor-napeti">
+<h3><span class="section-number">13.3.1. </span>Tenzor napětí<a class="headerlink" href="#tenzor-napeti" title="Link to this heading">#</a></h3>
+<p>V 1D stačilo k popisu vnitřních sil jedno číslo. Ve 2D a 3D je situace složitější. Představme si, že tělesem vedeme myšlený řez, a uvažujme malou plošku <span class="math notranslate nohighlight">\(\displaystyle \Delta S\)</span> tohoto řezu s jednotkovým normálovým vektorem <span class="math notranslate nohighlight">\(\displaystyle \vec n\)</span>. Materiál na jedné straně řezu působí na materiál na druhé straně silou <span class="math notranslate nohighlight">\(\displaystyle \Delta\vec F\)</span>. Podíl</p>
+<div class="math notranslate nohighlight">
+\[\vec t=\lim_{\Delta S\to0}\frac{\Delta\vec F}{\Delta S}\]</div>
+<p>je <em>vektor napětí</em>. Má jednotku pascal a obecně nemá směr normály. Jeho složka ve směru normály je <em>normálové napětí</em> (tah nebo tlak), složka v rovině řezu je <em>smykové napětí</em>. Vektor napětí závisí nejen na bodě, ale i na orientaci řezu. Představte si dřevěný hranol tažený ve směru osy. Na příčném řezu je velké normálové napětí, na podélném řezu žádné.</p>
+<p>Ve 2D si zapamatujme vektory napětí na dvou řezech kolmých k osám:</p>
+<ul class="simple">
+<li><p>na řezu s normálou <span class="math notranslate nohighlight">\(\displaystyle \vec n=(1,0)\)</span> je vektor napětí <span class="math notranslate nohighlight">\(\displaystyle (\sigma_x,\tau_{xy})\)</span>,</p></li>
+<li><p>na řezu s normálou <span class="math notranslate nohighlight">\(\displaystyle \vec n=(0,1)\)</span> je vektor napětí <span class="math notranslate nohighlight">\(\displaystyle (\tau_{yx},\sigma_y)\)</span>.</p></li>
+</ul>
+<p>Zde <span class="math notranslate nohighlight">\(\displaystyle \sigma_x\)</span>, <span class="math notranslate nohighlight">\(\displaystyle \sigma_y\)</span> jsou normálová napětí a <span class="math notranslate nohighlight">\(\displaystyle \tau_{xy}\)</span>, <span class="math notranslate nohighlight">\(\displaystyle \tau_{yx}\)</span> smyková napětí. Ukazuje se, že tyto čtyři hodnoty určují vektor napětí na libovolném řezu. Z rovnováhy sil na malém trojúhelníku, jehož dvě strany jsou rovnoběžné s osami a třetí strana má normálu <span class="math notranslate nohighlight">\(\displaystyle \vec n\)</span>, se odvodí <em>Cauchyho vztah</em></p>
+<div class="math notranslate nohighlight" id="equation-mk6">
+<span class="eqno">(13.6)<a class="headerlink" href="#equation-mk6" title="Link to this equation">#</a></span>\[\begin{split}\vec t=\sigma\,\vec n,\qquad \sigma=\begin{pmatrix}\sigma_x&amp;\tau_{xy}\\\tau_{yx}&amp;\sigma_y\end{pmatrix}.\end{split}\]</div>
+<p>Matice <span class="math notranslate nohighlight">\(\displaystyle \sigma\)</span> se nazývá <em>tenzor napětí</em> (anglicky <em>stress tensor</em>). Vektor napětí na libovolném řezu dostaneme vynásobením tenzoru napětí normálovým vektorem. To je zcela analogické k toku vektorového pole. Tam jsme množství veličiny, které projde ploškou, počítali jako skalární součin toku s normálou. Zde potřebujeme vektor (sílu), a proto násobíme maticí.</p>
+<figure class="align-default" id="id3">
+<img alt="../_images/obr_element.png" src="../_images/obr_element.png" />
+<figcaption>
+<p><span class="caption-number">Obr. 13.3 </span><span class="caption-text">Napětí působící na stěny malého obdélníkového elementu materiálu. Kladné normálové napětí je tah, tedy směřuje ven z elementu. Na protilehlých stěnách mají napětí opačný směr. Uvnitř elementu působí objemová síla, například tíha.</span><a class="headerlink" href="#id3" title="Link to this image">#</a></p>
+</figcaption>
+</figure>
+</section>
+<section id="symetrie-tenzoru-napeti">
+<h3><span class="section-number">13.3.2. </span>Symetrie tenzoru napětí<a class="headerlink" href="#symetrie-tenzoru-napeti" title="Link to this heading">#</a></h3>
+<p>Smyková napětí na obrázku elementu tvoří dvě dvojice sil. Napětí <span class="math notranslate nohighlight">\(\displaystyle \tau_{xy}\)</span> na svislých stěnách (síla <span class="math notranslate nohighlight">\(\displaystyle \tau_{xy}\Delta y\)</span> na rameni <span class="math notranslate nohighlight">\(\displaystyle \Delta x\)</span>) otáčí elementem proti směru hodinových ručiček, napětí <span class="math notranslate nohighlight">\(\displaystyle \tau_{yx}\)</span> na vodorovných stěnách (síla <span class="math notranslate nohighlight">\(\displaystyle \tau_{yx}\Delta x\)</span> na rameni <span class="math notranslate nohighlight">\(\displaystyle \Delta y\)</span>) po směru hodinových ručiček. Element se neotáčí, a proto je součet momentů nulový,</p>
+<div class="math notranslate nohighlight">
+\[\tau_{xy}\,\Delta y\,\Delta x-\tau_{yx}\,\Delta x\,\Delta y=0,\qquad\text{tj.}\qquad \tau_{xy}=\tau_{yx}.\]</div>
+<p>Tenzor napětí je tedy symetrický. Ve 2D má tři nezávislé složky, ve 3D</p>
+<div class="math notranslate nohighlight">
+\[\begin{split}\sigma=\begin{pmatrix}\sigma_x&amp;\tau_{xy}&amp;\tau_{xz}\\\tau_{xy}&amp;\sigma_y&amp;\tau_{yz}\\\tau_{xz}&amp;\tau_{yz}&amp;\sigma_z\end{pmatrix}\end{split}\]</div>
+<p>šest nezávislých složek, stejně jako tenzor deformace.</p>
+</section>
+<section id="hlavni-napeti">
+<h3><span class="section-number">13.3.3. </span>Hlavní napětí<a class="headerlink" href="#hlavni-napeti" title="Link to this heading">#</a></h3>
+<p>Tenzor napětí se při otočení souřadnic transformuje stejně jako tenzor deformace. V přednášce o <a class="reference internal" href="../inverzni_matice/index.html"><span class="std std-doc">inverzní matici</span></a> jsme si tuto transformaci vyzkoušeli na úloze, kde jsme tah ve směru jedné osy přepočítali do anatomických směrů dřeva se skloněnými vlákny. Zjistili jsme, že v pootočené soustavě se objeví smykové napětí. To je u dřeva důležité, protože jeho pevnost ve smyku podél vláken je více než desetkrát menší než pevnost v tahu.</p>
+<p>Protože je tenzor napětí symetrický, existují tři navzájem kolmé <em>hlavní směry</em>, ve kterých je diagonální. Na řezech kolmých k hlavním směrům nepůsobí žádné smykové napětí a normálová napětí na nich, <em>hlavní napětí</em>, jsou vlastní čísla tenzoru napětí. Největší hlavní napětí je největší tah, který v daném bodě působí na jakýkoliv řez. Proto se v programech pro výpočet konstrukcí často zobrazují právě hlavní napětí a hlavní směry.</p>
+</section>
+</section>
+<section id="rovnice-staticke-rovnovahy">
+<h2><span class="section-number">13.4. </span>Rovnice statické rovnováhy<a class="headerlink" href="#rovnice-staticke-rovnovahy" title="Link to this heading">#</a></h2>
+<p>Odvodíme podmínku rovnováhy sil pro malý element materiálu z obrázku výše, stejně jako jsme v přednášce o <a class="reference internal" href="../vektorove_pole/index.html"><span class="std std-doc">vektorových polích</span></a> odvodili rovnici kontinuity bilancí toku přes stěny malého elementu. Element má rozměry <span class="math notranslate nohighlight">\(\displaystyle \Delta x\)</span>, <span class="math notranslate nohighlight">\(\displaystyle \Delta y\)</span> a jednotkovou tloušťku. Na jednotku objemu působí <em>objemová síla</em> <span class="math notranslate nohighlight">\(\displaystyle \vec f=(f_x,f_y)\)</span>, nejčastěji tíha, <span class="math notranslate nohighlight">\(\displaystyle \vec f=(0,-\rho g)\)</span>.</p>
+<p>Sečteme síly ve směru osy <span class="math notranslate nohighlight">\(\displaystyle x\)</span>. Na pravou stěnu působí síla <span class="math notranslate nohighlight">\(\displaystyle \sigma_x(x+\Delta x,y)\Delta y\)</span>, na levou <span class="math notranslate nohighlight">\(\displaystyle -\sigma_x(x,y)\Delta y\)</span>, na horní <span class="math notranslate nohighlight">\(\displaystyle \tau_{xy}(x,y+\Delta y)\Delta x\)</span>, na dolní <span class="math notranslate nohighlight">\(\displaystyle -\tau_{xy}(x,y)\Delta x\)</span> a uvnitř objemová síla <span class="math notranslate nohighlight">\(\displaystyle f_x\Delta x\Delta y\)</span>. Součet musí být nulový,</p>
+<div class="math notranslate nohighlight">
+\[\bigl[\sigma_x(x+\Delta x,y)-\sigma_x(x,y)\bigr]\Delta y+\bigl[\tau_{xy}(x,y+\Delta y)-\tau_{xy}(x,y)\bigr]\Delta x+f_x\Delta x\Delta y=0.\]</div>
+<p>Vydělíme součinem <span class="math notranslate nohighlight">\(\displaystyle \Delta x\Delta y\)</span> a provedeme limitní přechod. Rozdíly se změní v parciální derivace. Stejně postupujeme ve směru osy <span class="math notranslate nohighlight">\(\displaystyle y\)</span>.</p>
+<div class="proof definition admonition" id="definition-1">
+<p class="admonition-title"><span>Definice </span> (Rovnice rovnováhy)</p>
+<section class="definition-content" id="proof-content">
+<p>Těleso je v rovnováze, pokud složky tenzoru napětí splňují ve 2D rovnice</p>
+<div class="math notranslate nohighlight" id="equation-mk7">
+<span class="eqno">(13.7)<a class="headerlink" href="#equation-mk7" title="Link to this equation">#</a></span>\[\begin{split}\begin{aligned} \frac{\partial\sigma_x}{\partial x}+\frac{\partial\tau_{xy}}{\partial y}+f_x&amp;=0,\\ \frac{\partial\tau_{xy}}{\partial x}+\frac{\partial\sigma_y}{\partial y}+f_y&amp;=0 \end{aligned}\end{split}\]</div>
+<p>a ve 3D rovnice
+<div class="math notranslate nohighlight">
+\[\begin{split}\begin{aligned} \frac{\partial\sigma_x}{\partial x}+\frac{\partial\tau_{xy}}{\partial y}+\frac{\partial\tau_{xz}}{\partial z}+f_x&amp;=0,\\ \frac{\partial\tau_{xy}}{\partial x}+\frac{\partial\sigma_y}{\partial y}+\frac{\partial\tau_{yz}}{\partial z}+f_y&amp;=0,\\ \frac{\partial\tau_{xz}}{\partial x}+\frac{\partial\tau_{yz}}{\partial y}+\frac{\partial\sigma_z}{\partial z}+f_z&amp;=0. \end{aligned}\end{split}\]</div>
+
+Zkráceně píšeme</p>
+<div class="math notranslate nohighlight" id="equation-mk8">
+<span class="eqno">(13.8)<a class="headerlink" href="#equation-mk8" title="Link to this equation">#</a></span>\[\operatorname{div}\sigma+\vec f=\vec 0,\]</div>
+<p>kde divergence tenzoru znamená divergenci každého jeho řádku.</p>
+</section>
+</div><p>Každá z rovnic <a class="reference internal" href="#equation-mk7">(13.7)</a> má tvar divergence vektorového pole: v první rovnici je to pole <span class="math notranslate nohighlight">\(\displaystyle (\sigma_x,\tau_{xy})\)</span>, tedy první řádek tenzoru napětí. Řádky tenzoru napětí se tak chovají jako toky, v tomto případě toky síly, a rovnice rovnováhy je obdobou stacionární rovnice kontinuity <span class="math notranslate nohighlight">\(\displaystyle \operatorname{div}\vec\jmath=\sigma_{\text{zdroje}}\)</span> se zdroji <span class="math notranslate nohighlight">\(\displaystyle \vec f\)</span>. Pro jednorozměrný prut přejde <a class="reference internal" href="#equation-mk7">(13.7)</a> na rovnici <a class="reference internal" href="#equation-mk3">(13.3)</a>.</p>
+<p>Pokud se těleso pohybuje (kmitání, rázy), je na pravé straně místo nuly součin hustoty a zrychlení, <span class="math notranslate nohighlight">\(\displaystyle \rho\frac{\partial^2\vec u}{\partial t^2}\)</span>. To je druhý Newtonův zákon pro element materiálu. V <em>statice</em> se zabýváme tělesy v klidu a pracujeme s rovnicemi <a class="reference internal" href="#equation-mk8">(13.8)</a>.</p>
+<p><strong>Okrajové podmínky.</strong> Stejně jako u transportních dějů rozlišujeme dva typy okrajových podmínek.</p>
+<ul class="simple">
+<li><p>Na části povrchu je předepsáno posunutí: vetknutí (<span class="math notranslate nohighlight">\(\displaystyle \vec u=\vec 0\)</span>), kluzná podpora (nulová jen jedna složka posunutí). To je obdoba předepsané teploty na okraji.</p></li>
+<li><p>Na zbytku povrchu je předepsán vektor napětí, tedy podle <a class="reference internal" href="#equation-mk6">(13.6)</a> podmínka <span class="math notranslate nohighlight">\(\displaystyle \sigma\vec n=\vec t\)</span>, kde <span class="math notranslate nohighlight">\(\displaystyle \vec t\)</span> je zatížení povrchu. Na nezatíženém povrchu je <span class="math notranslate nohighlight">\(\displaystyle \sigma\vec n=\vec 0\)</span>. To je obdoba předepsaného toku na okraji.</p></li>
+</ul>
+<section id="bilance-rovnic-a-neznamych">
+<h3><span class="section-number">13.4.1. </span>Bilance rovnic a neznámých<a class="headerlink" href="#bilance-rovnic-a-neznamych" title="Link to this heading">#</a></h3>
+<p>Shrňme, co máme k dispozici pro trojrozměrné těleso.</p>
+<div class="pst-scrollable-table-container"><table class="table">
+<thead>
+<tr class="row-odd"><th class="head"><p>Veličina</p></th>
+<th class="head"><p>Počet neznámých funkcí</p></th>
+<th class="head"><p>Rovnice</p></th>
+<th class="head"><p>Počet rovnic</p></th>
+</tr>
+</thead>
+<tbody>
+<tr class="row-even"><td><p>posunutí <span class="math notranslate nohighlight">\(\displaystyle \vec u\)</span></p></td>
+<td><p>3</p></td>
+<td><p>rovnice rovnováhy <a class="reference internal" href="#equation-mk8">(13.8)</a></p></td>
+<td><p>3</p></td>
+</tr>
+<tr class="row-odd"><td><p>tenzor deformace <span class="math notranslate nohighlight">\(\displaystyle \varepsilon\)</span></p></td>
+<td><p>6</p></td>
+<td><p>geometrické vztahy <a class="reference internal" href="#equation-mk5">(13.5)</a></p></td>
+<td><p>6</p></td>
+</tr>
+<tr class="row-even"><td><p>tenzor napětí <span class="math notranslate nohighlight">\(\displaystyle \sigma\)</span></p></td>
+<td><p>6</p></td>
+<td><p>konstitutivní zákon</p></td>
+<td><p>6</p></td>
+</tr>
+<tr class="row-odd"><td><p><strong>celkem</strong></p></td>
+<td><p><strong>15</strong></p></td>
+<td><p></p></td>
+<td><p><strong>15</strong></p></td>
+</tr>
+</tbody>
+</table>
+</div>
+<p>Rovnice rovnováhy a geometrické vztahy platí pro každý materiál. Abychom měli stejně rovnic jako neznámých, chybí šest rovnic, které vyjadřují vlastnosti konkrétního materiálu. To je Hookův zákon pro trojrozměrné těleso.</p>
+</section>
+</section>
+<section id="hookuv-zakon-ve-2d-a-3d">
+<h2><span class="section-number">13.5. </span>Hookův zákon ve 2D a 3D<a class="headerlink" href="#hookuv-zakon-ve-2d-a-3d" title="Link to this heading">#</a></h2>
+<section id="izotropni-material">
+<h3><span class="section-number">13.5.1. </span>Izotropní materiál<a class="headerlink" href="#izotropni-material" title="Link to this heading">#</a></h3>
+<p>Táhneme-li gumičku, prodlužuje se a zároveň se zužuje. Toto příčné zúžení popisuje <em>Poissonovo číslo</em> <span class="math notranslate nohighlight">\(\displaystyle \nu\)</span>. Při tahu ve směru osy <span class="math notranslate nohighlight">\(\displaystyle x\)</span> je</p>
+<div class="math notranslate nohighlight">
+\[\varepsilon_x=\frac{\sigma_x}E,\qquad \varepsilon_y=\varepsilon_z=-\nu\,\frac{\sigma_x}E.\]</div>
+<p>Pro běžné materiály je <span class="math notranslate nohighlight">\(\displaystyle \nu\)</span> mezi <span class="math notranslate nohighlight">\(\displaystyle 0{,}2\)</span> a <span class="math notranslate nohighlight">\(\displaystyle 0{,}5\)</span>, pro ocel <span class="math notranslate nohighlight">\(\displaystyle 0{,}3\)</span>. Působí-li současně napětí ve všech třech směrech, příspěvky se sčítají (princip superpozice, který je důsledkem linearity). Smykové napětí způsobí jen zkos, úměrně <em>modulu pružnosti ve smyku</em> <span class="math notranslate nohighlight">\(\displaystyle G\)</span>. Celkem pro izotropní materiál, tj. materiál se stejnými vlastnostmi ve všech směrech, platí</p>
+<div class="math notranslate nohighlight">
+\[\begin{split}
+\begin{aligned}
+\varepsilon_x&amp;=\frac1E\bigl(\sigma_x-\nu(\sigma_y+\sigma_z)\bigr),&amp; \gamma_{yz}&amp;=\frac{\tau_{yz}}G,\\
+\varepsilon_y&amp;=\frac1E\bigl(\sigma_y-\nu(\sigma_x+\sigma_z)\bigr),&amp; \gamma_{xz}&amp;=\frac{\tau_{xz}}G,\\
+\varepsilon_z&amp;=\frac1E\bigl(\sigma_z-\nu(\sigma_x+\sigma_y)\bigr),&amp; \gamma_{xy}&amp;=\frac{\tau_{xy}}G.
+\end{aligned}
+\end{split}\]</div>
+<p>U izotropního materiálu nejsou konstanty nezávislé, platí <span class="math notranslate nohighlight">\(\displaystyle G=\frac{E}{2(1+\nu)}\)</span>. Izotropní materiál je tedy popsán dvěma konstantami. Poměr <span class="math notranslate nohighlight">\(\displaystyle \frac EG=2(1+\nu)\)</span> je u něj mezi <span class="math notranslate nohighlight">\(\displaystyle 2{,}4\)</span> a <span class="math notranslate nohighlight">\(\displaystyle 3\)</span>.</p>
+</section>
+<section id="maticovy-zapis">
+<h3><span class="section-number">13.5.2. </span>Maticový zápis<a class="headerlink" href="#maticovy-zapis" title="Link to this heading">#</a></h3>
+<p>Šest nezávislých složek deformace a šest složek napětí uspořádáme do vektorů</p>
+<div class="math notranslate nohighlight">
+\[\vec\varepsilon=(\varepsilon_x,\varepsilon_y,\varepsilon_z,\gamma_{yz},\gamma_{xz},\gamma_{xy})^T,\qquad\vec\sigma=(\sigma_x,\sigma_y,\sigma_z,\tau_{yz},\tau_{xz},\tau_{xy})^T.\]</div>
+<p>Tomuto zápisu se říká <em>Voigtova notace</em>. Hookův zákon má pak tvar násobení maticí,</p>
+<div class="math notranslate nohighlight" id="equation-mk9">
+<span class="eqno">(13.9)<a class="headerlink" href="#equation-mk9" title="Link to this equation">#</a></span>\[\vec\varepsilon=S\,\vec\sigma,\qquad \vec\sigma=D\,\vec\varepsilon,\qquad D=S^{-1}.\]</div>
+<p>Matice <span class="math notranslate nohighlight">\(\displaystyle S\)</span> typu <span class="math notranslate nohighlight">\(\displaystyle 6\times6\)</span> se nazývá <em>matice poddajnosti</em>, inverzní matice <span class="math notranslate nohighlight">\(\displaystyle D\)</span> (někdy značená <span class="math notranslate nohighlight">\(\displaystyle C\)</span>) <em>matice tuhosti</em>. Obě jsou symetrické a pozitivně definitní. Pozitivní definitnost má fyzikální význam: k deformaci materiálu je vždy potřeba vykonat kladnou práci. Proto také <span class="math notranslate nohighlight">\(\displaystyle D\)</span> existuje.</p>
+<p>Nejobecnější lineární vztah mezi šesti a šesti veličinami by měl <span class="math notranslate nohighlight">\(\displaystyle 36\)</span> konstant. Díky symetrii matice <span class="math notranslate nohighlight">\(\displaystyle S\)</span> zbývá jen <span class="math notranslate nohighlight">\(\displaystyle 21\)</span> nezávislých konstant. Tolik je potřeba k popisu obecného <em>anizotropního</em> materiálu, jehož vlastnosti závisí na směru.</p>
+</section>
+<section id="ortotropni-material-drevo">
+<h3><span class="section-number">13.5.3. </span>Ortotropní materiál, dřevo<a class="headerlink" href="#ortotropni-material-drevo" title="Link to this heading">#</a></h3>
+<p>Dřevo má tři význačné, navzájem kolmé směry: podélný <span class="math notranslate nohighlight">\(\displaystyle L\)</span> (podél vláken), radiální <span class="math notranslate nohighlight">\(\displaystyle R\)</span> (kolmo na letokruhy) a tečný <span class="math notranslate nohighlight">\(\displaystyle T\)</span> (tečně k letokruhům). Materiál s takovými třemi rovinami symetrie se nazývá <em>ortotropní</em>. Zvolíme-li osy souřadnic v těchto směrech, má matice poddajnosti tvar</p>
+<div class="math notranslate nohighlight" id="equation-mk10">
+<span class="eqno">(13.10)<a class="headerlink" href="#equation-mk10" title="Link to this equation">#</a></span>\[\begin{split}S=\begin{pmatrix}
+\frac1{E_L}&amp;-\frac{\nu_{LR}}{E_L}&amp;-\frac{\nu_{LT}}{E_L}&amp;0&amp;0&amp;0\\[2pt]
+-\frac{\nu_{LR}}{E_L}&amp;\frac1{E_R}&amp;-\frac{\nu_{RT}}{E_R}&amp;0&amp;0&amp;0\\[2pt]
+-\frac{\nu_{LT}}{E_L}&amp;-\frac{\nu_{RT}}{E_R}&amp;\frac1{E_T}&amp;0&amp;0&amp;0\\[2pt]
+0&amp;0&amp;0&amp;\frac1{G_{RT}}&amp;0&amp;0\\[2pt]
+0&amp;0&amp;0&amp;0&amp;\frac1{G_{LT}}&amp;0\\[2pt]
+0&amp;0&amp;0&amp;0&amp;0&amp;\frac1{G_{LR}}
+\end{pmatrix}\end{split}\]</div>
+<p>s devíti nezávislými konstantami: třemi moduly pružnosti, třemi moduly pružnosti ve smyku a třemi Poissonovými čísly. Číslo <span class="math notranslate nohighlight">\(\displaystyle \nu_{LR}\)</span> udává, jak se materiál zúží v radiálním směru při tahu v podélném směru. Nuly v matici znamenají, že normálová napětí nezpůsobují zkosy a smyková napětí nezpůsobují prodloužení. Obecné odvození tohoto tvaru je v rozšiřujícím textu k přednášce o <a class="reference internal" href="../inverzni_matice/index.html"><span class="std std-doc">inverzní matici</span></a>.</p>
+<div class="pst-scrollable-table-container"><table class="table">
+<thead>
+<tr class="row-odd"><th class="head"><p>Konstanta</p></th>
+<th class="head"><p><span class="math notranslate nohighlight">\(\displaystyle E_L\)</span></p></th>
+<th class="head"><p><span class="math notranslate nohighlight">\(\displaystyle E_R\)</span></p></th>
+<th class="head"><p><span class="math notranslate nohighlight">\(\displaystyle E_T\)</span></p></th>
+<th class="head"><p><span class="math notranslate nohighlight">\(\displaystyle G_{LR}\)</span></p></th>
+<th class="head"><p><span class="math notranslate nohighlight">\(\displaystyle G_{LT}\)</span></p></th>
+<th class="head"><p><span class="math notranslate nohighlight">\(\displaystyle G_{RT}\)</span></p></th>
+<th class="head"><p><span class="math notranslate nohighlight">\(\displaystyle \nu_{LR}\)</span></p></th>
+<th class="head"><p><span class="math notranslate nohighlight">\(\displaystyle \nu_{LT}\)</span></p></th>
+<th class="head"><p><span class="math notranslate nohighlight">\(\displaystyle \nu_{RT}\)</span></p></th>
+</tr>
+</thead>
+<tbody>
+<tr class="row-even"><td><p>smrk</p></td>
+<td><p><span class="math notranslate nohighlight">\(\displaystyle 10\,\mathrm{GPa}\)</span></p></td>
+<td><p><span class="math notranslate nohighlight">\(\displaystyle 0{,}8\,\mathrm{GPa}\)</span></p></td>
+<td><p><span class="math notranslate nohighlight">\(\displaystyle 0{,}45\,\mathrm{GPa}\)</span></p></td>
+<td><p><span class="math notranslate nohighlight">\(\displaystyle 0{,}6\,\mathrm{GPa}\)</span></p></td>
+<td><p><span class="math notranslate nohighlight">\(\displaystyle 0{,}6\,\mathrm{GPa}\)</span></p></td>
+<td><p><span class="math notranslate nohighlight">\(\displaystyle 0{,}03\,\mathrm{GPa}\)</span></p></td>
+<td><p><span class="math notranslate nohighlight">\(\displaystyle 0{,}4\)</span></p></td>
+<td><p><span class="math notranslate nohighlight">\(\displaystyle 0{,}45\)</span></p></td>
+<td><p><span class="math notranslate nohighlight">\(\displaystyle 0{,}45\)</span></p></td>
+</tr>
+</tbody>
+</table>
+</div>
+<p>Tabulka udává orientační hodnoty pro smrk (podle Wood Handbook, USDA Forest Products Laboratory). Skutečné hodnoty se liší podle hustoty, vlhkosti a dalších faktorů. Z tabulky je vidět, jak silně je dřevo anizotropní. Podél vláken je přibližně dvanáctkrát tužší než radiálně a dvacetkrát tužší než tečně. Pro naše účely je důležitý poměr <span class="math notranslate nohighlight">\(\displaystyle \frac{E_L}{G_{LR}}\approx 16\)</span>. U izotropního materiálu je tento poměr menší než <span class="math notranslate nohighlight">\(\displaystyle 3\)</span>. Dřevo je tedy ve smyku podél vláken velmi poddajné. Uvidíme, že se to projeví u krátkých nosníků.</p>
+</section>
+<section id="rovinna-napjatost">
+<h3><span class="section-number">13.5.4. </span>Rovinná napjatost<a class="headerlink" href="#rovinna-napjatost" title="Link to this heading">#</a></h3>
+<p>U tenkých stěn zatížených v jejich rovině je napětí kolmé ke stěně zanedbatelné, <span class="math notranslate nohighlight">\(\displaystyle \sigma_z=\tau_{xz}=\tau_{yz}=0\)</span>. Této situaci se říká <em>rovinná napjatost</em>. Z matice <span class="math notranslate nohighlight">\(\displaystyle S\)</span> stačí ponechat řádky a sloupce příslušné ke složkám <span class="math notranslate nohighlight">\(\displaystyle \varepsilon_x,\varepsilon_y,\gamma_{xy}\)</span> a <span class="math notranslate nohighlight">\(\displaystyle \sigma_x,\sigma_y,\tau_{xy}\)</span>. Pro dřevo s vlákny ve směru osy <span class="math notranslate nohighlight">\(\displaystyle x\)</span> a radiálním směrem ve směru osy <span class="math notranslate nohighlight">\(\displaystyle y\)</span> je</p>
+<div class="math notranslate nohighlight">
+\[\begin{split}S=\begin{pmatrix}\frac1{E_L}&amp;-\frac{\nu_{LR}}{E_L}&amp;0\\[2pt]-\frac{\nu_{LR}}{E_L}&amp;\frac1{E_R}&amp;0\\[2pt]0&amp;0&amp;\frac1{G_{LR}}\end{pmatrix},\qquad D=S^{-1}=\begin{pmatrix}10{,}13&amp;0{,}32&amp;0\\0{,}32&amp;0{,}81&amp;0\\0&amp;0&amp;0{,}6\end{pmatrix}\,\mathrm{GPa}.\end{split}\]</div>
+<p>Pro izotropní materiál vyjde inverzí</p>
+<div class="math notranslate nohighlight">
+\[\begin{split}D=\frac E{1-\nu^2}\begin{pmatrix}1&amp;\nu&amp;0\\\nu&amp;1&amp;0\\0&amp;0&amp;\frac{1-\nu}2\end{pmatrix}.\end{split}\]</div>
+<p>To je matice, kterou jsme použili ve výpočtu stěny v případové studii o <a class="reference internal" href="../mkp/index.html"><span class="std std-doc">metodě konečných prvků</span></a>.</p>
+</section>
+<section id="sklonena-vlakna">
+<h3><span class="section-number">13.5.5. </span>Skloněná vlákna<a class="headerlink" href="#sklonena-vlakna" title="Link to this heading">#</a></h3>
+<p>V reálném řezivu vlákna nevedou přesně podél osy trámu. Mohou být skloněná kvůli točitosti kmene, kvůli způsobu pořezu nebo v okolí suku. Svírají-li vlákna s osou <span class="math notranslate nohighlight">\(\displaystyle x\)</span> úhel <span class="math notranslate nohighlight">\(\displaystyle \alpha\)</span>, musíme Hookův zákon, který známe v osách <span class="math notranslate nohighlight">\(\displaystyle L\)</span>, <span class="math notranslate nohighlight">\(\displaystyle R\)</span>, přepočítat do os <span class="math notranslate nohighlight">\(\displaystyle x\)</span>, <span class="math notranslate nohighlight">\(\displaystyle y\)</span>. Vektor deformace v osách materiálu dostaneme z vektoru deformace v osách <span class="math notranslate nohighlight">\(\displaystyle x\)</span>, <span class="math notranslate nohighlight">\(\displaystyle y\)</span> násobením maticí <span class="math notranslate nohighlight">\(\displaystyle T\)</span>, <span class="math notranslate nohighlight">\(\displaystyle \vec\varepsilon_{LR}=T\vec\varepsilon_{xy}\)</span>, a matice tuhosti v osách <span class="math notranslate nohighlight">\(\displaystyle x\)</span>, <span class="math notranslate nohighlight">\(\displaystyle y\)</span> je</p>
+<div class="math notranslate nohighlight" id="equation-mk11">
+<span class="eqno">(13.11)<a class="headerlink" href="#equation-mk11" title="Link to this equation">#</a></span>\[D_{xy}=T^T D_{LR}\,T.\]</div>
+<div class="proof algorithm dropdown admonition" id="algorithm-2">
+<p class="admonition-title"><span class="caption-number">Volitelný obsah 13.1 </span> (Odvození transformace matice tuhosti)</p>
+<section class="algorithm-content" id="proof-content">
+<h3 class="rubric">Odvození transformace matice tuhosti</h3>
+<p>Složky tenzoru deformace v osách pootočených o úhel <span class="math notranslate nohighlight">\(\displaystyle \alpha\)</span> dostaneme transformací <span class="math notranslate nohighlight">\(\displaystyle R\,\varepsilon\,R^T\)</span> z přednášky o inverzní matici. Pro <span class="math notranslate nohighlight">\(\displaystyle c=\cos\alpha\)</span>, <span class="math notranslate nohighlight">\(\displaystyle s=\sin\alpha\)</span> a se zkosem místo <span class="math notranslate nohighlight">\(\displaystyle \varepsilon_{xy}\)</span> dostaneme</p>
+<div class="math notranslate nohighlight">
+\[\begin{split}\begin{pmatrix}\varepsilon_L\\\varepsilon_R\\\gamma_{LR}\end{pmatrix}=\underbrace{\begin{pmatrix}c^2&amp;s^2&amp;cs\\s^2&amp;c^2&amp;-cs\\-2cs&amp;2cs&amp;c^2-s^2\end{pmatrix}}_{T}\begin{pmatrix}\varepsilon_x\\\varepsilon_y\\\gamma_{xy}\end{pmatrix}.\end{split}\]</div>
+<p>Práce vykonaná na jednotku objemu při deformaci, <span class="math notranslate nohighlight">\(\displaystyle \frac12\vec\sigma^T\vec\varepsilon\)</span>, nezávisí na volbě souřadnic. Z rovnosti <span class="math notranslate nohighlight">\(\displaystyle \vec\sigma_{xy}^T\vec\varepsilon_{xy}=\vec\sigma_{LR}^T\vec\varepsilon_{LR}=\vec\sigma_{LR}^T T\vec\varepsilon_{xy}\)</span> pro všechna <span class="math notranslate nohighlight">\(\displaystyle \vec\varepsilon_{xy}\)</span> plyne <span class="math notranslate nohighlight">\(\displaystyle \vec\sigma_{xy}=T^T\vec\sigma_{LR}\)</span>. Proto</p>
+<div class="math notranslate nohighlight">
+\[\vec\sigma_{xy}=T^T\vec\sigma_{LR}=T^TD_{LR}\vec\varepsilon_{LR}=T^TD_{LR}T\,\vec\varepsilon_{xy}.\]</div>
+<p>Modul pružnosti ve směru osy <span class="math notranslate nohighlight">\(\displaystyle x\)</span> je převrácená hodnota prvku <span class="math notranslate nohighlight">\(\displaystyle S_{11}\)</span> matice <span class="math notranslate nohighlight">\(\displaystyle D_{xy}^{-1}\)</span>. Vyjde
+<div class="math notranslate nohighlight">
+\[\frac1{E_x}=\frac{\cos^4\alpha}{E_L}+\frac{\sin^4\alpha}{E_R}+\cos^2\alpha\sin^2\alpha\left(\frac1{G_{LR}}-\frac{2\nu_{LR}}{E_L}\right).\]</div>
+</p>
+</section>
+</div><p>Pro sklon vláken <span class="math notranslate nohighlight">\(\displaystyle 30^\circ\)</span> vychází</p>
+<div class="math notranslate nohighlight">
+\[\begin{split}D_{xy}=\begin{pmatrix}6{,}32&amp;1{,}80&amp;2{,}87\\1{,}80&amp;1{,}66&amp;1{,}16\\2{,}87&amp;1{,}16&amp;2{,}08\end{pmatrix}\,\mathrm{GPa}.\end{split}\]</div>
+<p>Matice již nemá nuly. Protažení ve směru osy <span class="math notranslate nohighlight">\(\displaystyle x\)</span> tedy vyvolá i smykové napětí, materiál se při tahu zároveň zkosí. Modul pružnosti ve směru osy <span class="math notranslate nohighlight">\(\displaystyle x\)</span> (převrácená hodnota prvku <span class="math notranslate nohighlight">\(\displaystyle S_{11}\)</span>) klesne z <span class="math notranslate nohighlight">\(\displaystyle 10\,\mathrm{GPa}\)</span> na <span class="math notranslate nohighlight">\(\displaystyle 2{,}3\,\mathrm{GPa}\)</span>. Prostřední člen ve vzorci pro <span class="math notranslate nohighlight">\(\displaystyle E_x\)</span> obsahuje malý modul pružnosti ve smyku <span class="math notranslate nohighlight">\(\displaystyle G_{LR}\)</span>, a proto i malý sklon vláken tuhost znatelně sníží. Při sklonu vláken <span class="math notranslate nohighlight">\(\displaystyle 1:10\)</span> (úhel <span class="math notranslate nohighlight">\(\displaystyle 5{,}7^\circ\)</span>) je <span class="math notranslate nohighlight">\(\displaystyle E_x=8{,}8\,\mathrm{GPa}\)</span>, tedy o <span class="math notranslate nohighlight">\(\displaystyle 12\,\%\)</span> méně. Proto normy pro třídění řeziva podle pevnosti omezují přípustnou odchylku vláken.</p>
+<div class="proof algorithm dropdown admonition" id="algorithm-3">
+<p class="admonition-title"><span class="caption-number">Volitelný obsah 13.2 </span> (Rovnice pro posunutí (Navierovy rovnice))</p>
+<section class="algorithm-content" id="proof-content">
+<h3 class="rubric">Rovnice pro posunutí (Navierovy rovnice)</h3>
+<p>Dosadíme-li geometrické vztahy do Hookova zákona a výsledek do rovnic rovnováhy, zbudou tři rovnice pro tři neznámé složky posunutí. Pro izotropní materiál mají tvar</p>
+<div class="math notranslate nohighlight">
+\[G\,\Delta\vec u+(\lambda+G)\,\nabla(\operatorname{div}\vec u)+\vec f=\vec 0,\qquad \lambda=\frac{E\nu}{(1+\nu)(1-2\nu)},\]</div>
+<p>kde <span class="math notranslate nohighlight">\(\displaystyle \Delta\)</span> je Laplaceův operátor aplikovaný na každou složku posunutí. Jedná se o soustavu tří parciálních diferenciálních rovnic druhého řádu. Pro jednorozměrný prut přejdou na rovnici <a class="reference internal" href="#equation-mk4">(13.4)</a>. Analyticky je umíme řešit jen pro jednoduché tvary těles a jednoduchá zatížení. Pro anizotropní materiál jsou rovnice ještě složitější, protože obsahují všechny prvky matice <span class="math notranslate nohighlight">\(\displaystyle D\)</span>.</p>
+</section>
+</div></section>
+</section>
+<section id="zaklady-metody-konecnych-prvku">
+<h2><span class="section-number">13.6. </span>Základy metody konečných prvků<a class="headerlink" href="#zaklady-metody-konecnych-prvku" title="Link to this heading">#</a></h2>
+<p>V případové studii o <a class="reference internal" href="../mkp/index.html"><span class="std std-doc">metodě konečných prvků</span></a> jsme si ukázali, jak Galerkinova metoda převede diferenciální rovnici na soustavu lineárních rovnic. Nyní stejný postup použijeme pro rovnice pružnosti. Zopakujeme jen hlavní kroky, podrobnosti jsou v případové studii.</p>
+<section id="princip-virtualnich-praci">
+<h3><span class="section-number">13.6.1. </span>Princip virtuálních prací<a class="headerlink" href="#princip-virtualnich-praci" title="Link to this heading">#</a></h3>
+<p>Začneme jednorozměrným prutem. Rovnici <a class="reference internal" href="#equation-mk4">(13.4)</a> vynásobíme <em>testovací funkcí</em> <span class="math notranslate nohighlight">\(\displaystyle w(x)\)</span>, která je nulová v místech s předepsaným posunutím, a integrujeme po délce prutu. Integrací per partes (pomocí vzorce pro derivaci součinu, jako v případové studii) se zbavíme druhé derivace a dostaneme</p>
+<div class="math notranslate nohighlight">
+\[\int_0^L EA\,u'(x)\,w'(x)\,\mathrm dx=\int_0^L f(x)\,w(x)\,\mathrm dx+F\,w(L),\]</div>
+<p>kde <span class="math notranslate nohighlight">\(\displaystyle F\)</span> je síla působící na konci prutu. Pro trojrozměrné těleso je postup stejný, jen integrál po délce se změní v integrál přes objem tělesa a místo per partes se použije Gaussova věta o divergenci. Vyjde</p>
+<div class="math notranslate nohighlight" id="equation-mk12">
+<span class="eqno">(13.12)<a class="headerlink" href="#equation-mk12" title="Link to this equation">#</a></span>\[\iiint_\Omega\vec\varepsilon(\vec w)^T D\,\vec\varepsilon(\vec u)\,\mathrm dV=\iiint_\Omega\vec f\cdot\vec w\,\mathrm dV+\iint_{\Gamma}\vec t\cdot\vec w\,\mathrm dS,\]</div>
+<p>kde <span class="math notranslate nohighlight">\(\displaystyle \vec w\)</span> je libovolné posunutí, které je nulové na podporách, a <span class="math notranslate nohighlight">\(\displaystyle \Gamma\)</span> je zatížená část povrchu. Rovnost <a class="reference internal" href="#equation-mk12">(13.12)</a> má názornou fyzikální interpretaci. Představíme-li si <span class="math notranslate nohighlight">\(\displaystyle \vec w\)</span> jako malé myšlené (virtuální) posunutí, je na pravé straně práce vnějších sil a na levé straně práce vnitřních sil (napětí <span class="math notranslate nohighlight">\(\displaystyle D\vec\varepsilon(\vec u)\)</span> na deformaci <span class="math notranslate nohighlight">\(\displaystyle \vec\varepsilon(\vec w)\)</span>). Rovnost se proto nazývá <em>princip virtuálních prací</em>. Těleso je v rovnováze právě tehdy, když se při libovolném virtuálním posunutí obě práce rovnají.</p>
+<p>Výhoda tohoto tvaru je stejná jako v případové studii. Vystupují v něm jen první derivace posunutí, a proto můžeme posunutí aproximovat po částech lineárními funkcemi.</p>
+</section>
+<section id="diskretizace">
+<h3><span class="section-number">13.6.2. </span>Diskretizace<a class="headerlink" href="#diskretizace" title="Link to this heading">#</a></h3>
+<p>Těleso (ve 2D stěnu) rozdělíme na trojúhelníky. Každá složka posunutí bude spojitá funkce, lineární na každém trojúhelníku, a zapíšeme ji jako součet stříšek vynásobených hodnotami v uzlech, <span class="math notranslate nohighlight">\(\displaystyle u_h=\sum_i u_i\varphi_i\)</span>, <span class="math notranslate nohighlight">\(\displaystyle v_h=\sum_i v_i\varphi_i\)</span>. Neznámými jsou posunutí <span class="math notranslate nohighlight">\(\displaystyle u_i\)</span>, <span class="math notranslate nohighlight">\(\displaystyle v_i\)</span> ve všech uzlech, ve 2D jsou to dvě čísla na uzel, ve 3D tři.</p>
+<p>Na jednom trojúhelníku s vrcholy <span class="math notranslate nohighlight">\(\displaystyle 1,2,3\)</span> je posunutí lineární a jeho parciální derivace jsou konstantní. Deformace je tedy na trojúhelníku konstantní a lze ji zapsat jako součin matice s vektorem posunutí vrcholů,</p>
+<div class="math notranslate nohighlight">
+\[\begin{split}\vec\varepsilon=\begin{pmatrix}\varepsilon_x\\\varepsilon_y\\\gamma_{xy}\end{pmatrix}=\begin{pmatrix}b_1&amp;0&amp;b_2&amp;0&amp;b_3&amp;0\\0&amp;c_1&amp;0&amp;c_2&amp;0&amp;c_3\\c_1&amp;b_1&amp;c_2&amp;b_2&amp;c_3&amp;b_3\end{pmatrix}\begin{pmatrix}u_1\\v_1\\u_2\\v_2\\u_3\\v_3\end{pmatrix}=B\,\vec u_e,\end{split}\]</div>
+<p>kde <span class="math notranslate nohighlight">\(\displaystyle b_i=\frac{\partial\varphi_i}{\partial x}\)</span> a <span class="math notranslate nohighlight">\(\displaystyle c_i=\frac{\partial\varphi_i}{\partial y}\)</span> jsou konstantní derivace stříšek. Matice <span class="math notranslate nohighlight">\(\displaystyle B\)</span> je diskrétní podobou geometrických vztahů <a class="reference internal" href="#equation-mk5">(13.5)</a>. Dosazením do <a class="reference internal" href="#equation-mk12">(13.12)</a> dostane trojúhelník s obsahem <span class="math notranslate nohighlight">\(\displaystyle A_e\)</span> a tloušťkou <span class="math notranslate nohighlight">\(\displaystyle t\)</span> příspěvek k matici soustavy</p>
+<div class="math notranslate nohighlight" id="equation-mk13">
+<span class="eqno">(13.13)<a class="headerlink" href="#equation-mk13" title="Link to this equation">#</a></span>\[K_e=t\,A_e\,B^TDB.\]</div>
+<p>Je to matice typu <span class="math notranslate nohighlight">\(\displaystyle 6\times6\)</span>. V 1D by stejný vzorec dal matici prvku <span class="math notranslate nohighlight">\(\displaystyle \frac{EA}h\begin{pmatrix}1&amp;-1\\-1&amp;1\end{pmatrix}\)</span> z případové studie.</p>
+<p>Další postup je přesně stejný jako u nosníku v případové studii.</p>
+<ol class="arabic simple">
+<li><p><strong>Sestavení.</strong> Matice prvků se přičtou na řádky a sloupce odpovídající neznámým v jejich vrcholech. Vznikne řídká symetrická <em>matice tuhosti</em> <span class="math notranslate nohighlight">\(\displaystyle K\)</span>. Do vektoru <span class="math notranslate nohighlight">\(\displaystyle \vec f\)</span> se zapíší síly působící v uzlech.</p></li>
+<li><p><strong>Okrajové podmínky.</strong> Z matice a vektoru pravých stran se vyškrtnou řádky a sloupce neznámých s předepsaným nulovým posunutím. Bez tohoto kroku by matice byla singulární, protože posunutí a otočení tělesa jako celku nevyvolá žádnou deformaci.</p></li>
+<li><p><strong>Řešení soustavy</strong> <span class="math notranslate nohighlight">\(\displaystyle K\vec u=\vec f\)</span> dá posunutí všech uzlů.</p></li>
+<li><p><strong>Dopočet napětí.</strong> Pro každý trojúhelník spočítáme deformaci <span class="math notranslate nohighlight">\(\displaystyle \vec\varepsilon=B\vec u_e\)</span> a napětí <span class="math notranslate nohighlight">\(\displaystyle \vec\sigma=DB\vec u_e\)</span>. Napětí jsou na trojúhelnících konstantní, a proto se zobrazují obarvením trojúhelníků.</p></li>
+</ol>
+<p>Materiál vystupuje jen v matici <span class="math notranslate nohighlight">\(\displaystyle D\)</span> ve vzorci <a class="reference internal" href="#equation-mk13">(13.13)</a>. Změnit izotropní materiál na ortotropní nebo pootočit vlákna znamená jen dosadit jinou matici <span class="math notranslate nohighlight">\(\displaystyle D\)</span>, postup se nezmění. To je jeden z důvodů, proč je metoda konečných prvků tak univerzální.</p>
+<div class="proof algorithm dropdown admonition" id="algorithm-4">
+<p class="admonition-title"><span class="caption-number">Volitelný obsah 13.3 </span> (Jádro výpočtu v Pythonu)</p>
+<section class="algorithm-content" id="proof-content">
+<h3 class="rubric">Jádro výpočtu v Pythonu</h3>
+<div class="highlight-python notranslate"><div class="highlight"><pre><span></span><span class="k">def</span><span class="w"> </span><span class="nf">B_matice</span><span class="p">(</span><span class="n">p</span><span class="p">):</span>                  <span class="c1"># p = souřadnice tří vrcholů trojúhelníku</span>
+    <span class="p">(</span><span class="n">x1</span><span class="p">,</span> <span class="n">y1</span><span class="p">),</span> <span class="p">(</span><span class="n">x2</span><span class="p">,</span> <span class="n">y2</span><span class="p">),</span> <span class="p">(</span><span class="n">x3</span><span class="p">,</span> <span class="n">y3</span><span class="p">)</span> <span class="o">=</span> <span class="n">p</span>
+    <span class="n">A2</span> <span class="o">=</span> <span class="p">(</span><span class="n">x2</span> <span class="o">-</span> <span class="n">x1</span><span class="p">)</span> <span class="o">*</span> <span class="p">(</span><span class="n">y3</span> <span class="o">-</span> <span class="n">y1</span><span class="p">)</span> <span class="o">-</span> <span class="p">(</span><span class="n">x3</span> <span class="o">-</span> <span class="n">x1</span><span class="p">)</span> <span class="o">*</span> <span class="p">(</span><span class="n">y2</span> <span class="o">-</span> <span class="n">y1</span><span class="p">)</span>   <span class="c1"># dvojnásobek obsahu</span>
+    <span class="n">b</span> <span class="o">=</span> <span class="n">np</span><span class="o">.</span><span class="n">array</span><span class="p">([</span><span class="n">y2</span> <span class="o">-</span> <span class="n">y3</span><span class="p">,</span> <span class="n">y3</span> <span class="o">-</span> <span class="n">y1</span><span class="p">,</span> <span class="n">y1</span> <span class="o">-</span> <span class="n">y2</span><span class="p">])</span> <span class="o">/</span> <span class="n">A2</span>       <span class="c1"># derivace stříšek podle x</span>
+    <span class="n">c</span> <span class="o">=</span> <span class="n">np</span><span class="o">.</span><span class="n">array</span><span class="p">([</span><span class="n">x3</span> <span class="o">-</span> <span class="n">x2</span><span class="p">,</span> <span class="n">x1</span> <span class="o">-</span> <span class="n">x3</span><span class="p">,</span> <span class="n">x2</span> <span class="o">-</span> <span class="n">x1</span><span class="p">])</span> <span class="o">/</span> <span class="n">A2</span>       <span class="c1"># derivace stříšek podle y</span>
+    <span class="n">B</span> <span class="o">=</span> <span class="n">np</span><span class="o">.</span><span class="n">zeros</span><span class="p">((</span><span class="mi">3</span><span class="p">,</span> <span class="mi">6</span><span class="p">))</span>
+    <span class="n">B</span><span class="p">[</span><span class="mi">0</span><span class="p">,</span> <span class="mi">0</span><span class="p">::</span><span class="mi">2</span><span class="p">],</span> <span class="n">B</span><span class="p">[</span><span class="mi">1</span><span class="p">,</span> <span class="mi">1</span><span class="p">::</span><span class="mi">2</span><span class="p">]</span> <span class="o">=</span> <span class="n">b</span><span class="p">,</span> <span class="n">c</span>
+    <span class="n">B</span><span class="p">[</span><span class="mi">2</span><span class="p">,</span> <span class="mi">0</span><span class="p">::</span><span class="mi">2</span><span class="p">],</span> <span class="n">B</span><span class="p">[</span><span class="mi">2</span><span class="p">,</span> <span class="mi">1</span><span class="p">::</span><span class="mi">2</span><span class="p">]</span> <span class="o">=</span> <span class="n">c</span><span class="p">,</span> <span class="n">b</span>
+    <span class="k">return</span> <span class="n">B</span><span class="p">,</span> <span class="n">A2</span> <span class="o">/</span> <span class="mi">2</span>
+
+<span class="n">K</span> <span class="o">=</span> <span class="n">np</span><span class="o">.</span><span class="n">zeros</span><span class="p">((</span><span class="mi">2</span> <span class="o">*</span> <span class="nb">len</span><span class="p">(</span><span class="n">uzly</span><span class="p">),</span> <span class="mi">2</span> <span class="o">*</span> <span class="nb">len</span><span class="p">(</span><span class="n">uzly</span><span class="p">)))</span>
+<span class="k">for</span> <span class="n">t</span> <span class="ow">in</span> <span class="n">trojuhelniky</span><span class="p">:</span>                                   <span class="c1"># sestavení</span>
+    <span class="n">B</span><span class="p">,</span> <span class="n">A</span> <span class="o">=</span> <span class="n">B_matice</span><span class="p">(</span><span class="n">uzly</span><span class="p">[</span><span class="n">t</span><span class="p">])</span>
+    <span class="n">idx</span> <span class="o">=</span> <span class="n">np</span><span class="o">.</span><span class="n">ravel</span><span class="p">(</span><span class="n">np</span><span class="o">.</span><span class="n">column_stack</span><span class="p">([</span><span class="mi">2</span> <span class="o">*</span> <span class="n">t</span><span class="p">,</span> <span class="mi">2</span> <span class="o">*</span> <span class="n">t</span> <span class="o">+</span> <span class="mi">1</span><span class="p">]))</span>  <span class="c1"># neznámé u, v ve vrcholech</span>
+    <span class="n">K</span><span class="p">[</span><span class="n">np</span><span class="o">.</span><span class="n">ix_</span><span class="p">(</span><span class="n">idx</span><span class="p">,</span> <span class="n">idx</span><span class="p">)]</span> <span class="o">+=</span> <span class="n">tloustka</span> <span class="o">*</span> <span class="n">A</span> <span class="o">*</span> <span class="n">B</span><span class="o">.</span><span class="n">T</span> <span class="o">@</span> <span class="n">D</span> <span class="o">@</span> <span class="n">B</span>
+<span class="n">u</span><span class="p">[</span><span class="n">volne</span><span class="p">]</span> <span class="o">=</span> <span class="n">np</span><span class="o">.</span><span class="n">linalg</span><span class="o">.</span><span class="n">solve</span><span class="p">(</span><span class="n">K</span><span class="p">[</span><span class="n">np</span><span class="o">.</span><span class="n">ix_</span><span class="p">(</span><span class="n">volne</span><span class="p">,</span> <span class="n">volne</span><span class="p">)],</span> <span class="n">f</span><span class="p">[</span><span class="n">volne</span><span class="p">])</span>
+</pre></div>
+</div>
+</section>
+</div></section>
+</section>
+<section id="ukazka-deformace-dreveneho-nosniku">
+<h2><span class="section-number">13.7. </span>Ukázka: deformace dřevěného nosníku<a class="headerlink" href="#ukazka-deformace-dreveneho-nosniku" title="Link to this heading">#</a></h2>
+<p>Spočítáme průhyb smrkového trámu průřezu <span class="math notranslate nohighlight">\(\displaystyle 10\times20\,\mathrm{cm}\)</span>, který je prostě podepřen na obou koncích a uprostřed rozpětí zatížen silou <span class="math notranslate nohighlight">\(\displaystyle F=5\,\mathrm{kN}\)</span>. Trám budeme modelovat jako stěnu v rovině <span class="math notranslate nohighlight">\(\displaystyle xy\)</span> s rovinnou napjatostí, osa <span class="math notranslate nohighlight">\(\displaystyle x\)</span> vede podél trámu. Stěnu rozdělíme na čtverce o straně <span class="math notranslate nohighlight">\(\displaystyle 1\)</span> až <span class="math notranslate nohighlight">\(\displaystyle 2\,\mathrm{cm}\)</span> a každý čtverec na dva trojúhelníky. Úloha má podle rozpětí přibližně <span class="math notranslate nohighlight">\(\displaystyle 4\,200\)</span> až <span class="math notranslate nohighlight">\(\displaystyle 4\,400\)</span> neznámých. Porovnáme tři materiály:</p>
+<ol class="arabic simple">
+<li><p>izotropní materiál s <span class="math notranslate nohighlight">\(\displaystyle E=10\,\mathrm{GPa}\)</span> a <span class="math notranslate nohighlight">\(\displaystyle \nu=0{,}3\)</span>, tedy <span class="math notranslate nohighlight">\(\displaystyle G=3{,}8\,\mathrm{GPa}\)</span>,</p></li>
+<li><p>smrk s vlákny podél osy trámu (matice <span class="math notranslate nohighlight">\(\displaystyle D\)</span> z odstavce o rovinné napjatosti),</p></li>
+<li><p>smrk s vlákny skloněnými o <span class="math notranslate nohighlight">\(\displaystyle 30^\circ\)</span> (matice <span class="math notranslate nohighlight">\(\displaystyle D_{xy}\)</span> z odstavce o skloněných vláknech).</p></li>
+</ol>
+<p>Výsledky porovnáme s teorií nosníků. <em>Bernoulliho teorie</em> (rovnice z případové studie) předpokládá, že průřezy zůstávají kolmé na osu, a zanedbává tedy smykovou deformaci. Dává průhyb uprostřed <span class="math notranslate nohighlight">\(\displaystyle w=\frac{FL^3}{48EI}\)</span>. <em>Timošenkova teorie</em> přidává člen vyjadřující zkosení průřezů,</p>
+<div class="math notranslate nohighlight">
+\[w=\frac{FL^3}{48EI}+\frac{FL}{4\kappa GA},\qquad \kappa=\frac56.\]</div>
+<p>První člen roste se třetí mocninou rozpětí, druhý jen s první mocninou. U dlouhých nosníků proto smyk nehraje roli, u krátkých ano, a to tím více, čím menší je <span class="math notranslate nohighlight">\(\displaystyle G\)</span>.</p>
+<figure class="align-default" id="id4">
+<img alt="../_images/obr_nosnik.png" src="../_images/obr_nosnik.png" />
+<figcaption>
+<p><span class="caption-number">Obr. 13.4 </span><span class="caption-text">Krátký nosník (rozpětí <span class="math notranslate nohighlight">\(\displaystyle 1\,\mathrm m\)</span>) pro tři materiály. Deformovaná síť je obarvena podle napětí <span class="math notranslate nohighlight">\(\displaystyle \sigma_x\)</span> ve směru osy, šedě je nedeformovaný tvar. Pro všechny tři materiály je použito stejné zvětšení deformace. Pro přehlednost je zobrazena hrubší síť <span class="math notranslate nohighlight">\(\displaystyle 50\times 10\)</span> čtverců než ve výpočtech pro tabulku, průhyby se proto mírně liší.</span><a class="headerlink" href="#id4" title="Link to this image">#</a></p>
+</figcaption>
+</figure>
+<div class="pst-scrollable-table-container"><table class="table">
+<thead>
+<tr class="row-odd"><th class="head"><p>Rozpětí</p></th>
+<th class="head"><p>Materiál</p></th>
+<th class="head"><p>MKP</p></th>
+<th class="head"><p>Bernoulli</p></th>
+<th class="head"><p>Timošenko</p></th>
+</tr>
+</thead>
+<tbody>
+<tr class="row-even"><td><p><span class="math notranslate nohighlight">\(\displaystyle 4\,\mathrm m\)</span></p></td>
+<td><p>izotropní</p></td>
+<td><p>9,74 mm</p></td>
+<td><p>10,00 mm</p></td>
+<td><p>10,08 mm</p></td>
+</tr>
+<tr class="row-odd"><td><p><span class="math notranslate nohighlight">\(\displaystyle 4\,\mathrm m\)</span></p></td>
+<td><p>smrk, vlákna podél osy</p></td>
+<td><p>10,27 mm</p></td>
+<td><p>10,00 mm</p></td>
+<td><p>10,50 mm</p></td>
+</tr>
+<tr class="row-even"><td><p><span class="math notranslate nohighlight">\(\displaystyle 4\,\mathrm m\)</span></p></td>
+<td><p>smrk, vlákna skloněná o <span class="math notranslate nohighlight">\(\displaystyle 30^\circ\)</span></p></td>
+<td><p>42,45 mm</p></td>
+<td><p>–</p></td>
+<td><p>–</p></td>
+</tr>
+<tr class="row-odd"><td><p><span class="math notranslate nohighlight">\(\displaystyle 1\,\mathrm m\)</span></p></td>
+<td><p>izotropní</p></td>
+<td><p>0,173 mm</p></td>
+<td><p>0,156 mm</p></td>
+<td><p>0,176 mm</p></td>
+</tr>
+<tr class="row-even"><td><p><span class="math notranslate nohighlight">\(\displaystyle 1\,\mathrm m\)</span></p></td>
+<td><p>smrk, vlákna podél osy</p></td>
+<td><p>0,277 mm</p></td>
+<td><p>0,156 mm</p></td>
+<td><p>0,281 mm</p></td>
+</tr>
+<tr class="row-odd"><td><p><span class="math notranslate nohighlight">\(\displaystyle 1\,\mathrm m\)</span></p></td>
+<td><p>smrk, vlákna skloněná o <span class="math notranslate nohighlight">\(\displaystyle 30^\circ\)</span></p></td>
+<td><p>0,745 mm</p></td>
+<td><p>–</p></td>
+<td><p>–</p></td>
+</tr>
+</tbody>
+</table>
+</div>
+<p>Co z výpočtu vyčteme:</p>
+<ul class="simple">
+<li><p><strong>Napětí.</strong> Ve všech případech jsou horní vlákna tlačena a dolní tažena, uprostřed výšky je napětí <span class="math notranslate nohighlight">\(\displaystyle \sigma_x\)</span> nulové (neutrální osa). Největší napětí je uprostřed rozpětí pod silou. Největší napětí je asi <span class="math notranslate nohighlight">\(\displaystyle 2\,\mathrm{MPa}\)</span> u krátkého a <span class="math notranslate nohighlight">\(\displaystyle 7{,}5\,\mathrm{MPa}\)</span> u dlouhého nosníku, tedy hluboko pod pevností smrku v ohybu (řádově <span class="math notranslate nohighlight">\(\displaystyle 70\,\mathrm{MPa}\)</span>). Podle teorie nosníků je největší napětí <span class="math notranslate nohighlight">\(\displaystyle \frac{FL}4\big/\frac{bh^2}6\)</span>. U krátkého nosníku vychází MKP o něco vyšší, protože v blízkosti síly se namáhání nedá popsat jednoduchou teorií nosníků.</p></li>
+<li><p><strong>Dlouhý nosník.</strong> Výsledky MKP souhlasí s teorií nosníků. Smyk přidává k průhybu izotropního nosníku jen <span class="math notranslate nohighlight">\(\displaystyle 1\,\%\)</span> a u smrku <span class="math notranslate nohighlight">\(\displaystyle 5\,\%\)</span>. Pro dlouhé nosníky tedy stačí jednoduchá Bernoulliho teorie s modulem pružnosti <span class="math notranslate nohighlight">\(\displaystyle E_L\)</span> a ostatní materiálové konstanty dřeva nehrají roli.</p></li>
+<li><p><strong>Krátký nosník.</strong> U izotropního materiálu zvětší smyk průhyb o <span class="math notranslate nohighlight">\(\displaystyle 12\,\%\)</span>, u smrku o <span class="math notranslate nohighlight">\(\displaystyle 80\,\%\)</span>. Bernoulliho teorie by průhyb krátkého dřevěného nosníku výrazně podcenila. To je přímý důsledek malého modulu pružnosti ve smyku <span class="math notranslate nohighlight">\(\displaystyle G_{LR}\)</span>. Výsledky MKP jsou o <span class="math notranslate nohighlight">\(\displaystyle 1{,}5\)</span> až <span class="math notranslate nohighlight">\(\displaystyle 3{,}5\,\%\)</span> menší než podle Timošenkovy teorie. To je zčásti chyba sítě (lineární trojúhelníky jsou v ohybu tužší než skutečnost, jak jsme viděli v případové studii) a zčásti zjednodušení samotné Timošenkovy teorie.</p></li>
+<li><p><strong>Skloněná vlákna.</strong> Při sklonu vláken <span class="math notranslate nohighlight">\(\displaystyle 30^\circ\)</span> je nosník více než čtyřikrát poddajnější. To odpovídá poklesu modulu pružnosti <span class="math notranslate nohighlight">\(\displaystyle E_x\)</span> z <span class="math notranslate nohighlight">\(\displaystyle 10\)</span> na <span class="math notranslate nohighlight">\(\displaystyle 2{,}3\,\mathrm{GPa}\)</span>. Na obrázku je také vidět, že deformace už není symetrická. Kvůli nenulovým prvkům mimo diagonálu matice <span class="math notranslate nohighlight">\(\displaystyle D_{xy}\)</span> se nosník při ohybu zároveň zkosí. Na tento případ už jednoduchá teorie nosníků nestačí, metoda konečných prvků jej však zvládne bez jakékoliv změny postupu.</p></li>
+</ul>
+<figure class="align-default" id="id5">
+<img alt="../_images/obr_pruhyby.png" src="../_images/obr_pruhyby.png" />
+<figcaption>
+<p><span class="caption-number">Obr. 13.5 </span><span class="caption-text">Vlevo průhyb uprostřed rozpětí vztažený k průhybu podle Bernoulliho teorie. Vpravo průhyb krátkého nosníku v závislosti na sklonu vláken (výpočet na hrubší síti <span class="math notranslate nohighlight">\(\displaystyle 50\times10\)</span> čtverců). Pro vlákna kolmá na osu nosníku je průhyb sedmkrát větší než pro vlákna podél osy.</span><a class="headerlink" href="#id5" title="Link to this image">#</a></p>
+</figcaption>
+</figure>
+<p>Ve skutečném trámu jsou vlákna skloněná jen místy, například v okolí suku, a sklon se mění od místa k místu. V metodě konečných prvků to není problém. Každý trojúhelník může mít vlastní matici <span class="math notranslate nohighlight">\(\displaystyle D\)</span> podle místního sklonu vláken. Podobně je možné modelovat lepené lamelové nosníky, ve kterých se střídají lamely s různými vlastnostmi, nebo překližku, kde jsou vlákna sousedních vrstev na sebe kolmá.</p>
+<p>Ve 3D se těleso rozdělí na čtyřstěny, v každém uzlu jsou tři neznámé posuny, matice <span class="math notranslate nohighlight">\(\displaystyle B\)</span> je typu <span class="math notranslate nohighlight">\(\displaystyle 6\times12\)</span> a matice <span class="math notranslate nohighlight">\(\displaystyle D\)</span> je ortotropní matice <span class="math notranslate nohighlight">\(\displaystyle 6\times 6\)</span> s devíti konstantami. Jinak se postup nemění. Výsledek takového výpočtu ukazuje následující obrázek. Pro dřevo se navíc často uvažuje nelineární chování materiálu při velkém zatížení. Výpočet se pak provádí postupně po malých přírůstcích zatížení a v každém kroku se řeší soustava lineárních rovnic, jak bylo zmíněno v přednášce Derivace III.</p>
+<figure class="align-default" id="id6">
+<img alt="../_images/nosnik_3bodovy.png" src="../_images/nosnik_3bodovy.png" />
+<figcaption>
+<p><span class="caption-number">Obr. 13.6 </span><span class="caption-text">Trojrozměrný model tříbodového ohybu nosníku. Barevně je napětí ve směru osy nosníku.</span><a class="headerlink" href="#id6" title="Link to this image">#</a></p>
+</figcaption>
+</figure>
+</section>
+<section id="shrnuti-hlavni-myslenky">
+<h2><span class="section-number">13.8. </span>Shrnutí, hlavní myšlenky<a class="headerlink" href="#shrnuti-hlavni-myslenky" title="Link to this heading">#</a></h2>
+
+<div class='obtekat'>
+<figure class="align-default" id="id7">
+<img alt="../_images/message.jpg" src="../_images/message.jpg" />
+<figcaption>
+<p><span class="caption-number">Obr. 13.7 </span><span class="caption-text">A jaká je hlavní message? Zdroj: pixabay.com</span><a class="headerlink" href="#id7" title="Link to this image">#</a></p>
+</figcaption>
+</figure>
+</div>
+
+<ul class="simple">
+<li><p>Deformace je derivace posunutí podle polohy, <span class="math notranslate nohighlight">\(\displaystyle \varepsilon=u'\)</span>. Namáhání materiálu nezpůsobuje posunutí samotné, ale jeho nerovnoměrnost.</p></li>
+<li><p>Napětí je vnitřní síla vztažená na plochu. Hookův zákon <span class="math notranslate nohighlight">\(\displaystyle \sigma=E\varepsilon\)</span> je konstitutivní zákon, který dává do souvislosti napětí a deformaci.</p></li>
+<li><p>Rovnováha sil na malém úseku prutu vede na rovnici <span class="math notranslate nohighlight">\(\displaystyle -(EAu')'=f\)</span>, která má stejný tvar jako rovnice stacionárního vedení tepla. Napětí hraje roli toku.</p></li>
+<li><p>Ve 2D a 3D je deformace popsána tenzorem malých deformací, symetrickou částí Jacobiho matice posunutí. Antisymetrická část popisuje otočení, které materiál nenamáhá.</p></li>
+<li><p>Napětí je popsáno symetrickým tenzorem napětí. Vektor napětí na řezu s normálou <span class="math notranslate nohighlight">\(\displaystyle \vec n\)</span> je <span class="math notranslate nohighlight">\(\displaystyle \sigma\vec n\)</span>. Hlavní napětí jsou vlastní čísla tenzoru napětí.</p></li>
+<li><p>Rovnice statické rovnováhy <span class="math notranslate nohighlight">\(\displaystyle \operatorname{div}\sigma+\vec f=\vec 0\)</span> jsou obdobou rovnice kontinuity. Spolu s geometrickými vztahy a Hookovým zákonem tvoří 15 rovnic pro 15 neznámých funkcí.</p></li>
+<li><p>Hookův zákon pro anizotropní materiál je násobení symetrickou maticí <span class="math notranslate nohighlight">\(\displaystyle 6\times 6\)</span> s 21 konstantami. Dřevo je ortotropní a stačí mu 9 konstant v osách <span class="math notranslate nohighlight">\(\displaystyle L\)</span>, <span class="math notranslate nohighlight">\(\displaystyle R\)</span>, <span class="math notranslate nohighlight">\(\displaystyle T\)</span>. Je velmi poddajné ve smyku podél vláken a jeho tuhost výrazně klesá při sklonu vláken.</p></li>
+<li><p>Metoda konečných prvků vychází z principu virtuálních prací. Matice prvku je <span class="math notranslate nohighlight">\(\displaystyle tA\,B^TDB\)</span>, materiál vstupuje jen v matici <span class="math notranslate nohighlight">\(\displaystyle D\)</span>, a proto lze stejným programem počítat izotropní i anizotropní materiál.</p></li>
+<li><p>U krátkých dřevěných nosníků je smyková deformace významná a jednoduchá teorie nosníků průhyb podceňuje.</p></li>
+</ul>
+</section>
+<section id="prehled-symbolu">
+<h2><span class="section-number">13.9. </span>Přehled symbolů<a class="headerlink" href="#prehled-symbolu" title="Link to this heading">#</a></h2>
+<div class="pst-scrollable-table-container"><table class="table">
+<thead>
+<tr class="row-odd"><th class="head"><p>Symbol</p></th>
+<th class="head"><p>Význam</p></th>
+<th class="head"><p>Poznámka</p></th>
+</tr>
+</thead>
+<tbody>
+<tr class="row-even"><td><p><span class="math notranslate nohighlight">\(\displaystyle u\)</span>, <span class="math notranslate nohighlight">\(\displaystyle \vec u=(u,v,w)\)</span></p></td>
+<td><p>posunutí</p></td>
+<td><p>v 1D jen <span class="math notranslate nohighlight">\(\displaystyle u\)</span></p></td>
+</tr>
+<tr class="row-odd"><td><p><span class="math notranslate nohighlight">\(\displaystyle \varepsilon\)</span>, <span class="math notranslate nohighlight">\(\displaystyle \varepsilon_x\)</span></p></td>
+<td><p>deformace, poměrné prodloužení</p></td>
+<td><p>bezrozměrná</p></td>
+</tr>
+<tr class="row-even"><td><p><span class="math notranslate nohighlight">\(\displaystyle \gamma_{xy}\)</span></p></td>
+<td><p>zkos</p></td>
+<td><p><span class="math notranslate nohighlight">\(\displaystyle \varepsilon_{xy}=\frac12\gamma_{xy}\)</span></p></td>
+</tr>
+<tr class="row-odd"><td><p><span class="math notranslate nohighlight">\(\displaystyle \nabla\vec u\)</span></p></td>
+<td><p>Jacobiho matice posunutí</p></td>
+<td><p></p></td>
+</tr>
+<tr class="row-even"><td><p><span class="math notranslate nohighlight">\(\displaystyle N\)</span></p></td>
+<td><p>normálová síla v prutu</p></td>
+<td><p></p></td>
+</tr>
+<tr class="row-odd"><td><p><span class="math notranslate nohighlight">\(\displaystyle A\)</span></p></td>
+<td><p>plocha průřezu</p></td>
+<td><p>u trojúhelníku <span class="math notranslate nohighlight">\(\displaystyle A_e\)</span> jeho obsah</p></td>
+</tr>
+<tr class="row-even"><td><p><span class="math notranslate nohighlight">\(\displaystyle \sigma\)</span>, <span class="math notranslate nohighlight">\(\displaystyle \sigma_x\)</span></p></td>
+<td><p>napětí, normálové napětí</p></td>
+<td><p>v Pa, tah kladný</p></td>
+</tr>
+<tr class="row-odd"><td><p><span class="math notranslate nohighlight">\(\displaystyle \tau_{xy}\)</span></p></td>
+<td><p>smykové napětí</p></td>
+<td><p></p></td>
+</tr>
+<tr class="row-even"><td><p><span class="math notranslate nohighlight">\(\displaystyle \vec t\)</span></p></td>
+<td><p>vektor napětí na řezu, zatížení povrchu</p></td>
+<td><p><span class="math notranslate nohighlight">\(\displaystyle \vec t=\sigma\vec n\)</span></p></td>
+</tr>
+<tr class="row-odd"><td><p><span class="math notranslate nohighlight">\(\displaystyle \vec f\)</span>, <span class="math notranslate nohighlight">\(\displaystyle f\)</span></p></td>
+<td><p>objemová síla, v 1D síla na jednotku délky</p></td>
+<td><p></p></td>
+</tr>
+<tr class="row-even"><td><p><span class="math notranslate nohighlight">\(\displaystyle E\)</span>, <span class="math notranslate nohighlight">\(\displaystyle G\)</span>, <span class="math notranslate nohighlight">\(\displaystyle \nu\)</span></p></td>
+<td><p>modul pružnosti, modul pružnosti ve smyku, Poissonovo číslo</p></td>
+<td><p></p></td>
+</tr>
+<tr class="row-odd"><td><p><span class="math notranslate nohighlight">\(\displaystyle L\)</span>, <span class="math notranslate nohighlight">\(\displaystyle R\)</span>, <span class="math notranslate nohighlight">\(\displaystyle T\)</span></p></td>
+<td><p>podélný, radiální a tečný směr ve dřevě</p></td>
+<td><p></p></td>
+</tr>
+<tr class="row-even"><td><p><span class="math notranslate nohighlight">\(\displaystyle S\)</span>, <span class="math notranslate nohighlight">\(\displaystyle D\)</span></p></td>
+<td><p>matice poddajnosti a tuhosti materiálu</p></td>
+<td><p><span class="math notranslate nohighlight">\(\displaystyle D=S^{-1}\)</span></p></td>
+</tr>
+<tr class="row-odd"><td><p><span class="math notranslate nohighlight">\(\displaystyle T\)</span></p></td>
+<td><p>matice transformace deformací při pootočení os</p></td>
+<td><p></p></td>
+</tr>
+<tr class="row-even"><td><p><span class="math notranslate nohighlight">\(\displaystyle B\)</span></p></td>
+<td><p>matice derivací stříšek na trojúhelníku</p></td>
+<td><p><span class="math notranslate nohighlight">\(\displaystyle \vec\varepsilon=B\vec u_e\)</span></p></td>
+</tr>
+<tr class="row-odd"><td><p><span class="math notranslate nohighlight">\(\displaystyle K\)</span>, <span class="math notranslate nohighlight">\(\displaystyle \vec f\)</span></p></td>
+<td><p>matice tuhosti konstrukce a vektor zatížení</p></td>
+<td><p>soustava <span class="math notranslate nohighlight">\(\displaystyle K\vec u=\vec f\)</span></p></td>
+</tr>
+<tr class="row-even"><td><p><span class="math notranslate nohighlight">\(\displaystyle I\)</span></p></td>
+<td><p>moment setrvačnosti průřezu</p></td>
+<td><p><span class="math notranslate nohighlight">\(\displaystyle I=\frac{bh^3}{12}\)</span></p></td>
+</tr>
+<tr class="row-odd"><td><p><span class="math notranslate nohighlight">\(\displaystyle \kappa\)</span></p></td>
+<td><p>smykový korekční součinitel</p></td>
+<td><p>pro obdélník <span class="math notranslate nohighlight">\(\displaystyle \frac56\)</span></p></td>
+</tr>
+</tbody>
+</table>
+</div>
+<p><strong>Upozornění</strong> Velká část dokumentu byla vygenerována pomocí LLM Claude Opus 5.5. Za správnost odpovídá autor.</p>
+</section>
+</section>
+
+
+                </article>
+              
+
+              
+              
+              
+              
+                <footer class="prev-next-footer d-print-none">
+                  
+<div class="prev-next-area">
+    <a class="left-prev"
+       href="../numerika/index.html"
+       title="předchozí stránka">
+      <i class="fa-solid fa-angle-left"></i>
+      <div class="prev-next-info">
+        <p class="prev-next-subtitle">předchozí</p>
+        <p class="prev-next-title"><span class="section-number">12. </span>Vybrané postupy numerické matematiky</p>
+      </div>
+    </a>
+    <a class="right-next"
+       href="../shrnuti/index.html"
+       title="další stránka">
+      <div class="prev-next-info">
+        <p class="prev-next-subtitle">další</p>
+        <p class="prev-next-title"><span class="section-number">14. </span>Shrnutí za předmět Matematika</p>
+      </div>
+      <i class="fa-solid fa-angle-right"></i>
+    </a>
+</div>
+                </footer>
+              
+            </div>
+            
+            
+              
+                <div class="bd-sidebar-secondary bd-toc"><div class="sidebar-secondary-items sidebar-secondary__inner">
+
+
+  <div class="sidebar-secondary-item">
+  <div class="page-toc tocsection onthispage">
+    <i class="fa-solid fa-list"></i> Obsah
+  </div>
+  <nav class="bd-toc-nav page-toc">
+    <ul class="visible nav section-nav flex-column">
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#tah-a-tlak-prutu">13.1. Tah a tlak prutu</a><ul class="nav section-nav flex-column">
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#deformace-jako-derivace-posunuti">13.1.1. Deformace jako derivace posunutí</a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#napeti-a-hookuv-zakon">13.1.2. Napětí a Hookův zákon</a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#rovnovaha-sil">13.1.3. Rovnováha sil</a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#priklad-kmen-stromu-pod-vlastni-tihou">13.1.4. Příklad: kmen stromu pod vlastní tíhou</a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#analogie-s-vedenim-tepla">13.1.5. Analogie s vedením tepla</a></li>
+</ul>
+</li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#deformace-ve-2d-a-3d">13.2. Deformace ve 2D a 3D</a><ul class="nav section-nav flex-column">
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#posunuti-a-jeho-derivace">13.2.1. Posunutí a jeho derivace</a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#tenzor-malych-deformaci">13.2.2. Tenzor malých deformací</a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#deformace-ve-3d">13.2.3. Deformace ve 3D</a></li>
+</ul>
+</li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#napeti">13.3. Napětí</a><ul class="nav section-nav flex-column">
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#tenzor-napeti">13.3.1. Tenzor napětí</a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#symetrie-tenzoru-napeti">13.3.2. Symetrie tenzoru napětí</a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#hlavni-napeti">13.3.3. Hlavní napětí</a></li>
+</ul>
+</li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#rovnice-staticke-rovnovahy">13.4. Rovnice statické rovnováhy</a><ul class="nav section-nav flex-column">
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#bilance-rovnic-a-neznamych">13.4.1. Bilance rovnic a neznámých</a></li>
+</ul>
+</li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#hookuv-zakon-ve-2d-a-3d">13.5. Hookův zákon ve 2D a 3D</a><ul class="nav section-nav flex-column">
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#izotropni-material">13.5.1. Izotropní materiál</a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#maticovy-zapis">13.5.2. Maticový zápis</a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#ortotropni-material-drevo">13.5.3. Ortotropní materiál, dřevo</a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#rovinna-napjatost">13.5.4. Rovinná napjatost</a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#sklonena-vlakna">13.5.5. Skloněná vlákna</a></li>
+</ul>
+</li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#zaklady-metody-konecnych-prvku">13.6. Základy metody konečných prvků</a><ul class="nav section-nav flex-column">
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#princip-virtualnich-praci">13.6.1. Princip virtuálních prací</a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#diskretizace">13.6.2. Diskretizace</a></li>
+</ul>
+</li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#ukazka-deformace-dreveneho-nosniku">13.7. Ukázka: deformace dřevěného nosníku</a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#shrnuti-hlavni-myslenky">13.8. Shrnutí, hlavní myšlenky</a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#prehled-symbolu">13.9. Přehled symbolů</a></li>
+</ul>
+  </nav></div>
+
+</div></div>
+              
+            
+          </div>
+          <footer class="bd-footer-content">
+            
+<div class="bd-footer-content__inner container">
+  
+  <div class="footer-item">
+    
+<p class="component-author">
+Autor Robert Mařík
+</p>
+
+  </div>
+  
+  <div class="footer-item">
+    
+
+  </div>
+  
+  <div class="footer-item">
+    <p class="last-updated">
+  Aktualizováno dne 18.12.2026.
+  <br/>
+</p>
+  </div>
+  
+  <div class="footer-item">
+    
+<div class="extra_footer">
+  <p>
+<a href="https://creativecommons.org/licenses/by-nc-sa/4.0/"><img src="https://licensebuttons.net/l/by-nc-sa/3.0/88x31.png"></a>
+  All content on this site (unless otherwise specified) is licensed under the <a href="https://creativecommons.org/licenses/by-nc-sa/4.0/">CC BY-NC-SA 4.0 license</a>
+</p>
+<p><script src="https://utteranc.es/client.js"
+ repo="robert-marik/matematika" 
+ issue-term="pathname" 
+ label="comment" 
+ theme="github-light" 
+ crossorigin="anonymous" 
+  async> 
+ </script> 
+ </p>
+</div>
+  </div>
+  
+</div>
+          </footer>
+        
+
+      </main>
+    </div>
+  </div>
+  
+  <!-- Scripts loaded after <body> so the DOM is not blocked -->
+  <script src="../_static/scripts/bootstrap.js?digest=dfe6caa3a7d634c4db9b"></script>
+<script src="../_static/scripts/pydata-sphinx-theme.js?digest=dfe6caa3a7d634c4db9b"></script>
+
+  <footer class="bd-footer">
+  </footer>
+  </body>
+</html>
