@@ -37,7 +37,7 @@ Množinu $V$ uspořádaných $n$-tic  $(a_1, a_2,\dots, a_n)$ s operacemi sčít
 ```
 
 
-Vektorový prostor, jehož komponenty jsou uspořádané $n$-tice reálných čísel označujeme $\mathbb R^n$.
+Vektorový prostor, jehož prvky jsou uspořádané $n$-tice reálných čísel označujeme $\mathbb R^n$.
 
 Často pracujeme se sloupcovými vektory. Zápis je potom přehlednější. $$\begin{pmatrix}   1\cr-2\cr1 \end{pmatrix} + 3 \begin{pmatrix}   -1\cr5\cr2 \end{pmatrix} = \begin{pmatrix}   1-3\cr-2+15\cr1+6 \end{pmatrix} = \begin{pmatrix}   -2\cr13\cr7 \end{pmatrix}$$ 
 
@@ -302,7 +302,7 @@ https://youtu.be/DY044M_RbVs
 
 ```{prf:definition} Matice
 :nonumber:
- *Maticí řádu $m\times n$*  rozumíme schema $$ A= \begin{pmatrix} a_{11}& a_{12}& a_{13}& \cdots{}& a_{1n}\\a_{21}& a_{22}& a_{23}& \cdots{}& a_{2n}\\\vdots{}& \vdots{}& {}& \ddots{}& \vdots{}\\a_{m1}& a_{m2}& \cdots{}& \cdots{}& a_{mn} \end{pmatrix}$$kde $a_{ij}$ pro $i=1..m$ a $j=1..n$ jsou reálná čísla nebo funkce. Množinu všech matic řádu $m\times n$, jejichž prvky jsou reálná čísla, označujeme symbolem $\mathbb R^{m\times n}$. Zkráceně zapisujeme též ${A=(a_{ij})}$.
+ *Maticí řádu $m\times n$*  rozumíme schéma $$ A= \begin{pmatrix} a_{11}& a_{12}& a_{13}& \cdots{}& a_{1n}\\a_{21}& a_{22}& a_{23}& \cdots{}& a_{2n}\\\vdots{}& \vdots{}& {}& \ddots{}& \vdots{}\\a_{m1}& a_{m2}& \cdots{}& \cdots{}& a_{mn} \end{pmatrix}$$kde $a_{ij}$ pro $i=1..m$ a $j=1..n$ jsou reálná čísla nebo funkce. Množinu všech matic řádu $m\times n$, jejichž prvky jsou reálná čísla, označujeme symbolem $\mathbb R^{m\times n}$. Zkráceně zapisujeme též ${A=(a_{ij})}$.
 
 Je-li $m=n$ nazývá se matice $A$ *čtvercová  matice*, jinak *obdélníková matice*. Je-li $A$ čtvercová matice, nazýváme prvky tvaru $a_{ii}$, tj. prvky, jejichž řádkový a sloupcový index jsou stejné, *prvky hlavní diagonály*.
 ```
@@ -453,8 +453,8 @@ $$\vec q_2=A\vec q_1=A(A \vec q_0)=(AA)\vec q_0=A^2 \vec q_0.$$
 Po $k$ letech je rozložení populace dáno vektorem $$\vec q_k=A^k \vec q_0.$$
 Pokud pro některý vektor $\vec q$ platí $$\vec q=A\vec q$$ znamená to, že systém je
 ve stacionárním stavu a procentuální zastoupení stavů se
-nemění. Například v našem modelu to znamená, že stejný počet lidí
-přestěhovaných z města do vesnice je stejný, jako počet lidí
+nemění. Například v našem modelu to znamená, že počet lidí
+přestěhovaných z města do vesnice je stejný jako počet lidí
 přestěhovaných opačným směrem. Tento stacionární stav se dá najít opakovanými iteracemi z náhodného výchozího stavu. [Online výpočet.](https://sagecell.sagemath.org/?z=eJxztM1NLCnKrNCIjjbQszTVMdAzMI7VAbINQGxL89hYTV6uCLgiAz0zoLBJrKZeSVFiXnFBfnGqBlBBcUZ-uYajXp5GSmZ6ZkmxrZEmTDACTTDC1lErggw5sGBGSW6OhpKenp5CYkmKAog2NDBQSEnMObrw8NrkDIXMktSixOTDa5VAOtLyixQyFTLzFIAOTU9V0AAq1bTi5VIAAqhFOOwzw-MWAnIAy25f0Q==&lang=sage&interacts=eJyLjgUAARUAuQ==)
 
 Takový rekurentní vzorec je možno chápat jako jakýsi stavový automat,

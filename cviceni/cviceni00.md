@@ -1,6 +1,6 @@
 # Úvod
 
-Toto cvičení je pouze, pokud v týdenním rozvrhu cvičení předchází přednášce. V první úloze si připomeneme exponenciální funkci a jednu její zajímavou vlastnost (neintuitivní rychlost růstu). V dalších úlohách se podíváme na výpočet rychlosti, protože na to navazujeme na přednášce. A na závěr něco k soustavám lineárních rovnic.
+Toto cvičení je pouze pro případ, že v týdenním rozvrhu cvičení předchází přednášce. V první úloze si připomeneme exponenciální funkci a jednu její zajímavou vlastnost (neintuitivní rychlost růstu). V dalších úlohách se podíváme na výpočet rychlosti, protože na to navazujeme na přednášce. A na závěr něco k soustavám lineárních rovnic.
 
 ## Informační zdroje
 

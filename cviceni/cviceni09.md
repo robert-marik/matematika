@@ -65,7 +65,7 @@ $$
 $$
 
 _Soustava s nekonečně mnoha řešeními typicky vychází při
-  hledání vlastních čísel matice. Na tomto příkladě si osaháme případ
+  hledání vlastních vektorů matice. Na tomto příkladě si osaháme případ
   homogenní soustavy a jednoparametrického řešení, tj. případ, který
   při výpočtu vlastních vektorů vychází nejčastěji._
 

@@ -91,7 +91,7 @@ Toto je jednoduchý, ale přitom neuvěřitelně silný nástroj, který
 umožní popsat řadu zcela odlišných dějů. Pro použití v matematickém
 modelu ale musíme jednotlivé pojmy kvantifikovat. Měřit rychlost, s
 jakou se mění množství veličiny v daném místě umíme pomocí derivace
-podle času. Měřit změny v toku přenášejícím sledovanou veličinu jsme
+podle času. Měřit tok přenášející sledovanou veličinu jsme
 se naučili jako jednu z aplikací parciálních derivací: jedná se o
 záporně vzatou derivaci podle prostorové proměnné vynásobenou
 fyzikální materiálovou konstantou. Ještě se musíme naučit měřit intenzitu toku a její změny ve dvou nebo třech dimenzích.
@@ -523,8 +523,8 @@ Rovnice mechaniky kontinua dokáží popsat i děje, které se odehrávají v 
 \fi
 
 V mechanice kontinua podobně jako u vedení tepla neuvažujeme zdroje. Stavovou veličinou je hustota $\rho$, která popisuje množství látky v daném místě. Tato látka je přenášena tokem, který je roven součinu rychlosti $\vec u$ a hustoty $\rho$. Rovnice kontinuity popisující proudění dané rychlostí $\vec u$ má poté tvar
-$$\frac{\partial \rho}{\partial t} + \nabla\cdot (\rho \vec {u}) = 0,$$
-kde $\rho$ je hustota. 
+$$\frac{\partial \rho}{\partial t} + \nabla\cdot (\rho \vec {u}) = 0.$$
+
 Tato rovnice napsána pro vzduch je jednou z rovnic používaných při [modelování vývoje počasí](http://www-history.mcs.st-and.ac.uk/HistTopics/Weather_forecasts.html)
 
 Pro nestlačitelnou tekutinu je hustota konstantní, což eliminuje

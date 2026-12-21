@@ -36,7 +36,7 @@ Používáme vzorce $\int x^n\,\mathrm dx=\frac 1{n+1}x^{n+1}+c$, $\int e^x\,\ma
 1.  $\int \frac 1{\sqrt x}+\sqrt x \,\mathrm dx=\int x^{-\frac 12}+x^{\frac 12}\,\mathrm dx=2x^{\frac 12}+\frac 23 x^{\frac 32}+c$
 1. $\int \frac{x^2-1}{x}\,\mathrm dx=\int x-\frac 1x \,\mathrm dx=\frac {x^2}{2} - \ln|x|+C$
 1. $\int e^x+e^{2x}\,\mathrm dx=e^x+\frac 12 e^{2x}+c$
-1. $\int \sin\left(x+\frac\pi 3\right)=-\cos\left(x+\frac \pi3\right)+C$
+1. $\int \sin\left(x+\frac\pi 3\right)\,\mathrm dx=-\cos\left(x+\frac \pi3\right)+C$
 1. $\int\frac{1}{4x^2}\,\mathrm dx=\frac 14 \int x^{-2}\,\mathrm dx=\frac 14  (-1)x^{-1}=-\frac {1}{4x}+c$
 1. $\int \frac{1}{4+x^2}\,\mathrm dx=\frac 12 \mathop{\mathrm{arctg}} \frac x2 +C$
 1. $\int \frac{1}{1+4x^2}\,\mathrm dx=\int \frac{1}{1+(2x)^2}\,\mathrm dx=\frac 12 \mathop{\mathrm{arctg}} 2x +C$
@@ -103,7 +103,7 @@ $$
 :class: dropdown
 :nonumber:
 
-První integrál značí přírůstek populace včel za patnáct jednotek času, druhý integrál značí celkovou velikost populace včel po uplynutí patnácti jednotek času. (Jednotky času nejsou v zadání specifikovány.)
+První integrál značí přírůstek populace včel za patnáct jednotek času, druhý výraz značí celkovou velikost populace včel po uplynutí patnácti jednotek času. (Jednotky času nejsou v zadání specifikovány.)
 
 ```
 
@@ -187,11 +187,11 @@ $$
 
 Jiné řešení je pomocí určitého integrálu najít změnu a poté přičíst k počáteční hodnotě. Aby nedošlo ke kolizi mezi označením integrační proměnné $t$ a mezi koncem časového intervalu, budeme tento konec časového intervalu označovat $T$. Tedy platí
 $$
-  w(T)=w(0)+\int_0^T w'(t)\,\mathrm dt=   0+ \int_0^T \frac{4t}{100}-3\left (\frac  t{100}\right)^2 \,\mathrm dt  =\frac {2T^2}{100}-\frac{T^3}{10000}.
+  W(T)=W(0)+\int_0^T W'(t)\,\mathrm dt=   0+ \int_0^T \frac{4t}{100}-3\left (\frac  t{100}\right)^2 \,\mathrm dt  =\frac {2T^2}{100}-\frac{T^3}{10000}.
 $$
 Tedy
 $$
-  w(T)=\frac {2T^2}{100}-\frac{T^3}{10000}
+  W(T)=\frac {2T^2}{100}-\frac{T^3}{10000}
 $$
 a po přeznačení proměnné máme stejný výsledek jako předešlým postupem.
 
@@ -208,7 +208,7 @@ aby byl integrál $$\int_0^{10} a \sqrt x\,\mathrm dx$$ roven hodnotě
 :class: dropdown
 :nonumber:
 
-$$\int _0^{10} a\sqrt x=\left[a\frac 23 x^{\frac 32}\right]_0^{10}=\frac {2a}{3}(10)^{\frac 32}$$
+$$\int _0^{10} a\sqrt x\,\mathrm dx=\left[a\frac 23 x^{\frac 32}\right]_0^{10}=\frac {2a}{3}(10)^{\frac 32}$$
 
 $$\begin{aligned}
   2019&=\frac {2a}{3}(10)^{\frac 32}\\

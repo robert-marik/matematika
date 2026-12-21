@@ -201,7 +201,7 @@ sloupcově ostře diagonálně dominantní matice metoda konverguje. I přes
 jednoduchost tohoto kriteria se s diagonálně dominantními maticemi
 setkáváme v aplikacích poměrně často. Podíváme-li se, jak byla
 odvozena soustava popisující rozložení teploty na tepelně vodivé
-desce (konec minulé přednášky), není to až takové překvapení.
+desce (přednáška o maticích), není to až takové překvapení.
 
 [Online výpočet.](https://sagecell.sagemath.org/?z=eJxtj8FqwzAMhu-BvIPoLk5wMnfzOij4kJDTTjv0EMjC8GK31aFycMzY3n5O03YMZozRL_3SJ1fqpIPHL9Z1khdrLuLT8y5Gi4zxnDqrJb_Ivs_SpL41Pwq-EfxZcCn6rAxe0zS6ybJoSpNGyRyNpYDh-_3SIWOlQfpU6_v_iztVFU2atDfEk-DX-xcBdzC6QQc7EIIzR23A28kSzuy984CABNF_sOxBZNs0gXhaRWxeIGd1scvbLCJHjxSArV704D7w6OBkgzN6C2-04m1JzOABw6Rkdv7W1f4aaWQvzMVMrCrjbOvn_fKaw2_nD3USakw=&lang=sage&interacts=eJyLjgUAARUAuQ==)
 

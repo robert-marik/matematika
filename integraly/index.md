@@ -373,7 +373,7 @@ Nákres pro nalezení vzorce pro tok tepla válcovou izolací.
 *Mějme ustálené proudění tepelnou izolací mezi dvěma soustřednými válcovými plochami. Délka izolace je $L$, vnitřní a vnější poloměr jsou $r$ a $R$. Teploty uvnitř a vně jsou $T_1$ a $T_2$. Izolací prostupuje teplo rychlostí $Q$, tj. každou myšlenou válcovou plochou o poloměru $x$ projde za jednotku času teplo $Q$. Cílem je najít vztah dávající uvedené veličiny do souvislosti. Odvodíme vztah, který jsme použili v přednášce o lokálních extrémech a slíbili dokázat později.*
 
 Z Fourierova zákona plyne, že teplo, které projde jednotkovou plochou
-za jednotku času, je úměrné záporně vzatému gradientu prostorové změně
+za jednotku času, je úměrné záporně vzatému gradientu
 teploty, tj.
 $$\frac{Q}{2\pi xL}=-k\frac {\mathrm dT}{\mathrm dx},$$
 kde $k$ je tepelná vodivost. Tento zákon definuje rychlost, s jakou se

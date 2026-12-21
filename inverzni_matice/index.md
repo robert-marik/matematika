@@ -293,7 +293,7 @@ lokálních extrémů a bez derivací. Náznak tohoto konceptu si představíme 
 stránkách. Budeme potřebovat vlastní
 vektory matice.
 
-**Pozor.** V případě tenzoru deformace se někdy se namísto
+**Pozor.** V případě tenzoru deformace se někdy namísto
 mimodiagonální komponenty bere její dvojnásobek, protože ten má
 názorný význam jako úhel smyku. Proto se někdy v literatuře uvádí
 transformační vzorec pro deformace v upraveném tvaru, kdy u složek se
@@ -606,7 +606,7 @@ Toto můžeme zapsat symbolicky
 
 $$\varepsilon_{ij}=\frac 12\left(\frac{\partial u_{i}}{\partial x_{j}}+\frac{\partial u_{j}}{\partial x_{i}}\right).$$ (im*)
 
-Pro deformaci v prostoru máme nikoliv dvě, ale tři souřadnice a tenzor deformací je tedy $3\times 3$ symetrická matice, tj. matice, která má šest nezávislých komponent. (Zbylé tři komponenty dostaneme ze symetrie.) Tyto komponenty dostaneme postupnou volbou indexů ve vzorci {eq}`im*` a můžeme je sestavit do sloupcového vektoru $$(\varepsilon_{11},\varepsilon_{22},\varepsilon_{33},\varepsilon_{23},\varepsilon_{13},\varepsilon_{12})^T$$ Podobně, působící sílu můžeme rozdělit podle působení v jednotlivých směrech a tím dostaneme tenzor napětí, šest veličin charakterizujících napětí. (Zbylé tři jsou dány podmínkou, že se deformované těleso nepohybuje.)
+Pro deformaci v prostoru máme nikoliv dvě, ale tři souřadnice a tenzor deformací je tedy $3\times 3$ symetrická matice, tj. matice, která má šest nezávislých komponent. (Zbylé tři komponenty dostaneme ze symetrie.) Tyto komponenty dostaneme postupnou volbou indexů ve vzorci {eq}`im*` a můžeme je sestavit do sloupcového vektoru $$(\varepsilon_{11},\varepsilon_{22},\varepsilon_{33},\varepsilon_{23},\varepsilon_{13},\varepsilon_{12})^T$$ Podobně, působící sílu můžeme rozdělit podle působení v jednotlivých směrech a tím dostaneme tenzor napětí, šest veličin charakterizujících napětí. (Zbylé tři jsou dány podmínkou, že se deformované těleso neotáčí.)
 Pro další úvahy složky tenzoru napětí uspořádáme do sloupcového vektoru
 $$(\sigma_{11},\sigma_{22},\sigma_{33},\sigma_{23},\sigma_{13},\sigma_{12})^T.$$
 

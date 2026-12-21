@@ -82,7 +82,7 @@ Tříbodový ohyb nosníku s využitím symetrie. Počítá se jenom čtvrtina t
 ```
 
 ```{figure} beam_smyk.png
-Tříbodový ohyb nosníku. Sledovaná veličina (smykové napětí v rovnině boční stěny) je symetrická, ale vlevo i vpravo se liší znaménkem.
+Tříbodový ohyb nosníku. Sledovaná veličina (smykové napětí v rovině boční stěny) je symetrická, ale vlevo i vpravo se liší znaménkem.
 ```
 
 </div>

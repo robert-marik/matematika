@@ -25,7 +25,9 @@ exclude_patterns = [
     'reseni*', 
     'cviceni/cviceni14.md', 
     'README.md',
-    'REPORT_OPRAV.md'
+    'REPORT_OPRAV.md',
+    'NAVRHY_ZKRACENI.md',
+    'POZNAMKA_SYMETRIE_SMYKY.md'
     ]
 #execution_allow_errors = False
 #execution_excludepatterns = []

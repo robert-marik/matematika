@@ -397,9 +397,7 @@ Odsud máme okamžitě několik pozorování
   $$(0.5)^4=0.0625\approx 6\%.$$ 
   Vidíme, že i s hrozivě vypadající dutinou má kmen pořád tuhost 
   $94\%$ původní tuhosti (za předpokladu dutiny uprostřed
-  kmene). Z hlubšího fyzikálního rozboru, který je nyní nad rámec našeho popisu,  pevnost roste jenom s druhou
-  mocninou a proto odolnost vůči zlomení klesne o něco více než
-  tuhost.
+  kmene).
 
 ### Aplikace dvojného integrálu - těžiště složeného obrazce
 
@@ -571,7 +569,7 @@ Nyní již snadno dostaneme výsledný vztah
 
 $$y_c=\frac{\iint_M y^2\,\mathrm dx\mathrm dy}{\iint_M y\,\mathrm dx\mathrm dy}.$$ (H2)
 
-Pokud je množina $M$ obdélník, je možné ji (po vhodné změně jednotek) brát jako jednotkový čtverec. Protože platí
+Pokud je množina $M$ obdélník s horní stranou v hladině, je možné ji (po vhodné změně jednotek) brát jako jednotkový čtverec. Protože platí
 $$\iint_{[0,1]\times [0,1]}y\,\mathrm dx\mathrm dy=\frac 12, \quad
 \iint_{[0,1]\times [0,1]}y^2\,\mathrm dx\mathrm dy=\frac 13,
 $$

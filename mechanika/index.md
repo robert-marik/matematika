@@ -141,7 +141,7 @@ Antisymetrická část má na diagonále nuly a mimo diagonálu $\pm\frac12\left
 
 $$\varepsilon=\begin{pmatrix}\varepsilon_x&\frac12\gamma_{xy}\\[2pt]\frac12\gamma_{xy}&\varepsilon_y\end{pmatrix}=\begin{pmatrix}\frac{\partial u}{\partial x}&\frac12\left(\frac{\partial u}{\partial y}+\frac{\partial v}{\partial x}\right)\\[2pt]\frac12\left(\frac{\partial u}{\partial y}+\frac{\partial v}{\partial x}\right)&\frac{\partial v}{\partial y}\end{pmatrix}.$$ (mk5)
 
-Na diagonále jsou poměrná prodloužení, mimo diagonálu poloviny zkosů. Tento tvar jsme již viděli v přednášce o [inverzní matici](../inverzni_matice/index.md) a víme o něm dvě důležité věci. Při otočení souřadné soustavy se transformuje jako tenzor, tedy vzorcem $R\,\varepsilon\,R^T$. A protože je symetrický, existuje souřadná soustava, ve které je diagonální. Ve směrech vlastních vektorů (*hlavních směrech*) se materiál jen protahuje nebo zkracuje a nezkosí se. Na diagonále jsou pak *hlavní deformace*, tedy vlastní čísla.
+Na diagonále jsou poměrná prodloužení, mimo diagonálu poloviny zkosů. Tento tvar jsme již viděli v přednášce o [inverzní matici](../inverzni_matice/index.md) a víme o něm dvě důležité věci. Při otočení souřadné soustavy se transformuje jako tenzor, tedy vzorcem $R^T\varepsilon\,R$. A protože je symetrický, existuje souřadná soustava, ve které je diagonální. Ve směrech vlastních vektorů (*hlavních směrech*) se materiál jen protahuje nebo zkracuje a nezkosí se. Na diagonále jsou pak *hlavní deformace*, tedy vlastní čísla.
 
 Pozor na faktor $\frac12$. V technické literatuře a v programech se často pracuje se zkosem $\gamma_{xy}$, zatímco v tenzoru vystupuje $\varepsilon_{xy}=\frac12\gamma_{xy}$. Je potřeba vždy ověřit, o kterou veličinu jde.
 
@@ -327,7 +327,7 @@ $$D_{xy}=T^T D_{LR}\,T.$$ (mk11)
 :heading-level: 3
 ```
 
-Složky tenzoru deformace v osách pootočených o úhel $\alpha$ dostaneme transformací $R\,\varepsilon\,R^T$ z přednášky o inverzní matici. Pro $c=\cos\alpha$, $s=\sin\alpha$ a se zkosem místo $\varepsilon_{xy}$ dostaneme
+Složky tenzoru deformace v osách pootočených o úhel $\alpha$ dostaneme transformací $R^T\varepsilon\,R$ z přednášky o inverzní matici. Pro $c=\cos\alpha$, $s=\sin\alpha$ a se zkosem místo $\varepsilon_{xy}$ dostaneme
 
 $$\begin{pmatrix}\varepsilon_L\\\varepsilon_R\\\gamma_{LR}\end{pmatrix}=\underbrace{\begin{pmatrix}c^2&s^2&cs\\s^2&c^2&-cs\\-2cs&2cs&c^2-s^2\end{pmatrix}}_{T}\begin{pmatrix}\varepsilon_x\\\varepsilon_y\\\gamma_{xy}\end{pmatrix}.$$
 
@@ -343,7 +343,7 @@ Pro sklon vláken $30^\circ$ vychází
 
 $$D_{xy}=\begin{pmatrix}6{,}32&1{,}80&2{,}87\\1{,}80&1{,}66&1{,}16\\2{,}87&1{,}16&2{,}08\end{pmatrix}\,\mathrm{GPa}.$$
 
-Matice již nemá nuly. Protažení ve směru osy $x$ tedy vyvolá i smykové napětí, materiál se při tahu zároveň zkosí. Modul pružnosti ve směru osy $x$ (převrácená hodnota prvku $S_{11}$) klesne z $10\,\mathrm{GPa}$ na $2{,}3\,\mathrm{GPa}$. Prostřední člen ve vzorci pro $E_x$ obsahuje malý modul pružnosti ve smyku $G_{LR}$, a proto i malý sklon vláken tuhost znatelně sníží. Při sklonu vláken $1:10$ (úhel $5{,}7^\circ$) je $E_x=8{,}8\,\mathrm{GPa}$, tedy o $12\,\%$ méně. Proto normy pro třídění řeziva podle pevnosti omezují přípustnou odchylku vláken.
+Matice již nemá nuly. Protažení ve směru osy $x$ tedy vyvolá i smykové napětí, materiál se při tahu zároveň zkosí. Modul pružnosti ve směru osy $x$ (převrácená hodnota prvku $S_{11}$) klesne z $10\,\mathrm{GPa}$ na $2{,}3\,\mathrm{GPa}$. Poslední člen ve vzorci pro $E_x$ obsahuje malý modul pružnosti ve smyku $G_{LR}$, a proto i malý sklon vláken tuhost znatelně sníží. Při sklonu vláken $1:10$ (úhel $5{,}7^\circ$) je $E_x=8{,}8\,\mathrm{GPa}$, tedy o $12\,\%$ méně. Proto normy pro třídění řeziva podle pevnosti omezují přípustnou odchylku vláken.
 
 ````{prf:algorithm} Rovnice pro posunutí (Navierovy rovnice)
 :class: dropdown

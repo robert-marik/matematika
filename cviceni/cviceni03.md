@@ -134,7 +134,7 @@ kde v hranaté závorce je lineární aproximace funkce $g$ a tato aproximace je
 
 Situace je jednoduchá zejména v případě, kdy funkce $g$ je lineární a
 je sama svojí lineární aproximací. Ukažte, že s uvedenou výbavou je možno
-napsat lineární aproximace prvních funkcí $y=xe^x$ v okolí bodu $x=0$
+napsat lineární aproximaci funkce $y=xe^x$ v okolí bodu $x=0$
 a $y=rx\left(1-\frac xK\right)$ v okolí bodů $x=0$ a $x=K$ (jeden z předchozích příkladů)
   přímo a bez výpočtu. Ukažte, že výpočet není nutný a výsledek se dá kvalifikovaně odhadnout i v
 předchozím příkladě s kinetikou Michaelise a Mentenové. Pro tyto účely použijte triviální identitu

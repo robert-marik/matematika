@@ -198,7 +198,7 @@ Uvažujme tyč ve směru osy $x$ namáhanou v ose tahem, při kterém vzniká je
 V souřadné soustavě podle zadání je tah ve směru osy $x$ roven jedné a další komponenty jsou nulové. Tedy $\sigma=\begin{pmatrix}  1 & 0 \\ 0& 0\end{pmatrix}.$ Budeme otáčet proti směru hodinových ručiček, tj. o kladný úhel $\theta$.
 
 Dostáváme (při zkráceném označení $S=\sin\theta$ a $C=\cos\theta$)
-$$\begin{aligned} R^{-1}\sigma R &=  \begin{pmatrix}    C & S\\ -S&C  \end{pmatrix}\begin{pmatrix}  1 & 0 \\ 0& 0\end{pmatrix}.  \begin{pmatrix}    C & -S\\ S&C  \end{pmatrix}  \\&=  \begin{pmatrix}    C & S\\ -S&C  \end{pmatrix}\begin{pmatrix}  C & -S \\ 0& 0\end{pmatrix}=\begin{pmatrix}  C^2 & -CS \\ -CS& S^2\end{pmatrix}\end{aligned}$$
+$$\begin{aligned} R^{-1}\sigma R &=  \begin{pmatrix}    C & S\\ -S&C  \end{pmatrix}\begin{pmatrix}  1 & 0 \\ 0& 0\end{pmatrix}  \begin{pmatrix}    C & -S\\ S&C  \end{pmatrix}  \\&=  \begin{pmatrix}    C & S\\ -S&C  \end{pmatrix}\begin{pmatrix}  C & -S \\ 0& 0\end{pmatrix}=\begin{pmatrix}  C^2 & -CS \\ -CS& S^2\end{pmatrix}\end{aligned}$$
 a normálová a smyková složka napětí jsou po řadě $\cos^2\theta$ a $-\sin\theta \cos\theta = -\frac 12 \sin(2\theta).$
 
 Odsud již dostaneme odpovědi na všechny uvedené otázky.
@@ -227,7 +227,7 @@ Snadno je odpověď patrná i z obrázku, kde jsou vyneseny funkce z jednotlivý
 
 ## Vlastní čísla a vektory matice $3\times 3$.
 
-Ve cvičení z minulého týdne jsme ukázali, že nejobecnější symetrická matice zachovávající směr vektoru  $(1,0,0)^T$ má v prvním řádku a prvním sloupci jenom jeden nenulový prvek, prvek v hlavní diagonále.
+Ve cvičení o maticích jsme ukázali, že nejobecnější symetrická matice zachovávající směr vektoru  $(1,0,0)^T$ má v prvním řádku a prvním sloupci jenom jeden nenulový prvek, prvek v hlavní diagonále.
 
 Uvažujme matici
 $$A=  \begin{pmatrix}  5 & 0 & 0\\  0 & 2 & 2\\  0 & 2 & 5\end{pmatrix},$$

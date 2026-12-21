@@ -38,9 +38,9 @@ Body nespojitosti a nulové body rozdělí reálnou osu na tři podintervaly.
 * Interval $(-1,1)$. Dosazením reprezentanta $x=0$ z tohoto intervalu máme $$y'(0)=\frac{1-0}{(0+1)^3}>0$$ a proto je derivace na tomto intervalu kladná a funkce roste.
 * Interval $(1,\infty)$. Dosazením reprezentanta $x=2$ z tohoto intervalu máme $$y'(2)=\frac{1-2}{(2+1)^3}<0$$ a proto je derivace na tomto intervalu záporná a funkce klesá.
 
-  V bodě $x=1$ se monotonie funkce mění spojitě z klesající na rostoucí (nakreslete si schéma) a funkce má lokální minimum.
+  V bodě $x=1$ se monotonie funkce mění spojitě z rostoucí na klesající (nakreslete si schéma) a funkce má lokální maximum.
 
-  V bodě $x=-1$ se monotonie funkce mění z rostoucí na klesající, ale lokální extrém zde není, protože funkce ani její derivace v tomto bodě nejsou definovány.
+  V bodě $x=-1$ se monotonie funkce mění z klesající na rostoucí, ale lokální extrém zde není, protože funkce ani její derivace v tomto bodě nejsou definovány.
 
 *2.* $y=\frac {x^2}{x+1}$, $y'=\frac{x(x+2)}{(x+1)^2}$
 
@@ -108,9 +108,9 @@ a nulové body derivace jsou řešeními rovnice
 $$
    12x^2 - 2028x + 62370 = 0.
  $$
- Tato rovnice má pro naši úlohu jediné smysluplné řešení $x=40.4$ (další řešení $x=128.5$ neodpovídá realizovatelnému výrobku). Optimální krabička vznikne vystřižením čtverců o stranách $40.4\,\mathrm{mm}$. Objem je
+ Tato rovnice má pro naši úlohu jediné smysluplné řešení $x=40.4$ (další řešení $x=128.6$ neodpovídá realizovatelnému výrobku). Optimální krabička vznikne vystřižením čtverců o stranách $40.4\,\mathrm{mm}$. Objem je
  $$
-   V(40.4)=1.12 \times 10^6\,\mathrm {mm}^3=1.12\,\mathrm{l}.
+   V(40.4)=1.13 \times 10^6\,\mathrm {mm}^3=1.13\,\mathrm{l}.
  $$
 
 ```

@@ -28,7 +28,7 @@ Analogové počítače využívaly toho, že různé děje mohou být popisován
 
 * Odvození [Keplerových zákonů](https://en.wikipedia.org/wiki/Kepler%27s_laws_of_planetary_motion) pohybu planet matematickou cestou a tím potvrzení gravitačního zákona (Newton).
 * Matematický aparát pro statické výpočty a výpočty [nosníků](https://cs.wikipedia.org/wiki/Bernoulliho%E2%80%93Navierova_hypot%C3%A9za) (Euler, Bernoulli, Timoshenko).
-* Objev planety [Neptun](https://cs.wikipedia.org/wiki/Neptun_(planeta)) předpovězením existence této planety na základě jinak nevysvětlitelných poruch v dráze planety Uran (Verrier).
+* Objev planety [Neptun](https://cs.wikipedia.org/wiki/Neptun_(planeta)) předpovězením existence této planety na základě jinak nevysvětlitelných poruch v dráze planety Uran (Le Verrier).
 * Teorie rovnováhy populací na ostrovech (MacArthur, Wilson).
 * Teorie epidemií (Kermack, McKendrick).
 * [Chemické oscilátory](https://cs.wikipedia.org/wiki/Brusel%C3%A1tor) (Prigogine), Nobelova cena za nerovnovážnou termodynamiku.
@@ -322,9 +322,9 @@ produkci $\text{PXY}$, což je modelováno členem $\frac{k_2}{1+k_3x}$ v druhé
 Na rozdíl od předchozích příkladů se zde setkáváme se systémem tří vzájemně
 propojených diferenciálních rovnic. Takové systémy jsou běžné v modelování
 biologických dějů, kde dochází k vzájemným interakcím mezi několika látkami nebo
-druhy. Studují se podobnými metodami jako obyčejné diferenciální rovnice, ale jejich analýza je
+druhy. Studují se podobnými metodami jako jedna diferenciální rovnice, ale jejich analýza je
 složitější. Zejména posouzení stability rovnovážných stavů není tak přímočaré
-jako u obyčejných diferenciálních rovnic.
+jako u jedné rovnice.
 
 \iffalse
 

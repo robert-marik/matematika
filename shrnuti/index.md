@@ -160,7 +160,7 @@ Rovnice vedení tepla, difuzní rovnice nebo rovnice popisující reakci na mech
 * Převod derivací pomocí konečných diferencí na algebraické výrazy používající čtyři základní aritmetické operace.
 * Použití konečných diferencí vede k aproximaci úlohy lineárním systémem a řešení tohoto systému dává dobrý odhad řešení původní úlohy. Řádově desítky tisíc rovnic.
 * Pokud materiálové vztahy nejsou lineární, je výsledný systém nelineární. Řeší se například vícerozměrnou modifikací Newtonovy iterační metody.
-* Zpravidla je celý proces řešení plně automatizovaný a uživatel nakreslí nebo naimportuje geometrii úlohy, 
+* Zpravidla je celý proces řešení plně automatizovaný a uživatel nakreslí nebo naimportuje geometrii úlohy, zadá materiálové vlastnosti a okrajové podmínky a zbytek zajistí program.
 
 ### Integrální střední hodnota
 
@@ -239,7 +239,7 @@ Pokud neznám časový průběh veličiny ani její rychlost, ale vím, jak spol
 
 * Obecná diferenciální rovnice prvního řádu je $$\frac{\mathrm dy}{\mathrm dt}=f(y,t),$$
 my jsme se naučili řešit dvojí integrací rovnice se separovanými proměnnými ve tvaru $$\frac{\mathrm dy}{\mathrm dt}=f(y)g(t).$$
-* Diferenciální rovnice tvaru $$\frac{\mathrm dy}{\mathrm dt}=f(y)$$ má monotonii řešení dánu znaménkem pravé strany a odsud mohu posoudit i stabilitu konstantních řešení.
+* Diferenciální rovnice tvaru $$\frac{\mathrm dy}{\mathrm dt}=f(y)$$ má monotonii řešení danou znaménkem pravé strany a odsud mohu posoudit i stabilitu konstantních řešení.
 * Diferenciální rovnice tvaru $$\frac{\mathrm dy}{\mathrm dt}=f(y)-g(y)$$ je stejného typu jako předchozí rovnice a monotonie řešení a stabilita vyplyne ze vzájemného srovnání obou funkcí na pravé straně.
 
 ## Transportní děje
@@ -251,7 +251,7 @@ $$\frac{\partial u}{\partial t}=\sigma -\nabla\cdot\vec j$$
 
 * Výraz $\vec j$ vyjadřuje tok (přesněji hustotu toku).
 * Výraz $\nabla\cdot\vec j$ vyjadřuje nárůst hustoty toku, tj. jeho zesílení v daném místě.
-* Výraz $-\nabla\cdot\vec j$ vyjadřuje pokles hustoty toku, tj. jeho zeslabení toku v daném místě.
+* Výraz $-\nabla\cdot\vec j$ vyjadřuje pokles hustoty toku, tj. zeslabení toku v daném místě.
 
 Celková bilance se nazývá rovnice kontinuity.
 
