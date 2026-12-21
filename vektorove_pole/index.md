@@ -91,7 +91,7 @@ Toto je jednoduchý, ale přitom neuvěřitelně silný nástroj, který
 umožní popsat řadu zcela odlišných dějů. Pro použití v matematickém
 modelu ale musíme jednotlivé pojmy kvantifikovat. Měřit rychlost, s
 jakou se mění množství veličiny v daném místě umíme pomocí derivace
-podle času. Měřit tok přenášející sledovanou veličinu jsme
+podle času. Měřit změny v toku přenášejícím sledovanou veličinu jsme
 se naučili jako jednu z aplikací parciálních derivací: jedná se o
 záporně vzatou derivaci podle prostorové proměnné vynásobenou
 fyzikální materiálovou konstantou. Ještě se musíme naučit měřit intenzitu toku a její změny ve dvou nebo třech dimenzích.
