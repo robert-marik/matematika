@@ -4,6 +4,8 @@
 > * Procvičíme separaci proměnných a výpočet doby, za kterou děj dosáhne zadaného stavu.
 > * Posoudíme rovnovážné stavy a vyzkoušíme Eulerovu metodu.
 
+_Umění najít řešení diferenciální rovnice je sympatické a procvičíme je v několika úlohách. Není to však nic proti umění sestavit model (naučili jsme se již v prvním cvičení a připomeneme si v následující úloze), umění posoudit jednoznačnost řešení (většina modelů se řeší numericky a musíme být přesvědčeni o smysluplnosti takové činnosti) a stabilitu řešení (řešení, která nejsou stabilní, jsou sice v souladu s přírodními zákony, ale pravděpodobnost jejich spontánního výskytu je nulová). Jednoznačnost a zjednodušenou verzi stability řešení (stabilita konstantních řešení) jsme viděli na přednášce a připomeneme v dalších příkladech._
+
 ## Sestavení rovnice ze slovního popisu
 
 Zapište děje diferenciální rovnicí a doplňte počáteční podmínku. Konstanty úměrnosti volte kladné.
@@ -12,6 +14,8 @@ Zapište děje diferenciální rovnicí a doplňte počáteční podmínku. Kons
 1. Dílec o teplotě $20\,{}^\circ\mathrm C$ vložíme do lisu s teplotou $120\,{}^\circ\mathrm C$. Teplota roste rychlostí úměrnou rozdílu teplot.
 1. Tloušťka vrstvy vosku na desce stolu se používáním zmenšuje rychlostí úměrnou této tloušťce. Na začátku je $0{,}1\,\mathrm{mm}$.
 1. Z nádrže s $200$ litry laku se odebírá stálých $5$ litrů za hodinu a navíc se za hodinu odpaří $1\,\%$ aktuálního množství.
+
+_Všechny úlohy zmiňují rychlost změny, tj. derivaci. V poslední z nich se na změně podílejí dva procesy a jejich účinek se sčítá. Úloha navíc připomíná, jak se pracuje se změnou vyjádřenou procenty. Toto je používané například při úročení spojitým úrokem. Pokud pokles změníme na růst, tj. pokud změníme znaménka u derivace, máme okamžitě model růstu financí na účtu, na kterém se pravidelně připisuje úrok a k tomu se přidává fixní úložka._
 
 ```{prf:example} Řešení
 :class: dropdown
@@ -22,6 +26,70 @@ Zapište děje diferenciální rovnicí a doplňte počáteční podmínku. Kons
 1. $\displaystyle\frac{\mathrm dh}{\mathrm dt}=-kh$, $h(0)=0{,}1$.
 1. $\displaystyle\frac{\mathrm dV}{\mathrm dt}=-5-0{,}01V$, $V(0)=200$. Rychlosti obou úbytků se sčítají. Rovnice platí, dokud v nádrži nějaký lak je.
 ```
+
+````{prf:algorithm} Růst úměrný vzdálenosti od cílové hodnoty
+:class: dropdown
+
+**Model růstu úměrného vzdálenosti od cílové hodnoty**
+
+\iffalse
+
+```{figure} pstruh.jpg
+Model popsaný v této úloze se často používá například při studiu růstu ryb. Obrázek: pixabay.com, PublicDomainImages
+```
+
+\fi
+
+Mnoho
+živočichů roste tak, že mohou dorůstat jisté maximální délky a
+rychlost jejich růstu je úměrná délce, která jim do této maximální
+délky chybí (tj. kolik ještě musí do této maximální délky
+dorůst). Sestavte matematický model popisující takovýto růst
+(von Bertalanffy growth model).
+
+_Jakmile vidíme, že v zadání figuruje rychlost změny veličiny,
+  která nás zajímá, je jasné, že kvantitativní model bude obsahovat
+  derivaci. Rovnici je možné i vyřešit, a to stejně jako u sušení řeziva v další úloze._
+
+```{prf:example} Řešení
+:class: dropdown
+:nonumber:
+
+Je-li $L$ délka a $L_{\max}$ maximální délka, potom do maximální délky chybí  $L_{\max}-L$ a model má tvar $$\frac{\mathrm dL}{\mathrm dt}=k (L_{\max}-L).$$
+
+
+```
+
+````
+
+````{prf:algorithm} Kontaminace a čištění
+:class: dropdown
+
+**Kontaminace a čištění**
+
+\iffalse
+
+```{figure} kontaminace.jpg
+pixabay.com
+```
+
+\fi
+
+Znečišťující látky se v kontaminované oblasti rozkládají tak, že za den se samovolně rozloží 
+$8\%$ aktuálního znečištění. Kromě toho pracovníci odstraňují látky rychlostí $30$
+galonů denně. Vyjádřete tento proces kvantitativně pomocí vhodného
+modelu.
+
+```{prf:example} Řešení
+:class: dropdown
+:nonumber:
+
+Je-li $y$ znečištění v galonech a $t$ čas ve dnech, má model tvar
+$$\frac{\mathrm dy}{\mathrm dt}=-0.08y-30.$$
+
+```
+
+````
 
 ## Sušení řeziva
 
@@ -71,6 +139,26 @@ Formaldehyd se z dřevěného výrobku v malé nevětrané místnosti uvolňuje 
 1. Jen nakrátko. Po vyvětrání se koncentrace znovu blíží ke stejné rovnovážné hodnotě a za čtyři hodiny je na její polovině. Pomůže trvalé větrání nebo odstranění zdroje.
 ```
 
+## Známe rychlost jako funkci času
+
+Nejjednodušší diferenciální rovnice mají na pravé straně jen čas. Stačí jednou integrovat.
+
+1. Teplota studeného akumulátoru přeneseného do místnosti o pokojové teplotě roste rychlostí $\frac12e^{-t}\ {}^\circ\mathrm C/\mathrm{hod}$, kde $t$ je čas v hodinách. Najděte změnu teploty akumulátoru za prvních pět hodin.
+1. Termohrnek bez atestu vyrobený z rozemletého plastu ze staré elektroniky uvolňuje do nápoje zpomalovače hoření (BFR). Tempo se snižuje s rostoucí kontaminací a s klesající teplotou nápoje, tedy klesá v čase. Vhodným modelem může být například rychlost $r(t)=(10-2t)\,\mu\mathrm g/\mathrm{hod}$, kde $t$ je čas v hodinách. Jaké množství BFR se uvolní za první hodinu a jaké za druhou?
+
+```{prf:example} Řešení
+:class: dropdown
+:nonumber:
+
+1. Změna teploty je integrálem rychlosti,
+   $$\Delta T=\int_0^5\frac12e^{-t}\,\mathrm dt=\frac12\left[-e^{-t}\right]_0^5=\frac12\left(1-e^{-5}\right)\approx 0{,}497\,{}^\circ\mathrm C.$$
+1. Za první hodinu se uvolní
+   $$\int_0^1(10-2t)\,\mathrm dt=\left[10t-t^2\right]_0^1=9\,\mu\mathrm g$$
+   a za druhou
+   $$\int_1^2(10-2t)\,\mathrm dt=\left[10t-t^2\right]_1^2=16-9=7\,\mu\mathrm g.$$
+   Za druhou hodinu je to o $2\,\mu\mathrm g$ méně. Model má smysl jen do páté hodiny, kdy rychlost klesne na nulu.
+```
+
 ## Řešení ODE a IVP 
 
 1. $\frac{\mathrm dy}{\mathrm dx}=xy^2$
@@ -108,93 +196,6 @@ Formaldehyd se z dřevěného výrobku v malé nevětrané místnosti uvolňuje 
     * Pravá strana má ohraničenou (dokonce konstantní) derivaci podle $m$. Proto je řešení každé počáteční úlohy určeno jednoznačně. Řešení z předchozího bodu je jediné a další nemusíme hledat.
 
 ```
-
-## Stavebniny vedle čebínského nádraží: model
-
-\iffalse 
-
-```{figure} pokros.jpg
-vlastní
-```
-
-\fi 
-
-Hromada sypkého materiálu má tvar kužele. Úhel u vrcholu je
-konstantní, daný mechanickými vlastnostmi materiálu a je nezávislý na
-objemu. Předpokládejme, že personál stavebnin přisypává na hromadu
-materiál konstantní rychlostí (v jednotkách objemu za jednotku
-času). Tato hromada je však v poměrně otevřené krajině a vítr
-rozfoukává materiál po okolí. Je rozumné předpokládat, že rozfoukávání
-(opět v jednotkách objemu za jednotku času) se děje rychlostí úměrnou
-povrchu návětrné strany pláště. Vyjádřete proces kvantitativně pomocí
-derivací.  Napište rovnici pro derivaci objemu hromady podle času.
-
-_Po přepisu zadání do matematického modelu máme dvě veličiny měnící se s časem v jedné rovnici. Derivace objemu, která nás zajímá, již v rovnici přítomna naštěstí je. Stačí vyjádřit obsah pomocí objemu, nejlépe úvahou o tom, jak obě veličiny rostou při zvětšení rozměrů._
-
-```{prf:example} Řešení
-:class: dropdown
-:nonumber:
-
-Rychlost, s jakou se mění objem, je $\frac{\mathrm dV}{\mathrm dt}$, rychlost přisypávání označme $R$, povrch návětrné strany $S$.
-Podle zadání platí
-$$  \frac{\mathrm dV}{\mathrm dt} = R - k_0S.$$
-Protože kužel má stále stejný tvar, objem jednoznačně determinuje rozměry, povrch kužele, nebo i povrch poloviny pláště, tj. povrch návětrné strany. Zvětšíme-li všechny rozměry kužele $\lambda$-krát, vzroste povrch $\lambda^2$-krát a objem $\lambda^3$-krát. Povrch je proto úměrný objemu umocněnému na $\frac 23$. Existuje tedy konstanta taková, že $$S=k_1V^{\frac 23}.$$ Spojením těchto dvou vztahů dostáváme
-$$  \frac{\mathrm dV}{\mathrm dt} = R - k V^{\frac 23},$$
-kde $R$ a $k=k_0k_1$ jsou konstanty.
-
-```
-
-## Stavebniny vedle čebínského nádraží: stabilita řešení
-
-\iffalse 
-
-```{figure} pokros.jpg
-vlastní
-```
-
-\fi 
-
-Hromada sypkého materiálu má tvar kužele. Úhel u vrcholu je konstantní, daný
-mechanickými vlastnostmi materiálu a je nezávislý na
-objemu. V předchozím příkladě jsme sestavili diferenciální rovnici popisující růst hromady ve tvaru
-$$\frac{\mathrm dV}{\mathrm dt}=R-kV^{\frac 23},$$
-kde $R$ je rychlost přisypávání a $k$ konstanta.
-
-1. Existuje konstantní řešení? Pokud ano, je stabilní nebo nestabilní? Zdůvodněte.
-1. Může hromada skončit i při neustálém přisypávání celá rozfoukaná?
-1. Mohou pracovníci navršit hromadu do libovolné výšky anebo pro velkou hromadu je již rozfoukávání rychlejší než přisypávání?
-
-```{prf:example} Řešení
-:class: dropdown
-:nonumber:
-
-Označme $f(V)=R-kV^{\frac 23}$.
-Konstantní řešení je řešením rovnice $f(V)=0$, tj. $$R-kV^{\frac 23}=0.$$ Odsud
-$$V_0=\left(\frac{R}{k}\right)^{3/2}.$$ Protože $f$ klesá v bodě $V_0$, je toto řešení stabilní.
-
-Protože $f(0)>0$, malá hromada vždy roste a proto nemůže skončit celá rozfoukaná. Pro malý objem je přisypávání intenzivnější než rozfoukávání.
-
-Protože $f$ je pro velké $V$ záporná, pro velkou hromadu objem ubývá (více se rozfouká než přisype) a hromadu není možné navršit libovolně velkou. 
-
-```
-
-## Eulerova metoda
-
-Vraťte se k sušení řeziva, $\frac{\mathrm du}{\mathrm dt}=-0{,}1(u-8)$, $u(0)=40$.
-
-1. Vypočtěte třemi kroky Eulerovy metody vlhkost po šesti dnech.
-1. Porovnejte ji s přesnou hodnotou a vysvětlete, proč se výsledek odchyluje právě tímto směrem.
-
-```{prf:example} Řešení
-:class: dropdown
-:nonumber:
-
-1. Krok je $h=2$ dny a počítáme podle vzorce $u_{n+1}=u_n-2\cdot 0{,}1\,(u_n-8)$,
-   $$\begin{aligned}u_1&=40-0{,}2\cdot 32=33{,}6\\ u_2&=33{,}6-0{,}2\cdot 25{,}6=28{,}48\\ u_3&=28{,}48-0{,}2\cdot 20{,}48\approx 24{,}4.\end{aligned}$$
-1. Přesně je $u(6)=8+32e^{-0{,}6}\approx 25{,}6$. Metoda dala vlhkost nižší. V každém kroku počítá s rychlostí z jeho začátku, schnutí se ale během kroku zpomaluje.
-```
-
-## Další úlohy
 
 ````{prf:algorithm} Tloušťka ledu
 :class: dropdown
@@ -349,89 +350,87 @@ Je-li $h(t_0)=0$, může to být proto, že voda v čase $t_0$ právě vytekla, 
 
 ````
 
-````{prf:algorithm} Kontaminace a čištění
-:class: dropdown
+## Stavebniny vedle čebínského nádraží: model
 
-**Kontaminace a čištění**
+\iffalse 
 
-\iffalse
-
-```{figure} kontaminace.jpg
-pixabay.com
+```{figure} pokros.jpg
+vlastní
 ```
 
-\fi
+\fi 
 
-Znečišťující látky se v kontaminované oblasti rozkládají tak, že za den se samovolně rozloží 
-$8\%$ aktuálního znečištění. Kromě toho pracovníci odstraňují látky rychlostí $30$
-galonů denně. Vyjádřete tento proces kvantitativně pomocí vhodného
-modelu.
+Hromada sypkého materiálu má tvar kužele. Úhel u vrcholu je
+konstantní, daný mechanickými vlastnostmi materiálu a je nezávislý na
+objemu. Předpokládejme, že personál stavebnin přisypává na hromadu
+materiál konstantní rychlostí (v jednotkách objemu za jednotku
+času). Tato hromada je však v poměrně otevřené krajině a vítr
+rozfoukává materiál po okolí. Je rozumné předpokládat, že rozfoukávání
+(opět v jednotkách objemu za jednotku času) se děje rychlostí úměrnou
+povrchu návětrné strany pláště. Vyjádřete proces kvantitativně pomocí
+derivací.  Napište rovnici pro derivaci objemu hromady podle času.
 
-_Tento příklad opět zmiňuje rychlost změny, tj. derivaci. Tentokrát se na změně podílejí dva procesy a jejich účinek se sčítá. Příklad navíc připomíná, jak se pracuje se změnou vyjádřenou procenty. Toto je používané například při úročení spojitým úrokem. Pokud pokles změníme na růst, tj. pokud změníme
-  znaménka u derivace, máme okamžitě model růstu financí na účtu, na kterém se pravidelně připisuje úrok a k tomu se přidává fixní úložka._
+_Toto je podobný model jako model vypouštění nádrže, ale kratší. Opět máme po přepisu zadání do matematického modelu dvě veličiny měnící se s časem v jedné rovnici. Derivace objemu, která nás zajímá, již v rovnici přítomna naštěstí je. Stačí vyjádřit obsah pomocí objemu, nejlépe úvahou o tom, jak obě veličiny rostou při zvětšení rozměrů._
 
 ```{prf:example} Řešení
 :class: dropdown
 :nonumber:
 
-Je-li $y$ znečištění v galonech a $t$ čas ve dnech, má model tvar
-$$\frac{\mathrm dy}{\mathrm dt}=-0.08y-30.$$
+Rychlost, s jakou se mění objem, je $\frac{\mathrm dV}{\mathrm dt}$, rychlost přisypávání označme $R$, povrch návětrné strany $S$.
+Podle zadání platí
+$$  \frac{\mathrm dV}{\mathrm dt} = R - k_0S.$$
+Protože kužel má stále stejný tvar, objem jednoznačně determinuje rozměry, povrch kužele, nebo i povrch poloviny pláště, tj. povrch návětrné strany. Zvětšíme-li všechny rozměry kužele $\lambda$-krát, vzroste povrch $\lambda^2$-krát a objem $\lambda^3$-krát. Povrch je proto úměrný objemu umocněnému na $\frac 23$. Existuje tedy konstanta taková, že $$S=k_1V^{\frac 23}.$$ Spojením těchto dvou vztahů dostáváme
+$$  \frac{\mathrm dV}{\mathrm dt} = R - k V^{\frac 23},$$
+kde $R$ a $k=k_0k_1$ jsou konstanty.
 
 ```
 
-````
+## Stavebniny vedle čebínského nádraží: stabilita řešení
 
-````{prf:algorithm} Růst úměrný vzdálenosti od cílové hodnoty
-:class: dropdown
+\iffalse 
 
-**Model růstu úměrného vzdálenosti od cílové hodnoty**
-
-\iffalse
-
-```{figure} pstruh.jpg
-Model popsaný v této úloze se často používá například při studiu růstu ryb. Obrázek: pixabay.com, PublicDomainImages
+```{figure} pokros.jpg
+vlastní
 ```
 
-\fi
+\fi 
 
-Mnoho
-živočichů roste tak, že mohou dorůstat jisté maximální délky a
-rychlost jejich růstu je úměrná délce, která jim do této maximální
-délky chybí (tj. kolik ještě musí do této maximální délky
-dorůst). Sestavte matematický model popisující takovýto růst
-(von Bertalanffy growth model).
+Hromada sypkého materiálu má tvar kužele. Úhel u vrcholu je konstantní, daný
+mechanickými vlastnostmi materiálu a je nezávislý na
+objemu. V předchozím příkladě jsme sestavili diferenciální rovnici popisující růst hromady ve tvaru
+$$\frac{\mathrm dV}{\mathrm dt}=R-kV^{\frac 23},$$
+kde $R$ je rychlost přisypávání a $k$ konstanta.
 
-_Jakmile vidíme, že v zadání figuruje rychlost změny veličiny,
-  která nás zajímá, je jasné, že kvantitativní model bude obsahovat
-  derivaci. Rovnici je možné i vyřešit, a to stejně jako u sušení řeziva._
+1. Existuje konstantní řešení? Pokud ano, je stabilní nebo nestabilní? Zdůvodněte.
+1. Může hromada skončit i při neustálém přisypávání celá rozfoukaná?
+1. Mohou pracovníci navršit hromadu do libovolné výšky anebo pro velkou hromadu je již rozfoukávání rychlejší než přisypávání?
 
 ```{prf:example} Řešení
 :class: dropdown
 :nonumber:
 
-Je-li $L$ délka a $L_{\max}$ maximální délka, potom do maximální délky chybí  $L_{\max}-L$ a model má tvar $$\frac{\mathrm dL}{\mathrm dt}=k (L_{\max}-L).$$
+Označme $f(V)=R-kV^{\frac 23}$.
+Konstantní řešení je řešením rovnice $f(V)=0$, tj. $$R-kV^{\frac 23}=0.$$ Odsud
+$$V_0=\left(\frac{R}{k}\right)^{3/2}.$$ Protože $f$ klesá v bodě $V_0$, je toto řešení stabilní.
 
+Protože $f(0)>0$, malá hromada vždy roste a proto nemůže skončit celá rozfoukaná. Pro malý objem je přisypávání intenzivnější než rozfoukávání.
+
+Protože $f$ je pro velké $V$ záporná, pro velkou hromadu objem ubývá (více se rozfouká než přisype) a hromadu není možné navršit libovolně velkou. 
 
 ```
 
-````
+## Eulerova metoda
 
-### Známe rychlost jako funkci času
+Vraťte se k sušení řeziva, $\frac{\mathrm du}{\mathrm dt}=-0{,}1(u-8)$, $u(0)=40$.
 
-Nejjednodušší diferenciální rovnice mají na pravé straně jen čas. Stačí jednou integrovat.
-
-1. Teplota studeného akumulátoru přeneseného do místnosti o pokojové teplotě roste rychlostí $\frac12e^{-t}\ {}^\circ\mathrm C/\mathrm{hod}$, kde $t$ je čas v hodinách. Najděte změnu teploty akumulátoru za prvních pět hodin.
-1. Termohrnek bez atestu vyrobený z rozemletého plastu ze staré elektroniky uvolňuje do nápoje zpomalovače hoření (BFR). Tempo se snižuje s rostoucí kontaminací a s klesající teplotou nápoje, tedy klesá v čase. Vhodným modelem může být například rychlost $r(t)=(10-2t)\,\mu\mathrm g/\mathrm{hod}$, kde $t$ je čas v hodinách. Jaké množství BFR se uvolní za první hodinu a jaké za druhou?
+1. Vypočtěte třemi kroky Eulerovy metody vlhkost po šesti dnech.
+1. Porovnejte ji s přesnou hodnotou a vysvětlete, proč se výsledek odchyluje právě tímto směrem.
 
 ```{prf:example} Řešení
 :class: dropdown
 :nonumber:
 
-1. Změna teploty je integrálem rychlosti,
-   $$\Delta T=\int_0^5\frac12e^{-t}\,\mathrm dt=\frac12\left[-e^{-t}\right]_0^5=\frac12\left(1-e^{-5}\right)\approx 0{,}497\,{}^\circ\mathrm C.$$
-1. Za první hodinu se uvolní
-   $$\int_0^1(10-2t)\,\mathrm dt=\left[10t-t^2\right]_0^1=9\,\mu\mathrm g$$
-   a za druhou
-   $$\int_1^2(10-2t)\,\mathrm dt=\left[10t-t^2\right]_1^2=16-9=7\,\mu\mathrm g.$$
-   Za druhou hodinu je to o $2\,\mu\mathrm g$ méně. Model má smysl jen do páté hodiny, kdy rychlost klesne na nulu.
+1. Krok je $h=2$ dny a počítáme podle vzorce $u_{n+1}=u_n-2\cdot 0{,}1\,(u_n-8)$,
+   $$\begin{aligned}u_1&=40-0{,}2\cdot 32=33{,}6\\ u_2&=33{,}6-0{,}2\cdot 25{,}6=28{,}48\\ u_3&=28{,}48-0{,}2\cdot 20{,}48\approx 24{,}4.\end{aligned}$$
+1. Přesně je $u(6)=8+32e^{-0{,}6}\approx 25{,}6$. Metoda dala vlhkost nižší. V každém kroku počítá s rychlostí z jeho začátku, schnutí se ale během kroku zpomaluje.
 ```

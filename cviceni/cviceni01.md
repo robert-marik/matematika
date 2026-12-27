@@ -63,12 +63,57 @@ Určete derivace následujících funkcí, kde $a,b,\mu\in\mathbb{R}$.
 1. $f'(r)=3r^2+4r$
 1. $f'(x)=(3x^{3/2}+9x^5)'=\frac 92\sqrt x+45x^4$
 1. $f'(x)=-be^{bx}$
-1. $f'(x)=4(x^2-1)^32x=8x(x^2-1)^3$
+1. $f'(x)=4(x^2-1)^3\cdot 2x=8x(x^2-1)^3$
 1. $f'(x)=\frac 1{\sqrt \pi} e^{ax^2}2ax$
 1. $f'(x)=\frac{-2}{(x+6)^3}$
 1. $f'(x)=\frac{-2a\mu}{(\mu x+b)^3}$
 
 ```
+
+````{prf:algorithm} Derivace podle různých proměnných
+:class: dropdown
+
+<div class="shorten" data-text="Volitelně další derivace.">
+
+Určete derivace následujících funkcí jedné proměnné. Ostatní veličiny jsou parametry. Pokud v zadaném vzorci odhalíte vztah mezi veličinami známý ze středoškolské geometrie, pokuste se najít odpovídající interpretaci derivace.
+
+1.  $V(r)=\frac 43\pi r^3$ 
+1.  $S(r)=4\pi r^2$ 
+1.  $A(r)=\pi r^2$
+1.  $V(h)=\frac 13 \pi r^2h$
+1.  $S(a)=6a^2$
+1.  $U(v)=\frac 12 mv^2$
+1.  $V(r)=\frac {a}{r^2}$  
+1.  $f(y)=ae^{by}$
+1.  $S(r)= 2\pi r^2 + 2\pi r h$
+1.  $S(h)= 2\pi r^2 + 2\pi r h$
+1.  $S(a)= \frac 12(a+c)v$
+1.  $L(r)= 2\pi r$
+
+_V tomto příkladě se učíme mimo jiné derivovat i podle jiné proměnné než podle $x$. To je nezbytné pro aplikace. Abychom nebyli fixováni na proměnnou $x$, je vhodné se učit vzorce pro derivování vyjadřovat slovně a bez jména konkrétní proměnné._
+
+```{prf:example} Řešení
+:class: dropdown
+:nonumber:
+
+1.  $\frac{\mathrm dV}{\mathrm dr}=4\pi r^2$, rychlost změny objemu koule při změnách poloměru, tj. změna objemu koule vztažená k jednotkové změně poloměru
+1.  $\frac{\mathrm dS}{\mathrm dr}=8\pi r$, rychlost změny povrchu koule při změnách poloměru, tj. změna povrchu koule vztažená k jednotkové změně poloměru
+1.  $\frac{\mathrm dA}{\mathrm dr}=2\pi r$, rychlost změny obsahu kruhu při změnách poloměru, tj. změna obsahu kruhu vztažená k jednotkové změně poloměru
+1.  $\frac{\mathrm dV}{\mathrm dh}=\frac 13\pi r^2$, rychlost změny objemu kužele při změnách výšky, tj. změna objemu kužele vztažená k jednotkové změně výšky při zachovaném poloměru podstavy
+1.  $\frac{\mathrm dS}{\mathrm da}=12a$, změna povrchu krychle vyvolaná jednotkovou změnou délky hrany krychle
+1.  $\frac{\mathrm dU}{\mathrm dv}=mv$ 
+1.  $\frac{\mathrm dV}{\mathrm dr}=-2\frac{a}{r^3}$
+1.  $\frac{\mathrm df}{\mathrm dy}=abe^{by}$
+1.  $\frac{\mathrm dS}{\mathrm dr}=4\pi r+2\pi h$, 
+1.  $\frac{\mathrm dS}{\mathrm dh}=2\pi r$, 
+1.  $\frac{\mathrm dS}{\mathrm da}=\frac 12v$,
+1.  $\frac{\mathrm dL}{\mathrm dr}=2\pi$, 
+
+```
+
+</div>
+
+````
 
 ## Chladnutí výlisku
 
@@ -78,84 +123,17 @@ Výlisek po vyjmutí z lisu chladne podle funkce $$T=20+100e^{-0{,}05t},$$ kde $
 1. Jak rychle výlisek chladne na začátku a jak rychle po dvaceti minutách?
 1. Ověřte, že rychlost chladnutí je úměrná rozdílu teploty výlisku a teploty okolí.
 
+_V tomto příkladě se setkáváme s klasickou interpretací derivace jako rychlosti změny, tj. hodnoty, o kterou se změní závislá veličina, když se nezávislá veličina změní o jednotku._
+
 ```{prf:example} Řešení
 :class: dropdown
 :nonumber:
 
 1. $\frac{\mathrm dT}{\mathrm dt}=100\cdot(-0{,}05)e^{-0{,}05t}=-5e^{-0{,}05t}$ ve stupních Celsia za minutu.
-1. Pro $t=0$ je derivace $-5$, výlisek chladne rychlostí $5\,^\circ\mathrm C$ za minutu. Pro $t=20$ je derivace $-5e^{-1}\approx -1{,}84$, výlisek chladne rychlostí asi $1{,}8\,^\circ\mathrm C$ za minutu.
+1. Pro $t=0$ je derivace $-5$, výlisek chladne rychlostí $5\,^\circ\mathrm C$ za minutu, tj. během první minuty jeho teplota klesne přibližně o pět stupňů. (Slovo přibližně je použito proto, že derivace je okamžitá rychlost a není zaručeno, že tato rychlost se udrží po celou jednotku času, tj. po celou minutu.) Pro $t=20$ je derivace $-5e^{-1}\approx -1{,}84$, výlisek chladne rychlostí asi $1{,}8\,^\circ\mathrm C$ za minutu.
 1. Ze zadání je $T-20=100e^{-0{,}05t}$. Proto $\frac{\mathrm dT}{\mathrm dt}=-0{,}05\cdot 100e^{-0{,}05t}=-0{,}05(T-20)$.
 
 ```
-
-## Deformace sloupku regálu
-
-Body svislého sloupku délky $3\,\mathrm m$ se po zatížení posunou o $$u(x)=0{,}3x-0{,}05x^2,$$ kde $x$ je vzdálenost od uchyceného konce v metrech a $u$ je posunutí v milimetrech.
-
-1. Najděte deformaci $\varepsilon=\frac{\mathrm du}{\mathrm dx}$ jako bezrozměrné číslo.
-1. Kde je deformace největší a kde nulová? Kde je největší posunutí?
-1. Jaké je napětí v místě největší deformace, je-li $E=10\,000\,\mathrm{MPa}$?
-
-```{prf:example} Řešení
-:class: dropdown
-:nonumber:
-
-1. $\varepsilon=0{,}3-0{,}1x$ v milimetrech na metr. Bezrozměrně $\varepsilon=(0{,}3-0{,}1x)\cdot 10^{-3}$.
-1. Deformace klesá, největší je u uchycení, $\varepsilon(0)=0{,}3\cdot 10^{-3}$. Na volném konci je $\varepsilon(3)=0$. Posunutí je největší na volném konci, $u(3)=0{,}9-0{,}45=0{,}45\,\mathrm{mm}$.
-1. $\sigma=E\varepsilon=10\,000\cdot 0{,}0003=3\,\mathrm{MPa}$.
-
-```
-
-## Mezní náklady na židli
-
-Náklady na výrobu $x$ židlí v korunách jsou $$C(x)=20\,000+800x-0{,}5x^2,\qquad 0\leq x\leq 300.$$
-
-1. Určete derivaci pro $x=100$, její jednotku a význam.
-1. Porovnejte ji s přesnou cenou sto první židle.
-1. Jaké jsou průměrné náklady na jednu židli při výrobě sta kusů? Proč se liší od mezních?
-
-```{prf:example} Řešení
-:class: dropdown
-:nonumber:
-
-1. $C'(x)=800-x$, takže $C'(100)=700$ korun na židli. Při stokusové výrobě zvýší další židle náklady přibližně o $700$ korun.
-1. $C(101)-C(100)=95\,699{,}5-95\,000=699{,}5$ koruny. Derivace dává téměř stejný výsledek jednodušším výpočtem.
-1. $\frac{C(100)}{100}=\frac{95\,000}{100}=950$ korun. Průměr zahrnuje i pevné náklady $20\,000$ korun, které se s další židlí nemění.
-
-```
-
-## Skvrna od mořidla
-
-Rozlité mořidlo vytváří kruhovou skvrnu. V okamžiku, kdy je poloměr $5\,\mathrm{cm}$, roste poloměr rychlostí $0{,}2\,\mathrm{cm}$ za minutu. Jak rychle roste plocha skvrny?
-
-```{prf:example} Řešení
-:class: dropdown
-:nonumber:
-
-Plocha je $S=\pi r^2$ a poloměr se mění s časem. Podle řetězového pravidla
-$$\frac{\mathrm dS}{\mathrm dt}=\frac{\mathrm dS}{\mathrm dr}\frac{\mathrm dr}{\mathrm dt}=2\pi r\frac{\mathrm dr}{\mathrm dt}=2\pi\cdot 5\cdot 0{,}2\approx 6{,}3\,\mathrm{cm}^2/\mathrm{min}.$$
-
-```
-
-## Zápis děje pomocí derivace: sušení
-
-Vlhkost dílce $u$ v procentech klesá rychlostí úměrnou rozdílu mezi okamžitou vlhkostí a rovnovážnou vlhkostí $8\,\%$. Při vlhkosti $30\,\%$ klesá rychlostí $2{,}2\,\%$ za den.
-
-1. Zapište děj pomocí derivace.
-1. Určete konstantu úměrnosti.
-1. Jak rychle dílec schne při vlhkosti $12\,\%$?
-
-```{prf:example} Řešení
-:class: dropdown
-:nonumber:
-
-1. Rychlost růstu vlhkosti je $\frac{\mathrm du}{\mathrm dt}$. Protože vlhkost klesá, je $\frac{\mathrm du}{\mathrm dt}=-k(u-8)$, kde $k>0$.
-1. $2{,}2=k(30-8)$, odkud $k=0{,}1\,\mathrm{den}^{-1}$.
-1. $0{,}1\cdot(12-8)=0{,}4\,\%$ za den. Dosušování je mnohem pomalejší než začátek sušení.
-
-```
-
-## Další úlohy
 
 ````{prf:algorithm} Růst ryby
 :class: dropdown
@@ -176,7 +154,7 @@ $$
   $\frac{\mathrm{d}l}{\mathrm {d}t}$. Určete jednotku této derivace a
   slovní interpretaci hodnoty derivace v bodě $t=12$.
 
-_Upraveno podle Stewart, Day: Biocalculus. Calculus for the life sciences. V tomto příkladě se setkáváme s klasickou interpretací derivace jako rychlosti změny, tj. hodnoty, o kterou se změní závislá veličina, když se nezávislá veličina změní o jednotku._
+_Upraveno podle Stewart, Day: Biocalculus. Calculus for the life sciences._
 
 ```{prf:example} Řešení
 :class: dropdown
@@ -195,6 +173,26 @@ Zadaná funkce vyjadřující závislost délky na čase je polynom. Použitím 
 
 ````
 
+## Deformace sloupku regálu
+
+Body svislého sloupku délky $3\,\mathrm m$ se po zatížení posunou o $$u(x)=0{,}3x-0{,}05x^2,$$ kde $x$ je vzdálenost od uchyceného konce v metrech a $u$ je posunutí v milimetrech.
+
+1. Najděte deformaci $\varepsilon=\frac{\mathrm du}{\mathrm dx}$ jako bezrozměrné číslo.
+1. Kde je deformace největší a kde nulová? Kde je největší posunutí?
+1. Jaké je napětí v místě největší deformace, je-li $E=10\,000\,\mathrm{MPa}$?
+
+_Rychlost změny ale nemusí být jenom klasické chápání rychlosti jako závislosti na čase. Derivace vyjadřuje, jak závislá veličina reaguje na změny nezávislé veličiny. Pro pochopení, co derivace vyjadřuje, hraje velkou roli i jednotka této derivace._
+
+```{prf:example} Řešení
+:class: dropdown
+:nonumber:
+
+1. $\varepsilon=0{,}3-0{,}1x$ v milimetrech na metr, protože pro srozumitelnější interpretaci je někdy vhodné jednotky nevykrátit. Bezrozměrně $\varepsilon=(0{,}3-0{,}1x)\cdot 10^{-3}$.
+1. Deformace klesá, největší je u uchycení, $\varepsilon(0)=0{,}3\cdot 10^{-3}$. Na volném konci je $\varepsilon(3)=0$. Posunutí je největší na volném konci, $u(3)=0{,}9-0{,}45=0{,}45\,\mathrm{mm}$.
+1. $\sigma=E\varepsilon=10\,000\cdot 0{,}0003=3\,\mathrm{MPa}$.
+
+```
+
 ````{prf:algorithm} Bazální metabolismus
 :class: dropdown
 
@@ -212,52 +210,13 @@ $A$ je konstanta, která je specifická pro daný druh a v rámci daného
 druhu klesá s věkem. Určete derivaci $$\frac{\mathrm d M}{\mathrm dW}$$
 a určete i fyzikální jednotku a slovní interpretaci této derivace.
 
-_Zpracováno podle Monteith, Unsworth: Principles of Environmental Physics. Tady je opět klasická interpretace derivace jako rychlosti změny. Rychlost změny ale nemusí být jenom klasické chápání rychlosti jako závislosti na čase. Derivace vyjadřuje, jak závislá veličina reaguje na změny nezávislé veličiny. Pro pochopení, co derivace vyjadřuje, hraje velkou roli i jednotka této derivace. Označení je ponecháno z původní literatury, mimo jiné $M$ není hmotnost a $W$ není watt. Vztah je v literatuře znám jako Kleiberův zákon. Vysvětluje se pomocí něj rozdílná délka života různých živočišných druhů._
+_Zpracováno podle Monteith, Unsworth: Principles of Environmental Physics. Tady je opět klasická interpretace derivace jako rychlosti změny. Označení je ponecháno z původní literatury, mimo jiné $M$ není hmotnost a $W$ není watt. Vztah je v literatuře znám jako Kleiberův zákon. Vysvětluje se pomocí něj rozdílná délka života různých živočišných druhů._
 
 ```{prf:example} Řešení
 :class: dropdown
 :nonumber:
 
 Pro výpočet si stačí uvědomit, že funkce je konstantním násobkem mocninné funkce a umíme ji tedy zderivovat podle pravidla pro derivaci konstantního násobku a pravidla pro derivaci mocninné funkce. Derivace je $$\frac {\mathrm dM}{\mathrm dW}=\frac {\mathrm d}{\mathrm dW}(AW^n)=nAW^{n-1}$$ podle pravidla pro derivaci konstantního násobku a pro derivaci mocniny. Jednotka derivace je stejná, jako bychom místo derivování dělili, tj. watt na kilogram, $$\left[\frac {\mathrm dM}{\mathrm dW}\right]=\frac{\mathrm W}{\mathrm {kg}}.$$ Derivace udává rychlost, s jakou se projeví změna hmotnosti na bazálním metabolismu. Je to nárůst bazálního metabolismu způsobený nárůstem hmotnosti a přepočtený na jednotkovou změnu hmotnosti. Přibližně také změna bazálního metabolismu ve wattech při změně hmotnosti o kilogram u velkých živočichů nebo v miliwattech při změně hmotnosti o gram u drobných živočichů. Například u malých ptáčků nemá smysl uvažovat nárůst hmotnosti o kilogram a pro interpretaci raději přejdeme k jednotkám tisíckrát menším.
-```
-
-````
-
-````{prf:algorithm} Mezní náklady na výrobu letadel
-:class: dropdown
-
-\iffalse 
-
-
-```{figure} airbus.jpg
-wikimedia.org
-```
-
-\fi
-
-Náklady na produkci $x$ letadel za rok jsou (v milionech
-Euro) dány funkcí
-$$C(x) = 6 + \sqrt{4x + 4},\qquad  0 \leq x \leq 30.$$
-Platí $C'(15)=0.25$. Určete, jakou tato derivace má slovní
-interpretaci a určete i jednotku této derivace.
-
-_Toto je jedna z nejrozšířenějších aplikací derivací mimo přírodní vědy. Zajímáme se o to, jak rychle rostou ekonomické veličiny, protože ekonomika je za vším. Veličiny, které v ekonomii získáváme derivováním, obsahují zpravidla slovo "mezní", nebo též "marginální". Podle Wikipedie nastupující technická revoluce nazývaná Průmysl 4.0 přinese výrobu s velmi malými mezními náklady. Tedy derivace nákladů na výrobu podle množství vyrobeného zboží bude malá. To odpovídá představě výroby v robotizovaných halách, kde hlavním nákladem je vybudování výrobního zařízení._
-
-```{prf:example} Řešení
-:class: dropdown
-:nonumber:
-
-Jednotka derivace $C'(x)$ je $\mathrm{milion\ Euro}/\mathrm{kus}$, resp. 
-$\mathrm{milion\ Euro}/\mathrm{letadlo}$, resp. milion Euro, podle toho, jak nazveme jednotky, v nichž měříme počet letadel.
-
-Derivace $C'(15)$ vyjadřuje rychlost, s jakou rostou náklady při produkci $15$ letadel. Je to cena vztažená na jednotkový přírůstek, tj. jedná se vlastně o cenu výroby šestnáctého letadla. Šestnácté letadlo má výrobní náklady 0.25 milionů euro.
-
-*Poznámka 1:* Jinou cestou, jak určit cenu šestnáctého letadla je použít rozdíl $$C(16)-C(15)\approx 0.246.$$ Toto je cesta, která se zdá výhodnější, protože není nutné derivovat. Ale tato cesta zpravidla vede ke složitějším postupům, jakmile tento výpočet vstupuje jako jedna z komponent do složitějšího modelu. Odhad ceny dalšího letadla při produkci $x$ letadel je bez derivace roven
-$$C(x+1)-C(x)=\sqrt{4(x+1)+4}-\sqrt{4x+4}$$ a s derivací
-$$C'(x)=\frac{2}{\sqrt{4x+4}}.$$ Ve druhém případě máme zlomek s konstantním čitatelem (vlastně se jedná o mocninnou funkci s exponentem $-\frac 12$), v prvním případě máme rozdíl dvou odmocnin. Druhá metoda tedy vede k jednodušší funkci a tato jednoduchost může být kriticky důležitá, pokud námi odvozená cena dalšího letadla vstupuje do dalšího výpočtu. 
-
-*Poznámka 2:* Možná jste si vzpomněli na příklady z nižších škol týkající se přímé úměrnosti. Jsou to příklady typu "Za výrobu patnácti jachet ruský oligarcha zaplatí částku $C$. Kolik zaplatí za šestnáct jachet?" Takové příklady jsou založeny na předpokladu, že výroba každé jachty stojí stejně a cena je nezávislá na počtu. V takovém případě je možné řešit úlohu trojčlenkou, pomocí přímé úměrnosti. V takové situaci by závislost ceny na množství byla lineární. V praxi tomu tak ale často není, závislost je nelineární. Proto není možné použít úměrnost a proto mají v ekonomii místo i veličiny jako [mezní náklady](https://cs.wikipedia.org/wiki/Mezn%C3%AD_n%C3%A1klady), které jsme vypočítali v tomto příkladě pomocí derivace. Slovo "mezní" je odvozeno od skutečnosti, že tato veličina pomáhá určit mez množství výroby, kdy se zvýší cena za jednotku.
-
 ```
 
 ````
@@ -291,6 +250,83 @@ $$\frac{\mathrm dH}{\mathrm dh}(5)=0.7983 \times \frac {1000\, \mathrm{m}}{\math
 
 ````
 
+## Mezní náklady na židli
+
+Náklady na výrobu $x$ židlí v korunách jsou $$C(x)=20\,000+800x-0{,}5x^2,\qquad 0\leq x\leq 300.$$
+
+1. Určete derivaci pro $x=100$, její jednotku a význam.
+1. Porovnejte ji s přesnou cenou sto první židle.
+1. Jaké jsou průměrné náklady na jednu židli při výrobě sta kusů? Proč se liší od mezních?
+
+_Toto je jedna z nejrozšířenějších aplikací derivací mimo přírodní vědy. Zajímáme se o to, jak rychle rostou ekonomické veličiny, protože ekonomika je za vším. Veličiny, které v ekonomii získáváme derivováním, obsahují zpravidla slovo "mezní", nebo též "marginální". Podle Wikipedie nastupující technická revoluce nazývaná Průmysl 4.0 přinese výrobu s velmi malými mezními náklady. Tedy derivace nákladů na výrobu podle množství vyrobeného zboží bude malá. To odpovídá představě výroby v robotizovaných halách, kde hlavním nákladem je vybudování výrobního zařízení._
+
+```{prf:example} Řešení
+:class: dropdown
+:nonumber:
+
+1. $C'(x)=800-x$, takže $C'(100)=700$ korun na židli. Při stokusové výrobě zvýší další židle náklady přibližně o $700$ korun.
+1. $C(101)-C(100)=95\,699{,}5-95\,000=699{,}5$ koruny. Obě cesty dávají téměř stejný výsledek, viz poznámku 1.
+1. $\frac{C(100)}{100}=\frac{95\,000}{100}=950$ korun. Průměr zahrnuje i pevné náklady $20\,000$ korun, které se s další židlí nemění.
+
+*Poznámka 1:* Jinou cestou, jak určit cenu další židle, je použít rozdíl $C(x+1)-C(x)$. Toto je cesta, která se zdá výhodnější, protože není nutné derivovat. Ale tato cesta zpravidla vede ke složitějším postupům, jakmile tento výpočet vstupuje jako jedna z komponent do složitějšího modelu. U složitějších nákladů, například s odmocninou, vede derivace k jednodušší funkci a tato jednoduchost může být kriticky důležitá, pokud námi odvozená cena dalšího výrobku vstupuje do dalšího výpočtu.
+
+*Poznámka 2:* Možná jste si vzpomněli na příklady z nižších škol týkající se přímé úměrnosti. Jsou to příklady typu "Za výrobu sta židlí zaplatíme částku $C$. Kolik zaplatíme za sto jednu židli?" Takové příklady jsou založeny na předpokladu, že výroba každé židle stojí stejně a cena je nezávislá na počtu. V takovém případě je možné řešit úlohu trojčlenkou, pomocí přímé úměrnosti. V takové situaci by závislost ceny na množství byla lineární. V praxi tomu tak ale často není, závislost je nelineární. Proto není možné použít úměrnost a proto mají v ekonomii místo i veličiny jako [mezní náklady](https://cs.wikipedia.org/wiki/Mezn%C3%AD_n%C3%A1klady), které jsme vypočítali v tomto příkladě pomocí derivace. Slovo "mezní" je odvozeno od skutečnosti, že tato veličina pomáhá určit mez množství výroby, kdy se zvýší cena za jednotku.
+
+```
+
+````{prf:algorithm} Mezní náklady na výrobu letadel
+:class: dropdown
+
+\iffalse 
+
+
+```{figure} airbus.jpg
+wikimedia.org
+```
+
+\fi
+
+Náklady na produkci $x$ letadel za rok jsou (v milionech
+Euro) dány funkcí
+$$C(x) = 6 + \sqrt{4x + 4},\qquad  0 \leq x \leq 30.$$
+Platí $C'(15)=0.25$. Určete, jakou tato derivace má slovní
+interpretaci a určete i jednotku této derivace.
+
+```{prf:example} Řešení
+:class: dropdown
+:nonumber:
+
+Jednotka derivace $C'(x)$ je $\mathrm{milion\ Euro}/\mathrm{kus}$, resp. 
+$\mathrm{milion\ Euro}/\mathrm{letadlo}$, resp. milion Euro, podle toho, jak nazveme jednotky, v nichž měříme počet letadel.
+
+Derivace $C'(15)$ vyjadřuje rychlost, s jakou rostou náklady při produkci $15$ letadel. Je to cena vztažená na jednotkový přírůstek, tj. jedná se vlastně o cenu výroby šestnáctého letadla. Šestnácté letadlo má výrobní náklady 0.25 milionů euro.
+
+*Poznámka:* Jinou cestou, jak určit cenu šestnáctého letadla je použít rozdíl $$C(16)-C(15)\approx 0.246.$$ Odhad ceny dalšího letadla při produkci $x$ letadel je bez derivace roven
+$$C(x+1)-C(x)=\sqrt{4(x+1)+4}-\sqrt{4x+4}$$ a s derivací
+$$C'(x)=\frac{2}{\sqrt{4x+4}}.$$ Ve druhém případě máme zlomek s konstantním čitatelem (vlastně se jedná o mocninnou funkci s exponentem $-\frac 12$), v prvním případě máme rozdíl dvou odmocnin. Druhá metoda tedy vede k jednodušší funkci. 
+
+```
+
+````
+
+## Skvrna od mořidla
+
+Rozlité mořidlo vytváří kruhovou skvrnu. V okamžiku, kdy je poloměr $5\,\mathrm{cm}$, roste poloměr rychlostí $0{,}2\,\mathrm{cm}$ za minutu. Jak rychle roste plocha skvrny?
+
+_V tomto příkladě se učíme, že ze znalosti vztahů mezi veličinami můžeme odvodit vztah mezi rychlostmi změn, tj. do statických vzorců můžeme dodat dynamiku vývoje. V praxi někdy jde příklad tohoto typu obejít úvahou: teď je poloměr pět centimetrů, tomu odpovídá jakási plocha, za minutu  bude poloměr 5,2 centimetru, tomu odpovídá opět jakási plocha a porovnáním s plochou původní snadno zjistím přírůstek. To pro nás může být kontrola, že aparát funguje. Pro nás je teď důležité naučit se tento aparát na malých věcech, abyste mohli později dělat věci velké._
+
+```{prf:example} Řešení
+:class: dropdown
+:nonumber:
+
+Je zadán vztah mezi dvěma veličinami a pro jednu z těchto veličin známe její hodnotu a derivaci podle času. Máme za úkol určit derivaci podle času druhé z veličin.
+
+Plocha je $S=\pi r^2$ a poloměr se mění s časem. Podle řetězového pravidla
+$$\frac{\mathrm dS}{\mathrm dt}=\frac{\mathrm dS}{\mathrm dr}\frac{\mathrm dr}{\mathrm dt}=2\pi r\frac{\mathrm dr}{\mathrm dt}=2\pi\cdot 5\cdot 0{,}2\approx 6{,}3\,\mathrm{cm}^2/\mathrm{min}.$$
+Pro kontrolu, za minutu by plocha vzrostla o $\pi\cdot 5{,}2^2-\pi\cdot 5^2\approx 6{,}4\,\mathrm{cm}^2$.
+
+```
+
 ````{prf:algorithm} Požár: rychlost, s jakou roste obsah kruhu
 :class: dropdown
 
@@ -309,8 +345,6 @@ požáry kvůli provozu parních vlaků. Předpokládejme, že požár se v tét
 vysušené oblasti šíří ve tvaru kruhu. V určitém okamžiku je poloměr $50$
 metrů a roste rychlostí $1.5$ metrů za minutu. Zapište zadání pomocí
 derivací a určete, jak rychle roste plocha zasažená ohněm.
-
-_V tomto příkladě se učíme, že ze znalosti vztahů mezi veličinami můžeme odvodit vztah mezi rychlostmi změn, tj. do statických vzorců můžeme dodat dynamiku vývoje. V praxi někdy jde příklad tohoto typu obejít úvahou: teď je poloměr 50 metrů, tomu odpovídá jakási plocha, za minutu  bude poloměr 51.5 metru, tomu odpovídá opět jakási plocha a porovnáním s plochou původní snadno zjistím přírůstek. To pro nás může být kontrola, že aparát funguje. Pro nás je teď důležité naučit se tento aparát na malých věcech, abyste mohli později dělat věci velké._
 
 ```{prf:example} Řešení
 :class: dropdown
@@ -414,6 +448,26 @@ a výsledek je stejný jako v předchozím postupu.
 
 ````
 
+## Zápis děje pomocí derivace: sušení
+
+Vlhkost dílce $u$ v procentech klesá rychlostí úměrnou rozdílu mezi okamžitou vlhkostí a rovnovážnou vlhkostí $8\,\%$. Při vlhkosti $30\,\%$ klesá rychlostí $2{,}2\,\%$ za den.
+
+1. Zapište děj pomocí derivace.
+1. Určete konstantu úměrnosti.
+1. Jak rychle dílec schne při vlhkosti $12\,\%$?
+
+_V tomto příkladu se učíme, že tam, kde se pracuje s rychlostmi změn, hraje při kvantitativním popisu roli derivace. Ze střední školy známe tvary fyzikálních zákonů a vztahů v omezené platnosti, kdy se rychlost nemění (jako například  rovnoměrný pohyb) nebo mění jenom velmi speciálním způsobem (jako například  rovnoměrně zrychlený pohyb). Pomocí derivací tato omezení středoškolské fyziky padají._
+
+```{prf:example} Řešení
+:class: dropdown
+:nonumber:
+
+1. Rychlost růstu vlhkosti je $\frac{\mathrm du}{\mathrm dt}$. Protože vlhkost klesá, je $\frac{\mathrm du}{\mathrm dt}=-k(u-8)$, kde $k>0$.
+1. $2{,}2=k(30-8)$, odkud $k=0{,}1\,\mathrm{den}^{-1}$.
+1. $0{,}1\cdot(12-8)=0{,}4\,\%$ za den. Dosušování je mnohem pomalejší než začátek sušení.
+
+```
+
 ````{prf:algorithm} Chladnutí místnosti: sestavení modelu
 :class: dropdown
 
@@ -433,8 +487,6 @@ s jakou teplota místnosti v zimě klesá, je úměrná rozdílu teplot
 v místnosti a venku. Vyjádřete toto pozorování kvantitativně pomocí
 derivací. Sestavíte tím matematický model popisující pokles teploty
 v této místnosti.
-
-_V tomto příkladu se učíme, že tam, kde se pracuje s rychlostmi změn, hraje při kvantitativním popisu roli derivace. Ze střední školy známe tvary fyzikálních zákonů a vztahů v omezené platnosti, kdy se rychlost nemění (jako například  rovnoměrný pohyb) nebo mění jenom velmi speciálním způsobem (jako například  rovnoměrně zrychlený pohyb). Pomocí derivací tato omezení středoškolské fyziky padají._
 
 ```{prf:example} Řešení
 :class: dropdown
@@ -585,50 +637,5 @@ Je-li $L$ objem naučené látky a $L_{\max}$ maximální objem látky, kterou j
 $$\frac{\mathrm dL}{\mathrm dt}=k (L_{\max}-L).$$
 
 ```
-
-````
-
-````{prf:algorithm} Derivace podle různých proměnných
-:class: dropdown
-
-<div class="shorten" data-text="Volitelně další derivace.">
-
-Určete derivace následujících funkcí jedné proměnné. Ostatní veličiny jsou parametry. Pokud v zadaném vzorci odhalíte vztah mezi veličinami známý ze středoškolské geometrie, pokuste se najít odpovídající interpretaci derivace.
-
-1.  $V(r)=\frac 43\pi r^3$ 
-1.  $S(r)=4\pi r^2$ 
-1.  $A(r)=\pi r^2$
-1.  $V(h)=\frac 13 \pi r^2h$
-1.  $S(a)=6a^2$
-1.  $U(v)=\frac 12 mv^2$
-1.  $V(r)=\frac {a}{r^2}$  
-1.  $f(y)=ae^{by}$
-1.  $S(r)= 2\pi r^2 + 2\pi r h$
-1.  $S(h)= 2\pi r^2 + 2\pi r h$
-1.  $S(a)= \frac 12(a+c)v$
-1.  $L(r)= 2\pi r$
-
-_V tomto příkladě se učíme mimo jiné derivovat i podle jiné proměnné než podle $x$. To je nezbytné pro aplikace. Abychom nebyli fixováni na proměnnou $x$, je vhodné se učit vzorce pro derivování vyjadřovat slovně a bez jména konkrétní proměnné._
-
-```{prf:example} Řešení
-:class: dropdown
-:nonumber:
-
-1.  $\frac{\mathrm dV}{\mathrm dr}=4\pi r^2$, rychlost změny objemu koule při změnách poloměru, tj. změna objemu koule vztažená k jednotkové změně poloměru
-1.  $\frac{\mathrm dS}{\mathrm dr}=8\pi r$, rychlost změny povrchu koule při změnách poloměru, tj. změna povrchu koule vztažená k jednotkové změně poloměru
-1.  $\frac{\mathrm dA}{\mathrm dr}=2\pi r$, rychlost změny obsahu kruhu při změnách poloměru, tj. změna obsahu kruhu vztažená k jednotkové změně poloměru
-1.  $\frac{\mathrm dV}{\mathrm dh}=\frac 13\pi r^2$, rychlost změny objemu kužele při změnách výšky, tj. změna objemu kužele vztažená k jednotkové změně výšky při zachovaném poloměru podstavy
-1.  $\frac{\mathrm dS}{\mathrm da}=12a$, změna povrchu krychle vyvolaná jednotkovou změnou délky hrany krychle
-1.  $\frac{\mathrm dU}{\mathrm dv}=mv$ 
-1.  $\frac{\mathrm dV}{\mathrm dr}=-2\frac{a}{r^3}$
-1.  $\frac{\mathrm df}{\mathrm dy}=abe^{by}$
-1.  $\frac{\mathrm dS}{\mathrm dr}=4\pi r+2\pi h$, 
-1.  $\frac{\mathrm dS}{\mathrm dh}=2\pi r$, 
-1.  $\frac{\mathrm dS}{\mathrm da}=\frac 12v$,
-1.  $\frac{\mathrm dL}{\mathrm dr}=2\pi$, 
-
-```
-
-</div>
 
 ````

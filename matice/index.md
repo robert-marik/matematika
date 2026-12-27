@@ -6,6 +6,7 @@
 Po této přednášce budete umět
 
 * počítat s vektory a násobit matice,
+* zapsat soustavu rovnic i fyzikální zákon pomocí maticového součinu,
 * přečíst z matice, co udělá s tvarem, a napsat matici pro změnu měřítka, zrcadlení a otočení,
 * složit několik transformací do jediné matice, včetně posunutí,
 * sestavit jednoduchou Bézierovu křivku a navázat dvě křivky bez zlomu.
@@ -13,11 +14,33 @@ Po této přednášce budete umět
 
 https://youtu.be/cPrmTKdk3yk
 
+Vektory a matice neslouží jen ke kreslení. V této přednášce a v přednáškách, které na ni navazují, je využijeme ještě ke dvěma věcem.
+
+* Naučíme se efektivně pracovat s libovolně velkými soustavami rovnic.
+* Naučíme se zobrazovat vektory na vektory, které nemusí mířit stejným směrem. To vede k novému typu fyzikálních veličin, k tenzorům.
+
+````{prf:algorithm} K čemu ještě slouží lineární algebra
+:class: dropdown
+
+> **Motivace (podrobněji).**
+>
+> * V předchozích přednáškách jsme se seznámili s derivacemi, s nástroji umožňujícími převést fyzikální představu o procesech v materiálu do kvantitativní podoby, kdy dokážeme studované jevy kvantifikovat. V praxi však je analytické řešení těchto fyzikálních modelů realizovatelné pouze v nejjednodušších případech. Pro netriviální příklady používáme numerický přístup, který je v mnoha případech nakonec redukován na řešení soustavy rovnic. Tyto soustavy mají typicky obrovské množství rovnic a neznámých (i v jednoduchých aplikacích řádově desetitisíce nebo statisíce rovnic) a proto je nutné mít k dispozici nástroje, umožňující práci s takto obrovskými soustavami rovnic. V této přednášce si představíme nové objekty, matice, se kterými je libovolně velkou soustavu rovnic možno zapsat jako jeden součin tvaru $$AX=B.$$
+> * V přednášce o vektorových polích naformulujeme rovnici vedení tepla jako rovnici, popisující fyzikální podstatu přenosu tepla v materiálu. Tento popis je ve vícerozměrných úlohách nutno zobecnit na dvourozměrný nebo trojrozměrný případ. Potom však u materiálu, který má v různých směrech různé vlastnosti, dochází k tomu, že odezva nemá stejný směr jako podnět. Například u vedení tepla je tok tepla dán směrem poklesu teploty jenom částečně. Vlivem vysoké vodivosti v podélném směru ve srovnání s příčným směrem však je tok tepla odkloněný částečně do podélného směru. Pro popis takového procesu tedy potřebujeme zobrazení, které dokáže změnit nejenom délku, ale i směr vektoru. Toto zobrazení je možné realizovat pomocí matic.
+
+````
+
 ## Vektory
 
 https://youtu.be/iK6KMeYeTcM
 
-Výkres v počítači je seznam bodů a pravidel, jak je spojit. Bod v rovině zapisujeme dvojicí čísel, bod v prostoru trojicí. Takové uspořádané $n$-tice umíme sčítat a násobit číslem.
+Výkres v počítači je seznam bodů a pravidel, jak je spojit. Bod v rovině zapisujeme dvojicí čísel, bod v prostoru trojicí.
+
+Vektorem rozumíme uspořádanou $n$-tici objektů, pro které má smysl
+operace sčítání a násobení číslem. Počet komponent v této $n$-tici se
+nazývá dimenze vektoru. Tyto komponenty jsou zpravidla čísla nebo
+skalární funkce. Aby se s vektory dalo rozumně pracovat, musí tvořit
+vhodnou strukturu. Například operace musí mít neutrální prvek a
+každý vektor musí mít opačný prvek.
 
 ```{prf:definition} Vektory, vektorový prostor
 :nonumber:
@@ -83,283 +106,6 @@ $$(4,3)=4\,(1,0)+3\,(0,1)=4\vec e_1+3\vec e_2.$$
 Souřadnice jsou tedy koeficienty lineární kombinace.
 
 **Příklad (bod na úsečce).** Pro body $P_0$, $P_1$ a číslo $t$ od $0$ do $1$ leží bod $(1-t)P_0+tP_1$ na úsečce mezi nimi. Pro $t=0$ je to $P_0$, pro $t=1$ je to $P_1$ a pro $t=\frac12$ střed. Ve třetí části přednášky takto z několika bodů vytvoříme křivku.
-
-## Matice a jejich součin
-
-https://youtu.be/DY044M_RbVs
-
-```{prf:definition} Matice
-:nonumber:
- *Maticí řádu $m\times n$*  rozumíme schéma $$ A= \begin{pmatrix} a_{11}& a_{12}& a_{13}& \cdots{}& a_{1n}\\a_{21}& a_{22}& a_{23}& \cdots{}& a_{2n}\\\vdots{}& \vdots{}& {}& \ddots{}& \vdots{}\\a_{m1}& a_{m2}& \cdots{}& \cdots{}& a_{mn} \end{pmatrix}$$kde $a_{ij}$ pro $i=1..m$ a $j=1..n$ jsou reálná čísla nebo funkce. Množinu všech matic řádu $m\times n$, jejichž prvky jsou reálná čísla, označujeme symbolem $\mathbb R^{m\times n}$. Zkráceně zapisujeme též ${A=(a_{ij})}$.
-
-Je-li $m=n$ nazývá se matice $A$ *čtvercová  matice*, jinak *obdélníková matice*. Je-li $A$ čtvercová matice, nazýváme prvky tvaru $a_{ii}$, tj. prvky, jejichž řádkový a sloupcový index jsou stejné, *prvky hlavní diagonály*.
-```
-
-Matice stejného řádu sčítáme a násobíme číslem po složkách, stejně jako vektory. Nová je operace, která dělá z matic užitečný nástroj, a to maticový součin.
-
-```{prf:definition} Součin matic
-:nonumber:
-
-  Buďte $A=(a_{ij})$ matice řádu $m\times n$ a $B=(b_{ij})$ matice
-  řádu $n\times p$. *Součinem matic* $A$ a $B$
-    (v tomto pořadí) rozumíme matici $G=(g_{ij})$ řádu $m\times p$,
-  kde
-$$
-    g_{ij}=a_{i1}b_{1j}+a_{i2}b_{2j}+\cdots +a_{in}b_{nj}
-$$
-  pro všechna
-  $i=1..m$, $j=1..p$. Zapisujeme $${G=AB}$$ (v tomto pořadí).
-  
-  Slovy: v $j$-tém sloupci matice $AB$ je lineární kombinace sloupců matice $A$, přičemž koeficienty této lineární kombinace jsou prvky z $j$-tého sloupce matice $B$.
-```
-
-
-Na maticový součin můžeme pohlížet i pomocí pojmů  známých z analytické geometrie. Prvky v součinu matic jsou skalárními součiny řádků první matice se sloupci druhé matice.
-
-Maticový součin
-
-  * je asociativní $$(AB)C=A(BC)=ABC,$$
-  * je distributivní vzhledem ke sčítání $$A(B+C)=AB+AC\qquad \text {a}\qquad (B+C)A=BA+CA,$$
-  * není však komutativní ($AB$ je obecně různé od $BA$, proto v předchozím máme roznásobování závorky zleva i zprava),
-  * ale při násobení skalárem komutativní je:
-  $$A(\lambda B)=\lambda (AB),$$
-  kde $\lambda$ je reálné číslo a $A$ a $B$ jsou matice.
-
-Můžeme tedy měnit uzávorkování, můžeme
-roznásobovat závorky, nesmíme však měnit pořadí matic při násobení.
-
-**Příklad (matice krát vektor).** Prvek výsledku je součet součinů řádku matice s vektorem,
-$$\begin{pmatrix}2&1\\0&3\end{pmatrix}\begin{pmatrix}4\\5\end{pmatrix}=\begin{pmatrix}2\cdot4+1\cdot5\\0\cdot4+3\cdot5\end{pmatrix}=\begin{pmatrix}13\\15\end{pmatrix}.$$
-Stejný výsledek dostaneme jako lineární kombinaci sloupců,
-$$4\begin{pmatrix}2\\0\end{pmatrix}+5\begin{pmatrix}1\\3\end{pmatrix}=\begin{pmatrix}13\\15\end{pmatrix}.$$
-
-**Příklad (na pořadí záleží).**
-$$\begin{pmatrix}2&1\\0&3\end{pmatrix}\begin{pmatrix}0&1\\1&0\end{pmatrix}=\begin{pmatrix}1&2\\3&0\end{pmatrix},\qquad\begin{pmatrix}0&1\\1&0\end{pmatrix}\begin{pmatrix}2&1\\0&3\end{pmatrix}=\begin{pmatrix}0&3\\2&1\end{pmatrix}.$$
-
-Při násobení čísel nic nemění jednička. U matic má stejnou roli *jednotková matice* $I$. Má jedničky v hlavní diagonále a jinde nuly. Platí $AI=IA=A$, například
-$$I=\begin{pmatrix}1&0\\0&1\end{pmatrix},\qquad I=\begin{pmatrix}1&0&0\\0&1&0\\0&0&1\end{pmatrix}.$$
-
-## Matice jako transformace tvaru
-
-https://youtu.be/7NH8p323zxo
-
-manimp:MatrixMultiplication|Nejdůležitější rolí matic v materiálovém inženýrství je jejich schopnost jistým způsobem transformovat vektory (body) prostoru. Přesněji, zobrazení zachovává rovnoběžnost a dělicí poměr. Rovnoměrně rozmístěná mřížka se zobrazí zase na rovnoměrně rozmístěnou mřížku. (První část prezentace).
-
-<div class='obtekat'>
-
-```{figure} transformace.png
-
-Příklad transformace dané maticí. Zachovává se například rovnoběžnost a středy úseček. Přímky se zobrazují na přímky.
-```
-
-```{figure} domecek.png
-
-Transformace 3D objektu do roviny pomocí matice. Koeficienty matice můžou realizovat libovolné natočení.
-```
-
-</div>
-
-Je-li $A$ čtvercová matice, můžeme každému vektoru $\vec q$ přiřadit vektor
-$Y=A\vec q$ a tím definovat zobrazení $n$-rozměrného prostoru do sebe. Dá
-se ukázat, že takto dostaneme všechna zobrazení, která zobrazují úsečky na úsečky, počátek nechávají v počátku  a jsou pěkná v tom smyslu, že zachovávají středy úseček, rovnoběžnost a lineární kombinaci vektorů. [Ukázka zobrazení ve 2D](https://sagecell.sagemath.org/?z=eJxtUU9LwzAUvxf6HQIe1nTPrd2mByGH7SIeCqV4K51kNXPR2FfSON0-vUk71ooN5JGX37_wcjyjPrEgjyAqII8vNbY1mt1BPLt3p663GPW9NfvkRsufIM8XLTuCReGATQ_EsJyvOmi-bEFzEIazWs6Xvpf2xBKboIXodgGNrC5N2N9bl9H7AXvr8skNqTW-i49S-F42lgC3veSPKwzSWiONhjsb39ujJgmRFcnXsIEUMsjCFNIwKx58j9iFO83PJ5Yn4VGUBnUgKXEi6URHN9uiIz4lj6xGWZmgkwApUaFmEy1eJ0AaeRZsFdFpjer0htU4i6v6wJn9GDpVshJjJNrH2T3tItuHXEOu_J36Ev8FXf5FspdKsWf9JQbho_rmgN8kSAZdYO2sqqntYF40NxJZTH8BrAC_iQ==&lang=sage&interacts=eJyLjgUAARUAuQ==).
-
-```{prf:remark} Jak číst matici
-:nonumber:
-V prvním sloupci matice je obraz vektoru $(1,0)$ a ve druhém sloupci obraz vektoru $(0,1)$. Obrazy ostatních bodů jsou lineární kombinace těchto sloupců.
-```
-
-Stačí tedy vědět, kam se zobrazí dva jednotkové vektory, a umíme matici napsat. Jednotkový čtverec se zobrazí na rovnoběžník, jehož strany jsou sloupce matice.
-
-|Transformace|Matice|Obraz bodu $(x,y)$|
-|:---|:---:|:---:|
-|změna měřítka, $a$krát vodorovně a $b$krát svisle|$\begin{pmatrix}a&0\\0&b\end{pmatrix}$|$(ax,by)$|
-|zrcadlení podle osy $x$|$\begin{pmatrix}1&0\\0&-1\end{pmatrix}$|$(x,-y)$|
-|zrcadlení podle osy $y$|$\begin{pmatrix}-1&0\\0&1\end{pmatrix}$|$(-x,y)$|
-|zkosení ve směru osy $x$|$\begin{pmatrix}1&s\\0&1\end{pmatrix}$|$(x+sy,y)$|
-|otočení o $90^\circ$ proti směru hodin|$\begin{pmatrix}0&-1\\1&0\end{pmatrix}$|$(-y,x)$|
-
-Zrcadlení použijeme třeba pro levou a pravou bočnici skříňky. Druhou bočnici není třeba kreslit znovu, stačí jedna matice.
-
-```{admonition} Otázka
-:class: tip
-Co udělá s jednotkovým čtvercem matice $\begin{pmatrix}2&1\\0&1\end{pmatrix}$?
-```
-
-```{admonition} Odpověď
-:class: dropdown
-Vodorovná strana $(1,0)$ přejde na $(2,0)$, svislá strana $(0,1)$ na $(1,1)$. Čtverec se zobrazí na rovnoběžník s vrcholy $(0,0)$, $(2,0)$, $(3,1)$ a $(1,1)$. Je dvakrát delší a zkosený doprava.
-```
-
-### Otočení o libovolný úhel
-
-https://youtu.be/7vyBwmZZ3Pg
-
-<div class='obtekat'>
-
-```{figure} otoceni.png
-Jednotkové vektory ve směru os pootočíme o úhel $\theta$ a výsledek vyjádříme jako lineární kombinaci původních vektorů.
-```
-
-</div>
-
-Ve dvourozměrném vektorovém prostoru uvažujme jednotkové vektory ve směru souřadných os $\vec e_1=(1,0)$ a $\vec e_2=(0,1)$.
-Pokud pootočíme vektory o úhel $\theta$ v kladném směru, mají pootočené vektory $\vec f_1$, $\vec f_2$ souřadnice
-$$\vec f_1=(\cos \theta,\sin\theta)$$ (plyne přímo z definice funkcí sinus a kosinus na jednotkové kružnici) a
-$$\vec f_2=(-\sin\theta,\cos\theta)$$ (plyne z předchozího přičtením úhlu $\frac\pi 2$ a využitím identit $\cos\left(\theta+\frac\pi 2\right)=-\sin\theta$ a $\sin\left(\theta+\frac\pi 2\right)=\cos\theta$). Pomocí lineární kombinace můžeme psát
-$$
-\begin{aligned}
-\vec f_1&=\cos(\theta) \vec e_1 +\sin(\theta)\vec e_2,\\
-\vec f_2&=-\sin(\theta)\vec  e_1 +\cos(\theta)\vec e_2.
-\end{aligned}
-$$
-
-Pootočené vektory zapíšeme do sloupců a dostaneme matici otočení.
-
-Matice $$R_\theta=\begin{pmatrix}  \cos\theta & -\sin \theta\\  \sin\theta & \cos\theta\end{pmatrix}$$
-zobrazí vektory $e_1=(1,0)$ a $e_2=(0,1)$ na
-$$\begin{pmatrix}  \cos\theta & -\sin \theta\\  \sin\theta & \cos\theta \end{pmatrix}\begin{pmatrix}  1\\0\end{pmatrix} = \begin{pmatrix}  \cos\theta \\  \sin\theta\end{pmatrix}$$
-a
-$$\begin{pmatrix}  \cos\theta & -\sin \theta\\  \sin\theta & \cos\theta \end{pmatrix}\begin{pmatrix}  0\\1\end{pmatrix} = \begin{pmatrix}  -\sin\theta \\  \cos\theta\end{pmatrix}.$$
-Proto matice $R_\theta$ definuje zobrazení, které pootočí rovinu o úhel
-$\theta$ a nazývá se matice rotace. Matice malých rotací je (použitím
-lineární aproximace $\sin\theta\approx \theta$ a $\cos \theta\approx 1$
-v okolí nuly)
-$$R_{\theta,0}=\begin{pmatrix}  1 & - \theta\\  \theta & 1\end{pmatrix}.$$
-Tuto matici budeme potřebovat při studiu deformace při odvození matematického popisu malých deformací.
-
-**Příklad.** Pro $\theta=30^\circ$ je $\cos\theta\approx 0{,}866$ a $\sin\theta=0{,}5$. Roh desky v bodě $(800,0)$ se po otočení kolem počátku dostane do bodu $(800\cdot 0{,}866;\ 800\cdot 0{,}5)\approx(693;\ 400)$.
-
-### Skládání transformací
-
-Provedeme-li na bod $\vec x$ nejprve transformaci $A$ a na výsledek transformaci $B$, dostaneme
-$$B(A\vec x)=(BA)\vec x.$$
-Dvě transformace tedy nahradí jediná matice, a to součin $BA$. **Transformace provedená jako první stojí vpravo**, nejblíže vektoru.
-
-Program tak nemusí na každý bod modelu použít deset matic za sebou. Vynásobí je jednou předem a na statisíce bodů použije jen výsledek.
-
-## Posunutí a homogenní souřadnice
-
-Matice nechává počátek na místě, protože násobení nulového vektoru dá nulový vektor. Posunutí počátek přemístí, a proto se maticí $2\times2$ zapsat nedá. Chceme ale mít všechny operace v jednom tvaru, abychom je mohli skládat násobením. Pomůže malý trik. K bodu $(x,y)$ připíšeme třetí složku $1$.
-
-```{prf:definition} Homogenní souřadnice, matice posunutí
-:nonumber:
-Bod $(x,y)$ zapíšeme sloupcovým vektorem se složkami $x$, $y$, $1$. Posunutí o $a$ ve směru osy $x$ a o $b$ ve směru osy $y$ je potom násobení maticí
-$$\begin{pmatrix}1&0&a\\0&1&b\\0&0&1\end{pmatrix}\begin{pmatrix}x\\y\\1\end{pmatrix}=\begin{pmatrix}x+a\\y+b\\1\end{pmatrix}.$$
-```
-
-Ostatní transformace doplníme řádkem a sloupcem jednotkové matice. Otočení o $90^\circ$ a posunutí o $(2,0)$ mají matice
-$$R=\begin{pmatrix}0&-1&0\\1&0&0\\0&0&1\end{pmatrix},\qquad P=\begin{pmatrix}1&0&2\\0&1&0\\0&0&1\end{pmatrix}.$$
-
-**Příklad (pořadí operací).** Kam se dostane bod $(1,0)$, když ho otočíme o $90^\circ$ a posuneme o $(2,0)$? A kam v opačném pořadí?
-
-**Řešení.** Nejprve otočení, potom posunutí:
-$$PR=\begin{pmatrix}0&-1&2\\1&0&0\\0&0&1\end{pmatrix},\qquad PR\begin{pmatrix}1\\0\\1\end{pmatrix}=\begin{pmatrix}2\\1\\1\end{pmatrix}.$$
-Nejprve posunutí, potom otočení:
-$$RP=\begin{pmatrix}0&-1&0\\1&0&2\\0&0&1\end{pmatrix},\qquad RP\begin{pmatrix}1\\0\\1\end{pmatrix}=\begin{pmatrix}0\\3\\1\end{pmatrix}.$$
-V prvním případě skončí bod v $(2,1)$, ve druhém v $(0,3)$. Otáčíme totiž kolem počátku. Dílec, který jsme předtím odsunuli, opíše velký oblouk.
-
-```{figure} poradi.png
-Stejný dílec po otočení o 90° a posunutí o dvě jednotky doprava. Vlevo nejprve otočení, vpravo nejprve posunutí. Bod $(1,0)$ je vyznačen kolečkem.
-```
-
-**Příklad (otočení kolem zvoleného bodu).** Jak otočit dílec o $90^\circ$ kolem jeho rohu $S=(2,0)$, a ne kolem počátku?
-
-**Řešení.** Posuneme roh do počátku, otočíme a posuneme zpět. Matice píšeme odprava v pořadí, v jakém operace provádíme,
-$$\begin{pmatrix}1&0&2\\0&1&0\\0&0&1\end{pmatrix}\begin{pmatrix}0&-1&0\\1&0&0\\0&0&1\end{pmatrix}\begin{pmatrix}1&0&-2\\0&1&0\\0&0&1\end{pmatrix}=\begin{pmatrix}0&-1&2\\1&0&-2\\0&0&1\end{pmatrix}.$$
-Kontrola: bod $(2,0)$ se zobrazí na $(0+2,\ 2-2)=(2,0)$. Roh tedy zůstal na místě. Volba středu otáčení v programu znamená právě tento výpočet.
-
-V prostoru je postup stejný, jen body mají čtyři složky a matice jsou řádu $4\times4$. Čtvrtá složka navíc umožní i perspektivu, tedy zmenšování vzdálených předmětů.
-
-## Bézierova křivka
-
-Oblé hrany neukládá program jako tisíce bodů. Uloží jen několik *řídicích bodů* a křivku z nich dopočítá lineární kombinací. Křivky pojmenované po Pierru Bézierovi vznikly pro návrh automobilových karoserií. Dnes je najdete v CAD, v grafických programech i v písmech.
-
-```{prf:definition} Kvadratická Bézierova křivka
-:nonumber:
-Křivka s řídicími body $P_0$, $P_1$, $P_2$ je množina bodů
-$$P(t)=(1-t)^2P_0+2t(1-t)P_1+t^2P_2,\qquad 0\leq t\leq 1.$$
-```
-
-Koeficienty jsou nezáporné a jejich součet je $\bigl((1-t)+t\bigr)^2=1$. Bod křivky je tedy vážený průměr řídicích bodů. Pro $t=0$ má všechnu váhu $P_0$, pro $t=1$ bod $P_2$. Bod $P_1$ křivku k sobě přitahuje, ale křivka jím obecně neprochází.
-
-**Příklad.** Najděte křivku s řídicími body $P_0=(0,0)$, $P_1=(1,2)$, $P_2=(3,0)$ a její bod pro $t=\frac12$.
-
-**Řešení.** Po složkách dostáváme
-$$\begin{aligned}x(t)&=2t(1-t)\cdot1+t^2\cdot3=2t+t^2,\\ y(t)&=2t(1-t)\cdot2=4t-4t^2.\end{aligned}$$
-Pro $t=\frac12$ mají body váhy $\frac14$, $\frac12$, $\frac14$ a vychází $P\left(\frac12\right)=(1{,}25;\ 1)$.
-
-```{figure} bezier.png
-Bézierova křivka se třemi řídicími body. Tečny na koncích míří ve směru úseček mezi řídicími body.
-```
-
-### Tečna a hladké napojení
-
-Bereme-li $t$ jako čas, je $P(t)$ poloha pohybujícího se bodu a její derivace po složkách je rychlost. Ta má směr tečny. Derivováním definice a úpravou dostaneme
-$$P'(t)=2(1-t)(P_1-P_0)+2t(P_2-P_1).$$
-Na koncích je
-$$P'(0)=2(P_1-P_0),\qquad P'(1)=2(P_2-P_1).$$
-
-Křivka tedy z prvního bodu vychází směrem k $P_1$ a do posledního přichází směrem od $P_1$. Pro naši křivku je $P'(t)=(2+2t,\ 4-8t)$. Na začátku má tečna směr $(2,4)$, na konci $(4,-4)$ a pro $t=\frac12$ směr $(3,0)$. Tam je křivka vodorovná a má nejvyšší bod.
-
-```{prf:remark} Napojení bez zlomu
-:nonumber:
-Druhá křivka navazuje na první bez zlomu, pokud začíná v jejím koncovém bodě a poslední řídicí bod první křivky před napojením, společný bod a první řídicí bod druhé křivky za napojením leží v tomto pořadí na jedné přímce.
-```
-
-**Příklad.** Naše křivka končí v bodě $(3,0)$ směrem $P_2-P_1=(2,-2)$. Druhý řídicí bod navazující křivky proto zvolíme na polopřímce z bodu $(3,0)$ v tomto směru, například $(4,-1)$. Její koncový bod můžeme zvolit libovolně.
-
-### Proč se křivky a matice tak dobře snášejí
-
-Křivka je lineární kombinací řídicích bodů a násobení maticí lineární kombinace zachovává,
-$$A\bigl((1-t)^2P_0+2t(1-t)P_1+t^2P_2\bigr)=(1-t)^2AP_0+2t(1-t)AP_1+t^2AP_2.$$
-Chceme-li křivku otočit, zvětšit nebo zrcadlit, stačí transformovat tři řídicí body. Díky homogenním souřadnicím to platí i pro posunutí. Složitý tvar se tak otočí několika násobeními a nic se při tom nedeformuje.
-
-```{admonition} Otázka
-:class: tip
-Jaké řídicí body má zrcadlový obraz naší křivky podle osy $x$?
-```
-
-```{admonition} Odpověď
-:class: dropdown
-Zrcadlení mění znaménko druhé souřadnice. Řídicí body jsou $(0,0)$, $(1,-2)$ a $(3,0)$.
-```
-
-Stejné násobení maticí použijeme i mimo geometrii. V dalších přednáškách tak zapíšeme odezvu dřeva, které má v každém směru jiné vlastnosti, i velké soustavy rovnic.
-
-## Pro zájemce a další obory
-
-````{prf:algorithm} K čemu ještě slouží lineární algebra
-:class: dropdown
-
-> **Motivace (stručně).**
->
-> * Naučíme se efektivně pracovat s libovolně velkými soustavami rovnic.
-> * Naučíme se zobrazovat vektory na vektory, které nemusí mířit stejným směrem. To vede k novému typu fyzikálních veličin, k tenzorům.
->
-> **Motivace (podrobněji).**
->
-> * V předchozích přednáškách jsme se seznámili s derivacemi, s nástroji umožňujícími převést fyzikální představu o procesech v materiálu do kvantitativní podoby, kdy dokážeme studované jevy kvantifikovat. V praxi však je analytické řešení těchto fyzikálních modelů realizovatelné pouze v nejjednodušších případech. Pro netriviální příklady používáme numerický přístup, který je v mnoha případech nakonec redukován na řešení soustavy rovnic. Tyto soustavy mají typicky obrovské množství rovnic a neznámých (i v jednoduchých aplikacích řádově desetitisíce nebo statisíce rovnic) a proto je nutné mít k dispozici nástroje, umožňující práci s takto obrovskými soustavami rovnic. V této přednášce si představíme nové objekty, matice, se kterými je libovolně velkou soustavu rovnic možno zapsat jako jeden součin tvaru $$AX=B.$$
-> * V úvodní přednášce jsme naformulovali rovnici vedení tepla jako rovnici, popisující fyzikální podstatu přenosu tepla v materiálu. Tento popis je ve vícerozměrných úlohách nutno zobecnit na dvourozměrný nebo trojrozměrný případ. Potom však u materiálu, který má v různých směrech různé vlastnosti, dochází k tomu, že odezva nemá stejný směr jako podnět. Například u vedení tepla je tok tepla dán směrem poklesu teploty jenom částečně. Vlivem vysoké vodivosti v podélném směru ve srovnání s příčným směrem však je tok tepla odkloněný částečně do podélného směru. Pro popis takového procesu tedy potřebujeme zobrazení, které dokáže změnit nejenom délku, ale i směr vektoru. Toto zobrazení je možné realizovat pomocí matic.
-
-````
-
-````{prf:algorithm} Zobrazení mezi různými dimenzemi, perspektiva
-:class: dropdown
-
-Podobně je možné definovat i zobrazení mezi prostory jiných dimenzí. Například [projekce 3D objektu do 2D](https://sagecell.sagemath.org/?z=eJx9UbFugzAU3JH4B492MQFDSSUkDyytOmTtYlkVSklricapQTTp1_fZJqQhqEgY37u75-dj-NHmxLFIaSqpYOPKYE1XBWWrtd15DBwJgxdryN-4gIISIFeCSYl22iCF1B4NlpcoQkIUSf6PJAzCYFP3attw8Vn3Rh2xsAO4EeBI-EpC0UT5kpsD5rmiLq4FKva2mCWZ3c94Wxl56iQ3fpZ0X6bHGTkPNuGFo84cNPLqq5I1uHvbKCobhQ-gDAMEj4uWi-puaLa9NliRS2Zj7BJZuxU_b574Qbend73HjhQl_Cu0U23LH-u2a4jXTR1cgBnN6b0czxvbRLM-aaTKLFIy8vABYAFvzJbaL_jX5Vzopd2H_sYV-QPATFHdHeC6rwaS0JwBPjbd6PwFZwa9tw==&lang=sage&interacts=eJyLjgUAARUAuQ==). Protože zobrazení zachovává rovnoběžnost, není možné takto jednoduše obdržet například perspektivu. Protože se zachovává počátek, není možné zahrnout ani posunutí. V obou případech si pomáháme trikem, že [přidáme další souřadnici](https://sagecell.sagemath.org/?z=eJxtkc9Og0AQh-8kvMMkHspagmD8c9qz8dCbtw1ptjC2I3SH7AIK7-RT-GJuu02r0QObAb6Z78cwzmwnmag8zctUFaez8Gee3adF9nCowr1_J-JoJfe6t_SRqAOd5tljIHx1HyhPlwKuwHNUIXTsBjPEURzxxup5Wu94L1Wyuh6x6tkmipSXkvKOohQCXtkCARkYD9HKOLqCzlKt9whvWBuqmgHedMPQW-wJGt53bND0A2iYyTXaIHgFb9EYAseD1YcuhHEy2vGG_CAXwn19ntOFbFId09yQug2RjlV5yXT5hFMwHLFGP7FmaLTtcXbNVO0u2iyOnldPsmMyfRK6U6i4ZSsXFutFCo5mlHe5WHbcTls2_1O67XZa-h2LZUsG_4NEUPlrGXTHBZ4FZ3bTDvgbDt4T_kptK1_sgD-kf3rdjt8hWWUmqWlLvZO34vQ08SN9p-v8311bv2WWhfgGgVHIOg==&lang=sage&interacts=eJyLjgUAARUAuQ==), více viz Wikipedie a heslo [Grafické transformace](https://cs.wikipedia.org/wiki/Grafick%C3%A9_transformace) nebo [Camera matrix](https://en.wikipedia.org/wiki/Camera_matrix).
-
-````
-
-````{prf:algorithm} Maticový součin a fyzikální zákony
-:class: dropdown
-
-**Aplikace maticového součinu I**
-
-Nejdůležitější aplikací maticového součinu je to, že pomocí maticového součinu je  možné vyjádřit zobrazení, kde na vstupu i na výstupu jsou vektorové veličiny. To umožní rozšířit fyzikální zákony na anizotropní látky (různé vlastnosti v různých směrech, například dřevo nebo obecně látky vykazující uspořádanou strukturu). Kromě fyzikálních veličin, které mají číselnou hodnotu (skaláry) nebo číselnou hodnotu a směr (vektory) tak získáváme další fyzikální veličiny, tenzory. Více v přednášce o anizotropii.
-
-Je-li druhá matice v součinu sloupcový vektor $\vec u$, je výsledkem maticového součinu matice $A$ a tohoto vektoru opět sloupcový vektor $A\vec u$. Matici je tedy možné chápat jako zobrazení, kdy vektoru $\vec u$ je přiřazen vektor $\vec v$ vztahem $$\vec v = A\vec u.$$ Tento vztah je možné chápat jako přímé rozšíření vztahu pro přímou úměrnost mezi veličinami. Zobecnění je v tom, že obě veličiny mezi nimiž je vztah úměrnosti jsou vektorovými veličinami a konstanta úměrnosti je matice. Ve fyzice tato matice mívá ještě některé speciální vlastnosti související například s tím, že fyzikální zákony nezávisí na volbě souřadné soustavy a proto se takové matice nazývají **tenzory** (přesněji tenzory druhého řádu). Používáme je pro popis zobrazení mezi vektory, které nezachovává směr vektoru. Například studium transportních dějů v anizotropních materiálech (tj. například vedení tepla ve dřevě nebo difuze ve dřevě).
-
-````
 
 ````{prf:algorithm} Lineární závislost a nezávislost, báze
 :class: dropdown
@@ -436,18 +182,104 @@ výpočtu hodnosti.
 
 ````
 
-````{prf:algorithm} Malé pootočení vektoru
+## Matice a jejich součin
+
+https://youtu.be/DY044M_RbVs
+
+```{prf:definition} Matice
+:nonumber:
+ *Maticí řádu $m\times n$*  rozumíme schéma $$ A= \begin{pmatrix} a_{11}& a_{12}& a_{13}& \cdots{}& a_{1n}\\a_{21}& a_{22}& a_{23}& \cdots{}& a_{2n}\\\vdots{}& \vdots{}& {}& \ddots{}& \vdots{}\\a_{m1}& a_{m2}& \cdots{}& \cdots{}& a_{mn} \end{pmatrix}$$kde $a_{ij}$ pro $i=1..m$ a $j=1..n$ jsou reálná čísla nebo funkce. Množinu všech matic řádu $m\times n$, jejichž prvky jsou reálná čísla, označujeme symbolem $\mathbb R^{m\times n}$. Zkráceně zapisujeme též ${A=(a_{ij})}$.
+
+Je-li $m=n$ nazývá se matice $A$ *čtvercová  matice*, jinak *obdélníková matice*. Je-li $A$ čtvercová matice, nazýváme prvky tvaru $a_{ii}$, tj. prvky, jejichž řádkový a sloupcový index jsou stejné, *prvky hlavní diagonály*.
+```
+
+Pro matice definujeme *sčítání* a *násobení číslem* stejně jako u vektorů,
+tj. po složkách. Má potom smysl mluvit o lineární kombinaci matic. Tyto operace přirozeně
+přebírají všechny důležité vlastnosti operace sčítání, jako jsou
+asociativita, komutativita, existence neutrálního prvku nebo existence
+opačného prvku.
+
+V této fázi je vlastně jedno, jestli prvky jsou uspořádány jako
+řádkový nebo sloupcový vektor nebo jako matice. Odlišení matic a
+vektorů provedeme zavedením maticového součinu.
+
+```{prf:definition} Součin matic
+:nonumber:
+
+  Buďte $A=(a_{ij})$ matice řádu $m\times n$ a $B=(b_{ij})$ matice
+  řádu $n\times p$. *Součinem matic* $A$ a $B$
+    (v tomto pořadí) rozumíme matici $G=(g_{ij})$ řádu $m\times p$,
+  kde
+$$
+    g_{ij}=a_{i1}b_{1j}+a_{i2}b_{2j}+\cdots +a_{in}b_{nj}
+$$
+  pro všechna
+  $i=1..m$, $j=1..p$. Zapisujeme $${G=AB}$$ (v tomto pořadí).
+  
+  Slovy: v $j$-tém sloupci matice $AB$ je lineární kombinace sloupců matice $A$, přičemž koeficienty této lineární kombinace jsou prvky z $j$-tého sloupce matice $B$.
+```
+
+
+Na maticový součin můžeme pohlížet i pomocí pojmů  známých z analytické geometrie. Prvky v součinu matic jsou skalárními součiny řádků první matice se sloupci druhé matice.
+
+Maticový součin
+
+  * je asociativní $$(AB)C=A(BC)=ABC,$$
+  * je distributivní vzhledem ke sčítání $$A(B+C)=AB+AC\qquad \text {a}\qquad (B+C)A=BA+CA,$$
+  * není však komutativní ($AB$ je obecně různé od $BA$, proto v předchozím máme roznásobování závorky zleva i zprava),
+  * ale při násobení skalárem komutativní je:
+  $$A(\lambda B)=\lambda (AB),$$
+  kde $\lambda$ je reálné číslo a $A$ a $B$ jsou matice.
+
+Můžeme tedy měnit uzávorkování, můžeme
+roznásobovat závorky, nesmíme však měnit pořadí matic při násobení.
+
+**Příklad (matice krát vektor).** Prvek výsledku je součet součinů řádku matice s vektorem,
+$$\begin{pmatrix}2&1\\0&3\end{pmatrix}\begin{pmatrix}4\\5\end{pmatrix}=\begin{pmatrix}2\cdot4+1\cdot5\\0\cdot4+3\cdot5\end{pmatrix}=\begin{pmatrix}13\\15\end{pmatrix}.$$
+Stejný výsledek dostaneme jako lineární kombinaci sloupců,
+$$4\begin{pmatrix}2\\0\end{pmatrix}+5\begin{pmatrix}1\\3\end{pmatrix}=\begin{pmatrix}13\\15\end{pmatrix}.$$
+
+**Příklad (na pořadí záleží).**
+$$\begin{pmatrix}2&1\\0&3\end{pmatrix}\begin{pmatrix}0&1\\1&0\end{pmatrix}=\begin{pmatrix}1&2\\3&0\end{pmatrix},\qquad\begin{pmatrix}0&1\\1&0\end{pmatrix}\begin{pmatrix}2&1\\0&3\end{pmatrix}=\begin{pmatrix}0&3\\2&1\end{pmatrix}.$$
+
+### Neutrální prvek maticového součinu
+
+U každé operace nás zajímá neutrální prvek, což je prvek, který se v dané operaci nijak neprojeví. Třeba u sčítání čísel je neutrálním prvkem nula, při násobení čísel je neutrálním prvkem jednička. Pokud nějaký prvek potřebujeme zapsat ve tvaru součinu, zapíšeme ho jako součin sebe sama s jedničkou. To využijeme například při vytýkání ve kterém u vytýkaného prvku nefiguruje v některém členu druhý součinitel, jako třeba ve výpočtu $$3x^2+x=3x \cdot x + 1\cdot x = (3x+1)\cdot x.$$ Podobný neutrální prvek existuje i u násobení matic a trik podobný výše uvedenému využijeme později, až budeme mluvit o vlastních vektorech matice.
+
+Neutrálním prvkem při násobení matic čtvercových  je čtvercová
+matice, která má jedničky v hlavní diagonále a nuly mimo tuto
+diagonálu. Tato matice se nazývá *jednotková matice* a označuje
+$I$. Mají-li čtvercové matice $A$ a $I$ stejný počet řádků a sloupců,
+platí $$AI=IA=A.$$ Například
+$$I=\begin{pmatrix}1&0\\0&1\end{pmatrix},\qquad I=\begin{pmatrix}1&0&0\\0&1&0\\0&0&1\end{pmatrix}.$$
+
+````{prf:algorithm} Matice $3\times3$ a neutrální prvek podrobněji
 :class: dropdown
 
-Je-li úhel $\theta$ malý, platí $\sin\theta\approx\theta$, $\cos\theta\approx 1$ a dostáváme
-$$
-\begin{aligned}
-\vec f_1&= (1,\theta) = \vec e_1 +\theta\vec  e_2,\\
-\vec f_2&= (-\theta,1) = -\theta\vec e_1 +\vec e_2.
-\end{aligned}
-$$
+Například pro matice $3\times 3$ je jednotková matice $$ I= \begin{pmatrix} 1&0&0\\ 0&1&0\\ 0&0&1 \end{pmatrix} .$$ Je-li $A$
+matice $3\times 3$, kterou násobíme zprava maticí $I$, výsledná matice
+$AI$ bude mít tři sloupce (matice $I$ má tři sloupce), v prvním
+sloupci bude první sloupec matice $A$ (lineární kombinace sloupců
+matice $A$ s koeficientem 1 pro první sloupec a koeficienty 0 pro
+všechny další sloupce) atd. Jako výsledek součinu dostaneme přirozeně
+matici $A$. Že stejný výsledek dostaneme i pro opačné pořadí v součinu
+je možné pro nějaký konkrétní případ ověřit přímo a že toto funguje
+obecně se nejsnáze ukáže, až si představíme operaci transponování
+matice a její vztah k maticovému součinu.
 
 ````
+
+### Soustava rovnic jako maticový součin
+
+Pomocí matic je libovolně velkou soustavu rovnic možno zapsat jako jeden součin tvaru $$AX=B,$$ kde v matici $A$ jsou koeficienty u neznámých, ve sloupci $X$ neznámé a ve sloupci $B$ pravé strany. Například
+$$\begin{aligned}2x_1+x_2&=13\\3x_2&=15\end{aligned}\qquad\text{zapíšeme jako}\qquad\begin{pmatrix}2&1\\0&3\end{pmatrix}\begin{pmatrix}x_1\\x_2\end{pmatrix}=\begin{pmatrix}13\\15\end{pmatrix}.$$
+Pokud neznámá v některé rovnici chybí, je na jejím místě v matici nula. Řešit soustavu znamená najít vektor, který matice $A$ zobrazí na zadanou pravou stranu. Z příkladu výše víme, že zde je to vektor se složkami $4$ a $5$.
+
+### Maticový součin a fyzikální zákony
+
+Nejdůležitější aplikací maticového součinu je to, že pomocí maticového součinu je  možné vyjádřit zobrazení, kde na vstupu i na výstupu jsou vektorové veličiny. To umožní rozšířit fyzikální zákony na anizotropní látky (různé vlastnosti v různých směrech, například dřevo nebo obecně látky vykazující uspořádanou strukturu). Kromě fyzikálních veličin, které mají číselnou hodnotu (skaláry) nebo číselnou hodnotu a směr (vektory) tak získáváme další fyzikální veličiny, tenzory. Více v přednášce o anizotropii.
+
+Je-li druhá matice v součinu sloupcový vektor $\vec u$, je výsledkem maticového součinu matice $A$ a tohoto vektoru opět sloupcový vektor $A\vec u$. Matici je tedy možné chápat jako zobrazení, kdy vektoru $\vec u$ je přiřazen vektor $\vec v$ vztahem $$\vec v = A\vec u.$$ Tento vztah je možné chápat jako přímé rozšíření vztahu pro přímou úměrnost mezi veličinami. Zobecnění je v tom, že obě veličiny mezi nimiž je vztah úměrnosti jsou vektorovými veličinami a konstanta úměrnosti je matice. Ve fyzice tato matice mívá ještě některé speciální vlastnosti související například s tím, že fyzikální zákony nezávisí na volbě souřadné soustavy a proto se takové matice nazývají **tenzory** (přesněji tenzory druhého řádu). Používáme je pro popis zobrazení mezi vektory, které nezachovává směr vektoru. Například studium transportních dějů v anizotropních materiálech (tj. například vedení tepla ve dřevě nebo difuze ve dřevě).
 
 ````{prf:algorithm} Lineární kombinace v numerických výpočtech
 :class: dropdown
@@ -484,30 +316,6 @@ Proto matice
 $$\begin{pmatrix}-2 & 1& 0& 0 & 0\\1 & -2 & 1& 0& 0\\0& 1 & -2 & 1& 0\\0& 0 & 1  & -2 & 1\\0& 0& 0 & 1  & -2 \\\end{pmatrix}$$
 hraje důležitou roli v numerické matematice při numerickém modelování fyzikálních dějů. Až na první a poslední řádek se jedná o matici, která umí zprostředkovat numerické  derivování funkce. První a poslední řádek se přidávají, aby matice získala čtvercový tvar a jistou míru symetrie. (Symetrickým maticím se věnuje následující přednáška.) Tyto dva přidané řádky se uplatní při formulaci okrajových podmínek definujících chování funkce na koncích intervalu.
 Pomocí maticového součinu dokážeme reprezentovat libovolné zobrazení, které zachovává součet a násobení konstantou, mezi něž derivování patří. Jiný přístup k maticové formulaci derivace, k derivování na množině polynomů, si ukážeme ve cvičení.
-
-````
-
-````{prf:algorithm} Matice $3\times3$ a neutrální prvek podrobněji
-:class: dropdown
-
-U každé operace nás zajímá neutrální prvek, což je prvek, který se v dané operaci nijak neprojeví. Třeba u sčítání čísel je neutrálním prvkem nula, při násobení čísel je neutrálním prvkem jednička. Pokud nějaký prvek potřebujeme zapsat ve tvaru součinu, zapíšeme ho jako součin sebe sama s jedničkou. To využijeme například při vytýkání ve kterém u vytýkaného prvku nefiguruje v některém členu druhý součinitel, jako třeba ve výpočtu $$3x^2+x=3x \cdot x + 1\cdot x = (3x+1)\cdot x.$$ Ukážeme si, že podobný neutrální prvek existuje i u násobení matic a trik podobný výše uvedenému využijeme později, až budeme mluvit o vlastních vektorech matice.
-
-Neutrálním prvkem při násobení matic čtvercových  je čtvercová
-matice, která má jedničky v hlavní diagonále a nuly mimo tuto
-diagonálu. Tato matice se nazývá *jednotková matice* a označuje
-$I$. Mají-li čtvercové matice $A$ a $I$ stejný počet řádků a sloupců,
-platí $$AI=IA=A.$$ 
-
-Například pro matice $3\times 3$ je jednotková matice $$ I= \begin{pmatrix} 1&0&0\\ 0&1&0\\ 0&0&1 \end{pmatrix} .$$ Je-li $A$
-matice $3\times 3$, kterou násobíme zprava maticí $I$, výsledná matice
-$AI$ bude mít tři sloupce (matice $I$ má tři sloupce), v prvním
-sloupci bude první sloupec matice $A$ (lineární kombinace sloupců
-matice $A$ s koeficientem 1 pro první sloupec a koeficienty 0 pro
-všechny další sloupce) atd. Jako výsledek součinu dostaneme přirozeně
-matici $A$. Že stejný výsledek dostaneme i pro opačné pořadí v součinu
-je možné pro nějaký konkrétní případ ověřit přímo a že toto funguje
-obecně se nejsnáze ukáže, až si představíme operaci transponování
-matice a její vztah k maticovému součinu.
 
 ````
 
@@ -702,18 +510,247 @@ Reálné sítě mají tisíce uzlů a tisíce vztahů mezi nimi a není možné 
 
 ````
 
+## Matice jako transformace tvaru
+
+https://youtu.be/7NH8p323zxo
+
+Nyní se na zobrazení pomocí matice podíváme očima geometra, očima materiálového inženýra se na něj podíváme v přednášce o anizotropii. Matici budeme chápat jako objekt, který je možné vynásobit s vektorem a získat jiný vektor. V určitém smyslu jde tedy o zobrazení, kdy vzory i obrazy jsou vektory.
+
+manimp:MatrixMultiplication|Nejdůležitější rolí matic v materiálovém inženýrství je jejich schopnost jistým způsobem transformovat vektory (body) prostoru. Přesněji, zobrazení zachovává rovnoběžnost a dělicí poměr. Rovnoměrně rozmístěná mřížka se zobrazí zase na rovnoměrně rozmístěnou mřížku. (První část prezentace).
+
+<div class='obtekat'>
+
+```{figure} transformace.png
+
+Příklad transformace dané maticí. Zachovává se například rovnoběžnost a středy úseček. Přímky se zobrazují na přímky.
+```
+
+```{figure} domecek.png
+
+Transformace 3D objektu do roviny pomocí matice. Koeficienty matice můžou realizovat libovolné natočení.
+```
+
+</div>
+
+Je-li $A$ čtvercová matice, můžeme každému vektoru $\vec q$ přiřadit vektor
+$Y=A\vec q$ a tím definovat zobrazení $n$-rozměrného prostoru do sebe. Dá
+se ukázat, že takto dostaneme všechna zobrazení, která zobrazují úsečky na úsečky, počátek nechávají v počátku  a jsou pěkná v tom smyslu, že zachovávají středy úseček, rovnoběžnost a lineární kombinaci vektorů. [Ukázka zobrazení ve 2D](https://sagecell.sagemath.org/?z=eJxtUU9LwzAUvxf6HQIe1nTPrd2mByGH7SIeCqV4K51kNXPR2FfSON0-vUk71ooN5JGX37_wcjyjPrEgjyAqII8vNbY1mt1BPLt3p663GPW9NfvkRsufIM8XLTuCReGATQ_EsJyvOmi-bEFzEIazWs6Xvpf2xBKboIXodgGNrC5N2N9bl9H7AXvr8skNqTW-i49S-F42lgC3veSPKwzSWiONhjsb39ujJgmRFcnXsIEUMsjCFNIwKx58j9iFO83PJ5Yn4VGUBnUgKXEi6URHN9uiIz4lj6xGWZmgkwApUaFmEy1eJ0AaeRZsFdFpjer0htU4i6v6wJn9GDpVshJjJNrH2T3tItuHXEOu_J36Ev8FXf5FspdKsWf9JQbho_rmgN8kSAZdYO2sqqntYF40NxJZTH8BrAC_iQ==&lang=sage&interacts=eJyLjgUAARUAuQ==).
+
+```{prf:remark} Jak číst matici
+:nonumber:
+V prvním sloupci matice je obraz vektoru $(1,0)$ a ve druhém sloupci obraz vektoru $(0,1)$. Obrazy ostatních bodů jsou lineární kombinace těchto sloupců.
+```
+
+Stačí tedy vědět, kam se zobrazí dva jednotkové vektory, a umíme matici napsat. Jednotkový čtverec se zobrazí na rovnoběžník, jehož strany jsou sloupce matice.
+
+|Transformace|Matice|Obraz bodu $(x,y)$|
+|:---|:---:|:---:|
+|změna měřítka, $a$krát vodorovně a $b$krát svisle|$\begin{pmatrix}a&0\\0&b\end{pmatrix}$|$(ax,by)$|
+|zrcadlení podle osy $x$|$\begin{pmatrix}1&0\\0&-1\end{pmatrix}$|$(x,-y)$|
+|zrcadlení podle osy $y$|$\begin{pmatrix}-1&0\\0&1\end{pmatrix}$|$(-x,y)$|
+|zkosení ve směru osy $x$|$\begin{pmatrix}1&s\\0&1\end{pmatrix}$|$(x+sy,y)$|
+|otočení o $90^\circ$ proti směru hodin|$\begin{pmatrix}0&-1\\1&0\end{pmatrix}$|$(-y,x)$|
+
+Zrcadlení použijeme třeba pro levou a pravou bočnici skříňky. Druhou bočnici není třeba kreslit znovu, stačí jedna matice.
+
+```{admonition} Otázka
+:class: tip
+Co udělá s jednotkovým čtvercem matice $\begin{pmatrix}2&1\\0&1\end{pmatrix}$?
+```
+
+```{admonition} Odpověď
+:class: dropdown
+Vodorovná strana $(1,0)$ přejde na $(2,0)$, svislá strana $(0,1)$ na $(1,1)$. Čtverec se zobrazí na rovnoběžník s vrcholy $(0,0)$, $(2,0)$, $(3,1)$ a $(1,1)$. Je dvakrát delší a zkosený doprava.
+```
+
+````{prf:algorithm} Zobrazení mezi různými dimenzemi, perspektiva
+:class: dropdown
+
+Podobně je možné definovat i zobrazení mezi prostory jiných dimenzí. Například [projekce 3D objektu do 2D](https://sagecell.sagemath.org/?z=eJx9UbFugzAU3JH4B492MQFDSSUkDyytOmTtYlkVSklricapQTTp1_fZJqQhqEgY37u75-dj-NHmxLFIaSqpYOPKYE1XBWWrtd15DBwJgxdryN-4gIISIFeCSYl22iCF1B4NlpcoQkIUSf6PJAzCYFP3attw8Vn3Rh2xsAO4EeBI-EpC0UT5kpsD5rmiLq4FKva2mCWZ3c94Wxl56iQ3fpZ0X6bHGTkPNuGFo84cNPLqq5I1uHvbKCobhQ-gDAMEj4uWi-puaLa9NliRS2Zj7BJZuxU_b574Qbend73HjhQl_Cu0U23LH-u2a4jXTR1cgBnN6b0czxvbRLM-aaTKLFIy8vABYAFvzJbaL_jX5Vzopd2H_sYV-QPATFHdHeC6rwaS0JwBPjbd6PwFZwa9tw==&lang=sage&interacts=eJyLjgUAARUAuQ==). Protože zobrazení zachovává rovnoběžnost, není možné takto jednoduše obdržet například perspektivu. Protože se zachovává počátek, není možné zahrnout ani posunutí. V obou případech si pomáháme trikem, že [přidáme další souřadnici](https://sagecell.sagemath.org/?z=eJxtkc9Og0AQh-8kvMMkHspagmD8c9qz8dCbtw1ptjC2I3SH7AIK7-RT-GJuu02r0QObAb6Z78cwzmwnmag8zctUFaez8Gee3adF9nCowr1_J-JoJfe6t_SRqAOd5tljIHx1HyhPlwKuwHNUIXTsBjPEURzxxup5Wu94L1Wyuh6x6tkmipSXkvKOohQCXtkCARkYD9HKOLqCzlKt9whvWBuqmgHedMPQW-wJGt53bND0A2iYyTXaIHgFb9EYAseD1YcuhHEy2vGG_CAXwn19ntOFbFId09yQug2RjlV5yXT5hFMwHLFGP7FmaLTtcXbNVO0u2iyOnldPsmMyfRK6U6i4ZSsXFutFCo5mlHe5WHbcTls2_1O67XZa-h2LZUsG_4NEUPlrGXTHBZ4FZ3bTDvgbDt4T_kptK1_sgD-kf3rdjt8hWWUmqWlLvZO34vQ08SN9p-v8311bv2WWhfgGgVHIOg==&lang=sage&interacts=eJyLjgUAARUAuQ==), více viz Wikipedie a heslo [Grafické transformace](https://cs.wikipedia.org/wiki/Grafick%C3%A9_transformace) nebo [Camera matrix](https://en.wikipedia.org/wiki/Camera_matrix).
+
+````
+
+### Otočení o libovolný úhel
+
+https://youtu.be/7vyBwmZZ3Pg
+
+<div class='obtekat'>
+
+```{figure} otoceni.png
+Jednotkové vektory ve směru os pootočíme o úhel $\theta$ a výsledek vyjádříme jako lineární kombinaci původních vektorů.
+```
+
+</div>
+
+Ve dvourozměrném vektorovém prostoru uvažujme jednotkové vektory ve směru souřadných os $\vec e_1=(1,0)$ a $\vec e_2=(0,1)$.
+Pokud pootočíme vektory o úhel $\theta$ v kladném směru, mají pootočené vektory $\vec f_1$, $\vec f_2$ souřadnice
+$$\vec f_1=(\cos \theta,\sin\theta)$$ (plyne přímo z definice funkcí sinus a kosinus na jednotkové kružnici) a
+$$\vec f_2=(-\sin\theta,\cos\theta)$$ (plyne z předchozího přičtením úhlu $\frac\pi 2$ a využitím identit $\cos\left(\theta+\frac\pi 2\right)=-\sin\theta$ a $\sin\left(\theta+\frac\pi 2\right)=\cos\theta$). Pomocí lineární kombinace můžeme psát
+$$
+\begin{aligned}
+\vec f_1&=\cos(\theta) \vec e_1 +\sin(\theta)\vec e_2,\\
+\vec f_2&=-\sin(\theta)\vec  e_1 +\cos(\theta)\vec e_2.
+\end{aligned}
+$$
+
+Pootočené vektory zapíšeme do sloupců a dostaneme matici otočení.
+
+Matice $$R_\theta=\begin{pmatrix}  \cos\theta & -\sin \theta\\  \sin\theta & \cos\theta\end{pmatrix}$$
+zobrazí vektory $e_1=(1,0)$ a $e_2=(0,1)$ na
+$$\begin{pmatrix}  \cos\theta & -\sin \theta\\  \sin\theta & \cos\theta \end{pmatrix}\begin{pmatrix}  1\\0\end{pmatrix} = \begin{pmatrix}  \cos\theta \\  \sin\theta\end{pmatrix}$$
+a
+$$\begin{pmatrix}  \cos\theta & -\sin \theta\\  \sin\theta & \cos\theta \end{pmatrix}\begin{pmatrix}  0\\1\end{pmatrix} = \begin{pmatrix}  -\sin\theta \\  \cos\theta\end{pmatrix}.$$
+Proto matice $R_\theta$ definuje zobrazení, které pootočí rovinu o úhel
+$\theta$ a nazývá se matice rotace. Matice malých rotací je (použitím
+lineární aproximace $\sin\theta\approx \theta$ a $\cos \theta\approx 1$
+v okolí nuly)
+$$R_{\theta,0}=\begin{pmatrix}  1 & - \theta\\  \theta & 1\end{pmatrix}.$$
+Tuto matici budeme potřebovat při studiu deformace při odvození matematického popisu malých deformací.
+
+**Příklad.** Pro $\theta=30^\circ$ je $\cos\theta\approx 0{,}866$ a $\sin\theta=0{,}5$. Roh desky v bodě $(800,0)$ se po otočení kolem počátku dostane do bodu $(800\cdot 0{,}866;\ 800\cdot 0{,}5)\approx(693;\ 400)$.
+
+````{prf:algorithm} Malé pootočení vektoru
+:class: dropdown
+
+Je-li úhel $\theta$ malý, platí $\sin\theta\approx\theta$, $\cos\theta\approx 1$ a dostáváme
+$$
+\begin{aligned}
+\vec f_1&= (1,\theta) = \vec e_1 +\theta\vec  e_2,\\
+\vec f_2&= (-\theta,1) = -\theta\vec e_1 +\vec e_2.
+\end{aligned}
+$$
+
+````
+
+### Skládání transformací
+
+Provedeme-li na bod $\vec x$ nejprve transformaci $A$ a na výsledek transformaci $B$, dostaneme
+$$B(A\vec x)=(BA)\vec x.$$
+Dvě transformace tedy nahradí jediná matice, a to součin $BA$. **Transformace provedená jako první stojí vpravo**, nejblíže vektoru.
+
+Program tak nemusí na každý bod modelu použít deset matic za sebou. Vynásobí je jednou předem a na statisíce bodů použije jen výsledek.
+
+## Posunutí a homogenní souřadnice
+
+Matice nechává počátek na místě, protože násobení nulového vektoru dá nulový vektor. Posunutí počátek přemístí, a proto se maticí $2\times2$ zapsat nedá. Chceme ale mít všechny operace v jednom tvaru, abychom je mohli skládat násobením. Pomůže malý trik. K bodu $(x,y)$ připíšeme třetí složku $1$.
+
+```{prf:definition} Homogenní souřadnice, matice posunutí
+:nonumber:
+Bod $(x,y)$ zapíšeme sloupcovým vektorem se složkami $x$, $y$, $1$. Posunutí o $a$ ve směru osy $x$ a o $b$ ve směru osy $y$ je potom násobení maticí
+$$\begin{pmatrix}1&0&a\\0&1&b\\0&0&1\end{pmatrix}\begin{pmatrix}x\\y\\1\end{pmatrix}=\begin{pmatrix}x+a\\y+b\\1\end{pmatrix}.$$
+```
+
+Ostatní transformace doplníme řádkem a sloupcem jednotkové matice. Otočení o $90^\circ$ a posunutí o $(2,0)$ mají matice
+$$R=\begin{pmatrix}0&-1&0\\1&0&0\\0&0&1\end{pmatrix},\qquad P=\begin{pmatrix}1&0&2\\0&1&0\\0&0&1\end{pmatrix}.$$
+
+**Příklad (pořadí operací).** Kam se dostane bod $(1,0)$, když ho otočíme o $90^\circ$ a posuneme o $(2,0)$? A kam v opačném pořadí?
+
+**Řešení.** Nejprve otočení, potom posunutí:
+$$PR=\begin{pmatrix}0&-1&2\\1&0&0\\0&0&1\end{pmatrix},\qquad PR\begin{pmatrix}1\\0\\1\end{pmatrix}=\begin{pmatrix}2\\1\\1\end{pmatrix}.$$
+Nejprve posunutí, potom otočení:
+$$RP=\begin{pmatrix}0&-1&0\\1&0&2\\0&0&1\end{pmatrix},\qquad RP\begin{pmatrix}1\\0\\1\end{pmatrix}=\begin{pmatrix}0\\3\\1\end{pmatrix}.$$
+V prvním případě skončí bod v $(2,1)$, ve druhém v $(0,3)$. Otáčíme totiž kolem počátku. Dílec, který jsme předtím odsunuli, opíše velký oblouk.
+
+```{figure} poradi.png
+Stejný dílec po otočení o 90° a posunutí o dvě jednotky doprava. Vlevo nejprve otočení, vpravo nejprve posunutí. Bod $(1,0)$ je vyznačen kolečkem.
+```
+
+**Příklad (otočení kolem zvoleného bodu).** Jak otočit dílec o $90^\circ$ kolem jeho rohu $S=(2,0)$, a ne kolem počátku?
+
+**Řešení.** Posuneme roh do počátku, otočíme a posuneme zpět. Matice píšeme odprava v pořadí, v jakém operace provádíme,
+$$\begin{pmatrix}1&0&2\\0&1&0\\0&0&1\end{pmatrix}\begin{pmatrix}0&-1&0\\1&0&0\\0&0&1\end{pmatrix}\begin{pmatrix}1&0&-2\\0&1&0\\0&0&1\end{pmatrix}=\begin{pmatrix}0&-1&2\\1&0&-2\\0&0&1\end{pmatrix}.$$
+Kontrola: bod $(2,0)$ se zobrazí na $(0+2,\ 2-2)=(2,0)$. Roh tedy zůstal na místě. Volba středu otáčení v programu znamená právě tento výpočet.
+
+V prostoru je postup stejný, jen body mají čtyři složky a matice jsou řádu $4\times4$. Čtvrtá složka navíc umožní i perspektivu, tedy zmenšování vzdálených předmětů.
+
+## Bézierova křivka
+
+Oblé hrany neukládá program jako tisíce bodů. Uloží jen několik *řídicích bodů* a křivku z nich dopočítá lineární kombinací. Křivky pojmenované po Pierru Bézierovi vznikly pro návrh automobilových karoserií. Dnes je najdete v CAD, v grafických programech i v písmech.
+
+```{prf:definition} Kvadratická Bézierova křivka
+:nonumber:
+Křivka s řídicími body $P_0$, $P_1$, $P_2$ je množina bodů
+$$P(t)=(1-t)^2P_0+2t(1-t)P_1+t^2P_2,\qquad 0\leq t\leq 1.$$
+```
+
+Koeficienty jsou nezáporné a jejich součet je $\bigl((1-t)+t\bigr)^2=1$. Bod křivky je tedy vážený průměr řídicích bodů. Pro $t=0$ má všechnu váhu $P_0$, pro $t=1$ bod $P_2$. Bod $P_1$ křivku k sobě přitahuje, ale křivka jím obecně neprochází.
+
+**Příklad.** Najděte křivku s řídicími body $P_0=(0,0)$, $P_1=(1,2)$, $P_2=(3,0)$ a její bod pro $t=\frac12$.
+
+**Řešení.** Po složkách dostáváme
+$$\begin{aligned}x(t)&=2t(1-t)\cdot1+t^2\cdot3=2t+t^2,\\ y(t)&=2t(1-t)\cdot2=4t-4t^2.\end{aligned}$$
+Pro $t=\frac12$ mají body váhy $\frac14$, $\frac12$, $\frac14$ a vychází $P\left(\frac12\right)=(1{,}25;\ 1)$.
+
+```{figure} bezier.png
+Bézierova křivka se třemi řídicími body. Tečny na koncích míří ve směru úseček mezi řídicími body.
+```
+
+### Tečna a hladké napojení
+
+Bereme-li $t$ jako čas, je $P(t)$ poloha pohybujícího se bodu a její derivace po složkách je rychlost. Ta má směr tečny. Derivováním definice a úpravou dostaneme
+$$P'(t)=2(1-t)(P_1-P_0)+2t(P_2-P_1).$$
+Na koncích je
+$$P'(0)=2(P_1-P_0),\qquad P'(1)=2(P_2-P_1).$$
+
+Křivka tedy z prvního bodu vychází směrem k $P_1$ a do posledního přichází směrem od $P_1$. Pro naši křivku je $P'(t)=(2+2t,\ 4-8t)$. Na začátku má tečna směr $(2,4)$, na konci $(4,-4)$ a pro $t=\frac12$ směr $(3,0)$. Tam je křivka vodorovná a má nejvyšší bod.
+
+```{prf:remark} Napojení bez zlomu
+:nonumber:
+Druhá křivka navazuje na první bez zlomu, pokud začíná v jejím koncovém bodě a poslední řídicí bod první křivky před napojením, společný bod a první řídicí bod druhé křivky za napojením leží v tomto pořadí na jedné přímce.
+```
+
+**Příklad.** Naše křivka končí v bodě $(3,0)$ směrem $P_2-P_1=(2,-2)$. Druhý řídicí bod navazující křivky proto zvolíme na polopřímce z bodu $(3,0)$ v tomto směru, například $(4,-1)$. Její koncový bod můžeme zvolit libovolně.
+
+### Proč se křivky a matice tak dobře snášejí
+
+Křivka je lineární kombinací řídicích bodů a násobení maticí lineární kombinace zachovává,
+$$A\bigl((1-t)^2P_0+2t(1-t)P_1+t^2P_2\bigr)=(1-t)^2AP_0+2t(1-t)AP_1+t^2AP_2.$$
+Chceme-li křivku otočit, zvětšit nebo zrcadlit, stačí transformovat tři řídicí body. Díky homogenním souřadnicím to platí i pro posunutí. Složitý tvar se tak otočí několika násobeními a nic se při tom nedeformuje.
+
+```{admonition} Otázka
+:class: tip
+Jaké řídicí body má zrcadlový obraz naší křivky podle osy $x$?
+```
+
+```{admonition} Odpověď
+:class: dropdown
+Zrcadlení mění znaménko druhé souřadnice. Řídicí body jsou $(0,0)$, $(1,-2)$ a $(3,0)$.
+```
+
+Stejné násobení maticí použijeme i mimo geometrii. V dalších přednáškách tak zapíšeme odezvu dřeva, které má v každém směru jiné vlastnosti, i velké soustavy rovnic.
+
 ## Shrnutí, hlavní myšlenky
 
-* Lineární kombinace je součet násobků zadaných vektorů. Souřadnice bodu i body Bézierovy křivky jsou lineární kombinace.
+* Seznámili jsme se s vektory. S objekty, které umožňují pracovat s veličinami majícími kromě numerické hodnoty i směr. Lineární kombinace je součet násobků zadaných vektorů. Souřadnice bodu i body Bézierovy křivky jsou lineární kombinace.
+* Seznámili jsme se s maticemi, s objekty, které umožní pracovat se zobrazením vektorů na vektory, kdy směr vzoru a obrazu nemusí být (na rozdíl od násobení reálným číslem) stejný. Díky tomu dokážeme popsat reakci materiálu na podněty v případě, kdy má materiál v různých směrech různé vlastnosti.
 * Součin matice a vektoru je lineární kombinace sloupců matice. Součin matic obecně nelze zaměnit v pořadí.
-* Matice je zobrazení. V jejích sloupcích jsou obrazy jednotkových vektorů.
-* Skládání transformací je násobení matic. První provedená operace stojí vpravo.
+* Matice umožňují kompaktní zápis soustavy libovolného počtu lineárních rovnic jedinou rovnicí $$AX=B.$$
+* Ve sloupcích matice jsou obrazy jednotkových vektorů. Skládání transformací je násobení matic, první provedená operace stojí vpravo.
 * Posunutí zapíšeme maticí, když k souřadnicím přidáme jedničku.
 * Bézierova křivka je vážený průměr řídicích bodů. Krajní úsečky mezi nimi určují tečny na koncích.
 
-**Ke zkoušce** si odneste součin matic a součin matice s vektorem, matice základních transformací, složení dvou transformací ve správném pořadí a bod a tečnu kvadratické Bézierovy křivky.
+**Ke zkoušce** si odneste součin matic a součin matice s vektorem, zápis soustavy rovnic maticovým součinem, souvislost maticového součinu s fyzikálními zákony a matici rotace. Skládání transformací, homogenní souřadnice a Bézierovy křivky se v písemkách z posledních let neobjevily.
 
-### Vzorové otázky
+### Otázky z písemek
+
+1. Vysvětlete, jak se počítá součin matice a vektoru a jak se počítá součin dvou matic. Stačí popsat slovně nebo ukázat na vhodných příkladech.
+1. Vypočtěte maticový součin $$\begin{pmatrix}1&2\\1&4\end{pmatrix}\begin{pmatrix}2&0\\1&3\end{pmatrix}.$$
+1. Určete součin matice $A$ a vektoru $\vec u$. $$A=\begin{pmatrix}1&2\\3&-1\end{pmatrix}\qquad\vec u=\begin{pmatrix}2\\-1\end{pmatrix}$$
+1. Soustavu rovnic $$\begin{aligned}3x_1-x_2&=4\\x_1+2x_2&=-1\end{aligned}$$ zapište jedním maticovým součinem. Soustavu řešit nemusíte.
+1. Vysvětlete, jak je definován součin matice a sloupcového vektoru. Vysvětlete, jak tato vlastnost souvisí s konstitutivními zákony. (Stačí konkrétně pro jeden libovolný konstituční zákon.)
+1. Napište matici rotace o úhel $\theta$ proti směru hodinových ručiček a napište matici k ní inverzní. Využijte výsledku k nalezení obrazu vektoru $\vec u=\begin{pmatrix}1\\2\end{pmatrix}$ při otočení o úhel $\theta$ proti směru hodinových ručiček. (Inverzní matice vrací transformaci zpět, podrobněji v další přednášce.)
+
+```{admonition} Odpovědi
+:class: dropdown
+1. Součin matice a vektoru je lineární kombinace sloupců matice, koeficienty jsou složky vektoru. Vektor musí mít tolik složek, kolik má matice sloupců. Součin $AB$ počítáme po sloupcích, v $j$-tém sloupci je součin matice $A$ s $j$-tým sloupcem matice $B$. Jinak řečeno, prvek v $i$-tém řádku a $j$-tém sloupci je skalární součin $i$-tého řádku matice $A$ a $j$-tého sloupce matice $B$.
+1. $\begin{pmatrix}1\cdot2+2\cdot1&1\cdot0+2\cdot3\\1\cdot2+4\cdot1&1\cdot0+4\cdot3\end{pmatrix}=\begin{pmatrix}4&6\\6&12\end{pmatrix}$.
+1. $A\vec u=\begin{pmatrix}1\cdot2+2\cdot(-1)\\3\cdot2+(-1)\cdot(-1)\end{pmatrix}=\begin{pmatrix}0\\7\end{pmatrix}$.
+1. $\begin{pmatrix}3&-1\\1&2\end{pmatrix}\begin{pmatrix}x_1\\x_2\end{pmatrix}=\begin{pmatrix}4\\-1\end{pmatrix}$.
+1. Součin je lineární kombinace sloupců matice s koeficienty ze složek vektoru a výsledkem je opět vektor, který může mít jiný směr. Konstitutivní zákon spojuje podnět a odezvu. Například u Fourierova zákona $\vec q=-\lambda\nabla T$ je podnětem gradient teploty a odezvou tok tepla. Je-li $\lambda$ matice, popíše zákon i materiál, ve kterém tok nemíří přesně ve směru poklesu teploty.
+1. $R_\theta=\begin{pmatrix}\cos\theta&-\sin\theta\\\sin\theta&\cos\theta\end{pmatrix}$. Inverzní matice otočí o stejný úhel zpět, $R_{-\theta}=\begin{pmatrix}\cos\theta&\sin\theta\\-\sin\theta&\cos\theta\end{pmatrix}$. Obraz vektoru je $R_\theta\vec u=\begin{pmatrix}\cos\theta-2\sin\theta\\\sin\theta+2\cos\theta\end{pmatrix}$.
+```
+
+### Kontrolní otázky
 
 1. Co udělá s jednotkovým čtvercem matice $\begin{pmatrix}3&0\\0&-1\end{pmatrix}$?
 1. Proč nelze posunutí zapsat maticí $2\times2$?

@@ -81,6 +81,62 @@ Další krok už třetí desetinné místo nezmění.
 
 ```
 
+````{prf:algorithm} Iterační metoda
+:class: dropdown
+
+\iffalse 
+
+```{figure} sun_house.jpg
+pixabay.com
+```
+
+\fi
+
+Úlohy s tepelnou bilancí (např. osluněná stěna) často vedou na rovnice obsahující čtvrtou mocninu  a první mocninu neznámé veličiny. Toto je dáno tím, že vyzařování tepla souvisí podle Stefanova-Boltzmannova zákona se čtvrtou mocninou teploty  a přenos tepla prouděním nebo vedením souvisí s první mocninou teploty.
+Koeficient u první mocniny bývá větší než u čtvrté mocniny, protože konstanta ze Stefanova-Boltzmannova zákona je velmi malá. Typickým představitelem by mohla být rovnice $$x^4-8x+6=0.$$
+Napište iterační vzorec pro řešení této rovnice Newtonovou metodou a proveďte několik iterací s počáteční aproximací $x_0=1$. Poté porovnejte s postupem, kdy v rovnici osamostatníte $x$ z lineární části a z takové rovnice sestavíte iterační vzorec.
+
+```{prf:example} Řešení
+:class: dropdown
+:nonumber:
+
+Newtonova metoda: Využitím funkčního předpisu $f(x)=x^4-8x+6$ a derivace $f'(x)=4x^3-8$ dostáváme iterační vzorec $$x_{n+1}=x_n-\frac{x_n^4-8x_n+6}{4x_n^3-8},$$
+který konverguje velmi rychle.
+
+|Iterace|Hodnota|
+|:----|:----|
+$x_0$|$1.000000000000000$
+$x_1$|$0.750000000000000$
+$x_2$|$0.800123762376238$
+$x_3$|$0.801613150991155$
+$x_4$|$0.801614587354561$
+$x_5$|$0.801614587355901$
+$x_6$|$0.801614587355901$
+
+[Python.](https://sagecell.sagemath.org/?z=eJyrsDXk5UrLL1LIVMjMUyhKzEtP1TA00LTi5VIAggrbCl2NCi0tE10LrQptM019DRMtINdY10IToqCgKDOvREGjQhMAkuMRdw==&lang=python&interacts=eJyLjgUAARUAuQ==)
+
+Ad hoc iterace: Rovnici převedeme na tvar
+$$x=\frac{x^4+6}{8}$$
+a zkusíme iterace
+$$x_{n+1}=\frac{x_n^4+6}{8}.$$
+Konvergenci pozorujeme, ale je pomalá.
+
+|Iterace|Hodnota|
+|:----|:----|
+$x_0$|$1.000000000000000$
+$x_1$|$0.875000000000000$
+$x_2$|$0.823272705078125$
+$x_3$|$0.807422868167514$
+$x_4$|$0.803126865733812$
+$x_5$|$0.802005182967586$
+$x_6$|$0.801715260030858$
+
+[Python.](https://sagecell.sagemath.org/?z=eJyrsDXk5UrLL1LIVMjMUyhKzEtP1TA00LTi5VIAggpbjQotLRNtM019DQtNiFhBUWZeiYJGhSYAu6IOQQ==&lang=python&interacts=eJyLjgUAARUAuQ==)
+
+```
+
+````
+
 ## Výpočet derivace součinu a podílu
 
 Určete derivace následujících funkcí, kde $a,b,\mu\in\mathbb{R}$.
@@ -172,99 +228,6 @@ $f'(x)= \left(rx-r\frac 1K x^2\right)' = r-\frac{2r}K x$, $f'(0)=r-\frac{2r}{K} 
   $$\frac 1{\sqrt x} \approx 1-\frac 12 (x-1)$$
 
 ```
-
-## Numerické derivování a závislost tepelné vodivosti mědi na teplotě
-
-\iffalse 
-
-```{figure} medene_nadobi.jpg
-pixabay.com
-```
-
-\fi
-
-Tabulka udává závislost koeficientu tepelné vodivosti mědi na teplotě, $\lambda=\lambda(T)$. Odhadněte pomocí centrální diference $$f'(x)\approx\frac{f(x+h)-f(x-h)}{2h}$$ derivaci funkce $\lambda$ pro $T=400K$ (cca $127^\circ \mathrm C$). Určete i fyzikální jednotku derivace $\frac{\mathrm d\lambda}{\mathrm dT}$ a slovní interpretaci vypočtené hodnoty.
-
-_Poznámka: Teplota v kelvinech (termodynamická teplota) je teplota ve stupních Celsia posunutá tak, aby teplota $-273{,}15^\circ\mathrm C$ odpovídala $0\,\mathrm K$. Dílky a tedy i změny teploty jsou na obou stupnicích identické._
-
-|  $T/\mathrm K$ | $\lambda\Bigm/ \mathrm {W}/(\mathrm{m}\,\mathrm{K})$ |
-|---------|----------|
-|  200 | 413 |
-|  400 | 393 |
-|  600 | 379 |
-|  800 | 366 |
-
-Table: Zdroj: Cengel, Mass and heat transfer.
-
-```{prf:example} Řešení
-:class: dropdown
-:nonumber:
-
-Teploty jsou v ekvidistantních krocích po $200$ kelvinech. Vezmeme od výchozí hodnoty $400$ kelvinů nejbližší nižší ($200\,\mathrm K$) a nejbližší vyšší ($600\,\mathrm K$) teplotu, najdeme v tabulce odpovídající koeficienty tepelné vodivosti, rozdílem určíme změnu v tomto koeficientu a podílem přepočteme změnu na jeden kelvin.
-$$\frac{\mathrm d\lambda}{\mathrm dT}(400) \approx \frac{(379 -413) \mathrm {W}/(\mathrm m\,\mathrm K)}{2\cdot 200\mathrm K}=-0.085\,\mathrm W \,\mathrm m^{-1}\,\mathrm K^{-2}$$
-Při teplotě $T=400 K$ hodnota koeficientu tepelné vodivosti s rostoucí teplotou klesá. S každým stupněm Celsia (s každým kelvinem) nad danou teplotu klesne koeficient tepelné vodivosti o $0.085\,\mathrm W \,\mathrm m^{-1}\,\mathrm K^{-1}$.
-
-Pokusíme se trošku slovně ilustrovat, co nám vlastně vyšlo. Při teplotě $400\,\mathrm K$ a teplotním gradientu jeden stupeň Celsia na metr délky prochází mědí tepelný výkon $393$ wattů na metr čtvereční, tj. za sekundu se plochou metru čtverečního přenese $393$ joulů. S každým stupněm Celsia navíc tato hodnota malinko poklesne: o $0.085$ joulu. Odsud je patrné, že při změně teploty řádově o desítky stupňů se koeficient změní o malé jednotky procent a v těchto situacích nebude závislost na teplotě významná. 
-
-```
-
-## Další úlohy
-
-````{prf:algorithm} Iterační metoda
-:class: dropdown
-
-\iffalse 
-
-```{figure} sun_house.jpg
-pixabay.com
-```
-
-\fi
-
-Úlohy s tepelnou bilancí (např. osluněná stěna) často vedou na rovnice obsahující čtvrtou mocninu  a první mocninu neznámé veličiny. Toto je dáno tím, že vyzařování tepla souvisí podle Stefanova-Boltzmannova zákona se čtvrtou mocninou teploty  a přenos tepla prouděním nebo vedením souvisí s první mocninou teploty.
-Koeficient u první mocniny bývá větší než u čtvrté mocniny, protože konstanta ze Stefanova-Boltzmannova zákona je velmi malá. Typickým představitelem by mohla být rovnice $$x^4-8x+6=0.$$
-Napište iterační vzorec pro řešení této rovnice Newtonovou metodou a proveďte několik iterací s počáteční aproximací $x_0=1$. Poté porovnejte s postupem, kdy v rovnici osamostatníte $x$ z lineární části a z takové rovnice sestavíte iterační vzorec.
-
-```{prf:example} Řešení
-:class: dropdown
-:nonumber:
-
-Newtonova metoda: Využitím funkčního předpisu $f(x)=x^4-8x+6$ a derivace $f'(x)=4x^3-8$ dostáváme iterační vzorec $$x_{n+1}=x_n-\frac{x_n^4-8x_n+6}{4x_n^3-8},$$
-který konverguje velmi rychle.
-
-|Iterace|Hodnota|
-|:----|:----|
-$x_0$|$1.000000000000000$
-$x_1$|$0.750000000000000$
-$x_2$|$0.800123762376238$
-$x_3$|$0.801613150991155$
-$x_4$|$0.801614587354561$
-$x_5$|$0.801614587355901$
-$x_6$|$0.801614587355901$
-
-[Python.](https://sagecell.sagemath.org/?z=eJyrsDXk5UrLL1LIVMjMUyhKzEtP1TA00LTi5VIAggrbCl2NCi0tE10LrQptM019DRMtINdY10IToqCgKDOvREGjQhMAkuMRdw==&lang=python&interacts=eJyLjgUAARUAuQ==)
-
-Ad hoc iterace: Rovnici převedeme na tvar
-$$x=\frac{x^4+6}{8}$$
-a zkusíme iterace
-$$x_{n+1}=\frac{x_n^4+6}{8}.$$
-Konvergenci pozorujeme, ale je pomalá.
-
-|Iterace|Hodnota|
-|:----|:----|
-$x_0$|$1.000000000000000$
-$x_1$|$0.875000000000000$
-$x_2$|$0.823272705078125$
-$x_3$|$0.807422868167514$
-$x_4$|$0.803126865733812$
-$x_5$|$0.802005182967586$
-$x_6$|$0.801715260030858$
-
-[Python.](https://sagecell.sagemath.org/?z=eJyrsDXk5UrLL1LIVMjMUyhKzEtP1TA00LTi5VIAggpbjQotLRNtM019DQtNiFhBUWZeiYJGhSYAu6IOQQ==&lang=python&interacts=eJyLjgUAARUAuQ==)
-
-```
-
-````
 
 ````{prf:algorithm} Kinetika chemických reakcí pro malé koncentrace
 :class: dropdown
@@ -358,3 +321,38 @@ $\left(1-\frac 0K\right)=1$. V okolí $x=0$ je první součinitel lineární a v
 </div>
 
 ````
+
+## Numerické derivování a závislost tepelné vodivosti mědi na teplotě
+
+\iffalse 
+
+```{figure} medene_nadobi.jpg
+pixabay.com
+```
+
+\fi
+
+Tabulka udává závislost koeficientu tepelné vodivosti mědi na teplotě, $\lambda=\lambda(T)$. Odhadněte pomocí centrální diference $$f'(x)\approx\frac{f(x+h)-f(x-h)}{2h}$$ derivaci funkce $\lambda$ pro $T=400K$ (cca $127^\circ \mathrm C$). Určete i fyzikální jednotku derivace $\frac{\mathrm d\lambda}{\mathrm dT}$ a slovní interpretaci vypočtené hodnoty.
+
+_Poznámka: Teplota v kelvinech (termodynamická teplota) je teplota ve stupních Celsia posunutá tak, aby teplota $-273{,}15^\circ\mathrm C$ odpovídala $0\,\mathrm K$. Dílky a tedy i změny teploty jsou na obou stupnicích identické._
+
+|  $T/\mathrm K$ | $\lambda\Bigm/ \mathrm {W}/(\mathrm{m}\,\mathrm{K})$ |
+|---------|----------|
+|  200 | 413 |
+|  400 | 393 |
+|  600 | 379 |
+|  800 | 366 |
+
+Table: Zdroj: Cengel, Mass and heat transfer.
+
+```{prf:example} Řešení
+:class: dropdown
+:nonumber:
+
+Teploty jsou v ekvidistantních krocích po $200$ kelvinech. Vezmeme od výchozí hodnoty $400$ kelvinů nejbližší nižší ($200\,\mathrm K$) a nejbližší vyšší ($600\,\mathrm K$) teplotu, najdeme v tabulce odpovídající koeficienty tepelné vodivosti, rozdílem určíme změnu v tomto koeficientu a podílem přepočteme změnu na jeden kelvin.
+$$\frac{\mathrm d\lambda}{\mathrm dT}(400) \approx \frac{(379 -413) \mathrm {W}/(\mathrm m\,\mathrm K)}{2\cdot 200\mathrm K}=-0.085\,\mathrm W \,\mathrm m^{-1}\,\mathrm K^{-2}$$
+Při teplotě $T=400 K$ hodnota koeficientu tepelné vodivosti s rostoucí teplotou klesá. S každým stupněm Celsia (s každým kelvinem) nad danou teplotu klesne koeficient tepelné vodivosti o $0.085\,\mathrm W \,\mathrm m^{-1}\,\mathrm K^{-1}$.
+
+Pokusíme se trošku slovně ilustrovat, co nám vlastně vyšlo. Při teplotě $400\,\mathrm K$ a teplotním gradientu jeden stupeň Celsia na metr délky prochází mědí tepelný výkon $393$ wattů na metr čtvereční, tj. za sekundu se plochou metru čtverečního přenese $393$ joulů. S každým stupněm Celsia navíc tato hodnota malinko poklesne: o $0.085$ joulu. Odsud je patrné, že při změně teploty řádově o desítky stupňů se koeficient změní o malé jednotky procent a v těchto situacích nebude závislost na teplotě významná. 
+
+```

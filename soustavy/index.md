@@ -16,7 +16,13 @@ Po této přednášce budete umět
 
 https://youtu.be/yAozKR9QBls
 
+Pro popis přírodních dějů je ideální jazyk derivací, protože umožňuje pracovat s okamžitými rychlostmi změn fyzikálních veličin. Pokud mechanismus děje známe, je snadné naformulovat pomocí derivací příslušný matematický model, poté ovšem přijde fáze řešení. Tady málokdy vystačíme s analytickými metodami, které jsme si ukázali v přednášce věnované diferenciálním rovnicím. Často se uchylujeme k numerickému řešení. V naprosté většině případů se toto řešení redukuje na řešení soustav lineárních rovnic. Tyto soustavy ovšem bývají obrovské, řádově obsahující tisíce rovnic a neznámých a proto středoškolské metody nejsou použitelné (například nejsou dostatečně rychlé, nebo mohou být numericky nestabilní). Z tohoto důvodu je nutné se problematice soustav rovnic věnovat podrobněji.
+
 Pro polici, homogenní stěnu nebo kvádr umíme rovnice vyřešit na papíře. Židle, úhelník nebo dílec s otvory mají tvar, pro který žádný vzorec není. Počítač ale vzorec nepotřebuje. Těleso rozdělí na mnoho malých jednoduchých částí a místo neznámé funkce hledá její hodnoty v konečném počtu bodů. Tomu se říká *diskretizace*. Z diferenciální rovnice vznikne **soustava lineárních rovnic**, často o tisících až milionech neznámých.
+
+Se soustavami jsme se setkali i jinde. Nalezení vlastních směrů matice je zásadní pro zjednodušení popisu anizotropního materiálu, protože díky tomu, že matice má v soustavě respektující vlastní směry diagonální tvar, se redukuje počet materiálových konstant. Hledání těchto směrů je vlastně řešení soustavy lineárních rovnic. Situace je relativně jednoduchá, protože soustava má dimenzi dva nebo tři a k tomu nekonečně mnoho řešení, což výpočty urychluje. (Například ve dvourozměrném případě to znamená, že jedna rovnice je násobkem druhé a nemusíme ji uvažovat.)
+
+Podrobněji viz [zde](https://user.mendelu.cz/marik/mtk/soustavy_motivace.pdf). Numerický výpočet vlastních čísel [zde](https://sagecell.sagemath.org/?z=eJyVVbtu4zgU7Q34H4gEgaWBVhtnMY0BFe4WWGyQYpDGMRa0zNiMJZLDh2LpH_IBi6lSThHMF2Qb2f-194qS7HiSYgxDosjLc1-Hh-fkRktS0SUV0pGcWp5yUpRKptxSUmTUWMFJyk1GyeG7YBsrdRkPB-fkRlpGFIAIupZLwbrFA4qSS56RJcvYhsiFppVrbRxCVvBugL4wYWVr_MBIzioOD2E4WjEL7849-pFW-m235UYzk_GckTU3Vq40zYmWVSYrBrYNnosJmv6N6TEEN2XOrObpBrNSsuKWFxD6kt1zwcEFIA8HPFdSWyJcrkpCDRGqn4NCqUzajC9iVeII11VmewPD6EJqgdNGGESbJkLFVGtaBrPZVTSeR7Nx9Md8HhJyjg2on0X9cgis_u67wYaDx4gUJAH3ccYFzVYx46tgCvtgY1G_Krl7YrYtTv2SrsnuqX4xLGvqhnXe_8AAIDmyYvYfk1LAWQUumoaT4QBgyNR5fPCYuyyYRi70C5pZB1kEB99C6jyYuvD3kykXhujkOhlfwm84cOusBNDZ1ScwVByfmoqlzJtXEJJ7qQknXBD4XrHgOpxDOh2HTM50ORx0VAKco-LBMJUm4CGUEMaGCxzPQ_RhvmobnPo6coZhHTvqPJh2Bg4BEHUj3XDgmQiuT4vWoDlEa3cj4Dskb8mNZVGaCxuctQS8ExfmTpxdTMN-5fb4pE3IhTm7eGyY0bXVNxVOYc8Q1hPkLboBguP52EggR84P5xGWMulUihyZ3InGSdE4yX9hZ-_uLymslhARFwXTlZDG8g72wKUiKuIvoSerhXYYJYUsqKifO694HKXbPVEjdt86MEi4WYZ3AOJi4TCTB2AFKELGDzXoNetQyd8--p1hEKS3u2YPXl2W0lCQitK3cNLFT3PgVTPVRi_e33AM6GXqQ0C6PQV8bwMWRGm6gbQ2JShZwYTXv9x1CggjJEpDLTy6xWwSXc7JG7745hG1_xd54_YgL6-op_tnXOysvJTuvmEWcglNbkQz-UkoiKd4_QIcr7-_R_K2CjdNCngfvL0sgFy-eqci7utz5D3EJg0H93wVEbo1EAwIa2zcAnXWBOPoKiKwaHjFkmB8FX32ykO3YAn2s8s5fsR4GfhyR2TBBeJ8vgybJQPJWW4zFoz-7K8Mf1E0p788SW7UOGhCmXHAh_9BUToNGA7K1mD8kUEf4hg-4FqIocLWMo2JBdtkayJSJiU8144lbeiKZgxskpFh3OQ8Hf2Uwi2vHDSqonCWlHT7_7itX-EWgCOGNW7G3T1wtJsaxVIbjNhX2N3OZ2zFQDAb4GR0c9xvX4OmE2v5GIT_A0gl31s=&lang=python&interacts=eJyLjgUAARUAuQ==)
 
 Přednáška proto začne soustavami a potom se vrátí k polici.
 
@@ -39,208 +45,6 @@ Obecně zapisujeme soustavu ve tvaru
 $$AX=B,$$ (so-axb)
 
 kde $A$ je matice soustavy, $X$ sloupec neznámých a $B$ sloupec pravých stran. V mechanice bude $A$ popisovat tuhost výrobku, $B$ zatížení a $X$ hledané posunutí.
-
-### Řešení pomocí inverzní matice
-
-https://youtu.be/YpbOWJ_6ZS4
-
-Má-li matice $A$ inverzní matici, vynásobíme jí rovnici zleva a dostaneme
-$$X=A^{-1}B.$$
-Vztah ukazuje, že řešení existuje a je jediné, právě když lze matici $A$ invertovat, tedy když má nenulový determinant. Pro velké soustavy se takto nepočítá, protože výpočet inverze je příliš zdlouhavý. Výjimkou je matice diagonální, u které stačí nahradit čísla na diagonále převrácenými hodnotami,
-$$\begin{pmatrix}2&0\\0&5\end{pmatrix}^{-1}=\begin{pmatrix}\frac12&0\\0&\frac15\end{pmatrix}.$$
-
-## Teplota desky ve čtyřech uzlech
-
-https://youtu.be/xV46lYgdHSQ
-
-<div class='obtekat'>
-
-```{figure} ../matice/deska.png
-Rozložení teploty na tepelně vodivé desce je možné přibližně zkoumat metodami lineární algebry. A až na některé triviální případy jinou možnost vlastně nemáme, protože přesné řešení rovnice vedení tepla je v prakticky zajímavých případech nereálné. Podobně to je s mechanickým namáháním nebo transportem látek porézním prostředím.
-```
-
-</div>
-
-Uvažujme čtvercovou desku, kterou si rozdělíme sítí na $12$ uzlových bodů
-(rohy zanedbáme) jak je uvedeno na obrázku.  V uzlových bodech na
-okraji desky je teplota zadána (okrajová podmínka), zajímá nás
-rozložení teploty v ostatních uzlových bodech.
-
-Učiníme (poměrně realistický) předpoklad, že teplota v každém uzlovém
-bodě je díky tepelné vodivosti desky ovlivněna sousedními uzlovými
-body. Každý sousední bod má stejný vliv, proto teplota v uzlovém bodě
-bude přibližně rovna aritmetickému průměru teplot v sousedních
-bodech. Kvantitativně zformulováno, platí 
-
-$$\begin{aligned}  x_1&=\frac 14(10+20+x_2+x_4)\\  x_2&=\frac 14(20+40+x_1+x_3)\\  x_3&=\frac 14(30+40+x_2+x_4)\\  x_4&=\frac 14(10+30+x_1+x_3)\end{aligned}$$ (s1)
-
-anebo po úpravě
-$$
-\begin{aligned}
-  4x_1-x_2-\qquad x_4&=30\\
-  -x_1+4x_2-x_3\qquad&=60\\
-  \qquad-x_2+4x_3-x_4&=70\\
-  -x_1\qquad-x_3+4x_4&=40
-\end{aligned}
-$$
-Dostali jsme soustavu lineárních rovnic o čtyřech neznámých.
-
-### Jacobiho metoda
-
-Z první rovnice známe $x_1$, z druhé $x_2$ a tak dále, vždy pomocí ostatních neznámých. Přesně v tomto tvaru je soustava {eq}`s1`. Zvolíme libovolný odhad, dosadíme ho do pravých stran a dostaneme lepší odhad. Postup opakujeme, dokud se hodnoty nepřestanou měnit.
-
-**Příklad.** Začneme nulovým odhadem. V prvním kroku je
-$$\begin{aligned}x_1&=\tfrac14(10+20+0+0)=7{,}5,&x_2&=\tfrac14(20+40+0+0)=15,\\x_3&=\tfrac14(30+40+0+0)=17{,}5,&x_4&=\tfrac14(10+30+0+0)=10.\end{aligned}$$
-Tyto hodnoty dosadíme znovu, například $x_1=\frac14(30+15+10)=13{,}75$.
-
-|Krok|$x_1$|$x_2$|$x_3$|$x_4$|
-|---:|---:|---:|---:|---:|
-|0|0|0|0|0|
-|1|7,50|15,00|17,50|10,00|
-|2|13,75|21,25|23,75|16,25|
-|3|16,88|24,38|26,88|19,38|
-|4|18,44|25,94|28,44|20,94|
-|8|19,90|27,40|29,90|22,40|
-|12|19,99|27,49|29,99|22,49|
-
-Hodnoty se blíží k řešení $20$; $27{,}5$; $30$; $22{,}5$. Chyba se s každým krokem zmenší na polovinu. Správnost ověříme dosazením, například $\frac14(30+27{,}5+22{,}5)=20$.
-
-Metoda má jednoduchou fyzikální představu. Každý bod opakovaně přebírá průměr svých sousedů, až se teploty vyrovnají.
-
-**Kdy to funguje.** Jacobiho metoda určitě konverguje, když je v každém řádku matice číslo na diagonále v absolutní hodnotě větší než součet absolutních hodnot ostatních čísel. Zde je $4>1+1$. Pro jiné matice může selhat.
-
-```{admonition} Otázka
-:class: tip
-Desku rozdělíme jemnější sítí na $100\times100$ vnitřních uzlů. Kolik má soustava neznámých? Kolik nenulových čísel je v jednom řádku matice?
-```
-
-```{admonition} Odpověď
-:class: dropdown
-Neznámých je $10\,000$ a matice má sto milionů prvků. V každém řádku je ale nejvýš pět nenulových čísel, jedno pro uzel sám a čtyři pro sousedy. Takové matici říkáme *řídká*. Program ukládá jen nenulové prvky, a proto zvládne i miliony neznámých.
-```
-
-## Metoda konečných prvků
-
-Dosud jsme sledovali hodnoty v pravidelné mřížce bodů. Skutečné výrobky pravidelné nejsou. *Metoda konečných prvků* proto rozdělí těleso na *prvky*, nejčastěji trojúhelníky nebo čtyřstěny. Jejich vrcholy se nazývají *uzly* a dohromady tvoří *síť*. Uvnitř prvku se posunutí nahradí jednoduchou funkcí, například lineární. Hledáme jen posunutí uzlů.
-
-Každý prvek se chová jako malá pružina. Posuneme-li jeho uzly, vzniknou v něm síly. Tuto vlastnost popisuje *matice tuhosti* prvku. Sečtením příspěvků všech prvků dostaneme soustavu
-
-$$K\vec u=\vec f,$$ (so-kuf)
-
-kde $K$ je matice tuhosti celého výrobku, $\vec u$ jsou posunutí uzlů a $\vec f$ síly v uzlech.
-
-### Nejmenší příklad: tažený prut
-
-**Příklad.** Prut průřezu $20\times20\,\mathrm{mm}$ a délky $400\,\mathrm{mm}$ s modulem $E=12\,000\,\mathrm{MPa}$ je vlevo upevněný a vpravo ho táhneme silou $1000\,\mathrm N$. Rozdělte ho na dva prvky a určete posunutí uzlů.
-
-**Řešení.** Prvek má délku $200\,\mathrm{mm}$. Z Hookova zákona je síla v prvku úměrná jeho prodloužení s konstantou
-$$k=\frac{EA}{h}=\frac{12\,000\cdot400}{200}=24\,000\,\mathrm N/\mathrm{mm}.$$
-Uzly mají posunutí $u_0$, $u_1$, $u_2$. Matice prvku je $\begin{pmatrix}k&-k\\-k&k\end{pmatrix}$ a v prostředním uzlu se příspěvky obou prvků sečtou,
-$$\begin{pmatrix}k&-k&0\\-k&2k&-k\\0&-k&k\end{pmatrix}\begin{pmatrix}u_0\\u_1\\u_2\end{pmatrix}=\begin{pmatrix}f_0\\0\\1000\end{pmatrix}.$$
-Tato matice má nulový determinant. Prut totiž zatím nic nedrží a může se celý posunout. Upevnění znamená $u_0=0$, a tak první řádek a sloupec vynecháme. Zbude
-$$2ku_1-ku_2=0,\qquad -ku_1+ku_2=1000.$$
-Sečtením obou rovnic je $ku_1=1000$, tedy $u_1\approx0{,}042\,\mathrm{mm}$ a $u_2=2u_1\approx0{,}083\,\mathrm{mm}$. To je stejné prodloužení, jaké jsme v minulé přednášce spočítali přímo z Hookova zákona.
-
-### Co simulace potřebuje
-
-|Vstup|Matematický význam|Častá chyba|
-|:---|:---|:---|
-|tvar a síť|oblast, na které rovnici řešíme|příliš hrubá síť|
-|materiál|konstanty Hookova nebo Fourierova zákona|izotropní dřevo, vlákna ve špatném směru|
-|podepření|okrajová podmínka pro posunutí|příliš tuhé, nebo chybějící podepření|
-|zatížení|pravá strana a okrajová podmínka pro napětí|špatné jednotky, chybějící vlastní tíha|
-
-Stejný postup platí i pro teplo a vlhkost. Místo posunutí jsou v uzlech teploty a místo tuhosti vodivost.
-
-## Police v metodě konečných prvků
-
-Polici s rozpětím $800\,\mathrm{mm}$, šířkou $250\,\mathrm{mm}$ a tloušťkou $18\,\mathrm{mm}$, s modulem $E=2500\,\mathrm{MPa}$ a zatížením $0{,}3\,\mathrm N/\mathrm{mm}$ jsme rozdělili na trojúhelníky s lineárním posunutím. Poissonovo číslo jsme zvolili $0{,}3$. Podle vzorce je průhyb $5{,}27\,\mathrm{mm}$.
-
-|Vrstev prvků přes tloušťku|Trojúhelníků|Neznámých|Průhyb|Rozdíl proti vzorci|
-|---:|---:|---:|---:|---:|
-|1|40|81|0,60 mm|−89 %|
-|2|160|243|1,77 mm|−66 %|
-|4|640|807|3,52 mm|−33 %|
-|8|2 560|2 895|4,69 mm|−11 %|
-|16|10 240|10 911|5,12 mm|−3 %|
-|32|40 960|42 303|5,23 mm|−1 %|
-
-```{figure} police_mkp.png
-Nahoře police se sítí o osmi vrstvách prvků, obarvená podle napětí ve směru délky. Dole průhyb v závislosti na hustotě sítě.
-```
-
-Výpočet provedl skript {download}`police_mkp.py <police_mkp.py>`. Plyne z něj několik poučení.
-
-* **Hrubá síť je příliš tuhá.** Trojúhelník s lineárním posunutím se neumí ohnout, jen natáhnout a zkosit. S jednou vrstvou prvků vyšel průhyb devětkrát menší. Výsledek přitom vypadá na obrázku úplně normálně.
-* **Zjemňujeme, dokud se výsledek nepřestane měnit.** Mezi posledními dvěma sítěmi je rozdíl asi $2\,\%$, a to už stačí.
-* **Volba prvku je důležitá.** Pro desky a nosníky mají programy speciální prvky, které umějí ohyb, a ty dají dobrý výsledek i na velmi hrubé síti. Trojúhelníky s jedinou vrstvou do ohýbané desky nepatří.
-* **Napětí** vychází uvnitř krajních prvků nejvýše $1{,}77\,\mathrm{MPa}$, ručně jsme na povrchu dostali $1{,}78\,\mathrm{MPa}$.
-
-Hodnota $1{,}8\,\mathrm{mm}$ z úvodní otázky je tedy výsledek sítě se dvěma vrstvami. Věřit máme ručnímu výpočtu.
-
-### Vliv podepření
-
-Síť s šestnácti vrstvami jsme ponechali a změnili jsme jen podepření.
-
-|Podepření konců|Průhyb|
-|:---|---:|
-|volně položená, jeden konec se může posouvat|5,12 mm|
-|spodní hrany obou konců se nemohou posunout ani vodorovně|2,16 mm|
-|oba konce pevně vetknuté|1,03 mm|
-
-Druhá varianta vypadá v programu skoro stejně jako první. Stačí na obou koncích zaškrtnout i vodorovný směr. Police se pak chová jako mělký oblouk zapřený mezi stěny a vyjde méně než poloviční průhyb. Žádná síť takovou chybu neopraví. Skutečná police položená na kolících má blíž k první variantě.
-
-```{admonition} Otázka
-:class: tip
-Zjemnili jste síť a průhyb vzrostl o $20\,\%$. Můžete výsledek odevzdat?
-```
-
-```{admonition} Odpověď
-:class: dropdown
-Ne. Tak velká změna znamená, že síť byla příliš hrubá a ani nová nemusí stačit. Zjemňujeme dál, dokud změna neklesne na několik procent. V naší tabulce změnil přechod ze čtyř na osm vrstev průhyb o třetinu a ani osm vrstev ještě nestačilo.
-```
-
-### Kontrola výsledku
-
-Než výsledku uvěříte, projděte pět otázek.
-
-1. **Tvar deformace.** Prohýbá se výrobek tam, kam má, a drží v místech podepření?
-1. **Řád.** Souhlasí výsledek s ručním odhadem na zjednodušeném tvaru?
-1. **Síť.** Změní se výsledek po zjemnění jen o několik procent?
-1. **Rovnováha.** Je součet sil v podporách roven zatížení? U naší police je zatížení $0{,}3\cdot800=240\,\mathrm N$, na každou podporu tedy připadá $120\,\mathrm N$.
-1. **Napětí v ostrých rozích.** Roste s každým zjemněním? Ve vnitřním rohu bez zaoblení růst nepřestane. Není to chyba výpočtu, ale vlastnost modelu.
-
-Podrobnější odvození metody najdete v rozšiřující kapitole [Metoda konečných prvků](../mkp/index.md).
-
-## Co jsme se naučili za semestr
-
-|Otázka|Nástroj|Přednáška|
-|:---|:---|---:|
-|Jak rychle se to mění?|derivace|1|
-|Co udělá odchylka rozměru?|lineární aproximace, parciální derivace|2|
-|Který rozměr je nejlepší?|extrém funkce|3|
-|Jaký je součet malých příspěvků?|integrál|4, 5|
-|Proč je profil tuhý?|kvadratický moment|6|
-|Jak se děj vyvíjí v čase?|diferenciální rovnice|7|
-|Jak popsat otočení a tvar?|matice|8|
-|Které směry jsou významné?|vlastní vektory|9|
-|Co když materiál závisí na směru?|gradient a tenzor|10|
-|Kudy teče teplo a voda?|divergence a bilance|11|
-|Kde se to poruší?|tenzor napětí|12|
-|Jak to spočítat pro skutečný tvar?|soustava rovnic, konečné prvky|13|
-
-Police prošla celým semestrem. Zjistili jsme, že je citlivá hlavně na rozpětí a tloušťku, odvodili jsme její průhyb $5{,}3\,\mathrm{mm}$, lištou jsme ho snížili na $0{,}9\,\mathrm{mm}$, ověřili jsme, že napětí $1{,}8\,\mathrm{MPa}$ nehrozí zlomením, a nakonec jsme ručním výpočtem zkontrolovali simulaci. Pokaždé šlo o stejné kroky: popsat situaci rovnicí, vyřešit ji a posoudit, zda výsledek dává smysl. Prostřední krok dnes často udělá počítač, první a poslední ne.
-
-## Pro zájemce a další obory
-
-````{prf:algorithm} Proč se zabývat soustavami rovnic
-:class: dropdown
-
-* Pro popis přírodních dějů je ideální jazyk derivací, protože umožňuje pracovat s okamžitými rychlostmi změn fyzikálních veličin. Pokud mechanismus děje známe, je snadné naformulovat pomocí derivací příslušný matematický model, poté ovšem přijde fáze řešení. Tady málokdy vystačíme s analytickými metodami, které jsme si ukázali v přednášce věnované diferenciálním rovnicím. Často se uchylujeme k numerickému řešení. V naprosté většině případů se toto řešení redukuje na řešení soustav lineárních rovnic. Tyto soustavy ovšem bývají obrovské, řádově obsahující tisíce rovnic a neznámých a proto středoškolské metody nejsou použitelné (například nejsou dostatečně rychlé, nebo mohou být numericky nestabilní). Z tohoto důvodu je nutné se problematice soustav rovnic věnovat podrobněji. 
-* Nalezení vlastních směrů matice je zásadní pro zjednodušení popisu anizotropního materiálu, protože díky tomu, že matice má v soustavě respektující vlastní směry diagonální tvar, se redukuje počet materiálových konstant. Hledání těchto směrů je vlastně řešení soustavy lineárních rovnic. Situace je relativně jednoduchá, protože soustava má dimenzi dva nebo tři a k tomu nekonečně mnoho řešení, což výpočty urychluje. (Například ve dvourozměrném případě to znamená, že jedna rovnice je násobkem druhé a nemusíme ji uvažovat.)
-* Podrobněji viz [zde](https://user.mendelu.cz/marik/mtk/soustavy_motivace.pdf). Numerický výpočet vlastních čísel [zde](https://sagecell.sagemath.org/?z=eJyVVbtu4zgU7Q34H4gEgaWBVhtnMY0BFe4WWGyQYpDGMRa0zNiMJZLDh2LpH_IBi6lSThHMF2Qb2f-194qS7HiSYgxDosjLc1-Hh-fkRktS0SUV0pGcWp5yUpRKptxSUmTUWMFJyk1GyeG7YBsrdRkPB-fkRlpGFIAIupZLwbrFA4qSS56RJcvYhsiFppVrbRxCVvBugL4wYWVr_MBIzioOD2E4WjEL7849-pFW-m235UYzk_GckTU3Vq40zYmWVSYrBrYNnosJmv6N6TEEN2XOrObpBrNSsuKWFxD6kt1zwcEFIA8HPFdSWyJcrkpCDRGqn4NCqUzajC9iVeII11VmewPD6EJqgdNGGESbJkLFVGtaBrPZVTSeR7Nx9Md8HhJyjg2on0X9cgis_u67wYaDx4gUJAH3ccYFzVYx46tgCvtgY1G_Krl7YrYtTv2SrsnuqX4xLGvqhnXe_8AAIDmyYvYfk1LAWQUumoaT4QBgyNR5fPCYuyyYRi70C5pZB1kEB99C6jyYuvD3kykXhujkOhlfwm84cOusBNDZ1ScwVByfmoqlzJtXEJJ7qQknXBD4XrHgOpxDOh2HTM50ORx0VAKco-LBMJUm4CGUEMaGCxzPQ_RhvmobnPo6coZhHTvqPJh2Bg4BEHUj3XDgmQiuT4vWoDlEa3cj4Dskb8mNZVGaCxuctQS8ExfmTpxdTMN-5fb4pE3IhTm7eGyY0bXVNxVOYc8Q1hPkLboBguP52EggR84P5xGWMulUihyZ3InGSdE4yX9hZ-_uLymslhARFwXTlZDG8g72wKUiKuIvoSerhXYYJYUsqKifO694HKXbPVEjdt86MEi4WYZ3AOJi4TCTB2AFKELGDzXoNetQyd8--p1hEKS3u2YPXl2W0lCQitK3cNLFT3PgVTPVRi_e33AM6GXqQ0C6PQV8bwMWRGm6gbQ2JShZwYTXv9x1CggjJEpDLTy6xWwSXc7JG7745hG1_xd54_YgL6-op_tnXOysvJTuvmEWcglNbkQz-UkoiKd4_QIcr7-_R_K2CjdNCngfvL0sgFy-eqci7utz5D3EJg0H93wVEbo1EAwIa2zcAnXWBOPoKiKwaHjFkmB8FX32ykO3YAn2s8s5fsR4GfhyR2TBBeJ8vgybJQPJWW4zFoz-7K8Mf1E0p788SW7UOGhCmXHAh_9BUToNGA7K1mD8kUEf4hg-4FqIocLWMo2JBdtkayJSJiU8144lbeiKZgxskpFh3OQ8Hf2Uwi2vHDSqonCWlHT7_7itX-EWgCOGNW7G3T1wtJsaxVIbjNhX2N3OZ2zFQDAb4GR0c9xvX4OmE2v5GIT_A0gl31s=&lang=python&interacts=eJyLjgUAARUAuQ==)
-
-````
 
 ````{prf:algorithm} Soustava lineárních rovnic: obecná definice
 :class: dropdown
@@ -323,8 +127,9 @@ $$
 
 ````
 
-````{prf:algorithm} Využití inverzní matice podrobněji
-:class: dropdown
+### Řešení pomocí inverzní matice
+
+https://youtu.be/YpbOWJ_6ZS4
 
 \iffalse
 
@@ -338,7 +143,7 @@ Inverzní matice umožní zapsat elegantně řešení i neuvěřitelně komplexn
 
 \fi
 
-Z úvodní přednášky o lineární algebře víme, že pomocí maticového násobení je možné soustavu lineárních rovnic zapsat ve tvaru $$AX=B,$$ kde $A$ je matice soustavy, $X$ je sloupcový vektor neznámých a $B$ je vektor pravých stran. Pokud má matice $A$ inverzní matici, můžeme pomocí této matice soustavu vyřešit. Po vynásobení rovnice inverzní maticí zleva dostáváme
+Víme už, že pomocí maticového násobení je možné soustavu lineárních rovnic zapsat ve tvaru $$AX=B.$$ Pokud má matice $A$ inverzní matici, můžeme pomocí této matice soustavu vyřešit. Po vynásobení rovnice inverzní maticí zleva dostáváme
 $$A^{-1}(AX)=A^{-1}B$$
 a po uplatnění asociativního zákona 
 $$(A^{-1}A)X=A^{-1}B.$$
@@ -354,7 +159,11 @@ násobení. Bohužel, výpočet inverzní matice je zpravidla velmi drahý
 tento postup užitečným teoretickým nástrojem, ale v praxi postupujeme
 poněkud odlišně.
 
-````
+Inverzní matici má čtvercová matice $A$ právě tehdy, když má nenulový determinant. Podmínka $\det A\neq0$ tedy stačí k tomu, aby soustava měla řešení a aby toto řešení bylo jediné.
+
+Výjimkou, u které je výpočet inverzní matice snadný, je *diagonální matice*, tj. matice, která má nenulové prvky jenom na hlavní diagonále. Diagonální matice se násobí tak, že se vynásobí odpovídající prvky na diagonále. Aby v součinu vyšly jedničky, stačí čísla na diagonále nahradit převrácenými hodnotami,
+$$\begin{pmatrix}2&0\\0&5\end{pmatrix}^{-1}=\begin{pmatrix}\frac12&0\\0&\frac15\end{pmatrix}.$$
+Této vlastnosti využívají iterační metody, ke kterým se dostaneme za chvíli.
 
 ````{prf:algorithm} Inverzní matice k diagonální matici
 :class: dropdown
@@ -374,22 +183,46 @@ $$\begin{pmatrix}  2&0&0 \\  0&3&0 \\  0&0&12  \end{pmatrix}^{-1}=\begin{pmatrix
 
 ````
 
-````{prf:algorithm} Deska: zápis vektory a maticí, poznámka o praxi
-:class: dropdown
+## Teplota desky ve čtyřech uzlech
 
-Následující text je motivační příklad ukazující aplikaci soustav lineárních rovnic na problém vedení tepla, souvislost s maticovým počtem a zejména přirozenou numerickou metodu řešení soustavy rovnic.
+https://youtu.be/xV46lYgdHSQ
 
+<div class='obtekat'>
 
-Ukážeme, že pomocí lineární algebry a maticového počtu je možno popsat funkci dvou proměnných popisující rozložení teploty na tepelně vodivé desce. Postup je takový, že budeme sledovat teplotu v referenčních bodech. Požadavek, že teploty v okolních bodech mají odpovídat našim představám o vedení tepla vyjádříme kvantitativně pomocí vhodné matice.
+```{figure} ../matice/deska.png
+Rozložení teploty na tepelně vodivé desce je možné přibližně zkoumat metodami lineární algebry. A až na některé triviální případy jinou možnost vlastně nemáme, protože přesné řešení rovnice vedení tepla je v prakticky zajímavých případech nereálné. Podobně to je s mechanickým namáháním nebo transportem látek porézním prostředím.
+```
 
-Tuto úlohu je možno zformulovat pomocí lineární kombinace
-$$\begin{pmatrix}  4\\-1\\0\\-1\end{pmatrix} x_1+\begin{pmatrix}  -1\\4\\-1\\0\end{pmatrix} x_2+\begin{pmatrix}  0\\-1\\4\\-1\end{pmatrix} x_3+\begin{pmatrix}  -1\\0\\-1\\4\end{pmatrix} x_4 = \begin{pmatrix}  30\\60\\70\\40\end{pmatrix} $$
-nebo pomocí maticového násobení (s vynechanými nulami uvnitř matice)
+</div>
+
+Uvažujme čtvercovou desku, kterou si rozdělíme sítí na $12$ uzlových bodů
+(rohy zanedbáme) jak je uvedeno na obrázku.  V uzlových bodech na
+okraji desky je teplota zadána (okrajová podmínka), zajímá nás
+rozložení teploty v ostatních uzlových bodech.
+
+Učiníme (poměrně realistický) předpoklad, že teplota v každém uzlovém
+bodě je díky tepelné vodivosti desky ovlivněna sousedními uzlovými
+body. Každý sousední bod má stejný vliv, proto teplota v uzlovém bodě
+bude přibližně rovna aritmetickému průměru teplot v sousedních
+bodech. Kvantitativně zformulováno, platí 
+
+$$\begin{aligned}  x_1&=\frac 14(10+20+x_2+x_4)\\  x_2&=\frac 14(20+40+x_1+x_3)\\  x_3&=\frac 14(30+40+x_2+x_4)\\  x_4&=\frac 14(10+30+x_1+x_3)\end{aligned}$$ (s1)
+
+anebo po úpravě
+$$
+\begin{aligned}
+  4x_1-x_2-\qquad x_4&=30\\
+  -x_1+4x_2-x_3\qquad&=60\\
+  \qquad-x_2+4x_3-x_4&=70\\
+  -x_1\qquad-x_3+4x_4&=40
+\end{aligned}
+$$
+Dostali jsme soustavu lineárních rovnic o čtyřech neznámých. Tuto úlohu je možno zformulovat pomocí maticového násobení (s vynechanými nulami uvnitř matice)
 $$\begin{pmatrix} \phantom{-}4&-1&&-1\\ -1& \phantom{-}4&-1&\\ &-1& \phantom{-}4&-1\\ -1&&-1& \phantom{-}4\end{pmatrix}\begin{pmatrix}  x_1\\x_2\\x_3\\x_4\end{pmatrix} = \begin{pmatrix}  30\\60\\70\\40\end{pmatrix}.$$
 Úloha je tedy převoditelná na úlohu řešení soustavy lineárních
 rovnic. Pro podrobnější popis použijeme stejnou myšlenku, ale mnohem
 více uzlových bodů. Postup je stejný, pouze vznikne soustava s více
-neznámými a více rovnicemi. 
+neznámými a více rovnicemi.
 
 **Poznámka.** Rovnice popisující vedení tepla na základě fyzikálních
 principů je poměrně komplikovaně řešitelná a proto se zpravidla
@@ -403,13 +236,74 @@ rovnice. Tím vznikne úloha na řešení soustavy rovnic. Používá se k
 modelování proudění tepla nebo vody, k modelování mechanického
 namáhání od jednoduchých nosníků po komplikované konstrukce nebo stromy.
 Soustava vytvořená pomocí takových modelů je velmi řídká, má hodně
-nul. Je proto možné ji rychle vyřešit i v případě tisíců rovnic. Jacobiho metoda chytře využívá toho, že každý řádek má v
-hlavní diagonále v absolutní hodnotě větší číslo, než je součet absolutních hodnot zbylých čísel v tomto
-řádku.
+nul. Je proto možné ji rychle vyřešit i v případě tisíců rovnic.
 
-**Iterační metoda**
+### Jacobiho metoda
 
-Soustavu {eq}`s1` je možno vyřešit iterační metodou. Je možno postupovat intuitivně. Vyjdeme z libovolného odhadu řešení a teplotu v každém bodě budeme opakovaně nahrazovat průměrem teplot v okolních bodech, dokud se hodnoty neustálí. Jak se dá postup zformalizovat a kdy funguje, je popsáno v následujícím volitelném obsahu.
+Soustavu {eq}`s1` je možno vyřešit *iterační metodou*. To znamená, že opakujeme stále stejný výpočet a výsledek jednoho kroku použijeme jako vstup do kroku dalšího. Výsledkem je stále přesnější odhad řešení. Představíme si nejjednodušší, přesto však velmi mocnou metodu, *Jacobiho metodu*.
+
+Z první rovnice známe $x_1$, z druhé $x_2$ a tak dále, vždy pomocí ostatních neznámých. Přesně v tomto tvaru je soustava {eq}`s1`. Zvolíme libovolný odhad, dosadíme ho do pravých stran a dostaneme lepší odhad. Postup opakujeme, dokud nejsou dvě následující iterace dostatečně blízké. Osamostatnit neznámé na diagonále je snadné právě proto, že inverzní matici k diagonální matici najdeme pomocí převrácených hodnot.
+
+**Příklad.** Začneme nulovým odhadem. V prvním kroku je
+$$\begin{aligned}x_1&=\tfrac14(10+20+0+0)=7{,}5,&x_2&=\tfrac14(20+40+0+0)=15,\\x_3&=\tfrac14(30+40+0+0)=17{,}5,&x_4&=\tfrac14(10+30+0+0)=10.\end{aligned}$$
+Tyto hodnoty dosadíme znovu, například $x_1=\frac14(30+15+10)=13{,}75$.
+
+|Krok|$x_1$|$x_2$|$x_3$|$x_4$|
+|---:|---:|---:|---:|---:|
+|0|0|0|0|0|
+|1|7,50|15,00|17,50|10,00|
+|2|13,75|21,25|23,75|16,25|
+|3|16,88|24,38|26,88|19,38|
+|4|18,44|25,94|28,44|20,94|
+|8|19,90|27,40|29,90|22,40|
+|12|19,99|27,49|29,99|22,49|
+
+Hodnoty se blíží k řešení $20$; $27{,}5$; $30$; $22{,}5$. Chyba se s každým krokem zmenší na polovinu. Správnost ověříme dosazením, například $\frac14(30+27{,}5+22{,}5)=20$.
+
+Metoda má jednoduchou fyzikální představu. Každý bod opakovaně přebírá průměr svých sousedů, až se teploty vyrovnají.
+
+**Kdy to funguje.** Předchozí postup je možné použít jenom v případě, že
+iterační proces konverguje, tj. ustaluje se. Pokud by nekonvergoval, není možné o
+řešení rovnice nic říct, pouze to, že Jacobiho metoda
+nefunguje. Postačující podmínka, kdy Jacobiho metoda konverguje, je
+aby každý řádek měl v hlavní diagonále číslo, které je v absolutní
+hodnotě větší než je součet absolutních hodnot zbylých čísel v tomto
+řádku. Zde je $4>1+1$. Matice, která splňuje tuto podmínku se nazývá *řádkově ostře
+diagonálně dominantní matice* a pro takovou matici Jacobiho metoda
+konverguje. I přes
+jednoduchost tohoto kriteria se s diagonálně dominantními maticemi
+setkáváme v aplikacích poměrně často. Podíváme-li se, jak byla
+odvozena soustava popisující rozložení teploty na tepelně vodivé
+desce (požadavek, že teplota je průměrem teplot okolních bodů), není to až takové překvapení.
+
+Podobnými iteračními metodami je možné efektivně řešit soustavy o
+tisících rovnic a neznámých. Výpočty probíhají rychle a nejsou náročné
+na paměť jako u přímých metod, známých například ze střední
+školy. Tímto způsobem se řeší soustavy rovnic při modelování namáhání
+konstrukcí, vedení tepla, proudění vody apod.
+
+```{admonition} Otázka
+:class: tip
+Desku rozdělíme jemnější sítí na $100\times100$ vnitřních uzlů. Kolik má soustava neznámých? Kolik nenulových čísel je v jednom řádku matice?
+```
+
+```{admonition} Odpověď
+:class: dropdown
+Neznámých je $10\,000$ a matice má sto milionů prvků. V každém řádku je ale nejvýš pět nenulových čísel, jedno pro uzel sám a čtyři pro sousedy. Takové matici říkáme *řídká*. Program ukládá jen nenulové prvky, a proto zvládne i miliony neznámých.
+```
+
+````{prf:algorithm} Deska: zápis pomocí lineární kombinace vektorů, výpočty online
+:class: dropdown
+
+Následující text je motivační příklad ukazující aplikaci soustav lineárních rovnic na problém vedení tepla, souvislost s maticovým počtem a zejména přirozenou numerickou metodu řešení soustavy rovnic.
+
+
+Ukážeme, že pomocí lineární algebry a maticového počtu je možno popsat funkci dvou proměnných popisující rozložení teploty na tepelně vodivé desce. Postup je takový, že budeme sledovat teplotu v referenčních bodech. Požadavek, že teploty v okolních bodech mají odpovídat našim představám o vedení tepla vyjádříme kvantitativně pomocí vhodné matice.
+
+Tuto úlohu je možno zformulovat pomocí lineární kombinace
+$$\begin{pmatrix}  4\\-1\\0\\-1\end{pmatrix} x_1+\begin{pmatrix}  -1\\4\\-1\\0\end{pmatrix} x_2+\begin{pmatrix}  0\\-1\\4\\-1\end{pmatrix} x_3+\begin{pmatrix}  -1\\0\\-1\\4\end{pmatrix} x_4 = \begin{pmatrix}  30\\60\\70\\40\end{pmatrix}. $$
+
+Soustavu je možné vyřešit i na počítači.
 
 
 [Online výpočet maticově.](https://sagecell.sagemath.org/?z=eJxljcEKgzAMhu-C75Cb6Ra2WMsGAw_6FAXx0IPbPGhHlS2PvzoYIoaEhD__l1Tl4ObQCzYNU06xWmp-nThOe61VaVKvUMF0YboymWV1moMbp5efOoy2twuYSQ6iQQoQk0XNrqjkJJqkIDE7dHr6DyBWB3us1dlsQc30zx149wF66EeI4qMD1KxuaQIxbDluDi4v0KovMJNFkw==&lang=sage&interacts=eJyLjgUAARUAuQ==)
@@ -457,35 +351,20 @@ atd. Výchozí odhad dosadíme do pravých stran a obdržíme zpřesněný
 odhad. Postup opakujeme, dokud nejsou dvě následující iterace
 dostatečně blízké.
 
-**Poznámka.** Předchozí postup je možné použít jenom v případě, že
-iterační proces {eq}`soustava3b` konverguje. Pokud by nekonvergoval, není možné o
-řešení rovnice nic říct, pouze to, že Jacobiho metoda
-nefunguje. Postačující podmínka, kdy Jacobiho metoda konverguje, je
-aby každý řádek měl v hlavní diagonále číslo, které je v absolutní
-hodnotě větší než je součet absolutních hodnot zbylých čísel v tomto
-řádku. Matice, která splňuje tuto podmínku se nazývá *řádkově ostře
-diagonálně dominantní matice* a pro takovou matici Jacobiho metoda
-konverguje. Podobně je možné uvažovat *sloupcově ostře diagonálně
+Stejně jako řádkově ostře diagonálně dominantní matice je možné uvažovat *sloupcově ostře diagonálně
 dominantní matice* porovnáním absolutních hodnot diagonálních prvků se
 součty absolutních hodnot ostatních prvků v daných sloupcích a i pro
-sloupcově ostře diagonálně dominantní matice metoda konverguje. I přes
-jednoduchost tohoto kriteria se s diagonálně dominantními maticemi
-setkáváme v aplikacích poměrně často. Podíváme-li se, jak byla
-odvozena soustava popisující rozložení teploty na tepelně vodivé
-desce (požadavek, že teplota je průměrem teplot okolních bodů), není to až takové překvapení.
+sloupcově ostře diagonálně dominantní matice metoda konverguje.
 
 [Online výpočet.](https://sagecell.sagemath.org/?z=eJxtj8FqwzAMhu-BvIPoLk5wMnfzOij4kJDTTjv0EMjC8GK31aFycMzY3n5O03YMZozRL_3SJ1fqpIPHL9Z1khdrLuLT8y5Gi4zxnDqrJb_Ivs_SpL41Pwq-EfxZcCn6rAxe0zS6ybJoSpNGyRyNpYDh-_3SIWOlQfpU6_v_iztVFU2atDfEk-DX-xcBdzC6QQc7EIIzR23A28kSzuy984CABNF_sOxBZNs0gXhaRWxeIGd1scvbLCJHjxSArV704D7w6OBkgzN6C2-04m1JzOABw6Rkdv7W1f4aaWQvzMVMrCrjbOvn_fKaw2_nD3USakw=&lang=sage&interacts=eJyLjgUAARUAuQ==)
 
-Podobnými iteračními metodami je možné efektivně řešit soustavy o
-tisících rovnic a neznámých. Výpočty probíhají rychle a nejsou náročné
-na paměť jako u přímých metod, známých například ze střední
-školy. Tímto způsobem se řeší soustavy rovnic při modelování namáhání
-konstrukcí, vedení tepla, proudění vody apod.
 
 ````
 
 ````{prf:algorithm} Gaussova-Seidelova iterační metoda
 :class: dropdown
+
+https://youtu.be/KBg1tllDhxM
 
 Gaussova-Seidelova iterační metoda je modifikace Jacobiho
 iterační metody. Postupujeme jako v Jacobiho
@@ -535,6 +414,41 @@ $$
 Jak vidno, vypočtenou hodnotu $x_1$ ihned použijeme pro výpočet $x_2$. Obě tyto hodnoty ihned použijeme pro výpočet $x_3$ a tak dále. V dalších iteracích postup [opakujeme](https://sagecell.sagemath.org/?z=eJytUMGKwjAQvRf6D0NPraakk6RShJ4X9rpXL3WtEpAorcLk73eyCYt4UJFNIC8z782DeefJuguUxefwfdrajevjKao8IxSkBGlBpm_E782z_WkCC9bBNLjDWGJTrfMM-HiEHkhJbKAG0rKFJYQXEq0CjRKR-0wz1qAXZGJHtYxJqVlZs5Rnl8mR0QTkGcTwSVITpOyiZAfRt2PAVnZRcLuCR-GV8Fp4E8lzXN0KV7IOdvZgL3O_qkKt7mp9V5ubmqNKVsXGfQzXea6_Rrsbj39pvhkpPY6UXo6UXo-UnkX6b6n9AO8SliU=&lang=sage&interacts=eJyLjgUAARUAuQ==). Mimo jiné hodnoty v paměti přímo přepisujeme a nemusíme držet v paměti starou a novou hodnotu. 
 
 ````
+
+## Metoda konečných prvků
+
+Dosud jsme sledovali hodnoty v pravidelné mřížce bodů. Skutečné výrobky pravidelné nejsou. *Metoda konečných prvků* proto rozdělí těleso na *prvky*, nejčastěji trojúhelníky nebo čtyřstěny. Jejich vrcholy se nazývají *uzly* a dohromady tvoří *síť*. Uvnitř prvku se posunutí nahradí jednoduchou funkcí, například lineární. Hledáme jen posunutí uzlů.
+
+Každý prvek se chová jako malá pružina. Posuneme-li jeho uzly, vzniknou v něm síly. Tuto vlastnost popisuje *matice tuhosti* prvku. Sečtením příspěvků všech prvků dostaneme soustavu
+
+$$K\vec u=\vec f,$$ (so-kuf)
+
+kde $K$ je matice tuhosti celého výrobku, $\vec u$ jsou posunutí uzlů a $\vec f$ síly v uzlech.
+
+### Nejmenší příklad: tažený prut
+
+**Příklad.** Prut průřezu $20\times20\,\mathrm{mm}$ a délky $400\,\mathrm{mm}$ s modulem $E=12\,000\,\mathrm{MPa}$ je vlevo upevněný a vpravo ho táhneme silou $1000\,\mathrm N$. Rozdělte ho na dva prvky a určete posunutí uzlů.
+
+**Řešení.** Prvek má délku $200\,\mathrm{mm}$. Z Hookova zákona je síla v prvku úměrná jeho prodloužení s konstantou
+$$k=\frac{EA}{h}=\frac{12\,000\cdot400}{200}=24\,000\,\mathrm N/\mathrm{mm}.$$
+Uzly mají posunutí $u_0$, $u_1$, $u_2$. Matice prvku je $\begin{pmatrix}k&-k\\-k&k\end{pmatrix}$ a v prostředním uzlu se příspěvky obou prvků sečtou,
+$$\begin{pmatrix}k&-k&0\\-k&2k&-k\\0&-k&k\end{pmatrix}\begin{pmatrix}u_0\\u_1\\u_2\end{pmatrix}=\begin{pmatrix}f_0\\0\\1000\end{pmatrix}.$$
+Tato matice má nulový determinant. Prut totiž zatím nic nedrží a může se celý posunout. Upevnění znamená $u_0=0$, a tak první řádek a sloupec vynecháme. Zbude
+$$2ku_1-ku_2=0,\qquad -ku_1+ku_2=1000.$$
+Sečtením obou rovnic je $ku_1=1000$, tedy $u_1\approx0{,}042\,\mathrm{mm}$ a $u_2=2u_1\approx0{,}083\,\mathrm{mm}$. To je stejné prodloužení, jaké jsme v minulé přednášce spočítali přímo z Hookova zákona.
+
+### Co simulace potřebuje
+
+|Vstup|Matematický význam|Častá chyba|
+|:---|:---|:---|
+|tvar a síť|oblast, na které rovnici řešíme|příliš hrubá síť|
+|materiál|konstanty Hookova nebo Fourierova zákona|izotropní dřevo, vlákna ve špatném směru|
+|podepření|okrajová podmínka pro posunutí|příliš tuhé, nebo chybějící podepření|
+|zatížení|pravá strana a okrajová podmínka pro napětí|špatné jednotky, chybějící vlastní tíha|
+
+Stejný postup platí i pro teplo a vlhkost. Místo posunutí jsou v uzlech teploty a místo tuhosti vodivost.
+
+Vlastnosti materiálu vystupují jen v materiálových konstantách uvnitř matic prvků. Změnit izotropní materiál na ortotropní nebo pootočit vlákna tedy znamená jen dosadit jiná čísla, postup se nezmění. To je jeden z důvodů, proč je metoda konečných prvků tak univerzální.
 
 ````{prf:algorithm} Základy metody konečných prvků pro pružnost
 :class: dropdown
@@ -601,6 +515,66 @@ u[volne] = np.linalg.solve(K[np.ix_(volne, volne)], f[volne])
 
 ````
 
+## Police v metodě konečných prvků
+
+Polici s rozpětím $800\,\mathrm{mm}$, šířkou $250\,\mathrm{mm}$ a tloušťkou $18\,\mathrm{mm}$, s modulem $E=2500\,\mathrm{MPa}$ a zatížením $0{,}3\,\mathrm N/\mathrm{mm}$ jsme rozdělili na trojúhelníky s lineárním posunutím. Poissonovo číslo jsme zvolili $0{,}3$. Podle vzorce je průhyb $5{,}27\,\mathrm{mm}$.
+
+|Vrstev prvků přes tloušťku|Trojúhelníků|Neznámých|Průhyb|Rozdíl proti vzorci|
+|---:|---:|---:|---:|---:|
+|1|40|81|0,60 mm|−89 %|
+|2|160|243|1,77 mm|−66 %|
+|4|640|807|3,52 mm|−33 %|
+|8|2 560|2 895|4,69 mm|−11 %|
+|16|10 240|10 911|5,12 mm|−3 %|
+|32|40 960|42 303|5,23 mm|−1 %|
+
+```{figure} police_mkp.png
+Nahoře police se sítí o osmi vrstvách prvků, obarvená podle napětí ve směru délky. Dole průhyb v závislosti na hustotě sítě.
+```
+
+Výpočet provedl skript {download}`police_mkp.py <police_mkp.py>`. Plyne z něj několik poučení.
+
+* **Hrubá síť je příliš tuhá.** Trojúhelník s lineárním posunutím se neumí ohnout, jen natáhnout a zkosit. S jednou vrstvou prvků vyšel průhyb devětkrát menší. Výsledek přitom vypadá na obrázku úplně normálně.
+* **Zjemňujeme, dokud se výsledek nepřestane měnit.** Mezi posledními dvěma sítěmi je rozdíl asi $2\,\%$, a to už stačí.
+* **Volba prvku je důležitá.** Pro desky a nosníky mají programy speciální prvky, které umějí ohyb, a ty dají dobrý výsledek i na velmi hrubé síti. Trojúhelníky s jedinou vrstvou do ohýbané desky nepatří.
+* **Napětí** vychází uvnitř krajních prvků nejvýše $1{,}77\,\mathrm{MPa}$, ručně jsme na povrchu dostali $1{,}78\,\mathrm{MPa}$.
+
+Hodnota $1{,}8\,\mathrm{mm}$ z úvodní otázky je tedy výsledek sítě se dvěma vrstvami. Věřit máme ručnímu výpočtu.
+
+### Vliv podepření
+
+Síť s šestnácti vrstvami jsme ponechali a změnili jsme jen podepření.
+
+|Podepření konců|Průhyb|
+|:---|---:|
+|volně položená, jeden konec se může posouvat|5,12 mm|
+|spodní hrany obou konců se nemohou posunout ani vodorovně|2,16 mm|
+|oba konce pevně vetknuté|1,03 mm|
+
+Druhá varianta vypadá v programu skoro stejně jako první. Stačí na obou koncích zaškrtnout i vodorovný směr. Police se pak chová jako mělký oblouk zapřený mezi stěny a vyjde méně než poloviční průhyb. Žádná síť takovou chybu neopraví. Skutečná police položená na kolících má blíž k první variantě.
+
+```{admonition} Otázka
+:class: tip
+Zjemnili jste síť a průhyb vzrostl o $20\,\%$. Můžete výsledek odevzdat?
+```
+
+```{admonition} Odpověď
+:class: dropdown
+Ne. Tak velká změna znamená, že síť byla příliš hrubá a ani nová nemusí stačit. Zjemňujeme dál, dokud změna neklesne na několik procent. V naší tabulce změnil přechod ze čtyř na osm vrstev průhyb o třetinu a ani osm vrstev ještě nestačilo.
+```
+
+### Kontrola výsledku
+
+Než výsledku uvěříte, projděte pět otázek.
+
+1. **Tvar deformace.** Prohýbá se výrobek tam, kam má, a drží v místech podepření?
+1. **Řád.** Souhlasí výsledek s ručním odhadem na zjednodušeném tvaru?
+1. **Síť.** Změní se výsledek po zjemnění jen o několik procent?
+1. **Rovnováha.** Je součet sil v podporách roven zatížení? U naší police je zatížení $0{,}3\cdot800=240\,\mathrm N$, na každou podporu tedy připadá $120\,\mathrm N$.
+1. **Napětí v ostrých rozích.** Roste s každým zjemněním? Ve vnitřním rohu bez zaoblení růst nepřestane. Není to chyba výpočtu, ale vlastnost modelu.
+
+Podrobnější odvození metody najdete v rozšiřující kapitole [Metoda konečných prvků](../mkp/index.md).
+
 ````{prf:algorithm} Ukázka: deformace dřevěného nosníku
 :class: dropdown
 
@@ -665,31 +639,59 @@ Trojrozměrný model tříbodového ohybu nosníku. Barevně je napětí ve smě
 
 ````
 
-````{prf:algorithm} Další využití soustav lineárních rovnic
-:class: dropdown
+## Co jsme se naučili za semestr
 
-Viz případové studie věnované [akustickému tomografu](../tomograf/index.md) a [metodě konečných prvků](../mkp/index.md).
+|Otázka|Nástroj|Přednáška|
+|:---|:---|---:|
+|Jak rychle se to mění?|derivace|1|
+|Co udělá odchylka rozměru?|lineární aproximace, parciální derivace|2|
+|Který rozměr je nejlepší?|extrém funkce|3|
+|Jaký je součet malých příspěvků?|integrál|4, 5|
+|Proč je profil tuhý?|kvadratický moment|6|
+|Jak se děj vyvíjí v čase?|diferenciální rovnice|7|
+|Jak popsat otočení a tvar?|matice|8|
+|Které směry jsou významné?|vlastní vektory|9|
+|Co když materiál závisí na směru?|gradient a tenzor|10|
+|Kudy teče teplo a voda?|divergence a bilance|11|
+|Kde se to poruší?|tenzor napětí|12|
+|Jak to spočítat pro skutečný tvar?|soustava rovnic, konečné prvky|13|
 
-* Řada numerických metod pro řešení modelů založených na matematickém modelování fyzikálních zákonů se v nějaké fázi redukuje na řešení soustav lineárních rovnic. Kromě toho se se soustavami lineárních rovnic setkáváme při hledání vlastních směrů matic, což je důležité pro matice reprezentující materiálové charakteristiky. 
-* Ukázali jsme si tři různé formulace soustav lineárních rovnic, klasickou pomocí rovnic, vektorovou pomocí jedné vektorové rovnice a maticovou pomocí jediné maticové rovnice a jediné maticové operace, maticového součinu. 
-* Ukázali jsme si, že v případě známé inverze k matici soustavy se řešení redukuje na součin inverzní matice s maticí pravých stran.
-* Kromě možnosti využít inverzní matici jsme si ukázali další metody řešení.
-
-````
+Police prošla celým semestrem. Zjistili jsme, že je citlivá hlavně na rozpětí a tloušťku, odvodili jsme její průhyb $5{,}3\,\mathrm{mm}$, lištou jsme ho snížili na $0{,}9\,\mathrm{mm}$, ověřili jsme, že napětí $1{,}8\,\mathrm{MPa}$ nehrozí zlomením, a nakonec jsme ručním výpočtem zkontrolovali simulaci. Pokaždé šlo o stejné kroky: popsat situaci rovnicí, vyřešit ji a posoudit, zda výsledek dává smysl. Prostřední krok dnes často udělá počítač, první a poslední ne.
 
 ## Shrnutí, hlavní myšlenky
 
 https://youtu.be/aeUs2y2QrRw
 
+* Řada numerických metod pro řešení modelů založených na matematickém modelování fyzikálních zákonů se v nějaké fázi redukuje na řešení soustav lineárních rovnic. Kromě toho se se soustavami lineárních rovnic setkáváme při hledání vlastních směrů matic, což je důležité pro matice reprezentující materiálové charakteristiky. 
+* Ukázali jsme si tři různé formulace soustav lineárních rovnic, klasickou pomocí rovnic, vektorovou pomocí jedné vektorové rovnice a maticovou pomocí jediné maticové rovnice a jediné maticové operace, maticového součinu. 
+* Ukázali jsme si, že v případě známé inverze k matici soustavy se řešení redukuje na součin inverzní matice s maticí pravých stran.
+* Kromě možnosti využít inverzní matici jsme si ukázali další metody řešení.
 * Diskretizace nahradí neznámou funkci hodnotami v uzlech. Z rovnice pro materiál vznikne soustava $AX=B$.
 * Velké soustavy se řeší iteračně. Jacobiho metoda opakovaně dosazuje poslední odhad do pravých stran.
 * Metoda konečných prvků skládá matici tuhosti výrobku z malých příspěvků jednotlivých prvků.
 * Výsledek závisí na síti, materiálu, podepření a zatížení. Správné podepření je stejně důležité jako správné rozměry.
 * Hrubá síť může průhyb výrazně podcenit. Výsledek kontrolujeme zjemněním a ručním odhadem.
 
-**Ke zkoušce** si odneste zápis soustavy maticí, dva kroky Jacobiho metody, význam pojmů prvek, uzel, síť a matice tuhosti, seznam vstupů simulace a způsoby, jak výsledek zkontrolovat.
+Další využití soustav lineárních rovnic najdete v případových studiích věnovaných [akustickému tomografu](../tomograf/index.md) a [metodě konečných prvků](../mkp/index.md).
 
-### Vzorové otázky
+**Ke zkoušce** si odneste zápis soustavy jedním maticovým součinem, řešení pomocí inverzní matice včetně podmínky, kdy inverzní matice existuje, a inverzní matici k diagonální matici. Pro práci se simulacemi se hodí umět dva kroky Jacobiho metody, význam pojmů prvek, uzel, síť a matice tuhosti, seznam vstupů simulace a způsoby, jak výsledek zkontrolovat.
+
+### Otázky z písemek
+
+1. Zapište pomocí jednoho maticového součinu soustavu lineárních rovnic $$\begin{aligned}3x_1-x_2&=4\\x_1+2x_2&=-1\end{aligned}$$
+1. Zapište pomocí maticového součinu soustavu $$\begin{aligned}x_1+7x_2&=1\\2x_1+4x_2&=-1\end{aligned}$$ Vysvětlete, co je to inverzní matice a jak by se dala použít pro práci s touto soustavou.
+1. Maticový součin můžeme použít ke studiu soustav lineárních rovnic. Vysvětlete, jak je možné využít inverzní matici, a uveďte alespoň jednu dostatečnou podmínku, aby tato inverzní matice existovala.
+1. V iterační metodě pro řešení soustav lineárních rovnic využíváme toho, že určit inverzní matici k diagonální matici je snadné. Jak tedy vypadá inverzní matice k diagonální matici?
+
+```{admonition} Odpovědi
+:class: dropdown
+1. $\begin{pmatrix}3&-1\\1&2\end{pmatrix}\begin{pmatrix}x_1\\x_2\end{pmatrix}=\begin{pmatrix}4\\-1\end{pmatrix}$.
+1. $\begin{pmatrix}1&7\\2&4\end{pmatrix}\begin{pmatrix}x_1\\x_2\end{pmatrix}=\begin{pmatrix}1\\-1\end{pmatrix}$. Inverzní matice $A^{-1}$ je matice, pro kterou je $A^{-1}A=AA^{-1}=I$. Zde $\det A=4-14=-10\neq0$, inverzní matice tedy existuje. Vynásobíme jí soustavu zleva a dostaneme $X=A^{-1}B$. Řešením je $x_1=-1{,}1$ a $x_2=0{,}3$.
+1. Soustavu zapíšeme ve tvaru $AX=B$. Po vynásobení inverzní maticí zleva je $X=A^{-1}B$. Inverzní matice ke čtvercové matici $A$ existuje, je-li $\det A\neq0$. Řešení je potom jediné.
+1. Je také diagonální a na diagonále má převrácené hodnoty původních čísel.
+```
+
+### Kontrolní otázky
 
 1. Které vstupy simulace potřebuje?
 1. Výsledek se po zjemnění sítě změnil o $20\,\%$. Co to znamená?

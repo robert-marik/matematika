@@ -118,3 +118,7 @@ latex_table_style = ['booktabs']
 notfound_urls_prefix = '/matematika/'
 latex_toplevel_sectioning = 'chapter'
 
+
+# Sphinx 9 nacita MathJax 4, ktery zalamuje i radkove vzorce, a to prave v mezere "\,"
+# pred jednotkou. Jednotky potom skoncily na dalsim radku. Verze 3 radkove vzorce nezalamuje.
+mathjax_path = 'https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-mml-chtml.js'

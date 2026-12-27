@@ -77,6 +77,9 @@ Body nespojitosti nejsou a jeden nulový bod rozdělí reálnou osu na dva podin
 
 Z archu o rozměrech $80\times 50\,\mathrm{cm}$ se v rozích vystřihnou čtverce o straně $x$ a okraje se ohnou nahoru. Vznikne otevřená zásuvka. Pro jaké $x$ má největší objem?
 
+_Toto je klasický příklad přítomný snad v každé učebnici
+diferenciálního počtu. Než začnete řešit, zkuste si tipnout, jaký očekáváte výsledek a jak velký objem bude._
+
 ```{prf:example} Řešení
 :class: dropdown
 :nonumber:
@@ -86,116 +89,6 @@ $$V'=12x^2-520x+4000$$
 je nulová pro $x=10$ a $x=33{,}3$. Druhá hodnota nevyhovuje. Pro $x=10$ se derivace mění z kladné na zápornou, jde o maximum. Zásuvka má rozměry $60\times 30\times 10\,\mathrm{cm}$ a objem $18\,000\,\mathrm{cm}^3$, tedy $18$ litrů.
 
 ```
-
-## Box bez víka
-
-Otevřený box se čtvercovým dnem má mít objem $4$ litry. Jaké rozměry vyžadují nejméně materiálu?
-
-```{prf:example} Řešení
-:class: dropdown
-:nonumber:
-
-Dno má stranu $a$ a box výšku $v$, v centimetrech. Z podmínky $a^2v=4000$ je $v=\frac{4000}{a^2}$. Spotřeba je
-$$S=a^2+4av=a^2+\frac{16\,000}{a},\qquad S'=2a-\frac{16\,000}{a^2}.$$
-Derivace je nulová pro $a^3=8000$, tedy $a=20\,\mathrm{cm}$ a $v=10\,\mathrm{cm}$. Pro menší $a$ je derivace záporná a pro větší kladná, jde o minimum. Spotřeba je $1200\,\mathrm{cm}^2$.
-
-```
-
-## Velikost výrobní dávky
-
-Dílna vyrobí za rok $1200$ stoliček v dávkách po $x$ kusech. Příprava jedné dávky stojí $1000$ korun, skladování stojí za rok průměrně $3x$ korun.
-
-1. Najděte nejlevnější velikost dávky.
-1. O kolik procent stoupnou náklady při dávce $500$ kusů?
-
-```{prf:example} Řešení
-:class: dropdown
-:nonumber:
-
-1. Dávek je $\frac{1200}x$ za rok. Náklady jsou $N=\frac{1\,200\,000}{x}+3x$ a derivace $N'=-\frac{1\,200\,000}{x^2}+3$ je nulová pro $x=\sqrt{400\,000}\approx 632$. Derivace se mění ze záporné na kladnou, jde o minimum.
-1. $N(632)\approx 3795$ a $N(500)=2400+1500=3900$ korun. Náklady stoupnou jen o $2{,}8\,\%$, i když se dávka zmenšila o pětinu. V okolí optima se funkce mění málo.
-
-```
-
-## Optimální trám vyřezaný z kulatiny
-
-\iffalse 
-
-```{figure} beam.jpg
-Harry Rogers, youtube.com
-```
-
-\fi
-
-Ukažte, že pro vyřezání nebo vytesání trámu o maximálním objemu z kulatiny válcového tvaru je nutné vyřezat trám se čtvercovým
-průřezem. Návod: Uvažujte válec, ze kterého chceme vyříznout
-hranol. Zvolte jako jednotku délky průměr kulatiny a hledejte maximum
-druhé mocniny obsahu průřezu. Zdůvodněte, že tento postup je
-korektní. Maximum paraboly najděte ze znalosti toho, že vrchol
-paraboly leží v polovině mezi kořeny.
-
-Poté zopakujte předchozí úlohu pro maximum veličin $bh^2$ a $bh^3$, kde $h$
-je výška a $b$ šířka průřezu trámu. V prvním případě maximalizujeme
-nosnost a ve druhém tuhost nosníku. Použijte stejný postup jako v minulé úloze, ale už nebude stačit najít vrchol paraboly. (Poznámka: Jedna z těchto funkcí se maximalizovala na přednášce a proto tento případ nemusíte dopočítávat.)
-
-_Tento příklad je zajímavý spíše z aplikačního hlediska: nejvíce dřeva neznamená největší nosnost a nosník, který nejvíce unese, vychází jinak, než nosník, který se nejméně prohýbá._
-
-```{prf:example} Řešení
-:class: dropdown
-:nonumber:
-
-V jednotkách průměru platí $h^2+b^2=1$
-a mají se postupně maximalizovat funkce obsah $S=bh$, nosnost $N=bh^2$ a tuhost $T=bh^3$. Protože $b$ se pomocí $h$ vyjadřuje pomocí druhé odmocniny a naopak, bude výhodnější maximalizovat funkce, kde aspoň jedna mocnina je sudá. To je jenom u nosnosti, u obsahu a tuhosti si sudé mocniny vyrobíme umocněním na druhou a budeme dosazovat $$b^2=1-h^2,$$ tj.
-$$
-\begin{aligned}
-S^2(h)&=b^2h^2=(1-h^2)h^2,\\
-N(b)&=b(1-b^2)=b-b^3,\\
-T^2(h)&=b^2h^6=(1-h^2)h^6=h^6-h^8.
-\end{aligned}
-$$
-Postup je korektní, protože veličiny jsou kladné a funkce $y=x^2$ je pro kladné $x$ rostoucí. Proto bude veličina maximální tam, kde je maximální její druhá mocnina.
-
-*Obsah:* Funkce $f(h)=(1-h^2)h^2$ je parabola v proměnné $h^2$ a proto má maximum pro $h^2=\frac 12$, tj. $h=\frac {1}{\sqrt 2}$. Druhý rozměr vychází
-$$b=\sqrt{1-h^2}=\sqrt{1-\frac 12}=\frac{1}{\sqrt 2}$$ a trám má v tomto případě (maximalizujeme objem) průřez čtverce.
-
-*Nosnost:* Funkce $f(b)=b-b^3$ má derivaci $\frac{\mathrm df}{\mathrm db}=1-3b^2$ a derivace je pro $b>0$ nulová, jestliže $b^2=\frac 13$, tj. $b=\frac{1}{\sqrt 3}$.  Druhý rozměr vychází
-$$h=\sqrt{1-b^2}=\sqrt{1-\frac 13}=\frac{\sqrt 2}{\sqrt 3}$$ a trám má v tomto případě (maximalizujeme nosnost) průřez obdélníka s poměrem stran $h:b=\sqrt 2:1$.
-
-*Tuhost:* Funkci $f(h)=h^6-h^8$ jsme maximalizovali na přednášce a  trám má v tomto případě průřez obdélníka s poměrem stran $\sqrt 3:1$.
-Vskutku. Funkce $f(h)=h^6-h^8$ má derivaci $\frac{\mathrm df}{\mathrm dh}=6h^5-8h^7=2h^5(3-4h^2)$ a derivace je pro $h>0$ nulová, jestliže $h^2=\frac 34$, tj. $h=\frac{\sqrt 3}{2}$.  Druhý rozměr vychází
-$$b=\sqrt{1-h^2}=\sqrt{1-\frac 34}=\frac{1}{2}$$ a trám má v tomto případě  průřez obdélníka s poměrem stran $h:b=\sqrt 3:1$.
-
-```
-
-## Model židle v měřítku
-
-Model židle v měřítku $1:5$ ze stejného materiálu váží $40\,\mathrm g$ a na nalakování se spotřebuje $6\,\mathrm g$ laku. Určete hmotnost skutečné židle a spotřebu laku při stejné tloušťce vrstvy.
-
-```{prf:example} Řešení
-:class: dropdown
-:nonumber:
-
-Hmotnost je úměrná objemu, tedy třetí mocnině měřítka: $40\cdot 5^3=5000\,\mathrm g=5\,\mathrm{kg}$. Spotřeba laku je úměrná ploše: $6\cdot 5^2=150\,\mathrm g$.
-
-```
-
-## Průhyb vlastní vahou
-
-Průhyb desky podepřené na koncích a zatížené jen vlastní vahou závisí na měrné tíze $\gamma$ (v $\mathrm N/\mathrm m^3$), modulu pružnosti $E$ (v $\mathrm N/\mathrm m^2$), délce $L$ a tloušťce $h$. Z mechaniky víme, že je úměrný výrazu $\frac{\gamma L^4}{Eh^2}$.
-
-1. Ověřte, že výraz má jednotku délky.
-1. Všechny rozměry zvětšíme dvakrát. Kolikrát vzroste průhyb? A kolikrát vzroste poměr průhybu a délky?
-
-```{prf:example} Řešení
-:class: dropdown
-:nonumber:
-
-1. $\dfrac{\mathrm N}{\mathrm m^3}\cdot\mathrm m^4\cdot\dfrac{\mathrm m^2}{\mathrm N}\cdot\dfrac 1{\mathrm m^2}=\mathrm m$.
-1. Průhyb vzroste $\frac{2^4}{2^2}=4$krát, poměr průhybu a délky dvakrát. Velký výrobek je proto poddajnější než jeho přesně zvětšený model.
-
-```
-
-## Další úlohy
 
 ````{prf:algorithm} Krabička z papíru
 :class: dropdown
@@ -213,8 +106,7 @@ poohýbáme nahoru, aby vznikla (až se to slepí) krabička bez horního
 víka. Jak velké čtverce musíme odstříhat, pokud chceme, aby výsledná
 krabička měla co největší objem?
 
-_Toto je klasický příklad přítomný snad v každé učebnici
-diferenciálního počtu. Zajímavý je tím, že A4 má ve výuce zpravidla
+_Zajímavý je příklad tím, že A4 má ve výuce zpravidla
 každý před sebou a může si tipnout, jaký očekává výsledek a kolik
 maximální objem bude. Pro odhad objemu si můžeme představit třeba
 litrovou krabici mléka a porovnávat s tímto referenčním kvádrem._
@@ -243,6 +135,20 @@ $$
 ```
 
 ````
+
+## Box bez víka
+
+Otevřený box se čtvercovým dnem má mít objem $4$ litry. Jaké rozměry vyžadují nejméně materiálu?
+
+```{prf:example} Řešení
+:class: dropdown
+:nonumber:
+
+Dno má stranu $a$ a box výšku $v$, v centimetrech. Z podmínky $a^2v=4000$ je $v=\frac{4000}{a^2}$. Spotřeba je
+$$S=a^2+4av=a^2+\frac{16\,000}{a},\qquad S'=2a-\frac{16\,000}{a^2}.$$
+Derivace je nulová pro $a^3=8000$, tedy $a=20\,\mathrm{cm}$ a $v=10\,\mathrm{cm}$. Pro menší $a$ je derivace záporná a pro větší kladná, jde o minimum. Spotřeba je $1200\,\mathrm{cm}^2$.
+
+```
 
 ````{prf:algorithm} Plot ze tří stran pozemku
 :class: dropdown
@@ -328,6 +234,72 @@ a kratší strana je polovinou délky delší strany. Jako v předchozím příp
 
 ````
 
+## Velikost výrobní dávky
+
+Dílna vyrobí za rok $1200$ stoliček v dávkách po $x$ kusech. Příprava jedné dávky stojí $1000$ korun, skladování stojí za rok průměrně $3x$ korun.
+
+1. Najděte nejlevnější velikost dávky.
+1. O kolik procent stoupnou náklady při dávce $500$ kusů?
+
+```{prf:example} Řešení
+:class: dropdown
+:nonumber:
+
+1. Dávek je $\frac{1200}x$ za rok. Náklady jsou $N=\frac{1\,200\,000}{x}+3x$ a derivace $N'=-\frac{1\,200\,000}{x^2}+3$ je nulová pro $x=\sqrt{400\,000}\approx 632$. Derivace se mění ze záporné na kladnou, jde o minimum.
+1. $N(632)\approx 3795$ a $N(500)=2400+1500=3900$ korun. Náklady stoupnou jen o $2{,}8\,\%$, i když se dávka zmenšila o pětinu. V okolí optima se funkce mění málo.
+
+```
+
+## Optimální trám vyřezaný z kulatiny
+
+\iffalse 
+
+```{figure} beam.jpg
+Harry Rogers, youtube.com
+```
+
+\fi
+
+Ukažte, že pro vyřezání nebo vytesání trámu o maximálním objemu z kulatiny válcového tvaru je nutné vyřezat trám se čtvercovým
+průřezem. Návod: Uvažujte válec, ze kterého chceme vyříznout
+hranol. Zvolte jako jednotku délky průměr kulatiny a hledejte maximum
+druhé mocniny obsahu průřezu. Zdůvodněte, že tento postup je
+korektní. Maximum paraboly najděte ze znalosti toho, že vrchol
+paraboly leží v polovině mezi kořeny.
+
+Poté zopakujte předchozí úlohu pro maximum veličin $bh^2$ a $bh^3$, kde $h$
+je výška a $b$ šířka průřezu trámu. V prvním případě maximalizujeme
+nosnost a ve druhém tuhost nosníku. Použijte stejný postup jako v minulé úloze, ale už nebude stačit najít vrchol paraboly. (Poznámka: Jedna z těchto funkcí se maximalizovala na přednášce a proto tento případ nemusíte dopočítávat.)
+
+_Tento příklad je zajímavý spíše z aplikačního hlediska: nejvíce dřeva neznamená největší nosnost a nosník, který nejvíce unese, vychází jinak, než nosník, který se nejméně prohýbá._
+
+```{prf:example} Řešení
+:class: dropdown
+:nonumber:
+
+V jednotkách průměru platí $h^2+b^2=1$
+a mají se postupně maximalizovat funkce obsah $S=bh$, nosnost $N=bh^2$ a tuhost $T=bh^3$. Protože $b$ se pomocí $h$ vyjadřuje pomocí druhé odmocniny a naopak, bude výhodnější maximalizovat funkce, kde aspoň jedna mocnina je sudá. To je jenom u nosnosti, u obsahu a tuhosti si sudé mocniny vyrobíme umocněním na druhou a budeme dosazovat $$b^2=1-h^2,$$ tj.
+$$
+\begin{aligned}
+S^2(h)&=b^2h^2=(1-h^2)h^2,\\
+N(b)&=b(1-b^2)=b-b^3,\\
+T^2(h)&=b^2h^6=(1-h^2)h^6=h^6-h^8.
+\end{aligned}
+$$
+Postup je korektní, protože veličiny jsou kladné a funkce $y=x^2$ je pro kladné $x$ rostoucí. Proto bude veličina maximální tam, kde je maximální její druhá mocnina.
+
+*Obsah:* Funkce $f(h)=(1-h^2)h^2$ je parabola v proměnné $h^2$ a proto má maximum pro $h^2=\frac 12$, tj. $h=\frac {1}{\sqrt 2}$. Druhý rozměr vychází
+$$b=\sqrt{1-h^2}=\sqrt{1-\frac 12}=\frac{1}{\sqrt 2}$$ a trám má v tomto případě (maximalizujeme objem) průřez čtverce.
+
+*Nosnost:* Funkce $f(b)=b-b^3$ má derivaci $\frac{\mathrm df}{\mathrm db}=1-3b^2$ a derivace je pro $b>0$ nulová, jestliže $b^2=\frac 13$, tj. $b=\frac{1}{\sqrt 3}$.  Druhý rozměr vychází
+$$h=\sqrt{1-b^2}=\sqrt{1-\frac 13}=\frac{\sqrt 2}{\sqrt 3}$$ a trám má v tomto případě (maximalizujeme nosnost) průřez obdélníka s poměrem stran $h:b=\sqrt 2:1$.
+
+*Tuhost:* Funkci $f(h)=h^6-h^8$ jsme maximalizovali na přednášce a  trám má v tomto případě průřez obdélníka s poměrem stran $\sqrt 3:1$.
+Vskutku. Funkce $f(h)=h^6-h^8$ má derivaci $\frac{\mathrm df}{\mathrm dh}=6h^5-8h^7=2h^5(3-4h^2)$ a derivace je pro $h>0$ nulová, jestliže $h^2=\frac 34$, tj. $h=\frac{\sqrt 3}{2}$.  Druhý rozměr vychází
+$$b=\sqrt{1-h^2}=\sqrt{1-\frac 34}=\frac{1}{2}$$ a trám má v tomto případě  průřez obdélníka s poměrem stran $h:b=\sqrt 3:1$.
+
+```
+
 ````{prf:algorithm} Ryba migrující proti proudu
 :class: dropdown
 
@@ -390,3 +362,31 @@ _Příklad typu, jaký jsme řešili u migrace ryb, se ale ve skutečnosti
   poznávání světa._
 
 ````
+
+## Model židle v měřítku
+
+Model židle v měřítku $1:5$ ze stejného materiálu váží $40\,\mathrm g$ a na nalakování se spotřebuje $6\,\mathrm g$ laku. Určete hmotnost skutečné židle a spotřebu laku při stejné tloušťce vrstvy.
+
+```{prf:example} Řešení
+:class: dropdown
+:nonumber:
+
+Hmotnost je úměrná objemu, tedy třetí mocnině měřítka: $40\cdot 5^3=5000\,\mathrm g=5\,\mathrm{kg}$. Spotřeba laku je úměrná ploše: $6\cdot 5^2=150\,\mathrm g$.
+
+```
+
+## Průhyb vlastní vahou
+
+Průhyb desky podepřené na koncích a zatížené jen vlastní vahou závisí na měrné tíze $\gamma$ (v $\mathrm N/\mathrm m^3$), modulu pružnosti $E$ (v $\mathrm N/\mathrm m^2$), délce $L$ a tloušťce $h$. Z mechaniky víme, že je úměrný výrazu $\frac{\gamma L^4}{Eh^2}$.
+
+1. Ověřte, že výraz má jednotku délky.
+1. Všechny rozměry zvětšíme dvakrát. Kolikrát vzroste průhyb? A kolikrát vzroste poměr průhybu a délky?
+
+```{prf:example} Řešení
+:class: dropdown
+:nonumber:
+
+1. $\dfrac{\mathrm N}{\mathrm m^3}\cdot\mathrm m^4\cdot\dfrac{\mathrm m^2}{\mathrm N}\cdot\dfrac 1{\mathrm m^2}=\mathrm m$.
+1. Průhyb vzroste $\frac{2^4}{2^2}=4$krát, poměr průhybu a délky dvakrát. Velký výrobek je proto poddajnější než jeho přesně zvětšený model.
+
+```

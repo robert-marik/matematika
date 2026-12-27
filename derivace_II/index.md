@@ -11,19 +11,31 @@ Po této přednášce budete umět
 * vysvětlit, co znamená druhá derivace a k čemu slouží Newtonova metoda.
 ```
 
+```{admonition} Připomenutí derivací z ptačí perspektivy
+
+S využitím aparátu derivací jsme v minulé přednášce poznali a naučili nebo naučíme se ve cvičení řešit úlohy tří základních různých typů:
+
+1. *K funkci najdi její derivaci, tj. rychlost změny.* Toto je klasické derivování, případně doplněné o slovní interpretaci derivace. Použijeme vzorce a jedná se o čistě manuální dovednost. Vstupem je funkce, výstupem její derivace a případně slovní interpretace této derivace. Příkladů je spousta na webu i v učebnicích.
+1. *Ze zadaného vztahu mezi dvěma veličinami najdi vztah mezi rychlostmi změn těchto veličin.* Jako vedlejší produkt mimo jiné využíváme dovednosti derivování z předchozího bodu a vždy derivujeme složenou funkci: vzorec vyjadřující jednu veličinu pomocí druhé je vnější složka a druhá veličina, resp. její závislost na čase, je složka vnitřní. Vstupem je vztah mezi veličinami a rychlost, s jakou se jedna z veličin mění, výstupem je rychlost, s jakou se mění veličina druhá.
+1. *Ze zadaného slovního popisu nějakého děje sestav matematický model.* Ve slovním modelu je zmíněna rychlost, tu matematicky přepisujeme jako derivaci a tato rychlost je v nějaké relaci s ostatními veličinami. Odsud sestavujeme rovnici. Vstupem je mechanismus popisující vývoj systému, výstupem matematický model ve formě rovnice obsahující neznámou funkci popisující stav systému a její derivaci. V průběhu semestru se takovéto rovnice naučíme řešit, nejprve se však detailněji koukneme na to, abychom poznali i další role derivace.
+```
+
 ## Jak citlivě? Reakce na změnu vstupu
 
 https://youtu.be/uKO6IZwraOQ
 
 manimp:Chyby|Derivace ukazuje, jak citlivě funkční hodnoty reagují na změny ve vstupních datech. Pokud jsou například vstupní data pro funkci produktem nějakého měření, zjistíme, jak se nepřesnosti v tomto měření projeví na nepřesnostech vypočtených funkčních hodnot.
 
-V minulé přednášce jsme derivaci četli jako rychlost. Udává, o kolik se změní výstup, když se vstup změní o jednotku. Změní-li se vstup o $\Delta x$, změní se výstup přibližně $\Delta x$-krát víc.
+V minulé přednášce jsme derivaci četli jako rychlost. Nahlížíme-li derivaci v bodě z hlediska citlivosti reakce funkce na změnu vstupních dat, udává, jaký vliv má jednotková změna ve vstupních datech na změnu funkční hodnoty. Pokud změna ve vstupních datech není jednotková, ale násobek jednotkové změny, je i odezva násobná.
 
 ```{prf:remark} Derivace jako měřítko citlivosti
 :nonumber:
 Změní-li se $x$ z hodnoty $x_0$ o malou hodnotu $\Delta x$, změní se funkce přibližně o
 $$\Delta f\approx f'(x_0)\,\Delta x.$$
+Tato aproximace je použitelná pro malé hodnoty $\Delta x$.
 ```
+
+Co se rozumí malou hodnotou $\Delta x$, závisí na více faktorech, například i na tom, jak se funkce „vzpírá“ tomu, být aproximována výrazem úměrným $\Delta x$. Na konkrétních číslech to uvidíme níže u police.
 
 Celým semestrem nás bude provázet jednoduchá police.
 
@@ -45,13 +57,56 @@ Každý milimetr tloušťky navíc tedy sníží průhyb zhruba o $0{,}88\,\math
 $$\Delta w\approx-0{,}88\cdot(-0{,}3)\approx 0{,}26\,\mathrm{mm}.$$
 Průhyb vzroste z $5{,}27$ na $5{,}53\,\mathrm{mm}$. Přesný výpočet dává $w(17{,}7)=5{,}54\,\mathrm{mm}$.
 
-Proč nepočítáme rovnou přesně? Derivace neodpovídá jen na jednu otázku. Číslo $-0{,}88$ mm na milimetr platí pro všechny malé odchylky najednou a prozradí, jak je návrh citlivý.
+```{prf:remark} Smysl předchozího příkladu
+:nonumber:
+Proč nepočítáme přesně? Stačila by selská logika a změna funkce $w=\frac k{h^3}$ by byla
+
+$$\Delta w=\frac k{(h+\Delta h)^3}-\frac k{h^3}.$$ (2.2)
+
+Odpověď je překvapivá: pomocí derivací je vyjádření změny v naprosté většině případů jednodušší. V tomto našem případě máme
+$$\Delta w\approx -\frac{3k}{h^4}\Delta h,$$
+což je na další práci mnohem příjemnější výraz než rozdíl dvou zlomků {eq}`2.2`. Změna průhybu je přímo úměrná změně tloušťky a číslo $-0{,}88$ milimetru na milimetr platí pro všechny malé odchylky najednou.
+
+Skutečnost, že vzorec platí pouze pro malé $\Delta h$, nás nijak neomezuje. Většinou se tento aparát používá tam, kde se chyba limitním přechodem „stáhne na nulu“. Navíc ukazujeme koncept. *Důležité je si z příkladu odnést, že derivace umožní analyzovat, jak vypočítané veličiny reagují na změny ve vstupních datech. Výsledkem může být například maximální teoretická přesnost, se kterou je možné vypočítat výslednou veličinu při vstupních datech zatížených chybou nebo nějakým způsobem nejistých (zákon šíření chyb).*
+```
+
+````{prf:algorithm} Další příklady: průhyb nosníku a růst stromu
+:class: dropdown
+
+**Příklad.** Nosník výšky $h$, šířky $a$ a délky $L$ je uprostřed
+  zatížený silou $F$. Průhyb $s$ uprostřed nosníku je dán vztahem
+  
+  $$s=\frac {F L^3}{4Eah^3},$$  (2.1)
+  
+  kde $E$ je materiálová
+  konstanta. Pro $h=20\,\mathrm{cm}$ je průhyb
+  $s=10\,\mathrm{cm}$. Zjistěte, jak se průhyb mění při změnách výšky nosníku. Odhadněte, jak se průhyb změní, pokud se $h$ sníží na
+  $18\,\mathrm{cm}$?
+
+**Řešení.** Relevantními veličinami jsou $s$ a $h$ a vzorec je tedy
+možno shrnout do tvaru $$s=\frac k{h^3},$$ kde $k$ je konstanta
+charakterizující danou situaci. Pro zadané hodnoty výšky a průhybu
+vychází konstanta $$k=s h^3=10\times 20^3=80\,000.$$ Vzorec {eq}`2.1` tedy
+redukujeme na $$s={80\,000}{h^{-3}}.$$ Derivováním obdržíme
+$$\frac{\mathrm ds}{\mathrm dh}=80\,000\times(-3)
+h^{-4}=-\frac{3\times 80\,000}{h^4}.$$ Změna výšky nosníku je $$\Delta
+h=18-20=-2\,\mathrm{cm}$$ a tomu odpovídá změna průhybu $$\Delta
+s=-\frac{3\times 80\,000}{(20)^4}(-2)=3\,\mathrm{cm}.$$ Průhyb se tedy
+zvětší o $3\,\mathrm{cm}$.
+
+**Příklad (růst stromu).** Strom má v roce 2019 výšku 3 metry a roste
+  rychlostí 0.5 metru za rok. V roce $x$ je jeho výška dána vzorcem
+  $$h(x)=3+0.5(x-2019).$$
+
+````
 
 ## Lineární aproximace
 
 https://youtu.be/-3h53Ivl_Pc
 
-Přičteme-li odhad změny k původní hodnotě, dostaneme odhad nové hodnoty.
+V následujících pasážích se budeme věnovat lineární aproximaci funkce. To je nahrazení funkce s jakkoli složitým funkčním předpisem funkcí s tím nejjednodušším možným předpisem: lineární funkcí. Tím se pochopitelně dopouštíme jisté nepřesnosti a je to něco za něco: k popisu úlohy máme poté k dispozici jednodušší funkce, ale výpočty jsou zatíženy chybou. Někdy tato chyba může být tak velká, že je idea lineární aproximace naprosto nepoužitelná. Ale jindy se jedná o nástroj, který prakticky neřešitelnou úlohu převede na úlohu snadno zvládnutelnou. Linearizace nelineárních úloh je jedním ze základních inženýrských postupů. V mnoha případech dává samotná dobré výsledky a řeší zadaný problém, v jiných případech slouží jako odrazový můstek ke zvládnutí nelineárního problému.
+
+Princip je neuvěřitelně jednoduchý: odhad změny z předchozího odstavce přičteme k funkční hodnotě a tím máme odhad funkční hodnoty po změně.
 
 ```{prf:theorem} Lineární aproximace
 :nonumber:
@@ -61,14 +116,27 @@ neboli
 $$f(x+\Delta x)\approx f(x)+f'(x)\,\Delta x.$$
 ```
 
-|Část vzorce|Význam|
-|:---|:---|
-|$f(x_0)$|známá výchozí hodnota|
-|$f'(x_0)$|změna funkce na jednotku změny $x$|
-|$x-x_0$|o kolik jsme se od výchozího bodu vzdálili|
-|$f'(x_0)(x-x_0)$|odhad celkové změny|
+```{prf:remark} Slovní interpretace vzorce pro lineární aproximaci
+:nonumber:
+ Výše uvedený vzorec není těžké rozšifrovat.
 
-Složitou funkci jsme nahradili lineární funkcí, tedy tou nejjednodušší možnou. Jejím grafem je přímka, která se nazývá *tečna*. Prochází bodem $[x_0,f(x_0)]$ a má směrnici $f'(x_0)$. Derivace je tedy směrnice tečny a tečna udává směr křivky v daném bodě.
+* Veličina $f(x)$ je funkční hodnota v bodě $x$, tu chceme odhadnout.
+* Veličina $f(x_0)$ je známá funkční hodnota v bodě $x_0$, to je
+výchozí bod pro odhad.
+* Veličina $f'(x_0)$ je rychlost změny, tedy odhad změny veličiny $f$ způsobený jednotkovou změnou vstupních dat (zvýšení hodnoty $x_0$ o jednotku). Tento faktor ještě v dalším kroku musíme přizpůsobit tomu, že změna vstupních dat není jednotková, což uděláme s využitím přímé úměrnosti.
+* Veličina $f'(x_0)(x-x_0)$ je odhad změny veličiny $f$ vyvolané
+změnou veličiny $x$ z $x_0$ o $\Delta x=x-x_0$ tak, jak jsme jej
+používali výše.
+```
+
+```{prf:remark} Význam vzorce pro lineární aproximaci
+:nonumber:
+
+* Vzorec umožňuje nahradit složitý funkční předpis předpisem jednodušším (lineární funkce jsou jedny z nejtriviálnějších). 
+* K použití vzorce stačí znát jeden bod grafu a funkční hodnotu a hodnotu derivace v tomto bodě.
+* Aproximace je pouze lokální, použitelná pouze v určitém okolí uvažovaného bodu. Jak velké toto okolí může být a jaké chyby se dopouštíme při lineární aproximaci je různé pro různé funkce. Obecně platí, že čím blíže jsme k bodu $x_0$, tím je tato aproximace přesnější.
+
+```
 
 **Aproximace platí jen v okolí výchozího bodu.** Ukažme si to na polici.
 
@@ -84,9 +152,93 @@ Pro tři desetiny milimetru je odhad výborný a pro dva milimetry ještě použ
 Průhyb police v závislosti na tloušťce desky a jeho lineární aproximace v bodě $h=18\,\mathrm{mm}$. V blízkosti bodu dotyku obě čáry splývají, dál se rozcházejí.
 ```
 
+\iffalse
+
+<div class='obtekat'>
+
+```{figure} linapprox.svg
+Následující obrázek demonstruje skutečnost, že lineární aproximace je pouze lokální. Funkce sinus má nelineární graf a žádná lineární funkce ji nemůže aproximovat na celém definičním oboru. Pokud se však zaměříme na malý kousek grafu (žlutý obdélník), je lineární aproximace možná a použitelná.
+```
+
+</div>
+
+\fi
+
+Lineární aproximace funkce je vlastně aproximace tečnou. Protože 
+pojem tečna ze střední školy chápeme jenom intuitivně, můžeme nyní pomocí
+derivace tečnu dokonce definovat. Z geometrického pohledu je tečna přímka
+bodem $[x_0,f(x_0)]$, která má směrnici $f'(x_0)$. Proto se o derivaci
+často mluví jako o směrnici tečny.
+
+```{prf:definition} Tečna
+:nonumber:
+ Nechť $f$ je funkce, která má v bodě $x_0$ derivaci $f'(x_0)$. Přímka $$y=f(x_0)+f'(x_0)(x-x_0)$$ se nazývá *tečna ke grafu funkce* $f$ v bodě $x_0$.
+```
+
+Derivace je tedy směrnice tečny a tečna udává směr křivky v daném bodě. Díky souvislosti derivace s tečnou je derivace jedinečným nástrojem při popisu vlastností křivek. Příslušná oblast se nazývá diferenciální geometrie a je to jakási oblast mezi geometrií a diferenciálním počtem.
+
 **Příklad (užitečné aproximace pro malá $x$).** Pro výchozí bod $x_0=0$ dostáváme
 $$\sin x\approx x,\qquad \cos x\approx 1,\qquad (1+x)^n\approx 1+nx.$$
 Odvodíme třetí z nich. Pro $f(x)=(1+x)^n$ je $f'(x)=n(1+x)^{n-1}$, takže $f(0)=1$ a $f'(0)=n$. První dva vzorce platí pro úhly v radiánech a použijeme je u malých pootočení.
+
+manim:Linearni_aproximace|aOvVJzeWy3o|Lineární aproximace může pomoci zjednodušit komplikované funkční vztahy v případě, kdy vstupní data nejsou příliš variabilní.
+
+````{prf:algorithm} Lineární aproximace ve fyzikálních zákonech: gravitace a kinetická energie
+:class: dropdown
+
+Mnoho důležitých aplikací vzorců pro malá $x$ ve fyzice je na webu [fyzikální olympiády](http://fyzikalniolympiada.cz/studijni-texty) v dokumentu [Aproximace ve fyzikálních úlohách](http://fyzikalniolympiada.cz/texty/aproxim.pdf).
+
+\iffalse
+
+<div class='obtekat'>
+
+```{figure} chimborazo.jpg
+Vrcholek hory Chimborazo je místo nejvzdálenější od středu  Země. Roli hraje nadmořská výška a zploštění Země. Gravitační  zrychlení zde je nejmenší.  Zdroj: pixabay.com
+```
+
+</div>
+
+\fi
+
+**Příklad (gravitační potenciál v malých výškách nad zemí).**
+Gravitační potenciál $V$ ve vzdálenosti $r$ od středu koule
+o hmotnosti $M$ je dán vztahem $$V(r)=-G\frac Mr=-GMr^{-1},$$ kde $G$
+je gravitační konstanta. Najdeme lineární aproximaci v bodě $R$.
+
+Dosazením obdržíme $$V(R)=-GMR^{-1}$$ a derivováním $$\frac{\mathrm
+dV}{\mathrm dr}=GMr^{-2}, \quad \frac{\mathrm dV(R)}{\mathrm
+dr}=GMR^{-2}.  $$ Odsud poté získáme lineární aproximaci $$V(r)\approx
+-GMR^{-1}+GMR^{-2}(r-R)$$ Pro Zemi jako kouli o poloměru $R$ je $r-R$
+výška nad Zemí $h$ a aproximaci je možno po přeznačení napsat ve tvaru
+$$V(r)\approx V_0 +gh.$$ V tomto označení je $V_0=-GMR^{-1}$ konstanta
+související s volbou nulové hladiny potenciálu a vzhledem
+k libovolnosti volby nulové hladiny je tato hodnota
+nepodstatná. Veličina $g=GMR^{-2}$ je tíhové zrychlení vyjádřené
+pomocí gravitační konstanty $G$ a parametrů Země. Veličina $gh$ je
+potenciál v tíhovém poli Země. Tuto veličinu známe lépe ze vzorce pro
+potenciální energii tělesa o hmotnosti $m$, který má tvar $$E=mgh.$$
+
+[Online výpočet tíhového zrychlení](https://sagecell.sagemath.org/?z=eJxNjrEKgzAUAPdA_uFBB6Ngmlir7fDGji4OjoVHRQ22Rp6p31916nhwHDfSPBMWuihzc0usearU2hjgBD3T6oLzE73h5acl0BSkqLG4lNYYsytMrfsu4Dt4EIdBigqv-l5mRyfLj8yHln-DcSVWEUexFI3iGNNxP0iq8wYgRY-Nbl3XbaQY683qf4UjLIo=&lang=sage)
+
+**Příklad (potenciální a [kinetická](https://cs.wikipedia.org/wiki/Kinetick%C3%A1_energie) energie).**
+V předchozím příkladě je možné využít vztah 
+$$(1\pm x)^n\approx 1\pm nx
+,\quad \text{pro malé }x.$$
+Přepsáním gravitačního potenciálu $V$ do tvaru obsahujícího výšku nad zemí $h$
+a využitím lineární aproximace získáme
+\dm $$V = -G \frac{M}{R+h} =-G \frac{M}{R}\left (1+\frac hR\right)^{-1} \approx -G \frac MR\left(1+(-1)\frac hR\right) =-G \frac{M}{R} + G \frac{M}{R^2} h$$
+a po zavedení nových konstant
+$$ V\approx V_0+ g h,$$
+kde $g=G \frac{M}{R^2}$.
+
+Podobně
+aproximací přesných vztahů plynoucích z Einsteinovy teorie relativity získáme složku energie související s pohybem, tj. kinetickou energii
+\dm $$E=\frac{m_0c^2}{\sqrt{1-\frac {v^2}{c^2}}} =m_0 c^2 \left(1-\frac {v^2}{c^2}\right)^{-1/2} \approx m_0 c^2 \left(1+\left(-\frac 12\right)\left(-\frac {v^2}{c^2}\right)\right)=m_0c^2+\frac 12 m_0v^2 $$
+pro $v$ mnohem menší než $c$. Snadno rozšifrujeme, že s rychlostí souvisí jenom druhý sčítanec a že se jedná o klasický vzorec pro kinetickou energii $\frac 12 mv^2$.
+
+Ač se jedná "jenom" o lineární aproximaci, je  vzorec $E=\frac 12 mv^2$ dokonce mnohem použitelnější, protože výpočet kinetické energie pomocí univerzálně platného relativistického vzorce při malých rychlostech v praxi obvykle zhavaruje na [zaokrouhlovacích chybách](https://gist.github.com/robert-marik/40a475b8a566bb1dc9ef58da2766228a).
+
+````
 
 ### Procentní změny
 
@@ -133,7 +285,11 @@ Stejný pokus se třemi lištami. Tři volně položené lišty mají třikrát 
 
 https://youtu.be/ewpboJPe-Dc
 
-Průhyb police nezávisí na jedné veličině, ale na pěti. Taková závislost je *funkce více proměnných*. Její citlivost zkoumáme postupně. Měníme vždy jen jednu proměnnou a ostatní držíme konstantní.
+Průhyb police nezávisí na jedné veličině, ale na pěti. Taková závislost je *funkce více proměnných*. Má na vstupu více proměnných, na výstupu reálné číslo.
+
+Změna funkce více proměnných může být způsobena změnou libovolné nezávislé proměnné. Pokud sledujeme například ve stěně měnící se teplotní profil, zajímá nás, jak se teplota v jednotlivých místech stěny mění v čase a jak se teplota mění v řezu stěnou. Zdá se být rozumné oddělit obě změny a studovat každou samostatně. Buď v daném bodě fixovat polohu a sledovat časový vývoj v tomto bodě, nebo v daném čase udělat něco jako teplotní snímek a srovnávat teplotu ve vybraném bodě s okolními teplotami ve stejném čase. To vede k následujícímu přístupu, kdy u funkce více proměnných sledujeme reakci na změnu jedné jediné veličiny.
+
+Definice je stejná jako u derivace funkce jedné proměnné, změna je pouze v tom, že je přítomna i další proměnná.
 
 ```{prf:definition} Parciální derivace
 :nonumber:
@@ -142,7 +298,7 @@ $$\frac{\partial f}{\partial x}:=\lim_{h\to 0}\frac{f(x+h,y)-f(x,y)}h$$ se nazý
 $$\frac{\partial f}{\partial y}:=\lim_{h\to 0}\frac{f(x,y+h)-f(x,y)}h$$ je *parciální derivace funkce $f$ podle $y$*.
 ```
 
-Počítáme je podle stejných vzorců jako dosud. Proměnnou, podle které nederivujeme, považujeme za konstantu.
+Podobně můžeme definovat parciální derivaci pro funkce libovolného konečného počtu proměnných. Počítáme je podle stejných vzorců jako dosud. Proměnná, přes kterou se nederivuje, má vlastně roli parametru, nijak se nemění.
 
 **Příklad.** Pro $f(x,y)=x^2y+3y$ je
 $$\frac{\partial f}{\partial x}=2xy,\qquad\frac{\partial f}{\partial y}=x^2+3.$$
@@ -164,6 +320,58 @@ V nejhorším případě se vlivy sečtou na $0{,}051\,\mathrm{kg}$, tedy asi $2
 
 S parciálními derivacemi se setkáme i u veličin, které závisejí na čase i na poloze. Teplota uvnitř dílce v lisu je funkcí $T(x,t)$. Derivace $\frac{\partial T}{\partial t}$ říká, jak rychle se dané místo ohřívá, a $\frac{\partial T}{\partial x}$, jak prudce se teplota v daném okamžiku mění napříč dílcem.
 
+\iffalse
+
+<div class='obtekat'>
+
+```{figure} ../derivace_I/termowood.jpg
+Teplotní modifikace dřeva ve VCJR v Útěchově. Jak rychle uvnitř roste teplota? Jak dlouho musíme tepelně opracovávat, aby se teplota dostatečně zvýšila v celém objemu? Zdroj: J. Dömény.
+```
+
+</div>
+
+\fi
+
+Derivace je vhodná ke studiu fyzikálních procesů na makroskopické
+úrovni těles. Pro vyjadřování procesů jako jsou rychlost změny teploty
+tělesa nebo množství tekutiny v daném objemu jsou vhodné (obyčejné)
+derivace.
+
+Například při studiu tepelného
+pole v materiálech rozlišujeme (pomocí takzvaného Biotova čísla) na
+jednu stranu případy, kdy vedení tepla není podstatné a těleso lze
+uvažovat jako celek mající ve všech částech stejnou teplotu, a na
+druhou stranu případy, kdy je nutné pracovat s prostorovým rozložením
+tepla v tělese. Druhá varianta typicky nastává například u úloh na
+tepelnou modifikaci dřeva, kdy teplo prostupuje do vzorku a musíme být
+schopni modelovat tento proces. Teplota se mění s časem i s
+polohou. Skutečně, v jeden okamžik mohou mít různé body různou teplotu
+a proto teplota závisí na poloze. Podobně, v daném místě se teplota
+může zvyšovat i snižovat a proto teplota závisí i na čase.  Při modelování
+takového procesu již musíme znát teplotu nejen jako funkci času, ale i
+jako funkci prostorových souřadnic.  Musíme tedy být schopni pracovat s
+modelem, kdy teplota, nebo obecně nějaká stavová veličina, závisí na
+více faktorech. To si vynucuje práci s funkcemi více proměnných a
+studium toho, jak se mění vzhledem k jednotlivým proměnným. To je
+přesně úkol pro diferenciální počet funkcí více proměnných a
+*parciální derivace*.
+
+Výsledkem tohoto přístupu je formulace zákonů v diferenciálním
+tvaru. Tento tvar říká, co se děje v konkrétním místě a dává lepší
+náhled na fyzikální podstatu. Tento přístup používáme, pokud není
+možný makroskopický pohled na těleso jako na jeden celek.
+
+````{prf:algorithm} Jak si funkci více proměnných představit
+:class: dropdown
+
+Některé pojmy ztrácejí ve světě funkcí více proměnných smysl, například monotonie nebo inverzní funkce. Proměnné značíme pomocí jejich fyzikálního označení. Bez fyzikálního kontextu zpravidla používáme funkce dvou, tří, nebo $n$ proměnných v následujícím tvaru.
+
+* $f:\mathbb R^2\to\mathbb R$, $f(x,y)$ Geometricky můžeme chápat jako výšku přiřazenou bodu v rovině a výsledkem je [plocha ve 3D](https://sagecell.sagemath.org/?z=eJxNzc0OwiAQBOA7Ce-wN34CPbTxyM34HqhUm4AQQN19e1tTEy-Tb-YyL1-lIKE4m2tO0CgVGkrMvS-PGyyp5Nph69OVM87as87-EqYjuH2VB42adMAiLWo9WlpDGZBo7Gi-op8w-nOITqAwQLtpdbvntzv52IL6uxi2WaoP-CUxIw==&lang=python&interacts=eJyLjgUAARUAuQ==), nebo barvu přiřazenou bodu v rovině a výsledkem je [obarvená rovina](https://sagecell.sagemath.org/?z=eJw1iksKhDAQBfeCd-hdEmw3jtvcwrUSRZmBHlvaD-nbG_wsHlUFL6KChyOINRHVuDybbBLnY6FtVcY0bT95NvC88S7dQrxZuD-AkFjWWF-qtyJMPyLfyD4iUOhHWp8YmFj6IG_-w-LNdz2MOwFGSShb&lang=sage&interacts=eJyLjgUAARUAuQ==).
+* $f:\mathbb R^3\to\mathbb R$, $f(x,y,z)$ Geometricky můžeme chápat jako barvu přiřazenou bodu v prostoru a výsledkem je obarvený prostor.
+* $f:\mathbb R^n\to\mathbb R$, $f(x_1,x_2,\dots,x_n)$ Geometrická představa zde není možná, chápeme čistě abstraktně.
+
+````
+
 ## Proč jsou materiálové zákony lineární
 
 https://youtu.be/yX6azlYcEs0
@@ -180,23 +388,75 @@ Podnět a materiálová odezva v případě mechanického namáhání oceli s ma
 
 \fi
 
-Materiál reaguje na podnět odezvou. Na sílu se prodlouží, na rozdíl teplot odpoví tokem tepla. Bez podnětu není odezva, a proto platí $f(0)=0$. Lineární aproximace v bodě $x_0=0$ potom dává
-$$f(x)\approx f'(0)\,x,$$
-tedy přímou úměrnost. Pro malé podněty je odezva skoro každého materiálu přímo úměrná podnětu. Konstanta úměrnosti $f'(0)$ je materiálová vlastnost, kterou najdeme v tabulkách.
+V inženýrské praxi často potřebujeme modelovat odezvu materiálu reagujícího na vnější podnět. Může se jednat například o změnu délky při mechanickém namáhání, tok tepla materiálem při tepelném namáhání, tok tekutiny porézním materiálem (dřevo, půda) při difuzi nebo rozdílu tlaků a podobně. Pokusíme se modelovat funkci dávající do souvislosti velikost podnětu a reakci materiálu.
+
+* Je přirozené, že při nulovém podnětu není žádná odezva, a proto funkce prochází počátkem.
+* S velikostí podnětu odezva na tento podnět roste, a proto funkce v okolí počátku má kladnou derivaci a roste.
+* Z lineární aproximace vidíme, že pro $x_0=0$ a $f(0)=0$ se vzorec pro lineární aproximaci redukuje na $$f(x)\approx f'(0)x,$$ tj. na přímou úměrnost.
+* Ukazuje se, že v řadě praktických úloh je uvedená aproximace dobrá na dostatečně dlouhém intervalu a podle typu úlohy má tato aproximace povahu fyzikálního zákona a svůj vlastní název. Konstanta úměrnosti $f'(0)$ je materiálová vlastnost, kterou najdeme v tabulkách.
 
 |Zákon|Podnět|Odezva|Konstanta|
 |:---|:---|:---|:---|
 |Hookův|deformace|napětí|modul pružnosti $E$|
 |Fourierův|spád teploty|tok tepla|tepelná vodivost $\lambda$|
 |Fickův|spád koncentrace|tok vlhkosti|difuzní koeficient $D$|
+|Darcyho|spád tlaku (hydraulický gradient)|tok tekutiny porézním materiálem|koeficient filtrace $k$|
 
-Pro velké podněty linearita selže. U oceli je to patrné z obrázku, u plastů a dřeva se to stává také. Důležitá je proto otázka, *do jaké hranice* lineární zákon platí.
+Pro velké podněty linearita selže. U oceli je to patrné z obrázku, u plastů a dřeva se to stává také. Důležitá je proto otázka, *do jaké hranice* lineární zákon platí, a tu je možné ověřit experimentálně.
+
+````{prf:algorithm} Materiálové vztahy: znaménka, směr a odvození
+:class: dropdown
+
+* Nejčastěji se setkáme s *Hookovým zákonem* pro deformaci materiálu (relativní prodloužení je úměrné normálovému napětí), *Darcyho zákonem* pro tok tekutiny půdou (filtrační rychlost je úměrná záporně vzatému hydraulickému gradientu), *Fickovým zákonem* pro difuzi (hustota difuzního toku je úměrná záporně vzatému gradientu koncentrace) a *Fourierovým zákonem* pro vedení tepla v materiálu (hustota tepelného toku je úměrná záporně vzatému gradientu teploty). Později, v přednášce o zákonech zachování ve vektorovém poli ke konci semestru, si tyto závislosti naformulujeme ve vícerozměrném prostředí a hlavně ve tvaru, který umožní zohlednit práci s neizotropními materiály (různé fyzikální vlastnosti v různých směrech).
+* Matematicky je tedy povaha přímé úměrnosti v materiálových vztazích zřejmá a experimentálně je možné ověřit, pro jaké oblasti platí. Toto nám však mnohdy nestačí a snažíme se tyto vztahy ještě odvodit ze základních fyzikálních vztahů a z představy jak daný proces funguje. To otevírá možnosti potvrdit si, že naše představa o chování materiálu je správná.
+* V některých velmi speciálních případech dokonce umíme určit materiálovou charakteristiku výpočtem namísto měření. Pro praktické využití tato dovednost není významná (můžeme vypočítat například koeficient filtrace pro půdu složenou z částic ve tvaru stejně velkých kuliček, v praxi se však s takovým materiálem setkáme nanejvýš při speciálních aplikacích v laboratoři), ale dává nám to důležitý prostor pro ověření fyzikálních hypotéz a matematických postupů.
+
+````
+
+## Derivace z naměřených dat
+
+https://youtu.be/U93Q3XaDnDA
+
+\iffalse
+
+<div class='obtekat'>
+
+```{figure} diference.png
+V praxi často pracujeme s daty získanými po skocích. Místo spojité funkce (křivky) tedy máme funkci definovanou v bodech (diskrétní funkce). I zde je nutné mít možnost měření rychlosti změny, která je co nejvíce kompatibilní s derivací.
+```
+
+</div>
+
+\fi
+
+Často nemáme vzorec, ale jen tabulku naměřených hodnot. Limitu z definice derivace potom vypočítat neumíme. Základním přístupem je limitní přechod vynechat,
+$$\frac{\mathrm df}{\mathrm dx}\approx\frac{f(x+h)-f(x)}{h}.$$
+Okamžitá rychlost je nahrazena průměrnou rychlostí na intervalu $(x,x+h)$. Tento podíl se nazývá *dopředná poměrná diference*. Podobně můžeme použít předchozí hodnotu místo následující,
+$$\frac{\mathrm df}{\mathrm dx}\approx\frac{f(x)-f(x-h)}{h},$$
+to je *zpětná poměrná diference*. Přesnější bývá jejich průměr, *centrální diference*
+$$\frac{\mathrm df}{\mathrm dx}\approx\frac{f(x+h)-f(x-h)}{2h}.$$
+Využívá informaci z obou stran bodu $x$, a proto dáváme centrální diferenci přednost všude, kde máme obě sousední hodnoty. Na kraji tabulky zbývá dopředná nebo zpětná diference.
+
+**Příklad (teplota ve stěně).** Napříč stěnou je naměřena teplota podle tabulky. Určete derivaci teploty podle polohy v bodě $x=15\,\mathrm{cm}$.
+
+|$x$ (cm)|0|5|10|15|20|25|30|
+|:---|---:|---:|---:|---:|---:|---:|---:|
+|$T$ (°C)|2|5|9|15|23|30|37|
+
+**Řešení.** Kolem bodu $15\,\mathrm{cm}$ známe hodnoty na obou stranách, použijeme centrální diferenci s krokem $h=5\,\mathrm{cm}$,
+$$\frac{\mathrm dT}{\mathrm dx}(15)\approx\frac{T(20)-T(10)}{2\cdot 5}=\frac{23-9}{10}=1{,}4\,{}^\circ\mathrm C/\mathrm{cm}.$$
+V daném místě roste teplota s každým centimetrem přibližně o $1{,}4$ stupně. Dopředná diference by dala $1{,}6$ a zpětná $1{,}2$ stupně na centimetr.
+
+Odvození přesnosti a vzorec pro druhou derivaci jsou v kapitole o numerické matematice.
 
 ## Druhá derivace a zakřivení
 
 https://youtu.be/PyZcNSio8J0
 
 *Druhá derivace* je derivace derivace. Značíme ji $f''(x)$ nebo $\frac{\mathrm d^2f}{\mathrm dx^2}$. Podobně zavádíme třetí, čtvrtou a další derivace.
+
+Lineární aproximace vychází z předpokladu, že rychlost růstu (nebo poklesu) se příliš nemění. Někdy můžeme mít dodatečnou informaci o tom, jak se tato rychlost změní. Například pokud se bude rychlost zpomalovat, bude skutečná hodnota funkce menší než lineární aproximace. Právě tuto informaci druhá derivace nese a dá se s ní lineární aproximace vylepšit na kvadratickou,
+$$f(x)\approx f(x_0)+f'(x_0)(x-x_0)+\frac 12 f''(x_0)(x-x_0)^2.$$
 
 **Příklad.** Pro $f(x)=x^4$ je $f'(x)=4x^3$, $f''(x)=12x^2$, $f'''(x)=24x$ a $f^{(4)}(x)=24$.
 
@@ -213,29 +473,39 @@ Pro lamelu $t=2\,\mathrm{mm}$ a poloměr $R=500\,\mathrm{mm}$ vychází $\vareps
 
 Zakřivení tedy určuje, jak moc je ohýbaný materiál namáhán. V přednášce o integrálu tuto myšlenku obrátíme. Ze zatížení určíme zakřivení police a z něj její průhyb.
 
-## Řešení rovnic: Newtonova metoda
+````{prf:algorithm} Druhá derivace a deformace nosníků
+:class: dropdown
 
-https://youtu.be/1DxpXD8YEYY
+\iffalse
 
-Často známe požadovaný výsledek a hledáme vstup, který k němu vede. To znamená řešit rovnici. Mnoho rovnic nejde vyřešit vzorcem, ale lineární aproximace dovolí řešení najít postupným zpřesňováním.
+<div class='obtekat'>
 
-Řešíme rovnici $f(x)=0$ a máme odhad $x_n$. Funkci v okolí odhadu nahradíme lineární aproximací a jako další odhad $x_{n+1}$ vezmeme bod, kde je tato lineární funkce nulová,
-$$0=f(x_n)+f'(x_n)(x_{n+1}-x_n).$$
-Odsud plyne vzorec Newtonovy metody
-$$x_{n+1}=x_n-\frac{f(x_n)}{f'(x_n)}.$$
-Výpočet opakujeme, dokud se výsledek v požadované přesnosti nepřestane měnit.
+```{figure} nosniky.jpg
+Druhé derivace nám umožňují popsat tak zásadní věc, jako je chování nosníků při zátěži. Zdroj: pixabay.com
+```
 
-**Příklad (jak silná má být police).** Chceme, aby se police prohnula nejvýše o $4\,\mathrm{mm}$, což je $\frac{1}{200}$ rozpětí. Započítáme i vlastní tíhu desky s hustotou $650\,\mathrm{kg}/\mathrm m^3$.
+</div>
 
-**Řešení.** Silnější deska je tužší, ale také těžší. Vlastní tíha přidá k zatížení asi $0{,}0016h$ newtonů na milimetr. Po dosazení do vzorce {eq}`police-pruhyb` a úpravě vyjde podmínka
-$$h^3-40{,}8\,h-7680=0.$$
-Označíme $f(h)=h^3-40{,}8\,h-7680$, takže $f'(h)=3h^2-40{,}8$. Začneme odhadem $h_0=20$.
-$$h_1=20-\frac{f(20)}{f'(20)}=20-\frac{-496}{1159{,}2}\approx 20{,}43$$
-Další krok dá $h_2\approx 20{,}42$ a dál už se druhé desetinné místo nemění. Potřebujeme tedy desku aspoň $20{,}4\,\mathrm{mm}$, prakticky nejbližší vyráběnou tloušťku nad touto hodnotou, například $22\,\mathrm{mm}$.
+\fi
 
-Metoda je velmi rychlá. Je-li počáteční odhad rozumný, každý krok zhruba zdvojnásobí počet správných číslic. Stejný princip používají výpočetní programy pro materiály s nelineárním chováním.
+Derivace hrají ústřední roli v teorii studující tuhost, deformaci a
+odolnost proti selhání u nosníků. Máme-li nosník podepřený na koncích
+a zatížený silou kolmo na podélnou osu nosníku (například vodorovný
+nosník se svislým zatížením) a je-li $v(x)$ výchylka od rovnovážného
+stavu v bodě $x$, potom derivace $\frac{\mathrm dv}{\mathrm dx}$
+vyjadřuje úhel pootočení svislého průřezu nosníku vlivem deformace a
+druhá derivace $\frac{\mathrm d^2v}{\mathrm dx^2}$ při malých
+deformacích vyjadřuje křivost nosníku. Z fyzikálních úvah a ze vztahu
+mezi křivostí a momentem $M(x)$ síly, která nosník deformuje, je možné
+odvodit rovnici $$M(x)=EI\frac{\mathrm d^2v}{\mathrm dx^2},$$ kde
+konstanta $E$ souvisí s materiálem (Youngův modul pružnosti) a $I$ s
+průřezem nosníku (kvadratický moment průřezu). Podobně, pro nosník
+namáhaný v ose (například svislá vzpěra) silou $F$ platí vztah
+$$EI\frac{\mathrm d^2v}{\mathrm dx^2}+Fv=0.$$ Aplikace jsou, jak bylo uvedeno, při dimenzování nosníků (angl. beam buckling). Odvození výše uvedených rovnic není komplikované, ale vyžaduje dodatečné fyzikální znalosti a proto zde neuvádíme.
 
-## Pro zájemce a další obory
+Někdy je vhodné mít moment $M(x)$ síly deformující nosník vyjádřený pomocí zatížení nosníku. To souvisí s druhou derivací momentu a proto je nutno rovnici ještě dvakrát derivovat. Proto se ohybová rovnice nosníku někdy uvádí jako vztah obsahující dokonce čtvrtou derivaci.
+
+````
 
 ````{prf:algorithm} Taylorův polynom
 :class: dropdown
@@ -355,10 +625,62 @@ Po tomto výpočtu je prvních pět cifer aproximace $\ln 2$ správně. Tady vid
 
 ````
 
-````{prf:algorithm} Prostá a inverzní funkce
+````{prf:algorithm} Od vazeb mezi atomy k materiálovým vlastnostem
 :class: dropdown
 
+**Odbočka: od vazeb mezi atomy k materiálovým vlastnostem**
+
+
+\iffalse
+
+<div class='obtekat'>
+
+```{figure} table-detail.jpg
+Stůl z kompozitního materiálu. U řady materiálů je možné ze struktury vypočítat fyzikální vlastnosti ještě dříve, než tyto materiály vůbec vyrobíme. Zdroj: http://seiboncarbon.com.au
+```
+
+</div>
+
+\fi
+
+Výraz $$V(r)=\frac 1{r^{12}}-\frac 2{r^6}=r^{-12}-2r^{-6}$$ je (až na konstanty, které pro pohodlí volíme pevně) Lennard-Jonesův potenciál často používaný pro interakci mezi atomy nebo molekulami. Napíšeme Taylorův polynom druhého stupně v bodě $r=1$. K tomu potřebujeme znát funkční hodnotu a hodnotu prvních dvou derivací v tomto bodě.
+$$\begin{aligned}
+V(1)&=1-2=-1\\
+\frac{\mathrm dV}{\mathrm dr}&=-12r^{-13}-2(-6)r^{-7}\Bigr|_{r=1}=-12+12=0\\
+\frac{\mathrm d^2V}{\mathrm dr^2}&=12\cdot 13 r^{-14}-2\cdot6\cdot 7r^{-8}\Bigr|_{r=1}=12\cdot 13-12\cdot 7=72\\
+V(r)&\approx -1+\frac 12 72 (r-1)^2
+\end{aligned}
+$$
+Konstanta $-1$ je nezajímavá, souvisí s nulovou hladinou potenciálu a nulovou hladinu potenciálu si můžeme volit libovolně.
+
+Lineární člen chybí a kvadratický člen je analogický potenciální
+energii pružiny o tuhosti $k$ ve tvaru $$U=\frac 12 kx^2.$$ Molekuly či
+atomy popsané tímto potenciálem se chovají jako tělesa na pružině o tuhosti $k=72$ kmitající okolo rovnovážné polohy odpovídající $r=1$. Pro atom o hmotnosti $m$ tedy například platí vzorec pro
+úhlovou frekvenci oscilací $\omega = \sqrt{\frac km}$, odvozený
+původně pro těleso na pružině. Analogicky se chovají pružné konstrukce. V klidu jsou ve stavu s minimální potenciální energií a při vychýlení z tohoto stavu o malou hodnotu začínají kmitat.
+
+* Pokud aproximujeme potenciál pomocí Taylorova polynomu, z koeficientu u kvadratického členu můžeme určit frekvenci oscilací.
+* Dále můžeme tímto způsobem určit pevnost vazby a tím pro daný materiál určit Youngův modul pružnosti, tj. konstantu úměrnosti mezi deformací materiálu a tahovým nebo tlakovým napětím v materiálu.
+* Poloha rovnovážné polohy, resp. její závislost na teplotě (pokud bychom do matematického modelu dodali skutečné parametry i s jejich teplotní závislostí) zase definuje koeficient teplotní roztažnosti materiálu.
+
+Takovým způsobem můžeme u materiálu se známou strukturou odhadnout fyzikální vlastnosti výpočtem. To je důležité, protože teoretické předpovídání vlastností materiálu otevírá cestu k navrhování nových materiálů s výhodnějšími vlastnostmi. Materiál můžeme prozkoumat ještě dříve, než jej vyrobíme a dostaneme na stůl.
+
+\iffalse
+
+[Online výpočet a obrázek.](https://gist.github.com/robert-marik/e53bfb4b0bf91809c489780ddcff447c)
+
+\fi
+
+````
+
+## Řešení rovnic: Newtonova metoda
+
 https://youtu.be/1DxpXD8YEYY
+
+Často známe požadovaný výsledek a hledáme vstup, který k němu vede. To znamená řešit rovnici. Mnoho rovnic nejde vyřešit vzorcem, ale lineární aproximace dovolí řešení najít postupným zpřesňováním.
+
+````{prf:algorithm} Prostá a inverzní funkce
+:class: dropdown
 
 V praxi se setkáváme s případy, kdy je znám výsledek po aplikování funkce na vstupní data a je nutné rekonstruovat tato vstupní data. Řešíme tedy rovnici, kde neznámá je argumentem funkce a je známa funkční hodnota. Pojmy nutné pro korektní formulaci a jednu z velmi rychlých přibližných metod řešení rovnic si představíme v následujících pasážích.
 
@@ -423,10 +745,30 @@ Symbol $f^{-1}(x)$ lze tedy chápat buď jako hodnotu inverzní funkce
 
 ````
 
+Newtonova metoda (též Newtonova-Raphsonova metoda) je metoda pro numerické řešení rovnic. Používáme ji v případě, že není možné (nebo není účelné) řešit rovnici přesně a snažíme se najít přibližné řešení.
+
+Budeme hledat řešení rovnice $$f(x)=0.$$ Budeme postupovat tak, že vyjdeme z nějaké aproximace řešení (získáme například graficky nebo zkusmo hrubou výpočetní silou) a tuto aproximaci budeme postupně zpřesňovat. Postup zpřesňování je takový, že v dosažené aproximaci funkci nahradíme lineární funkcí a další aproximace (zpřesnění předchozí aproximace) bude v nulovém bodě této lineární funkce. Vstupem je tedy funkce $f$, její derivace a počáteční odhad, výstupem přibližné řešení rovnice.
+
+Z lineární aproximace funkce $f$ v bodě $x_n$ dostáváme pro $x=x_{n+1}$ a $f(x_{n+1})=0$
+$$0=f(x_n)+f'(x_n)(x_{n+1}-x_n).$$
+Odsud plyne vzorec Newtonovy metody
+$$x_{n+1}=x_n-\frac{f(x_n)}{f'(x_n)}.$$
+Tento vzorec používáme opakovaně až do dosažení požadované přesnosti. Obvyklým testem pro ukončení výpočtu je porovnání dvou po sobě jdoucích iterací. Pokud se v rámci požadované přesnosti shodují, výpočet končí a známe přibližné řešení zadané rovnice.
+
+**Příklad (jak silná má být police).** Chceme, aby se police prohnula nejvýše o $4\,\mathrm{mm}$, což je $\frac{1}{200}$ rozpětí. Započítáme i vlastní tíhu desky s hustotou $650\,\mathrm{kg}/\mathrm m^3$.
+
+**Řešení.** Silnější deska je tužší, ale také těžší. Vlastní tíha přidá k zatížení asi $0{,}0016h$ newtonů na milimetr. Po dosazení do vzorce {eq}`police-pruhyb` a úpravě vyjde podmínka
+$$h^3-40{,}8\,h-7680=0.$$
+Označíme $f(h)=h^3-40{,}8\,h-7680$, takže $f'(h)=3h^2-40{,}8$. Začneme odhadem $h_0=20$.
+$$h_1=20-\frac{f(20)}{f'(20)}=20-\frac{-496}{1159{,}2}\approx 20{,}43$$
+Další krok dá $h_2\approx 20{,}42$ a dál už se druhé desetinné místo nemění. Potřebujeme tedy desku aspoň $20{,}4\,\mathrm{mm}$, prakticky nejbližší vyráběnou tloušťku nad touto hodnotou, například $22\,\mathrm{mm}$.
+
+Za poměrně snadno splnitelných předpokladů (začneme dostatečně blízko nulového bodu a funkce má v nulovém bodě nenulovou derivaci) postup konverguje ke kořeni studované rovnice, a to velmi rychle: každým krokem se přibližně zdvojnásobí počet míst, která máme správně. Rychlost konvergence je důležitá, pokud je výpočet funkční hodnoty „drahý“. Například při modelování namáhání dřevěné konstrukce s nelineární charakteristikou řešíme soustavu, která má desítky tisíc proměnných, a každé kolo iterační metody vyžaduje mnoho výpočtů.
+
 ````{prf:algorithm} Newtonova metoda: jak rychle konverguje
 :class: dropdown
 
-Rovnici $$x=\cos x$$ nejprve přepíšeme do tvaru $$x-\cos x=0$$ a hledáme vlastně nulový bod funkce $f(x)=x-\cos x$. Po dosazení $f'(x)=1+\sin x$ získáváme iterační vzorec $$x_{n+1}=x_n-\frac{x_n-\cos x_n}{1+\sin x_n}$$ a jednotlivé iterace s počátečním odhadem $x_0=1$ a s aproximací na 60 desetinných míst [dávají postupně](https://sagecell.sagemath.org/?z=eJyrsDXk5UrLL1LIVMjMUyhKzEtP1TDXtOLlUgCCCluNCl0gSs4v1qjQ1NTXMNQuzswDMTX18jRSMtMzS4ptLQw0IaoLijLzShSAsgDDoBas&lang=sage&interacts=eJyLjgUAARUAuQ==) následující hodnoty.
+Zkusme najít číslo takové, jehož kosinus je stejný jako toto číslo. Rovnici $$x=\cos x$$ nejprve přepíšeme do tvaru $$x-\cos x=0$$ a hledáme vlastně nulový bod funkce $f(x)=x-\cos x$. Po dosazení $f'(x)=1+\sin x$ získáváme iterační vzorec $$x_{n+1}=x_n-\frac{x_n-\cos x_n}{1+\sin x_n}$$ a jednotlivé iterace s počátečním odhadem $x_0=1$ a s aproximací na 60 desetinných míst [dávají postupně](https://sagecell.sagemath.org/?z=eJyrsDXk5UrLL1LIVMjMUyhKzEtP1TDXtOLlUgCCCluNCl0gSs4v1qjQ1NTXMNQuzswDMTX18jRSMtMzS4ptLQw0IaoLijLzShSAsgDDoBas&lang=sage&interacts=eJyLjgUAARUAuQ==) následující hodnoty.
 
 \bgroup \scriptsize
 
@@ -494,215 +836,51 @@ Vidíme konvergenci a iterační vzorec jsme našli s minimálním úsilím. Ryc
 
 ````
 
-````{prf:algorithm} Od vazeb mezi atomy k materiálovým vlastnostem
-:class: dropdown
-
-**Odbočka: od vazeb mezi atomy k materiálovým vlastnostem**
-
-
-\iffalse
-
-<div class='obtekat'>
-
-```{figure} table-detail.jpg
-Stůl z kompozitního materiálu. U řady materiálů je možné ze struktury vypočítat fyzikální vlastnosti ještě dříve, než tyto materiály vůbec vyrobíme. Zdroj: http://seiboncarbon.com.au
-```
-
-</div>
-
-\fi
-
-Výraz $$V(r)=\frac 1{r^{12}}-\frac 2{r^6}=r^{-12}-2r^{-6}$$ je (až na konstanty, které pro pohodlí volíme pevně) Lennard-Jonesův potenciál často používaný pro interakci mezi atomy nebo molekulami. Napíšeme Taylorův polynom druhého stupně v bodě $r=1$. K tomu potřebujeme znát funkční hodnotu a hodnotu prvních dvou derivací v tomto bodě.
-$$\begin{aligned}
-V(1)&=1-2=-1\\
-\frac{\mathrm dV}{\mathrm dr}&=-12r^{-13}-2(-6)r^{-7}\Bigr|_{r=1}=-12+12=0\\
-\frac{\mathrm d^2V}{\mathrm dr^2}&=12\cdot 13 r^{-14}-2\cdot6\cdot 7r^{-8}\Bigr|_{r=1}=12\cdot 13-12\cdot 7=72\\
-V(r)&\approx -1+\frac 12 72 (r-1)^2
-\end{aligned}
-$$
-Konstanta $-1$ je nezajímavá, souvisí s nulovou hladinou potenciálu a nulovou hladinu potenciálu si můžeme volit libovolně.
-
-Lineární člen chybí a kvadratický člen je analogický potenciální
-energii pružiny o tuhosti $k$ ve tvaru $$U=\frac 12 kx^2.$$ Molekuly či
-atomy popsané tímto potenciálem se chovají jako tělesa na pružině o tuhosti $k=72$ kmitající okolo rovnovážné polohy odpovídající $r=1$. Pro atom o hmotnosti $m$ tedy například platí vzorec pro
-úhlovou frekvenci oscilací $\omega = \sqrt{\frac km}$, odvozený
-původně pro těleso na pružině. Analogicky se chovají pružné konstrukce. V klidu jsou ve stavu s minimální potenciální energií a při vychýlení z tohoto stavu o malou hodnotu začínají kmitat.
-
-* Pokud aproximujeme potenciál pomocí Taylorova polynomu, z koeficientu u kvadratického členu můžeme určit frekvenci oscilací.
-* Dále můžeme tímto způsobem určit pevnost vazby a tím pro daný materiál určit Youngův modul pružnosti, tj. konstantu úměrnosti mezi deformací materiálu a tahovým nebo tlakovým napětím v materiálu.
-* Poloha rovnovážné polohy, resp. její závislost na teplotě (pokud bychom do matematického modelu dodali skutečné parametry i s jejich teplotní závislostí) zase definuje koeficient teplotní roztažnosti materiálu.
-
-Takovým způsobem můžeme u materiálu se známou strukturou odhadnout fyzikální vlastnosti výpočtem. To je důležité, protože teoretické předpovídání vlastností materiálu otevírá cestu k navrhování nových materiálů s výhodnějšími vlastnostmi. Materiál můžeme prozkoumat ještě dříve, než jej vyrobíme a dostaneme na stůl.
-
-\iffalse
-
-[Online výpočet a obrázek.](https://gist.github.com/robert-marik/e53bfb4b0bf91809c489780ddcff447c)
-
-\fi
-
-````
-
-````{prf:algorithm} Další příklady: průhyb nosníku a růst stromu
-:class: dropdown
-
-například i na tom, jak se funkce "vzpírá" tomu, být aproximována
-výrazem úměrným $\Delta x$. Přesněji tuto podmínku zformulujeme po
-probrání Taylorova polynomu, kdy se použije o něco obecnější postup.
-
-**Příklad.** Nosník výšky $h$, šířky $a$ a délky $L$ je uprostřed
-  zatížený silou $F$. Průhyb $s$ uprostřed nosníku je dán vztahem
-  
-  $$s=\frac {F L^3}{4Eah^3},$$  (2.1)
-  
-  kde $E$ je materiálová
-  konstanta. Pro $h=20\,\mathrm{cm}$ je průhyb
-  $s=10\,\mathrm{cm}$. Zjistěte, jak se průhyb mění při změnách výšky nosníku. Odhadněte, jak se průhyb změní, pokud se $h$ sníží na
-  $18\,\mathrm{cm}$?
-
-**Řešení.** Relevantními veličinami jsou $s$ a $h$ a vzorec je tedy
-možno shrnout do tvaru $$s=\frac k{h^3},$$ kde $k$ je konstanta
-charakterizující danou situaci. Pro zadané hodnoty výšky a průhybu
-vychází konstanta $$k=s h^3=10\times 20^3=80\,000.$$ Vzorec {eq}`2.1` tedy
-redukujeme na $$s={80\,000}{h^{-3}}.$$ Derivováním obdržíme
-$$\frac{\mathrm ds}{\mathrm dh}=80\,000\times(-3)
-h^{-4}=-\frac{3\times 80\,000}{h^4}.$$ Změna výšky nosníku je $$\Delta
-h=18-20=-2\,\mathrm{cm}$$ a tomu odpovídá změna průhybu $$\Delta
-s=-\frac{3\times 80\,000}{(20)^4}(-2)=3\,\mathrm{cm}.$$ Průhyb se tedy
-zvětší o $3\,\mathrm{cm}$.
-
-```{prf:remark} Smysl předchozího příkladu
-:nonumber:
- Proč nepočítáme přesně? Stačila by selská logika a změna
-funkce $s=\frac k{h^3}$ by byla
-
-$$\Delta s=\frac k{(h+\Delta h)^3}-\frac k{h^3}.$$  (2.2)
-
-Odpověď je
-překvapivá: pomocí derivací je vyjádření změny v naprosté většině
-případů jednodušší. V tomto našem případě máme
-$$\Delta s\approx -\frac{3k}{h^4}\Delta h,$$ což je na další práci
-mnohem příjemnější výraz, než rozdíl dvou zlomků {eq}`2.2`. Skutečnost, že platí
-pouze pro malé $\Delta h$ nás nijak neomezuje. Většinou se tento
-aparát používá tam, kde se chyba limitním přechodem "stáhne na
-nulu". Navíc, ukazujeme koncept. *Důležité je si z příkladu odnést, že derivace umožní analyzovat, jak vypočítané veličiny reagují na změny ve vstupních datech. Výsledkem může být například maximální teoretická přesnost se kterou je možné vypočítat výslednou veličinu při vstupních datech zatížených chybou nebo nějakým způsobem nejistých (zákon šíření chyb).*
-```
-
-**Příklad (růst stromu).** Strom má v roce 2019 výšku 3 metry a roste
-  rychlostí 0.5 metru za rok. V roce $x$ je jeho výška dána vzorcem
-  $$h(x)=3+0.5(x-2019).$$
-
-````
-
-````{prf:algorithm} Lineární aproximace ve fyzikálních zákonech: gravitace a kinetická energie
-:class: dropdown
-
-**Příklad (aproximace důležitých funkcí v okolí nuly).** Ve cvičení
-ukážeme platnost následujících přibližných vzorců, které platí pro $x$
-blízké k nule.  $$\sin x\approx x, \quad \cos x\approx 1,\qquad
-(1+x)^n\approx 1+nx.$$ První dva vzorce využijeme později při popisu malých
-rotací v rovině. Mnoho důležitých aplikací těchto vzorců ve fyzice je na webu [fyzikální olympiády](http://fyzikalniolympiada.cz/studijni-texty) v dokumentu [Aproximace ve fyzikálních úlohách](http://fyzikalniolympiada.cz/texty/aproxim.pdf).
-
-manim:Linearni_aproximace|aOvVJzeWy3o|Lineární aproximace může pomoci zjednodušit komplikované funkční vztahy v případě, kdy vstupní data nejsou příliš variabilní.
-
-
-**Lineární aproximace v některých fyzikálních zákonech**
-
-\iffalse
-
-<div class='obtekat'>
-
-```{figure} chimborazo.jpg
-Vrcholek hory Chimborazo je místo nejvzdálenější od středu  Země. Roli hraje nadmořská výška a zploštění Země. Gravitační  zrychlení zde je nejmenší.  Zdroj: pixabay.com
-```
-
-</div>
-
-\fi
-
-**Příklad (gravitační potenciál v malých výškách nad zemí).**
-Gravitační potenciál $V$ ve vzdálenosti $r$ od středu koule
-o hmotnosti $M$ je dán vztahem $$V(r)=-G\frac Mr=-GMr^{-1},$$ kde $G$
-je gravitační konstanta. Najdeme lineární aproximaci v bodě $R$.
-
-Dosazením obdržíme $$V(R)=-GMR^{-1}$$ a derivováním $$\frac{\mathrm
-dV}{\mathrm dr}=GMr^{-2}, \quad \frac{\mathrm dV(R)}{\mathrm
-dr}=GMR^{-2}.  $$ Odsud poté získáme lineární aproximaci $$V(r)\approx
--GMR^{-1}+GMR^{-2}(r-R)$$ Pro Zemi jako kouli o poloměru $R$ je $r-R$
-výška nad Zemí $h$ a aproximaci je možno po přeznačení napsat ve tvaru
-$$V(r)\approx V_0 +gh.$$ V tomto označení je $V_0=-GMR^{-1}$ konstanta
-související s volbou nulové hladiny potenciálu a vzhledem
-k libovolnosti volby nulové hladiny je tato hodnota
-nepodstatná. Veličina $g=GMR^{-2}$ je tíhové zrychlení vyjádřené
-pomocí gravitační konstanty $G$ a parametrů Země. Veličina $gh$ je
-potenciál v tíhovém poli Země. Tuto veličinu známe lépe ze vzorce pro
-potenciální energii tělesa o hmotnosti $m$, který má tvar $$E=mgh.$$
-
-[Online výpočet tíhového zrychlení](https://sagecell.sagemath.org/?z=eJxNjrEKgzAUAPdA_uFBB6Ngmlir7fDGji4OjoVHRQ22Rp6p31916nhwHDfSPBMWuihzc0usearU2hjgBD3T6oLzE73h5acl0BSkqLG4lNYYsytMrfsu4Dt4EIdBigqv-l5mRyfLj8yHln-DcSVWEUexFI3iGNNxP0iq8wYgRY-Nbl3XbaQY683qf4UjLIo=&lang=sage)
-
-**Příklad (potenciální a [kinetická](https://cs.wikipedia.org/wiki/Kinetick%C3%A1_energie) energie).**
-V předchozím příkladě je možné využít vztah 
-$$(1\pm x)^n\approx 1\pm nx
-,\quad \text{pro malé }x.$$
-Přepsáním gravitačního potenciálu $V$ do tvaru obsahujícího výšku nad zemí $h$
-a využitím lineární aproximace získáme
-\dm $$V = -G \frac{M}{R+h} =-G \frac{M}{R}\left (1+\frac hR\right)^{-1} \approx -G \frac MR\left(1+(-1)\frac hR\right) =-G \frac{M}{R} + G \frac{M}{R^2} h$$
-a po zavedení nových konstant
-$$ V\approx V_0+ g h,$$
-kde $g=G \frac{M}{R^2}$.
-
-Podobně
-aproximací přesných vztahů plynoucích z Einsteinovy teorie relativity získáme složku energie související s pohybem, tj. kinetickou energii
-\dm $$E=\frac{m_0c^2}{\sqrt{1-\frac {v^2}{c^2}}} =m_0 c^2 \left(1-\frac {v^2}{c^2}\right)^{-1/2} \approx m_0 c^2 \left(1+\left(-\frac 12\right)\left(-\frac {v^2}{c^2}\right)\right)=m_0c^2+\frac 12 m_0v^2 $$
-pro $v$ mnohem menší než $c$. Snadno rozšifrujeme, že s rychlostí souvisí jenom druhý sčítanec a že se jedná o klasický vzorec pro kinetickou energii $\frac 12 mv^2$.
-
-Ač se jedná "jenom" o lineární aproximaci, je  vzorec $E=\frac 12 mv^2$ dokonce mnohem použitelnější, protože výpočet kinetické energie pomocí univerzálně platného relativistického vzorce při malých rychlostech v praxi obvykle zhavaruje na [zaokrouhlovacích chybách](https://gist.github.com/robert-marik/40a475b8a566bb1dc9ef58da2766228a).
-
-````
-
-````{prf:algorithm} Lineární materiálové vztahy podrobněji
-:class: dropdown
-
-\iffalse
-
-<div class='obtekat'>
-
-```{figure} Stress_Strain_Ductile_Material.jpg
-Podnět a materiálová odezva v případě mechanického namáhání oceli s malým obsahem uhlíku. Pěkně vidíme lineární závislost v okolí počátku a odklon od lineární závislosti pro velké namáhání. Zdroj: https://en.wikipedia.org, Breakeydown
-```
-
-</div>
-
-\fi
-
-V inženýrské praxi často potřebujeme modelovat odezvu materiálu reagujícího na vnější podnět. Může se jednat například o změnu délky při mechanickém namáhání, tok tepla materiálem při tepelném namáhání, tok tekutiny porézním materiálem (dřevo, půda) při difuzi nebo rozdílu tlaků a podobně. 
-
-Pokusíme se modelovat funkci dávající do souvislosti velikost podnětu a reakci materiálu.
-
-* Je přirozené, že při nulovém podnětu není žádná odezva a proto funkce  prochází počátkem.
-* S velikostí podnětu odezva na tento podnět roste a proto funkce v okolí počátku má kladnou derivaci a roste.
-* Z lineární aproximace vidíme, že pro $x_0=0$ a $f(0)=0$ se vzorec pro lineární aproximaci redukuje na $$f(x)\approx f'(0)x,$$ tj. na přímou úměrnost.
-* Ukazuje se, že v řadě praktických úloh je uvedená aproximace dobrá na dostatečně dlouhém intervalu a podle typu úlohy má tato aproximace povahu fyzikálního zákona a svůj vlastní název.  Nejčastěji se setkáme s *Hookovým zákonem* pro deformaci materiálu (relativní prodloužení je úměrné normálovému napětí), *Darcyho zákonem* pro tok tekutiny půdou (filtrační rychlost je úměrná záporně vzatému hydraulickému gradientu), *Fickovým zákonem* pro difuzi (hustota difuzního toku je úměrná záporně vzatému gradientu koncentrace) a *Fourierovým zákonem* pro vedení tepla v materiálu (hustota tepelného toku je úměrná záporně vzatému gradientu teploty). Později, v přednášce o zákonech zachování ve vektorovém poli ke konci semestru, si tyto závislosti naformulujeme ve vícerozměrném prostředí a hlavně ve tvaru, který umožní zohlednit práci s neizotropními materiály (různé fyzikální vlastnosti v různých směrech).
-* Matematicky je tedy povaha přímé úměrnosti v materiálových vztazích zřejmá a experimentálně je možné ověřit, pro jaké oblasti platí. Toto nám však mnohdy nestačí a snažíme se tyto vztahy ještě odvodit ze základních fyzikálních vztahů a z představy jak daný proces funguje. To otevírá možnosti potvrdit si, že naše představa o chování materiálu je správná.
-* V některých velmi speciálních případech dokonce umíme určit materiálovou charakteristiku výpočtem namísto měření. Pro praktické využití tato dovednost není významná (můžeme vypočítat například koeficient filtrace pro půdu složenou z částic ve tvaru stejně velkých kuliček, v praxi se však s takovým materiálem setkáme nanejvýš při speciálních aplikacích v laboratoři), ale dává nám to důležitý prostor pro ověření fyzikálních hypotéz a matematických postupů.
-
-````
-
 ## Shrnutí, hlavní myšlenky
 
 * Derivace měří citlivost. Malá změna $\Delta x$ změní výsledek přibližně o $f'(x_0)\Delta x$.
-* Lineární aproximace nahrazuje složitou funkci přímkou. Platí jen v okolí výchozího bodu.
+* Derivace udává trend ve změnách veličin a díky tomu umožňuje za určitých okolností nahrazovat komplikované funkční vztahy pomocí vztahů lineárních. Toto nazýváme lineární aproximace a je to jedna ze zásadních metod, jak si inženýři zjednodušují úlohy, které by byly jinak neřešitelné. Platí jen v okolí výchozího bodu.
+* Je-li $x_0=0$ a $f(0)=0$, redukuje se lineární aproximace na přímou úměrnost. Odtud pocházejí lineární materiálové zákony.
 * U součinu mocnin se procentní změny násobí exponenty. Průhyb police je úměrný $L^4$ a nepřímo úměrný $h^3$.
 * Parciální derivace ukazují vliv jednotlivých veličin zvlášť. Díky nim poznáme, na které toleranci záleží.
+* Derivaci funkce zadané tabulkou odhadneme centrální diferencí.
+* Newtonova metoda řeší rovnici $f(x)=0$ opakovaným použitím lineární aproximace.
+* Pokud trend (rychlost změny, derivace) nestačí k podchycení zásadních vlastností veličiny, máme k dispozici nástroje i v tomto případě: derivace vyšších řádů a Taylorův polynom.
 * Druhá derivace popisuje zakřivení. Čím větší zakřivení a tloušťka, tím větší deformace při ohybu.
 
-**Ke zkoušce** si odneste lineární odhad změny pro zadanou funkci, pravidlo o procentech, jednoduchou parciální derivaci a význam první a druhé derivace. U Newtonovy metody stačí princip a jeden krok výpočtu.
+**Ke zkoušce** si odneste vzorec pro lineární aproximaci a jeho použití na zadanou funkci, podmínku, kdy se redukuje na přímou úměrnost, derivaci funkce zadané tabulkou a definici parciální derivace. U Newtonovy metody se ptáme, k čemu slouží, co je vstupem a výstupem a jak se vzorec odvodí z lineární aproximace.
 
-### Vzorové otázky
+### Otázky z písemek
+
+1. Napište vzorec pro lineární aproximaci funkce a ukažte jeho použití pro aproximaci funkce $y=x^3$ v okolí bodu $x=1$.
+1. Napište lineární aproximaci funkce $y=\sqrt{x+1}$ v bodě $x=0$.
+1. Hodně závislostí v praxi popisujeme pomocí přímé úměrnosti. Zpravidla se k tomuto popisu dojde lineární aproximací nějaké obecnější závislosti. Napište obecný vzorec pro lineární aproximaci a specifikujte, za jakých podmínek se tato aproximace redukuje na přímou úměrnost.
+1. Může se vzorec pro lineární aproximaci za nějakých okolností redukovat na nepřímou úměrnost? Pokud je odpověď negativní, vysvětlete proč.
+1. Napište, jak je možno derivovat funkce, u kterých nemáme analytický předpis, ale známe například hodnoty v některých bodech. Ukažte na příkladu funkce dané následující tabulkou. Vypočtěte derivaci v jednom libovolném bodě.
+
+   |$x$|0|2|4|6|8|10|12|
+   |:---|---:|---:|---:|---:|---:|---:|---:|
+   |$f(x)$|2|5|9|10|12|15|16|
+
+1. Lineární aproximace je v základu Newtonovy metody. Vysvětlete, k čemu metoda slouží (co je vstupem a co je výstupem) a jaká je hlavní myšlenka nebo vzorec pro tuto metodu.
+1. Napište definici derivace funkce jedné proměnné a definici parciální derivace funkce dvou proměnných. Kdy kterou z nich používáme?
+
+```{admonition} Odpovědi
+:class: dropdown
+1. $f(x)\approx f(x_0)+f'(x_0)(x-x_0)$. Pro $f(x)=x^3$ je $f(1)=1$, $f'(x)=3x^2$ a $f'(1)=3$, takže $x^3\approx 1+3(x-1)$.
+1. $f(0)=1$, $f'(x)=\frac{1}{2\sqrt{x+1}}$ a $f'(0)=\frac 12$, takže $\sqrt{x+1}\approx 1+\frac 12x$.
+1. $f(x)\approx f(x_0)+f'(x_0)(x-x_0)$. Pro $x_0=0$ a $f(0)=0$ zbude $f(x)\approx f'(0)x$, tedy přímá úměrnost. Obecněji stačí, aby platilo $f(x_0)=f'(x_0)x_0$, tedy aby tečna procházela počátkem. Přitom musí být $f'(x_0)\neq 0$, jinak by vyšla konstanta.
+1. Ne. Lineární aproximace je vždy lineární funkce a jejím grafem je přímka. Grafem nepřímé úměrnosti je hyperbola.
+1. Derivaci nahradíme poměrnou diferencí, nejlépe centrální. Například v bodě $x=4$ je $f'(4)\approx\frac{f(6)-f(2)}{2\cdot 2}=\frac{10-5}{4}=1{,}25$.
+1. Slouží k přibližnému řešení rovnice $f(x)=0$. Vstupem je funkce $f$, její derivace a počáteční odhad řešení, výstupem zpřesněný odhad. Funkci nahradíme lineární aproximací a najdeme její nulový bod, $x_{n+1}=x_n-\frac{f(x_n)}{f'(x_n)}$. Postup opakujeme.
+1. $f'(x)=\lim_{h\to 0}\frac{f(x+h)-f(x)}h$ a $\frac{\partial f}{\partial x}=\lim_{h\to 0}\frac{f(x+h,y)-f(x,y)}h$, podobně pro $y$. Obyčejnou derivaci používáme, závisí-li veličina na jediné proměnné. Parciální používáme, závisí-li na více proměnných a zajímá nás vliv jedné z nich při neměnných ostatních, například u teploty závislé na čase a poloze.
+```
+
+### Kontrolní otázky
 
 1. Rozpětí police se zvětší o $5\,\%$. O kolik procent přibližně vzroste průhyb?
 1. Pro funkci $f$ platí $f(10)=50$ a $f'(10)=-2$. Odhadněte $f(10{,}5)$. Proč není rozumné takto odhadovat $f(40)$?
 1. Který rozměr police je třeba dodržet přísněji, šířku, nebo tloušťku?
-1. Najděte obě parciální derivace objemu válce $V=\pi r^2h$. Co vyjadřují?
 1. Proč se zakřivené dílce lepí z tenkých lamel a neohýbají z jednoho kusu?
 
 ```{admonition} Odpovědi
@@ -710,6 +888,5 @@ Pokusíme se modelovat funkci dávající do souvislosti velikost podnětu a rea
 1. Přibližně o $4\cdot 5\,\%=20\,\%$. Přesně je to $1{,}05^4-1\approx 21{,}6\,\%$.
 1. $f(10{,}5)\approx 50+(-2)\cdot 0{,}5=49$. Bod $40$ je daleko a derivace se mezitím může výrazně změnit.
 1. Tloušťku. Tuhost závisí na její třetí mocnině, na šířce jen lineárně. Navíc stejná odchylka v milimetrech je u tloušťky mnohem větším procentem.
-1. $\frac{\partial V}{\partial r}=2\pi rh$ a $\frac{\partial V}{\partial h}=\pi r^2$. Udávají, jak rychle roste objem při zvětšování poloměru, respektive výšky, zůstane-li druhý rozměr stejný.
 1. Deformace povrchu je $\frac{t}{2R}$, je tedy úměrná tloušťce. Tenká lamela se při stejném poloměru deformuje méně a nepraskne.
 ```

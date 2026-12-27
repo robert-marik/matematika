@@ -13,6 +13,22 @@ Po této přednášce budete umět
 
 https://youtu.be/nvagZcCVm4k
 
+Naučili jsme se integrovat pomocí neurčitého a určitého
+integrálu. Neurčitý integrál vyjadřuje funkční hodnotu vypočítanou z
+akumulace okamžitých změn. Z principiálních důvodů není možné, pokud
+je zadána pouze rychlost změny, určit celou veličinu, ale jenom její
+změnu. Proto je neurčitý integrál dán jednoznačně až na aditivní
+konstantu. Velikost změny na zadaném intervalu je dána určitým
+integrálem, ke kterému je možné dospět i geometricky a fyzikálně
+názorným způsobem představeným v definici Riemannova integrálu. Ten
+otevírá možnost rozšířit platnost mnoha fyzikálních vzorců na případ,
+kdy parametry úlohy nejsou konstantní. Dokážeme tak počítat dráhu
+pohybu proměnnou rychlostí, celkovou sílu na nerovnoměrně zatíženou polici a podobně.
+
+V následujícím textu rozvineme některé poznatky o integrálu, ukážeme si, jak integrál odhadnout z naměřených dat, že každá
+spojitá funkce má primitivní funkci, a také otevřeme cestu k
+definování funkcí, které nejsou elementární.
+
 ## Vlastnosti integrálu
 
 https://youtu.be/uyiQAbYZVRU
@@ -25,11 +41,17 @@ Monotonie a aditivita vzhledem k mezi pro určitý integrál.
 
 </div>
 
-V minulé přednášce jsme určitý integrál zavedli jako celkovou změnu a jako součet příspěvků. Z obou pohledů jsou následující vlastnosti dobře vidět.
+Následující věty nejsou překvapivé. Vyjadřují intuitivně
+zřejmá fakta.
 
 * Příspěvky můžeme sčítat v libovolném pořadí a společný násobek vytknout.
-* Je-li jedna veličina všude větší než druhá, je větší i její součet.
-* Změnu za celou dobu dostaneme, když sečteme změnu do mezičasu a změnu od mezičasu do konce.
+* Pokud se veličina mění rychleji, výsledná změna je větší.
+* Pokud sledujeme změnu veličiny za určitý čas, můžeme sledovat změnu
+  do nějakého mezičasu a poté od mezičasu do konce a obě částečné
+  změny poté sečíst.
+
+Je však důležité vědět, že tyto myšlenky platí pro libovolné
+integrovatelné funkce a proto zformulujeme následující věty.
 
 ```{prf:theorem} Linearita určitého integrálu
 :nonumber:
@@ -61,6 +83,13 @@ Integrál nezáporné funkce je nezáporný. Přesněji, je-li $a<b$ a $f(x)\geq
 Platí $$\int_a^b f(x)\,\mathrm dx= \int_a^c f(x)\,\mathrm dx + \int_c^b f(x)\,\mathrm dx.$$
 ```
 
+Věta o aditivitě vzhledem k integračnímu oboru je například pro
+Newtonovu definici integrálu důsledkem zřejmého vztahu
+$$[F(b)-F(c)]+[F(c)-F(a)]=F(b)-F(a)$$ pro libovolnou primitivní funkci
+$F$. Graficky i fyzikálně je názorný případ, kdy $c$ leží v intervalu
+$[a,b]$. Vzorec však platí pro libovolné uspořádání mezí podle
+velikosti.
+
 Aditivita se hodí, když je funkce na každé části intervalu dána jiným předpisem, například ve vrstveném materiálu. Integrál potom počítáme po vrstvách.
 
 ```{prf:theorem} Záměna mezí a rovnost mezí v určitém integrálu
@@ -77,10 +106,20 @@ $$
 
 https://youtu.be/8Qc0RI4T5LI
 
-Průměr z pěti čísel vypočítat umíme. Jak ale zprůměrovat veličinu, která má v každém bodě jinou hodnotu? Vyjdeme z toho, co od průměru očekáváme. Jedeme-li dvě hodiny proměnnou rychlostí, je průměrná rychlost ta, kterou bychom za stejnou dobu ujeli stejnou dráhu.
+Průměr z pěti čísel vypočítat umíme. Jak ale zprůměrovat veličinu, která má v každém bodě jinou hodnotu? Určitou souvislost s monotonií vzhledem k funkci má otázka, zda je
+možné funkci definovanou na intervalu $[a,b]$ nahradit funkcí
+konstantní tak, aby obě funkce měly stejný integrál. V praxi to
+znamená, že bychom například při pohybu tělesa časový průběh rychlosti
+nahradili jednou hodnotou takovou, že dráha za daný čas bude
+stejná. To je přesně to, co známe z běžného života jako definici
+průměrné rychlosti. Je to současně i návod pro následující rozšíření
+pojmu průměrná rychlost na libovolné integrovatelné funkce. Jedná se
+vlastně o jakousi průměrnou hodnotu, při které ale nepočítáme průměr z
+konečného počtu hodnot, ale z hodnot rozložených spojitě na
+zadaném intervalu.
 
-Hledáme tedy konstantu $\mu$, která má na intervalu $[a,b]$ stejný integrál jako funkce $f$,
-$$\int_a^bf(x)\,\mathrm dx=\int_a^b\mu\,\mathrm dx=\mu(b-a).$$
+Definice střední hodnoty je snadným důsledkem toho, že hledáme hodnotu
+$\mu$ s vlastností $$\int_a^b f(x)\,\mathrm dx=\int_a^b \mu\,\mathrm dx=\mu \int_a^b \mathrm dx=\mu(b-a).$$
 
 ```{prf:definition} Střední hodnota
 :nonumber:
@@ -98,9 +137,15 @@ Střední hodnota lineární a obecné funkce.
 
 </div>
 
-Geometricky je střední hodnota výška obdélníka, který má stejnou šířku i stejný obsah jako plocha pod grafem.
+Geometricky je střední hodnota výška obdélníka, který má jednu stranu
+tvořenou intervalem $[a,b]$ a obsah je roven integrálu $\int_a^b
+f(x)\,\mathrm dx.$ Pokud je funkce $f(x)$ kladná a lineární, je tento
+integrál roven obsahu lichoběžníka o základnách $f(a)$ a $f(b)$ a
+výšce $b-a$. Tedy $$\int_a^b f(x)\,\mathrm dx=(b-a)\frac{f(a)+f(b)}2$$
+a střední hodnota lineární funkce je průměrem hodnoty na začátku
+a na konci intervalu, $\mu=\frac{f(a)+f(b)}2$. V takovém případě nemusíme integrovat. Pro jiné funkce to obecně neplatí.
 
-Pro lineární funkci je plocha pod grafem lichoběžník a střední hodnota je průměrem hodnot v krajních bodech, $\mu=\frac{f(a)+f(b)}2$. Pro jiné funkce to obecně neplatí.
+Integrál má jednotku součinu $f$ a $x$ a při výpočtu střední hodnoty ho jednotkou $x$ zase vydělíme. Střední hodnota má proto stejnou jednotku jako funkce $f$. Je-li $f$ rychlost, s jakou se mění nějaká veličina, je integrál celková změna této veličiny a střední hodnota je průměrná rychlost změny, tedy celková změna dělená dobou, za kterou nastala.
 
 **Příklad (vlhkost ze vzorce).** Při sušení je dílec tloušťky $20\,\mathrm{mm}$ uvnitř vlhčí než na povrchu. Vlhkost v procentech v hloubce $x$ milimetrů popisuje funkce $u(x)=8+0{,}06\,x(20-x)$. Jaká je průměrná vlhkost?
 
@@ -111,11 +156,62 @@ $$\mu=\frac{240}{20}=12\,\%.$$
 
 Tato hodnota rozhoduje o tom, kolik vody dílec celkem obsahuje. Tolik procent by měl, kdyby se vlhkost uvnitř vyrovnala.
 
+````{prf:algorithm} Střední hodnota materiálové konstanty
+:class: dropdown
+
+\iffalse
+
+<div class='obtekat'>
+
+```{figure} tepelna_vodivost.png
+Když materiálová konstanta není konstantní a chceme ji zprůměrovat, použijeme integrální střední hodnotu. Zdroj: Cengel, Ghajar: Heat and Mass Transfer.
+```
+
+</div>
+
+\fi
+
+```{prf:remark} Střední hodnota materiálové konstanty
+:nonumber:
+ Tepelná vodivost materiálu podrobeného analýze tepelně-izolačních vlastností nemusí být konstantní v celém rozsahu teplot, ale může se měnit s teplotou. Pokud je známa  funkce $k(T)$, je střední hodnota tepelné vodivosti v tepelném rozsahu od $T_1$ do $T_2$ dána vztahem (viz Cengel, Ghajar: Heat and Mass Transfer) $$k_{avg}=\frac 1{T_2-T_1} \int_{T_1}^{T_2} k(T)\,\mathrm dT$$ V praxi nemáme analytický předpis pro funkci $k(T)$, ale funkce je dána v několika bodech tabulkou. Takové funkce můžeme integrovat numericky, což bude ukázáno v další části této přednášky.
+```
+
+
+**Příklad.** Střední hodnota funkce $y=2x^2-1$ na intervalu $[0,2]$ je
+$$\frac 12 \int_0^2 2x^2-1 \,\mathrm dx=\frac 12 \left[\frac 23 x^3-x\right]_0^2=\frac 12 \left[\frac 23 8-2 - 0\right]=\frac 53.$$
+
+[Online výpočet.](https://sagecell.sagemath.org/?z=eJwz1DfSyswrSU0vSixJ1TDSqogz0jXU0ajQMdAx0tQEAIuACEI=&lang=sage)
+
+````
+
 ## Integrál z naměřených dat
 
 https://youtu.be/7jo_pZJjgRA
 
-V praxi vzorec většinou nemáme. Máme tabulku hodnot v několika bodech a o tom, co se děje mezi nimi, nevíme nic. Nezbývá než předpokládat, že se veličina mění pozvolna, a sousední body spojit úsečkami. Plocha pod grafem se tím rozpadne na lichoběžníky.
+Následující myšlenka se týká výlučně určitého integrálu. Někdy se stane, že neumíme nebo nepotřebujeme určitý integrál
+vypočítat přesně, například proto, že neznáme primitivní funkci. Nebo že ani nemáme dostatek informací pro přesný
+výpočet, například funkce může být známa jenom v několika bodech,
+které jsou výsledkem měření a mimo tyto body nejsou žádné informace o
+funkčních hodnotách. To je přesně situace pro numerickou aproximaci
+určitého integrálu. Mechanický model základních myšlenek aproximace je
+shrnut v několika následujících bodech.
+
+* Představme si, že máme určit dráhu pohybu, ale v zadaném časovém
+  intervalu máme pouze několik záznamů hodnoty rychlosti z
+  tachometru.
+* Mimo tyto záznamy se mohlo dít v podstatě cokoliv.
+  Budeme však doufat, že rychlost se měnila spíše pozvolna.
+* Základní taktika odhadu dráhy může být taková, že mezi každými
+  zaznamenanými hodnotami rychlosti na tachometru nahradíme pohyb
+  rovnoměrným pohybem rychlostí, která je průměrem krajních hodnot.
+* Předchozí postup aplikovaný na libovolnou funkci odpovídá tomu, že
+  mezi každými dvěma hodnotami nahradíme funkci funkcí lineární a poté
+  integrál vypočítáme pro tuto lineární funkci. Plocha pod grafem se tím rozpadne na lichoběžníky. Tento postup
+  (*lichoběžníkové pravidlo*) je možné modifikovat nebo
+  vylepšit. Například je možné použít pro aproximaci části parabol
+  místo přímek (Simpsonovo pravidlo). U funkce, která je rostoucí, je
+  možné například použít funkční hodnotu v dolní mezi a tím dostaneme
+  dolní odhad pro výsledný integrál.
 
 **Příklad (vlhkost z měření).** V jiném dílci tloušťky $20\,\mathrm{mm}$ jsme naměřili tyto hodnoty.
 
@@ -135,7 +231,11 @@ Naměřená vlhkost, lichoběžníky a střední hodnota. Plocha pod čárkovano
 
 Prostý průměr pěti čísel je $\frac{8+12+14+12+8}5=10{,}8\,\%$. Rozdíl není v zaokrouhlení. Povrchová hodnota zastupuje jen polovinu úseku, protože na druhé straně už žádný materiál není. Vnitřní hodnota zastupuje polovinu úseku na obou stranách. Prostý průměr tedy povrchu přiděluje větší váhu, než mu patří, a protože je povrch sušší, vyjde méně.
 
-Vytkneme-li ve výpočtu společný faktor $\frac 52$, zůstanou krajní hodnoty jednou a vnitřní dvakrát. To platí obecně.
+V předchozím příkladě byla funkce dána v pravidelných
+intervalech. Proto se ve všech členech objevuje faktor $\frac 52$,
+který je možné vytknout. Po vytknutí zůstane v závorce součet, kde
+se hodnoty funkce v dolní a horní mezi objeví jednou a ostatní
+dvakrát. To v obecném případě vede k následujícímu vzorci.
 
 ```{prf:theorem} Lichoběžníkové pravidlo
 :nonumber:
@@ -151,11 +251,9 @@ Vytkneme-li ve výpočtu společný faktor $\frac 52$, zůstanou krajní hodnoty
   $$  
 ```
 
-```{prf:remark} Střední hodnota jako vážený průměr
+```{prf:remark} Slovní interpretace lichoběžníkového pravidla
 :nonumber:
-Po vydělení délkou intervalu dostaneme odhad střední hodnoty
-$$\mu\approx\frac{y_0+2y_1+2y_2+\cdots+2y_{n-1}+y_n}{2n}.$$
-Je to vážený průměr naměřených hodnot. Vnitřní hodnoty v něm mají dvojnásobnou váhu než krajní.
+ Pokud ve vzorci pro lichoběžníkové pravidlo dosadíme za hodnotu $h$ odpovídající délku intervalu $\frac{ b-a}n$ a přeuspořádáme členy, dostaneme   $$ \int_a^bf(x)\,\mathrm dx\approx (b-a)\frac {{y_0}+2y_1+2y_2+\cdots+2y_{n-1}+{y_n}}{2n} $$  a $$ \frac 1{b-a}\int_a^bf(x)\,\mathrm dx\approx \frac {{y_0}+2y_1+2y_2+\cdots+2y_{n-1}+{y_n}}{2n}. $$ Toto je odhad pro veličinu, kterou jsme výše nazvali střední hodnotou. Lichoběžníkové pravidlo je tedy možné chápat tak, že vezmeme funkční hodnoty v pravidelných intervalech a vypočteme vážený průměr těchto hodnot, kdy všechny funkční hodnoty ve vnitřních bodech se berou s dvojnásobnou vahou než funkční hodnoty v krajních bodech. To je odhad střední hodnoty, který stačí vynásobit délkou intervalu a dostaneme odhad integrálu.
 ```
 
 Nejsou-li body rozmístěny pravidelně, sečteme obsahy lichoběžníků jeden po druhém. Vzorec z věty pak použít nelze.
@@ -203,85 +301,13 @@ $$\begin{aligned}
 \end{aligned}$$
 Poslední dva integrály se liší jen znaménkem, které snadno unikne. Budeme je potřebovat při výpočtu sušení a chladnutí.
 
-Pravidlo funguje jen pro lineární vnitřní složku. Integrál $\int e^{-x^2}\,\mathrm dx$ takto vypočítat nelze a žádný vzorec složený z běžných funkcí pro něj ani neexistuje. Určitý integrál z této funkce přesto snadno vypočítáme numericky.
+Pravidlo funguje jen pro lineární vnitřní složku. Integrál $\int e^{-x^2}\,\mathrm dx$ takto vypočítat nelze. Vrátíme se k němu v části o integrálu jako funkci meze.
 
 **Příklad (průměrná teplota při ohřevu).** Lepicí spára se v lisu ohřívá podle vzorce $T(t)=80-60e^{-t/5}$, kde $t$ je v minutách a teplota ve stupních Celsia. Jaká je její průměrná teplota během prvních deseti minut?
 
 **Řešení.** Vnitřní složka je $-\frac 15t$, integrál exponenciály tedy násobíme číslem $-5$.
 $$\mu=\frac 1{10}\int_0^{10}\bigl(80-60e^{-t/5}\bigr)\,\mathrm dt=\frac 1{10}\left[80t+300e^{-t/5}\right]_0^{10}=\frac{800+300e^{-2}-300}{10}\approx 54\,^\circ\mathrm C$$
 Na začátku měla spára $20\,^\circ\mathrm C$ a na konci přibližně $72\,^\circ\mathrm C$. Průměr krajních hodnot je $46\,^\circ\mathrm C$, skutečný průměr je vyšší, protože nejrychleji se spára ohřívá na začátku.
-
-## Práce proměnné síly
-
-https://youtu.be/Z8wDZxap794
-
-Působí-li konstantní síla $F$ po dráze $s$, vykoná práci $W=Fs$. Síla se ale během pohybu často mění. Dráhu proto rozdělíme na malé úseky $\Delta x$, na každém vykoná síla práci $F(x)\,\Delta x$ a příspěvky sečteme integrálem.
-
-```{prf:remark} Práce konaná silou proměnné velikosti
-:nonumber:
- Práce vykonaná silou $F(x)$ při přemístění tělesa z polohy $x=a$ do polohy $x=b$ je $$W=\int_a^b F(x)\,\mathrm dx.$$ Jako speciální případ dostáváme pro konstantní sílu $F$ středoškolský vzorec $$W=Fs,$$ kde $s=b-a$ je posunutí.
-```
-
-Práce je plocha pod grafem závislosti síly na dráze. Naměříme-li při zkoušce spoje sílu a posunutí, dostaneme lichoběžníkovým pravidlem energii, kterou spoj pohltil.
-
-**Příklad (pružina ve výsuvu).** Pružina má tuhost $k=2\,\mathrm N/\mathrm{mm}$. Jakou práci vykonáme, když ji stlačíme o $30\,\mathrm{mm}$? A jakou, je-li už z výroby předepnutá o $10\,\mathrm{mm}$ a stlačíme ji na celkových $30\,\mathrm{mm}$?
-
-**Řešení.** Síla je přímo úměrná stlačení, $F=kx$. Pro nepředepnutou pružinu
-$$W=\int_0^{30}2x\,\mathrm dx=\left[x^2\right]_0^{30}=900\,\mathrm N\,\mathrm{mm}=0{,}9\,\mathrm J,$$
-pro předepnutou
-$$W=\int_{10}^{30}2x\,\mathrm dx=\left[x^2\right]_{10}^{30}=900-100=800\,\mathrm N\,\mathrm{mm}=0{,}8\,\mathrm J.$$
-Předepnutou pružinu stlačujeme jen o dvě třetiny dráhy, ale vykonáme osm devítin práce. Práce totiž roste s druhou mocninou stlačení a poslední milimetry jsou nejdražší.
-
-Obecně je $W=\frac 12kx^2$. Stejná energie se v pružině uloží a při návratu se uvolní. Totéž platí pro každý pružně deformovaný výrobek, tedy i pro prohnutou polici nebo sedák židle.
-
-## Pro zájemce a další obory
-
-````{prf:algorithm} Střední hodnota materiálové konstanty
-:class: dropdown
-
-\iffalse
-
-<div class='obtekat'>
-
-```{figure} tepelna_vodivost.png
-Když materiálová konstanta není konstantní a chceme ji zprůměrovat, použijeme integrální střední hodnotu. Zdroj: Cengel, Ghajar: Heat and Mass Transfer.
-```
-
-</div>
-
-\fi
-
-```{prf:remark} Střední hodnota materiálové konstanty
-:nonumber:
- Tepelná vodivost materiálu podrobeného analýze tepelně-izolačních vlastností nemusí být konstantní v celém rozsahu teplot, ale může se měnit s teplotou. Pokud je známa  funkce $k(T)$, je střední hodnota tepelné vodivosti v tepelném rozsahu od $T_1$ do $T_2$ dána vztahem (viz Cengel, Ghajar: Heat and Mass Transfer) $$k_{avg}=\frac 1{T_2-T_1} \int_{T_1}^{T_2} k(T)\,\mathrm dT$$ V praxi nemáme analytický předpis pro funkci $k(T)$, ale funkce je dána v několika bodech tabulkou. Takové funkce můžeme integrovat numericky, například lichoběžníkovým pravidlem.
-```
-
-
-**Příklad.** Střední hodnota funkce $y=2x^2-1$ na intervalu $[0,2]$ je
-$$\frac 12 \int_0^2 2x^2-1 \,\mathrm dx=\frac 12 \left[\frac 23 x^3-x\right]_0^2=\frac 12 \left[\frac 23 8-2 - 0\right]=\frac 53.$$
-
-[Online výpočet.](https://sagecell.sagemath.org/?z=eJwz1DfSyswrSU0vSixJ1TDSqogz0jXU0ajQMdAx0tQEAIuACEI=&lang=sage)
-
-````
-
-````{prf:algorithm} Práce z měřené síly: tažení pařezu
-:class: dropdown
-
-**Příklad.** Zahradnická firma vytáhla pařez a malotraktorem jej
-odtáhla o 20 metrů bokem. Vzhledem k nepravidelnému tvaru a tažení po
-různých druzích povrchu po cestě se síla měnila. Pracovníkovi se
-podařilo odhadnout sílu během pohybu. Závislost síly na dráze
-zachycuje následující tabulka.
-
-
-|$s$/m|0|5|10|15|20|
-|-|-|-|-|-|-|
-|$F$/kN|2.3|1.5|2.1|3.1|2.0|
-
-Odhadneme celkovou vykonanou práci.
-\dm$$W=5 \frac{2.3+1.5}2 +5 \frac{1.5+2.1}2 +5 \frac{2.1+3.1}2 +5 \frac{3.1+2.0}2=44.25 \,\mathrm{kN}\,\mathrm {m} = 44.25\,\mathrm{kJ}$$
-
-````
 
 ````{prf:algorithm} Integrace substituční metodou
 :class: dropdown
@@ -362,10 +388,7 @@ horní.
 
 ````
 
-````{prf:algorithm} Integrál jako funkce meze
-:class: dropdown
-
-**Integrál jako funkce meze**
+## Integrál jako funkce meze
 
 https://youtu.be/qUwPJkVBFOQ
 
@@ -410,13 +433,14 @@ funkcí. Totéž platí pro další "nevinně vyhlížející" funkce jako $\int
 o integrálu jako funkci horní meze nabízí možnost zapsat primitivní
 funkci vztahem $$\int e^{-x^2}\,\mathrm dx=c+\int_0^x
 e^{-t^2}\,\mathrm dt.$$ Funkční hodnoty takové funkce můžeme určovat
-například tak, že integrál aproximujeme numericky.
+například tak, že integrál aproximujeme numericky, například lichoběžníkovým pravidlem.
 
 Následující ukázka demonstruje, že i s funkcí definovanou pomocí
 integrálu je možné jistým způsobem pracovat, aniž bychom měli k
 dispozici analytické vyjádření této funkce.
 
-**Ukázka funkce definované pomocí integrálu**
+````{prf:algorithm} Ukázka funkce definované pomocí integrálu
+:class: dropdown
 
 \iffalse
 
@@ -459,6 +483,48 @@ touto funkcí je možné dále pracovat. Substituce $t^{\frac 1r}=s$,
 $t=s^r$, $\mathrm dt=rs^{r-1}\,\mathrm ds$ například ukáže, že platí
 $$f(a^r)=\int_1^{a^r}\frac 1t\,\mathrm dt= \int _1^a \frac
 1{s^r}rs^{r-1}\,\mathrm ds= r\int _1^a\frac 1s\,\mathrm ds=rf(a).$$
+
+````
+
+## Práce proměnné síly
+
+https://youtu.be/Z8wDZxap794
+
+Působí-li konstantní síla $F$ po dráze $s$, vykoná práci $W=Fs$. Síla se ale během pohybu často mění. Dráhu proto rozdělíme na malé úseky $\Delta x$, na každém vykoná síla práci $F(x)\,\Delta x$ a příspěvky sečteme integrálem.
+
+```{prf:remark} Práce konaná silou proměnné velikosti
+:nonumber:
+ Práce vykonaná silou $F(x)$ při přemístění tělesa z polohy $x=a$ do polohy $x=b$ je $$W=\int_a^b F(x)\,\mathrm dx.$$ Jako speciální případ dostáváme pro konstantní sílu $F$ středoškolský vzorec $$W=Fs,$$ kde $s=b-a$ je posunutí.
+```
+
+Práce je plocha pod grafem závislosti síly na dráze. Naměříme-li při zkoušce spoje sílu a posunutí, dostaneme lichoběžníkovým pravidlem energii, kterou spoj pohltil.
+
+**Příklad (pružina ve výsuvu).** Pružina má tuhost $k=2\,\mathrm N/\mathrm{mm}$. Jakou práci vykonáme, když ji stlačíme o $30\,\mathrm{mm}$? A jakou, je-li už z výroby předepnutá o $10\,\mathrm{mm}$ a stlačíme ji na celkových $30\,\mathrm{mm}$?
+
+**Řešení.** Síla je přímo úměrná stlačení, $F=kx$. Pro nepředepnutou pružinu
+$$W=\int_0^{30}2x\,\mathrm dx=\left[x^2\right]_0^{30}=900\,\mathrm N\,\mathrm{mm}=0{,}9\,\mathrm J,$$
+pro předepnutou
+$$W=\int_{10}^{30}2x\,\mathrm dx=\left[x^2\right]_{10}^{30}=900-100=800\,\mathrm N\,\mathrm{mm}=0{,}8\,\mathrm J.$$
+Předepnutou pružinu stlačujeme jen o dvě třetiny dráhy, ale vykonáme osm devítin práce. Práce totiž roste s druhou mocninou stlačení a poslední milimetry jsou nejdražší.
+
+Obecně je $W=\frac 12kx^2$. Stejná energie se v pružině uloží a při návratu se uvolní. Totéž platí pro každý pružně deformovaný výrobek, tedy i pro prohnutou polici nebo sedák židle.
+
+````{prf:algorithm} Práce z měřené síly: tažení pařezu
+:class: dropdown
+
+**Příklad.** Zahradnická firma vytáhla pařez a malotraktorem jej
+odtáhla o 20 metrů bokem. Vzhledem k nepravidelnému tvaru a tažení po
+různých druzích povrchu po cestě se síla měnila. Pracovníkovi se
+podařilo odhadnout sílu během pohybu. Závislost síly na dráze
+zachycuje následující tabulka.
+
+
+|$s$/m|0|5|10|15|20|
+|-|-|-|-|-|-|
+|$F$/kN|2.3|1.5|2.1|3.1|2.0|
+
+Odhadneme celkovou vykonanou práci.
+\dm$$W=5 \frac{2.3+1.5}2 +5 \frac{1.5+2.1}2 +5 \frac{2.1+3.1}2 +5 \frac{3.1+2.0}2=44.25 \,\mathrm{kN}\,\mathrm {m} = 44.25\,\mathrm{kJ}$$
 
 ````
 
@@ -623,19 +689,42 @@ konstantní a rovno obsahu dna.)
 
 ## Shrnutí, hlavní myšlenky
 
-* Střední hodnota je integrál dělený délkou intervalu. Je to konstanta, která má stejný celkový účinek jako proměnná veličina.
-* Integrál z naměřených dat odhadneme lichoběžníkovým pravidlem. Vnitřní hodnoty mají dvojnásobnou váhu než krajní.
+* Střední hodnota je integrál dělený délkou intervalu. Slouží jako náhrada aritmetického průměru v situacích, kdy počítáme průměr z nekonečně mnoha veličin a vzorec pro klasický aritmetický průměr selhává. Je to konstanta, která má stejný celkový účinek jako proměnná veličina.
+* Určitý integrál se dá numericky aproximovat. Hodí se to, když neznáme primitivní funkci nebo máme jen naměřené hodnoty. Integrál z naměřených dat odhadneme lichoběžníkovým pravidlem. Vnitřní hodnoty mají dvojnásobnou váhu než krajní.
 * Poloviční krok zmenší chybu lichoběžníkového pravidla zhruba na čtvrtinu.
 * Při integrování funkce $f(ax+b)$ dělíme číslem $a$.
+* Integrál je také nástrojem, který nás dokáže vymanit ze světa elementárních funkcí a můžeme pomocí tohoto integrálu definovat funkce, které nejsou elementární. Základním prostředkem je integrál jako funkce horní meze. Toto se využívá například ve statistice. Vedlejším produktem je věta zaručující existenci primitivní funkce pro libovolnou spojitou funkci.
 * Práce proměnné síly je integrál síly podle dráhy, tedy plocha pod grafem.
 
-**Ke zkoušce** si odneste výpočet střední hodnoty ze vzorce i z tabulky, vysvětlení rozdílu proti prostému průměru, integrál funkce $f(ax+b)$ a práci pružiny.
+**Ke zkoušce** si odneste definici střední hodnoty a její výpočet, její jednotku a zjednodušení pro lineární funkci, průměrnou rychlost změny za daný čas a myšlenku i použití lichoběžníkového pravidla. Pravidlo pro $f(ax+b)$ potřebujete při integrování exponenciál a později u diferenciálních rovnic.
 
-### Vzorové otázky
+### Otázky z písemek
+
+1. Voda se z nádrže odpařuje rychlostí $r(t)=3-0{,}5t$ litrů za den, kde $t$ je čas ve dnech. Napište definici střední hodnoty funkce na intervalu a určete průměrnou rychlost odpařování za první čtyři dny.
+1. Z nařízlé borovice vytéká pryskyřice rychlostí $r(t)=4e^{-2t}$, kde $t$ je čas v hodinách a rychlost je v gramech za hodinu. Kolik pryskyřice vyteče za první dvě hodiny?
+1. V praxi bychom rychlost vytékání z předchozí otázky neznali ve tvaru vzorce, ale jenom z měření prováděných například každých 15 minut. Jak bychom potom množství pryskyřice vyteklé za první dvě hodiny určili? Napište název metody, která se používá pro odhad integrálu pomocí funkčních hodnot, a hlavní myšlenku této metody nebo vzorec.
+1. Určete střední hodnotu funkce $y=x^2-1$ na intervalu $[0,2]$.
+1. Napište definici integrální střední hodnoty funkce $y=f(x)$ na intervalu $[a,b]$. Specifikujte dále, jak se obecný vzorec zjednoduší při určování střední hodnoty lineární funkce a jakou má střední hodnota funkce $f$ jednotku.
+1. Veličina $r(t)$ udává rychlost, s jakou vytéká olej z děravé nádrže (v litrech za hodinu). Co vyjadřuje určitý integrál $\displaystyle\frac 13\int_2^5 r(t)\,\mathrm dt$?
+1. Napište definici střední hodnoty a rozmyslete, zda existuje nenulová funkce, která má střední hodnotu na nějakém intervalu nulovou. Odpověď zdůvodněte. (Nulová funkce je funkce $y(x)=0$.)
+1. Zformulujte větu o určitém integrálu jako funkci horní meze a vysvětlete, k čemu je užitečná.
+
+```{admonition} Odpovědi
+:class: dropdown
+1. Střední hodnota funkce $f$ na intervalu $[a,b]$ je $\mu=\frac 1{b-a}\int_a^bf(x)\,\mathrm dx$. Zde je $\frac 14\int_0^4(3-0{,}5t)\,\mathrm dt=\frac 14\left[3t-0{,}25t^2\right]_0^4=\frac 84=2$ litry za den. Funkce je lineární, stačí tedy i průměr krajních hodnot, $\frac{3+1}2=2$.
+1. $\int_0^2 4e^{-2t}\,\mathrm dt=\left[-2e^{-2t}\right]_0^2=2-2e^{-4}\approx 1{,}96\,\mathrm g$.
+1. Lichoběžníkovým pravidlem. Dvě hodiny rozdělíme na osm úseků po $h=0{,}25$ hodiny a na každém nahradíme rychlost lineární funkcí, tj. počítáme s průměrem krajních hodnot. Množství je přibližně $\frac{0{,}25}2\bigl(r_0+2r_1+2r_2+\cdots+2r_7+r_8\bigr)$.
+1. $\displaystyle\frac 12\int_0^2(x^2-1)\,\mathrm dx=\frac 12\left[\frac{x^3}3-x\right]_0^2=\frac 12\left(\frac 83-2\right)=\frac 13$.
+1. $\mu=\frac 1{b-a}\int_a^bf(x)\,\mathrm dx$. Pro lineární funkci je to průměr hodnot na začátku a na konci intervalu, $\mu=\frac{f(a)+f(b)}2$. Jednotka je stejná jako jednotka funkce $f$.
+1. Průměrnou rychlost vytékání oleje (v litrech za hodinu) mezi druhou a pátou hodinou. Samotný integrál je objem oleje, který v této době vytekl, a dělíme ho délkou intervalu, což jsou tři hodiny.
+1. Ano, například $y=x$ na intervalu $[-1,1]$. Definice je $\mu=\frac 1{b-a}\int_a^bf(x)\,\mathrm dx$ a příspěvky z části, kde je funkce kladná, se vyruší s příspěvky z části, kde je záporná.
+1. Je-li $f$ spojitá na intervalu $I$ a $a\in I$, má funkce $F(x)=\int_a^xf(t)\,\mathrm dt$ na $I$ derivaci $F'(x)=f(x)$, je to tedy primitivní funkce k $f$. Věta zaručuje, že každá spojitá funkce má primitivní funkci, a umožňuje tuto funkci zapsat a numericky vyčíslit i tehdy, když ji neumíme vyjádřit pomocí elementárních funkcí, například pro $e^{-x^2}$.
+```
+
+### Kontrolní otázky
 
 1. Proč se střední hodnota vlhkosti liší od prostého průměru naměřených hodnot?
 1. Co se stane s chybou lichoběžníkového pravidla, budeme-li měřit dvakrát hustěji?
-1. Vypočtěte střední hodnotu funkce $f(x)=x^2$ na intervalu $[0,3]$.
 1. Vypočtěte $\int e^{-0{,}2t}\,\mathrm dt$ a $\int\frac{1}{2x+3}\,\mathrm dx$.
 1. Co fyzikálně znamená plocha pod grafem závislosti síly na prodloužení? Kolikrát více práce potřebujeme na dvojnásobné stlačení pružiny?
 
@@ -643,7 +732,6 @@ konstantní a rovno obsahu dna.)
 :class: dropdown
 1. Krajní hodnota zastupuje jen polovinu úseku mezi měřenými body, vnitřní hodnota polovinu na obou stranách. Prostý průměr dává všem hodnotám stejnou váhu, a okraje proto přeceňuje.
 1. U hladké funkce klesne přibližně na čtvrtinu.
-1. $\frac 13\int_0^3x^2\,\mathrm dx=\frac 13\left[\frac{x^3}3\right]_0^3=\frac 13\cdot 9=3$.
 1. $-5e^{-0{,}2t}+C$ a $\frac 12\ln|2x+3|+C$.
 1. Je to vykonaná práce, tedy energie dodaná tělesu. U pružiny je $W=\frac 12kx^2$, na dvojnásobné stlačení proto potřebujeme čtyřikrát více práce.
 ```

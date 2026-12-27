@@ -2,9 +2,10 @@
 
 > * Naučíme se hledat neurčitý a určitý integrál funkce. Stačí mít po ruce vzorce.
 > * Určíme integrační konstantu z výchozího stavu.
+> * Procvičíme si interpretaci integrálu v kontextu změny veličiny, která se mění nekonstantní rychlostí.
 > * Vypočítáme celkovou změnu a součet příspěvků veličiny, která není konstantní.
 > * Najdeme průhyb police pro různé způsoby uložení.
-> * Výsledky si můžeme zkontrolovat na počítači pomocí [WolframAlpha](https://www.wolframalpha.com/) nebo Pythonu.
+> * Výsledky si můžeme zkontrolovat na počítači pomocí [WolframAlpha](https://www.wolframalpha.com/) nebo Pythonu (možno automatizovat, spustit v cyklu nebo zakomponovat do rozsáhlejšího výpočtu).
 
 ## Výpočet integrálu
 
@@ -36,6 +37,75 @@ Součiny a podíly nejprve přepíšeme na součet mocnin.
 
 ```
 
+````{prf:algorithm} Další integrály na procvičení
+:class: dropdown
+
+Najděte následující integrály.
+
+1. $\int x^2+2x\mathrm dx$
+1. $\int \sqrt{x}\Bigl(x+\sqrt{x}\Bigr)\mathrm dx$
+1. $\int \frac 1{\sqrt x}+\sqrt x\mathrm dx$
+1. $\int \frac{x^2-1}x\mathrm dx$
+1. $\int e^x+e^{2x}\mathrm dx$
+1. $\int \sin\left(x+\frac \pi 3\right)\mathrm dx$
+1. $\int \frac 1{4x^2}\mathrm dx$
+1. $\int \frac 1{4+x^2}\mathrm dx$
+1. $\int \frac 1{1+4x^2}\mathrm dx$
+1. $\int \frac 1{r^2}-\frac 1{r^6}\,\mathrm dr$
+1. $\int _0^{\frac \pi 2} \cos x\mathrm dx$
+1. $\int _0^1(x-1)^3\mathrm dx$
+1. $\int _{-1}^{1} 3x^2+x^5\mathrm dx$
+1. $\int_0^{10} e^{-0.1 t}\,\mathrm dt$
+1. $\int_{-a}^{a} u^3\,\mathrm du$
+
+```{prf:example} Řešení
+:class: dropdown
+:nonumber:
+
+Funkce s posunutou nebo vynásobenou vnitřní složkou, například $(x-1)^3$ nebo $\sin\left(x+\frac \pi 3\right)$, integrujeme podle vzorce $\int f(ax+b)\,\mathrm dx=\frac 1aF(ax+b)+C$ z úplného přehledu vzorců v přednášce. Dále používáme vzorce $\int x^n\,\mathrm dx=\frac 1{n+1}x^{n+1}+c$, $\int e^x\,\mathrm dx=e^x+c$, $\int e^{ax}\,\mathrm dx=\frac 1a e^{ax}+c$ a dále linearitu (integrál zachovává součet a konstantní násobek)
+
+1.   $\int x^2+2x\,\mathrm dx=\frac 13 x^3 + 2\frac 12 x^2 = \frac 13 x^3+x^2+c$
+1.  $\int \sqrt x(x+\sqrt x)\,\mathrm dx=\int x\sqrt x+\sqrt x\sqrt x\,\mathrm dx=\int x^{\frac 32}+x\,\mathrm dx=\frac 25 x^{\frac 52}+\frac 12 x^2+c$
+1.  $\int \frac 1{\sqrt x}+\sqrt x \,\mathrm dx=\int x^{-\frac 12}+x^{\frac 12}\,\mathrm dx=2x^{\frac 12}+\frac 23 x^{\frac 32}+c$
+1. $\int \frac{x^2-1}{x}\,\mathrm dx=\int x-\frac 1x \,\mathrm dx=\frac {x^2}{2} - \ln|x|+C$
+1. $\int e^x+e^{2x}\,\mathrm dx=e^x+\frac 12 e^{2x}+c$
+1. $\int \sin\left(x+\frac\pi 3\right)\,\mathrm dx=-\cos\left(x+\frac \pi3\right)+C$
+1. $\int\frac{1}{4x^2}\,\mathrm dx=\frac 14 \int x^{-2}\,\mathrm dx=\frac 14  (-1)x^{-1}=-\frac {1}{4x}+c$
+1. $\int \frac{1}{4+x^2}\,\mathrm dx=\frac 12 \mathop{\mathrm{arctg}} \frac x2 +C$
+1. $\int \frac{1}{1+4x^2}\,\mathrm dx=\int \frac{1}{1+(2x)^2}\,\mathrm dx=\frac 12 \mathop{\mathrm{arctg}} 2x +C$
+1. $\int \frac 1{r^2}-\frac 1{r^6}\,\mathrm dr=\int r^{-2}-r^{-6}\,\mathrm dr=(-1)r^{-1}+\frac 15 r^{-5}=-\frac 1r+\frac 1{5r^5}+c$
+1. $\int_0^{\frac \pi2}\cos(x)\,\mathrm dx=[\sin x]_0^{\frac \pi2}=\sin\frac \pi2- \sin 0=1$
+1. $\int_0^1 (x-1)^3\,\mathrm dx=\left[\frac 14 (x-1)^4\right]_0^1=\frac 14 (1-1)^4- \frac 14 (0-1)^4=-\frac 14$
+1. $\int_{-1}^1 3x^2+x^5\,\mathrm dx=\left[x^3+\frac 16 x^6\right]_{-1}^1=\left(1^3+\frac 16 1^6\right)-\left((-1)^3+\frac 16 (-1)^6\right)=2$
+1. $\int_0^{10} e^{-0.1 t}\,\mathrm dt=\left[-10 e^{-0.1t}\right]_0^{10}=-10 e^{-0.1\times 10}-\left(-10 e^{-0.1\times 0}\right)=-10 e^{-1}+10$
+1.  $\int_{-a}^{a} u^3\,\mathrm du=\left[\frac 14 u^4\right]_{-a}^a=\frac 14 a^4 - \frac 14 (-a)^4 = 0$
+
+```
+
+````
+
+````{prf:algorithm} Určení parametru tak, aby integrál měl zadanou hodnotu
+:class: dropdown
+
+V praktických úlohách je někdy situace, kdy integrujeme funkci s parametrem a hodnotu parametru je nutno doladit tak, aby integrál měl
+předem stanovenou hodnotu.  Určete hodnotu reálného parametru $a$ tak,
+aby byl integrál $$\int_0^{10} a \sqrt x\,\mathrm dx$$ roven hodnotě
+2019.
+
+```{prf:example} Řešení
+:class: dropdown
+:nonumber:
+
+$$\int _0^{10} a\sqrt x\,\mathrm dx=\left[a\frac 23 x^{\frac 32}\right]_0^{10}=\frac {2a}{3}(10)^{\frac 32}$$
+
+$$\begin{aligned}
+  2019&=\frac {2a}{3}(10)^{\frac 32}\\
+  a&=\frac 32 2019 (10)^{-\frac 32}\end{aligned}$$
+
+```
+
+````
+
 ## Ohřev lepené spáry
 
 Spára lepeného dílce má na začátku lisování teplotu $20\,^\circ\mathrm C$ a ohřívá se rychlostí $12e^{-0{,}2t}$ stupňů Celsia za minutu, kde $t$ je čas v minutách.
@@ -43,6 +113,8 @@ Spára lepeného dílce má na začátku lisování teplotu $20\,^\circ\mathrm C
 1. Najděte teplotu jako funkci času.
 1. O kolik stupňů se spára ohřeje během prvních pěti minut a o kolik během dalších pěti?
 1. Ke které teplotě se spára blíží?
+
+_Toto a další příklady jsou klasické aplikace integrálu, kdy integrálem rychlosti, s jakou se mění nějaká veličina, je změna této veličiny._
 
 ```{prf:example} Řešení
 :class: dropdown
@@ -78,137 +150,6 @@ $$t=-15+\sqrt{375}\approx 4{,}4\,\mathrm h.$$
 
 ```
 
-## Součet příspěvků: police s těžšími knihami uprostřed
-
-Zatížení police délky $L=800\,\mathrm{mm}$ je u krajů nulové a směrem ke středu roste podle vzorce
-$$q(x)=\frac{x(800-x)}{400\,000}$$
-v newtonech na milimetr.
-
-1. Jak velké je zatížení uprostřed?
-1. Odhadněte celkovou sílu tak, že polici rozdělíte na čtyři stejné části a na každé použijete zatížení v jejím středu.
-1. Vypočtěte celkovou sílu integrálem a porovnejte.
-
-```{prf:example} Řešení
-:class: dropdown
-:nonumber:
-
-1. $q(400)=\frac{400\cdot 400}{400\,000}=0{,}4\,\mathrm N/\mathrm{mm}$.
-1. Středy částí jsou v $100$, $300$, $500$ a $700\,\mathrm{mm}$. Zatížení je v nich $0{,}175$, $0{,}375$, $0{,}375$ a $0{,}175$ a každá část je dlouhá $200\,\mathrm{mm}$.
-$$F\approx (0{,}175+0{,}375+0{,}375+0{,}175)\cdot 200=220\,\mathrm N$$
-1. Přesná hodnota je
-$$F=\frac 1{400\,000}\int_0^{800}\bigl(800x-x^2\bigr)\,\mathrm dx=\frac 1{400\,000}\left[400x^2-\frac{x^3}{3}\right]_0^{800}\approx 213{,}3\,\mathrm N.$$
-Už se čtyřmi částmi je odhad přesný na $3\,\%$.
-
-```
-
-## Průhyb police na konzole
-
-Police je pevně zasazená do zdi a druhý konec je volný. Vyčnívá do vzdálenosti $L=300\,\mathrm{mm}$ a nese zatížení $q=0{,}3\,\mathrm N/\mathrm{mm}$. Ohybová tuhost je $EI=3{,}0375\cdot 10^8\,\mathrm N\,\mathrm{mm}^2$. Průhyb $y$ kladný směrem dolů splňuje rovnici
-$$EI\,y''=\frac q2(L-x)^2,$$
-kde $x$ měříme od zdi.
-
-1. Ukažte, že pravá strana je velikost ohybového momentu, kterým na řez v místě $x$ působí zatížení na vyčnívající části police.
-1. Zformulujte okrajové podmínky u zdi.
-1. Najděte $y(x)$ a průhyb volného konce.
-1. Kolikrát by se průhyb zvětšil, kdyby police vyčnívala dvakrát dál?
-
-```{prf:example} Řešení
-:class: dropdown
-:nonumber:
-
-1. Za řezem zbývá část délky $L-x$. Zatížení na ní má velikost $q(L-x)$ a působí uprostřed, tedy na rameni $\frac{L-x}2$. Součin síly a ramene je $\frac q2(L-x)^2$.
-1. Zeď nedovolí ani průhyb, ani natočení, proto $y(0)=0$ a $y'(0)=0$.
-1. Pravou stranu roznásobíme, $EI\,y''=\frac q2(L^2-2Lx+x^2)$, a dvakrát integrujeme.
-$$\begin{aligned}
-EI\,y'&=\frac q2\left(L^2x-Lx^2+\frac{x^3}3\right)+C_1\\
-EI\,y&=\frac q2\left(\frac{L^2x^2}2-\frac{Lx^3}3+\frac{x^4}{12}\right)+C_1x+C_2
-\end{aligned}$$
-Z okrajových podmínek je $C_1=C_2=0$ a po úpravě
-$$y=\frac{q}{24EI}\bigl(x^4-4Lx^3+6L^2x^2\bigr).$$
-Na volném konci je závorka rovna $3L^4$, proto
-$$y(L)=\frac{qL^4}{8EI}=\frac{0{,}3\cdot 300^4}{8\cdot 3{,}0375\cdot 10^8}=1{,}0\,\mathrm{mm}.$$
-1. Průhyb je úměrný $L^4$, zvětšil by se tedy šestnáctkrát na $16\,\mathrm{mm}$.
-
-```
-
-## Volně položená a vetknutá police
-
-Police délky $L=800\,\mathrm{mm}$ má ohybovou tuhost $EI=3{,}0375\cdot 10^8\,\mathrm N\,\mathrm{mm}^2$ a nese zatížení $q=0{,}3\,\mathrm N/\mathrm{mm}$.
-
-1. Volně položená police má průhyb $y=\frac q{24EI}\bigl(x^4-2Lx^3+L^3x\bigr)$. Ověřte, že splňuje $EIy^{(4)}=q$ a že na obou koncích platí $y=0$ a $y''=0$.
-1. Vypočtěte sklon volně položené police na podpěře ve stupních.
-1. Vyřešte rovnici $EIy^{(4)}=q$ pro polici na obou koncích vetknutou, tedy s podmínkami $y=0$ a $y'=0$ pro $x=0$ i $x=L$. Porovnejte průhyb uprostřed s volně položenou policí.
-
-```{prf:example} Řešení
-:class: dropdown
-:nonumber:
-
-1. Postupně derivujeme.
-$$\begin{aligned}
-y'&=\frac q{24EI}\bigl(4x^3-6Lx^2+L^3\bigr),&y''&=\frac q{24EI}\bigl(12x^2-12Lx\bigr),\\
-y'''&=\frac q{24EI}(24x-12L),&y^{(4)}&=\frac q{EI}
-\end{aligned}$$
-Pro $x=0$ je zřejmě $y=y''=0$. Pro $x=L$ je $L^4-2L^4+L^4=0$ a $12L^2-12L^2=0$.
-1. $y'(0)=\frac{qL^3}{24EI}=\frac{0{,}3\cdot 800^3}{24\cdot 3{,}0375\cdot 10^8}\approx 0{,}021$. Je to tangens úhlu, úhel je přibližně $0{,}021$ radiánu, tedy $1{,}2^\circ$.
-1. Čtyřikrát integrujeme.
-$$EIy=\frac{qx^4}{24}+C_1\frac{x^3}6+C_2\frac{x^2}2+C_3x+C_4$$
-Z podmínek pro $x=0$ je $C_4=0$ a $C_3=0$. Podmínky pro $x=L$ po vydělení $L^2$, respektive $L$ dají
-$$\frac{qL^2}{24}+C_1\frac L6+\frac{C_2}2=0,\qquad \frac{qL^2}6+C_1\frac L2+C_2=0.$$
-Od druhé rovnice odečteme dvojnásobek první, $\frac{qL^2}{12}+C_1\frac L6=0$, a odsud $C_1=-\frac{qL}2$ a $C_2=\frac{qL^2}{12}$. Po dosazení
-$$y=\frac q{24EI}\bigl(x^4-2Lx^3+L^2x^2\bigr)=\frac q{24EI}x^2(L-x)^2.$$
-Uprostřed je $y=\frac{qL^4}{384EI}\approx 1{,}05\,\mathrm{mm}$, pětkrát méně než u volně položené police ($5{,}27\,\mathrm{mm}$).
-
-```
-
-## Další úlohy
-
-````{prf:algorithm} Další integrály na procvičení
-:class: dropdown
-
-Najděte následující integrály.
-
-1. $\int x^2+2x\mathrm dx$
-1. $\int \sqrt{x}\Bigl(x+\sqrt{x}\Bigr)\mathrm dx$
-1. $\int \frac 1{\sqrt x}+\sqrt x\mathrm dx$
-1. $\int \frac{x^2-1}x\mathrm dx$
-1. $\int e^x+e^{2x}\mathrm dx$
-1. $\int \sin\left(x+\frac \pi 3\right)\mathrm dx$
-1. $\int \frac 1{4x^2}\mathrm dx$
-1. $\int \frac 1{4+x^2}\mathrm dx$
-1. $\int \frac 1{1+4x^2}\mathrm dx$
-1. $\int \frac 1{r^2}-\frac 1{r^6}\,\mathrm dr$
-1. $\int _0^{\frac \pi 2} \cos x\mathrm dx$
-1. $\int _0^1(x-1)^3\mathrm dx$
-1. $\int _{-1}^{1} 3x^2+x^5\mathrm dx$
-1. $\int_0^{10} e^{-0.1 t}\,\mathrm dt$
-1. $\int_{-a}^{a} u^3\,\mathrm du$
-
-```{prf:example} Řešení
-:class: dropdown
-:nonumber:
-
-Funkce s posunutou nebo vynásobenou vnitřní složkou, například $(x-1)^3$ nebo $\sin\left(x+\frac \pi 3\right)$, integrujeme podle vzorce $\int f(ax+b)\,\mathrm dx=\frac 1aF(ax+b)+C$ z úplného přehledu vzorců na konci přednášky. Dále používáme vzorce $\int x^n\,\mathrm dx=\frac 1{n+1}x^{n+1}+c$, $\int e^x\,\mathrm dx=e^x+c$, $\int e^{ax}\,\mathrm dx=\frac 1a e^{ax}+c$ a dále linearitu (integrál zachovává součet a konstantní násobek)
-
-1.   $\int x^2+2x\,\mathrm dx=\frac 13 x^3 + 2\frac 12 x^2 = \frac 13 x^3+x^2+c$
-1.  $\int \sqrt x(x+\sqrt x)\,\mathrm dx=\int x\sqrt x+\sqrt x\sqrt x\,\mathrm dx=\int x^{\frac 32}+x\,\mathrm dx=\frac 25 x^{\frac 52}+\frac 12 x^2+c$
-1.  $\int \frac 1{\sqrt x}+\sqrt x \,\mathrm dx=\int x^{-\frac 12}+x^{\frac 12}\,\mathrm dx=2x^{\frac 12}+\frac 23 x^{\frac 32}+c$
-1. $\int \frac{x^2-1}{x}\,\mathrm dx=\int x-\frac 1x \,\mathrm dx=\frac {x^2}{2} - \ln|x|+C$
-1. $\int e^x+e^{2x}\,\mathrm dx=e^x+\frac 12 e^{2x}+c$
-1. $\int \sin\left(x+\frac\pi 3\right)\,\mathrm dx=-\cos\left(x+\frac \pi3\right)+C$
-1. $\int\frac{1}{4x^2}\,\mathrm dx=\frac 14 \int x^{-2}\,\mathrm dx=\frac 14  (-1)x^{-1}=-\frac {1}{4x}+c$
-1. $\int \frac{1}{4+x^2}\,\mathrm dx=\frac 12 \mathop{\mathrm{arctg}} \frac x2 +C$
-1. $\int \frac{1}{1+4x^2}\,\mathrm dx=\int \frac{1}{1+(2x)^2}\,\mathrm dx=\frac 12 \mathop{\mathrm{arctg}} 2x +C$
-1. $\int \frac 1{r^2}-\frac 1{r^6}\,\mathrm dr=\int r^{-2}-r^{-6}\,\mathrm dr=(-1)r^{-1}+\frac 15 r^{-5}=-\frac 1r+\frac 1{5r^5}+c$
-1. $\int_0^{\frac \pi2}\cos(x)\,\mathrm dx=[\sin x]_0^{\frac \pi2}=\sin\frac \pi2- \sin 0=1$
-1. $\int_0^1 (x-1)^3\,\mathrm dx=\left[\frac 14 (x-1)^4\right]_0^1=\frac 14 (1-1)^4- \frac 14 (0-1)^4=-\frac 14$
-1. $\int_{-1}^1 3x^2+x^5\,\mathrm dx=\left[x^3+\frac 16 x^6\right]_{-1}^1=\left(1^3+\frac 16 1^6\right)-\left((-1)^3+\frac 16 (-1)^6\right)=2$
-1. $\int_0^{10} e^{-0.1 t}\,\mathrm dt=\left[-10 e^{-0.1t}\right]_0^{10}=-10 e^{-0.1\times 10}-\left(-10 e^{-0.1\times 0}\right)=-10 e^{-1}+10$
-1.  $\int_{-a}^{a} u^3\,\mathrm du=\left[\frac 14 u^4\right]_{-a}^a=\frac 14 a^4 - \frac 14 (-a)^4 = 0$
-
-```
-
-````
-
 ````{prf:algorithm} Vytékání oleje
 :class: dropdown
 
@@ -226,8 +167,6 @@ $$
 $$
 kde $r(t)$ je rychlost, s jakou vytéká olej z děravé nádrže (v litrech
 za hodinu) a $t$ je čas v hodinách. Vypočtěte integrál pro $r(t)=200-4t$.
-
-_Toto a další příklady jsou klasické aplikace integrálu, kdy integrálem rychlosti, s jakou se mění nějaká veličina, je změna této veličiny._
 
 ```{prf:example} Řešení
 :class: dropdown
@@ -372,24 +311,84 @@ a po přeznačení proměnné máme stejný výsledek jako předešlým postupem
 
 ````
 
-````{prf:algorithm} Určení parametru tak, aby integrál měl zadanou hodnotu
-:class: dropdown
+## Součet příspěvků: police s těžšími knihami uprostřed
 
-V praktických úlohách je někdy situace, kdy integrujeme funkci s parametrem a hodnotu parametru je nutno doladit tak, aby integrál měl
-předem stanovenou hodnotu.  Určete hodnotu reálného parametru $a$ tak,
-aby byl integrál $$\int_0^{10} a \sqrt x\,\mathrm dx$$ roven hodnotě
-2019.
+Zatížení police délky $L=800\,\mathrm{mm}$ je u krajů nulové a směrem ke středu roste podle vzorce
+$$q(x)=\frac{x(800-x)}{400\,000}$$
+v newtonech na milimetr.
+
+1. Jak velké je zatížení uprostřed?
+1. Odhadněte celkovou sílu tak, že polici rozdělíte na čtyři stejné části a na každé použijete zatížení v jejím středu.
+1. Vypočtěte celkovou sílu integrálem a porovnejte.
 
 ```{prf:example} Řešení
 :class: dropdown
 :nonumber:
 
-$$\int _0^{10} a\sqrt x\,\mathrm dx=\left[a\frac 23 x^{\frac 32}\right]_0^{10}=\frac {2a}{3}(10)^{\frac 32}$$
-
-$$\begin{aligned}
-  2019&=\frac {2a}{3}(10)^{\frac 32}\\
-  a&=\frac 32 2019 (10)^{-\frac 32}\end{aligned}$$
+1. $q(400)=\frac{400\cdot 400}{400\,000}=0{,}4\,\mathrm N/\mathrm{mm}$.
+1. Středy částí jsou v $100$, $300$, $500$ a $700\,\mathrm{mm}$. Zatížení je v nich $0{,}175$, $0{,}375$, $0{,}375$ a $0{,}175$ a každá část je dlouhá $200\,\mathrm{mm}$.
+$$F\approx (0{,}175+0{,}375+0{,}375+0{,}175)\cdot 200=220\,\mathrm N$$
+1. Přesná hodnota je
+$$F=\frac 1{400\,000}\int_0^{800}\bigl(800x-x^2\bigr)\,\mathrm dx=\frac 1{400\,000}\left[400x^2-\frac{x^3}{3}\right]_0^{800}\approx 213{,}3\,\mathrm N.$$
+Už se čtyřmi částmi je odhad přesný na $3\,\%$.
 
 ```
 
-````
+## Průhyb police na konzole
+
+Police je pevně zasazená do zdi a druhý konec je volný. Vyčnívá do vzdálenosti $L=300\,\mathrm{mm}$ a nese zatížení $q=0{,}3\,\mathrm N/\mathrm{mm}$. Ohybová tuhost je $EI=3{,}0375\cdot 10^8\,\mathrm N\,\mathrm{mm}^2$. Průhyb $y$ kladný směrem dolů splňuje rovnici
+$$EI\,y''=\frac q2(L-x)^2,$$
+kde $x$ měříme od zdi.
+
+1. Ukažte, že pravá strana je velikost ohybového momentu, kterým na řez v místě $x$ působí zatížení na vyčnívající části police.
+1. Zformulujte okrajové podmínky u zdi.
+1. Najděte $y(x)$ a průhyb volného konce.
+1. Kolikrát by se průhyb zvětšil, kdyby police vyčnívala dvakrát dál?
+
+```{prf:example} Řešení
+:class: dropdown
+:nonumber:
+
+1. Za řezem zbývá část délky $L-x$. Zatížení na ní má velikost $q(L-x)$ a působí uprostřed, tedy na rameni $\frac{L-x}2$. Součin síly a ramene je $\frac q2(L-x)^2$.
+1. Zeď nedovolí ani průhyb, ani natočení, proto $y(0)=0$ a $y'(0)=0$.
+1. Pravou stranu roznásobíme, $EI\,y''=\frac q2(L^2-2Lx+x^2)$, a dvakrát integrujeme.
+$$\begin{aligned}
+EI\,y'&=\frac q2\left(L^2x-Lx^2+\frac{x^3}3\right)+C_1\\
+EI\,y&=\frac q2\left(\frac{L^2x^2}2-\frac{Lx^3}3+\frac{x^4}{12}\right)+C_1x+C_2
+\end{aligned}$$
+Z okrajových podmínek je $C_1=C_2=0$ a po úpravě
+$$y=\frac{q}{24EI}\bigl(x^4-4Lx^3+6L^2x^2\bigr).$$
+Na volném konci je závorka rovna $3L^4$, proto
+$$y(L)=\frac{qL^4}{8EI}=\frac{0{,}3\cdot 300^4}{8\cdot 3{,}0375\cdot 10^8}=1{,}0\,\mathrm{mm}.$$
+1. Průhyb je úměrný $L^4$, zvětšil by se tedy šestnáctkrát na $16\,\mathrm{mm}$.
+
+```
+
+## Volně položená a vetknutá police
+
+Police délky $L=800\,\mathrm{mm}$ má ohybovou tuhost $EI=3{,}0375\cdot 10^8\,\mathrm N\,\mathrm{mm}^2$ a nese zatížení $q=0{,}3\,\mathrm N/\mathrm{mm}$.
+
+1. Volně položená police má průhyb $y=\frac q{24EI}\bigl(x^4-2Lx^3+L^3x\bigr)$. Ověřte, že splňuje $EIy^{(4)}=q$ a že na obou koncích platí $y=0$ a $y''=0$.
+1. Vypočtěte sklon volně položené police na podpěře ve stupních.
+1. Vyřešte rovnici $EIy^{(4)}=q$ pro polici na obou koncích vetknutou, tedy s podmínkami $y=0$ a $y'=0$ pro $x=0$ i $x=L$. Porovnejte průhyb uprostřed s volně položenou policí.
+
+```{prf:example} Řešení
+:class: dropdown
+:nonumber:
+
+1. Postupně derivujeme.
+$$\begin{aligned}
+y'&=\frac q{24EI}\bigl(4x^3-6Lx^2+L^3\bigr),&y''&=\frac q{24EI}\bigl(12x^2-12Lx\bigr),\\
+y'''&=\frac q{24EI}(24x-12L),&y^{(4)}&=\frac q{EI}
+\end{aligned}$$
+Pro $x=0$ je zřejmě $y=y''=0$. Pro $x=L$ je $L^4-2L^4+L^4=0$ a $12L^2-12L^2=0$.
+1. $y'(0)=\frac{qL^3}{24EI}=\frac{0{,}3\cdot 800^3}{24\cdot 3{,}0375\cdot 10^8}\approx 0{,}021$. Je to tangens úhlu, úhel je přibližně $0{,}021$ radiánu, tedy $1{,}2^\circ$.
+1. Čtyřikrát integrujeme.
+$$EIy=\frac{qx^4}{24}+C_1\frac{x^3}6+C_2\frac{x^2}2+C_3x+C_4$$
+Z podmínek pro $x=0$ je $C_4=0$ a $C_3=0$. Podmínky pro $x=L$ po vydělení $L^2$, respektive $L$ dají
+$$\frac{qL^2}{24}+C_1\frac L6+\frac{C_2}2=0,\qquad \frac{qL^2}6+C_1\frac L2+C_2=0.$$
+Od druhé rovnice odečteme dvojnásobek první, $\frac{qL^2}{12}+C_1\frac L6=0$, a odsud $C_1=-\frac{qL}2$ a $C_2=\frac{qL^2}{12}$. Po dosazení
+$$y=\frac q{24EI}\bigl(x^4-2Lx^3+L^2x^2\bigr)=\frac q{24EI}x^2(L-x)^2.$$
+Uprostřed je $y=\frac{qL^4}{384EI}\approx 1{,}05\,\mathrm{mm}$, pětkrát méně než u volně položené police ($5{,}27\,\mathrm{mm}$).
+
+```

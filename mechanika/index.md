@@ -12,6 +12,12 @@ Po této přednášce budete umět
 * spočítat největší napětí v ohýbané polici a posoudit, zda vydrží.
 ```
 
+Dřevěná police, noha stolu nebo lepený spoj se pod zatížením deformují a uvnitř materiálu vznikají síly, které ho mohou porušit. Abychom mohli posoudit, zda konstrukce vydrží a kolik se prohne, potřebujeme tyto deformace a vnitřní síly popsat čísly a dát je do souvislosti s vnějším zatížením.
+
+Uvidíme, že deformace je derivace posunutí podle polohy, vztah mezi deformací a vnitřními silami je konstitutivní zákon (Hookův zákon) a rovnováha sil vede na rovnici se stejnou strukturou, jakou má rovnice kontinuity z přednášky o vektorových polích. V rovině a v prostoru se z čísel stanou matice, tedy tenzory deformace a napětí, a u anizotropního materiálu, jako je dřevo, zprostředkuje vztah mezi nimi matice tuhosti. Získané rovnice umíme řešit jen pro jednoduché tvary těles. Pro ostatní se používá metoda konečných prvků, ke které se dostaneme v poslední přednášce. U dřeva přitom záleží nejen na rozměrech dílce, ale i na tom, jak v něm vedou vlákna.
+
+Mechanika kontinua popisuje těleso jako spojité prostředí. Neřešíme jednotlivá vlákna, buňky nebo molekuly, ale veličiny, které jsou funkcemi polohy, například posunutí, deformaci a napětí. To je stejný přístup, jaký jsme použili u transportních dějů, kde jsme vlhkost nebo teplotu také popisovali spojitou funkcí polohy a času. Řadu obrázků a čísel v této přednášce vytvořil skript {download}`simulace.py <simulace.py>`, který používá jen knihovny `numpy` a `matplotlib`.
+
 ## Tah a tlak prutu
 
 ### Deformace
@@ -36,9 +42,9 @@ $$\varepsilon(x)=\frac{\mathrm du}{\mathrm dx}.$$ (mk1)
 
 ```
 
-Deformace je bezrozměrná. Kladná znamená prodloužení, záporná zkrácení. U dřeva a kovů bývá malá, řádově $10^{-4}$ až $10^{-3}$. S touto veličinou jsme se setkali už v první přednášce, viz {ref}`derivace-strain`.
+Deformace je bezrozměrná veličina, protože dělíme délku délkou. Kladná deformace znamená prodloužení (tah), záporná zkrácení (tlak). Hodnoty u dřeva a kovů jsou malé, řádově $10^{-4}$ až $10^{-3}$. Často se proto udávají v procentech nebo v promile. S touto veličinou jsme se setkali už v první přednášce, viz {ref}`derivace-strain`.
 
-Samotné posunutí o namáhání nic neříká. Posuneme-li celý prut, je $u$ konstantní, derivace je nulová a materiál není namáhán. Namáhá ho teprve *nerovnoměrnost* posunutí.
+Všimněte si, že posunutí samo o sobě o namáhání nic neříká. Posuneme-li celý prut o stejnou vzdálenost, je $u$ konstantní, deformace je nulová a materiál není namáhán. Namáhání způsobuje až *nerovnoměrnost* posunutí, a tu měří derivace. Je to stejná situace jako u vedení tepla, kde tok tepla nezpůsobuje teplota, ale její nerovnoměrnost, tedy gradient. Další důvody, proč je deformace pro popis namáhání vhodnější než posunutí, jsme uvedli v části {ref}`derivace-strain`. Tam jsou i výsledky výpočtu v programu ANSYS pro {ref}`prut v tahu <fig-posun-prut>` a pro {ref}`zkušební tyč se zúženou částí <fig-posun-kost>`. Ukazují, že posunutí se po délce prutu sčítá, kdežto deformace popisuje namáhání materiálu v daném místě.
 
 ### Napětí a Hookův zákon
 
@@ -71,197 +77,6 @@ Prut nahradíme dvakrát delším ze stejného materiálu a se stejným průřez
 :class: dropdown
 Napětí a deformace zůstanou stejné, protože nezávisí na délce. Prodloužení bude dvojnásobné. Proto se pevnost posuzuje podle napětí, ne podle posunutí.
 ```
-
-## Deformace v rovině
-
-### Protažení, zkos a otočení
-
-https://youtu.be/5AMXMQyx3jw
-
-V rovině se bod $(x,y)$ posune o vektor $\vec u=(u,v)$, kde $u(x,y)$ je posunutí ve směru osy $x$ a $v(x,y)$ ve směru osy $y$. Použijeme-li na každou složku lineární aproximaci pro dvě proměnné, dostáváme pro sousední bod $(x+\Delta x,y+\Delta y)$
-
-$$\begin{pmatrix}u(x+\Delta x,y+\Delta y)\\v(x+\Delta x,y+\Delta y)\end{pmatrix}\approx\begin{pmatrix}u(x,y)\\v(x,y)\end{pmatrix}+\begin{pmatrix}\frac{\partial u}{\partial x}&\frac{\partial u}{\partial y}\\[2pt]\frac{\partial v}{\partial x}&\frac{\partial v}{\partial y}\end{pmatrix}\begin{pmatrix}\Delta x\\\Delta y\end{pmatrix}.$$
-
-Matice parciálních derivací se nazývá *Jacobiho matice* a značí se $\nabla\vec u$. Podobně jako v 1D, posunutí o konstantní vektor těleso nenamáhá. Celou informaci o tom, jak se okolí bodu deformuje, nese matice $\nabla\vec u$. Rozeberme si význam jejích prvků.
-
-* **Protažení ve směru os.** Úsečka délky $\Delta x$ rovnoběžná s osou $x$ se prodlouží přibližně o $\frac{\partial u}{\partial x}\Delta x$. Relativní prodloužení ve směru osy $x$ je tedy $\varepsilon_x=\frac{\partial u}{\partial x}$, stejně jako v 1D. Podobně $\varepsilon_y=\frac{\partial v}{\partial y}$.
-* **Zkos.** Konec vodorovné úsečky se posune svisle o $\frac{\partial v}{\partial x}\Delta x$, úsečka se tedy pootočí proti směru hodinových ručiček o úhel přibližně $\frac{\partial v}{\partial x}$. Svislá úsečka se podobně pootočí po směru hodinových ručiček o úhel přibližně $\frac{\partial u}{\partial y}$. Pravý úhel mezi nimi se zmenší o
-$$\gamma_{xy}=\frac{\partial u}{\partial y}+\frac{\partial v}{\partial x}.$$
-Tato veličina se nazývá *zkos* (úhlová deformace, anglicky *shear strain*). Čtverec se zkosením mění na kosočtverec.
-* **Otočení.** Pokud je $\frac{\partial v}{\partial x}=-\frac{\partial u}{\partial y}$, otočí se obě úsečky o stejný úhel stejným směrem. Pravý úhel se nezmění, délky také ne. Okolí bodu se jen otočí jako tuhé těleso a materiál není namáhán.
-
-```{figure} obr_deformace.png
-Čtverec (šedě) a jeho obraz po deformaci s danou Jacobiho maticí $\nabla\vec u$ (matice zapsány po řádcích). Při otočení je Jacobiho matice nenulová, ale tenzor deformace $\varepsilon$ je nulový. Posunutí jsou pro názornost velká, ve skutečnosti jsou deformace o několik řádů menší.
-```
-
-### Tenzor malých deformací
-
-Otočení materiál nenamáhá, a proto ho chceme z Jacobiho matice odstranit. Pomůže rozklad na symetrickou a antisymetrickou část.
-
-$$\nabla\vec u=\underbrace{\frac12\left(\nabla\vec u+(\nabla\vec u)^T\right)}_{\varepsilon}+\underbrace{\frac12\left(\nabla\vec u-(\nabla\vec u)^T\right)}_{\text{otočení}}.$$
-
-Antisymetrická část má na diagonále nuly a mimo diagonálu $\pm\frac12\left(\frac{\partial v}{\partial x}-\frac{\partial u}{\partial y}\right)$, což je úhel otočení. Symetrická část je *tenzor malých deformací*
-
-$$\varepsilon=\begin{pmatrix}\varepsilon_x&\frac12\gamma_{xy}\\[2pt]\frac12\gamma_{xy}&\varepsilon_y\end{pmatrix}=\begin{pmatrix}\frac{\partial u}{\partial x}&\frac12\left(\frac{\partial u}{\partial y}+\frac{\partial v}{\partial x}\right)\\[2pt]\frac12\left(\frac{\partial u}{\partial y}+\frac{\partial v}{\partial x}\right)&\frac{\partial v}{\partial y}\end{pmatrix}.$$ (mk5)
-
-Na diagonále jsou poměrná prodloužení, mimo diagonálu poloviny zkosů. Z přednášek o vlastních směrech a o [anizotropii](../anizotropie/index.md) o takové matici víme dvě důležité věci. Při otočení souřadné soustavy se transformuje jako tenzor, tedy vzorcem $R^T\varepsilon\,R$. A protože je symetrický, existuje souřadná soustava, ve které je diagonální. Ve směrech vlastních vektorů (*hlavních směrech*) se materiál jen protahuje nebo zkracuje a nezkosí se. Na diagonále jsou pak *hlavní deformace*, tedy vlastní čísla.
-
-Pozor na faktor $\frac12$. V technické literatuře a v programech se často pracuje se zkosem $\gamma_{xy}$, zatímco v tenzoru vystupuje $\varepsilon_{xy}=\frac12\gamma_{xy}$. Je potřeba vždy ověřit, o kterou veličinu jde.
-
-Slovo *malých* v názvu připomíná, že jsme použili lineární aproximaci. Pro velká posunutí a velká otočení (ohnutý prut, kterým otáčíme o desítky stupňů) by tenzor {eq}`mk5` dával nesmyslné výsledky a používají se složitější míry deformace. Pro běžné stavební a nábytkové konstrukce je však lineární teorie zcela postačující.
-
-**Příklad.** Posunutí bodů tenké desky je $u=0{,}002x+0{,}003y$, $v=0{,}001x-0{,}001y$. Určete tenzor deformace, zkos a hlavní deformace.
-
-**Řešení.** Jacobiho matice je sestavená z parciálních derivací,
-$$\nabla\vec u=\begin{pmatrix}0{,}002&0{,}003\\0{,}001&-0{,}001\end{pmatrix}.$$
-Prvky na diagonále zůstanou, prvky mimo diagonálu nahradíme jejich průměrem,
-$$\varepsilon=\begin{pmatrix}0{,}002&0{,}002\\0{,}002&-0{,}001\end{pmatrix}.$$
-Ve směru osy $x$ se tedy materiál prodlužuje o $0{,}2\,\%$, ve směru $y$ se o $0{,}1\,\%$ zkracuje a zkos je $\gamma_{xy}=0{,}003+0{,}001=0{,}004$.
-
-Hlavní deformace jsou vlastní čísla. Pro přehlednost počítáme v tisícinách, tedy s maticí $\begin{pmatrix}2&2\\2&-1\end{pmatrix}$,
-$$(2-\lambda)(-1-\lambda)-4=\lambda^2-\lambda-6=(\lambda-3)(\lambda+2)=0.$$
-Hlavní deformace jsou $0{,}003$ a $-0{,}002$. Největší prodloužení, $0{,}3\,\%$, tedy není ve směru osy $x$, ale ve směru vlastního vektoru $(2,1)$. Kolmo na něj, ve směru $(-1,2)$, se materiál nejvíc zkracuje. V těchto dvou směrech nedochází ke zkosu.
-
-## Napětí v rovině
-
-### Tenzor napětí
-
-V 1D stačilo k popisu vnitřních sil jedno číslo. Ve 2D a 3D je situace složitější. Představme si, že tělesem vedeme myšlený řez, a uvažujme malou plošku $\Delta S$ tohoto řezu s jednotkovým normálovým vektorem $\vec n$. Materiál na jedné straně řezu působí na materiál na druhé straně silou $\Delta\vec F$. Podíl
-
-$$\vec t=\lim_{\Delta S\to0}\frac{\Delta\vec F}{\Delta S}$$
-
-je *vektor napětí*. Má jednotku pascal a obecně nemá směr normály. Jeho složka ve směru normály je *normálové napětí* (tah nebo tlak), složka v rovině řezu je *smykové napětí*. Vektor napětí závisí nejen na bodě, ale i na orientaci řezu. Představte si dřevěný hranol tažený ve směru osy. Na příčném řezu je velké normálové napětí, na podélném řezu žádné.
-
-Ve 2D si zapamatujme vektory napětí na dvou řezech kolmých k osám:
-
-* na řezu s normálou $\vec n=(1,0)$ je vektor napětí $(\sigma_x,\tau_{xy})$,
-* na řezu s normálou $\vec n=(0,1)$ je vektor napětí $(\tau_{yx},\sigma_y)$.
-
-Zde $\sigma_x$, $\sigma_y$ jsou normálová napětí a $\tau_{xy}$, $\tau_{yx}$ smyková napětí. Ukazuje se, že tyto čtyři hodnoty určují vektor napětí na libovolném řezu. Z rovnováhy sil na malém trojúhelníku, jehož dvě strany jsou rovnoběžné s osami a třetí strana má normálu $\vec n$, se odvodí *Cauchyho vztah*
-
-$$\vec t=\sigma\,\vec n,\qquad \sigma=\begin{pmatrix}\sigma_x&\tau_{xy}\\\tau_{yx}&\sigma_y\end{pmatrix}.$$ (mk6)
-
-Matice $\sigma$ se nazývá *tenzor napětí* (anglicky *stress tensor*). Vektor napětí na libovolném řezu dostaneme vynásobením tenzoru napětí normálovým vektorem. To je zcela analogické k toku vektorového pole. Tam jsme množství veličiny, které projde ploškou, počítali jako skalární součin toku s normálou. Zde potřebujeme vektor (sílu), a proto násobíme maticí.
-
-```{figure} obr_element.png
-Napětí působící na stěny malého obdélníkového elementu materiálu. Kladné normálové napětí je tah, tedy směřuje ven z elementu. Na protilehlých stěnách mají napětí opačný směr. Uvnitř elementu působí objemová síla, například tíha.
-```
-
-Element se neotáčí, a proto musí být smyková napětí na sousedních stěnách stejná, $\tau_{xy}=\tau_{yx}$. Tenzor napětí je tedy symetrický.
-
-### Hlavní napětí
-
-Protože je tenzor napětí symetrický, existují tři navzájem kolmé *hlavní směry*, ve kterých je diagonální. Na řezech kolmých k hlavním směrům nepůsobí žádné smykové napětí a normálová napětí na nich, *hlavní napětí*, jsou vlastní čísla tenzoru napětí. Největší hlavní napětí je největší tah, který v daném bodě působí na jakýkoliv řez. Proto se v programech pro výpočet konstrukcí často zobrazují právě hlavní napětí a hlavní směry.
-
-**Příklad (kroucený kolík).** Na povrchu krouceného kolíku působí čistý smyk $\tau=6\,\mathrm{MPa}$. Jaká jsou hlavní napětí?
-
-**Řešení.** Tenzor napětí je $\sigma=\begin{pmatrix}0&6\\6&0\end{pmatrix}$. Vlastní čísla splňují $\lambda^2-36=0$, tedy $\lambda=\pm 6\,\mathrm{MPa}$, a vlastní směry jsou $(1,1)$ a $(1,-1)$. Smyk v osách kolíku je tedy totéž co tah pod úhlem $45^\circ$ a stejně velký tlak kolmo na něj. Zkuste zkroutit křídu. Je křehká a slabá v tahu, a proto se zlomí po šroubovici skloněné o $45^\circ$.
-
-## Hookův zákon v rovině
-
-### Izotropní materiál
-
-Táhneme-li gumičku, prodlužuje se a zároveň se zužuje. Toto příčné zúžení popisuje *Poissonovo číslo* $\nu$. Při tahu ve směru osy $x$ je
-
-$$\varepsilon_x=\frac{\sigma_x}E,\qquad \varepsilon_y=\varepsilon_z=-\nu\,\frac{\sigma_x}E.$$
-
-Pro běžné materiály je $\nu$ mezi $0{,}2$ a $0{,}5$. Působí-li napětí ve více směrech, příspěvky se sečtou. Smykové napětí způsobí jen zkos, úměrně *modulu pružnosti ve smyku* $G$. V rovině tedy platí
-
-$$\varepsilon_x=\frac{1}{E}(\sigma_x-\nu\sigma_y),\qquad \varepsilon_y=\frac{1}{E}(\sigma_y-\nu\sigma_x),\qquad \gamma_{xy}=\frac{\tau_{xy}}{G}.$$ (mk-rovina)
-
-Dvě čísla, $E$ a $\nu$, popisují izotropní materiál úplně, protože $G=\frac{E}{2(1+\nu)}$.
-
-### Dřevo
-
-Dřevo má ve směru vláken $L$ a napříč nimi $R$ různé moduly. Pro osy ve směru $L$ a $R$ zapíšeme zákon maticí,
-
-$$\begin{pmatrix}\varepsilon_L\\\varepsilon_R\\\gamma_{LR}\end{pmatrix}=\begin{pmatrix}\frac1{E_L}&-\frac{\nu_{LR}}{E_L}&0\\[2pt]-\frac{\nu_{LR}}{E_L}&\frac1{E_R}&0\\[2pt]0&0&\frac1{G_{LR}}\end{pmatrix}\begin{pmatrix}\sigma_L\\\sigma_R\\\tau_{LR}\end{pmatrix}.$$ (mk-drevo)
-
-Místo dvou konstant potřebujeme čtyři. Pro smrk jsou přibližně $E_L=10\,\mathrm{GPa}$, $E_R=0{,}8\,\mathrm{GPa}$, $G_{LR}=0{,}6\,\mathrm{GPa}$ a $\nu_{LR}=0{,}4$. Podél vláken je tedy smrk asi dvanáctkrát tužší než napříč. Nejsou-li vlákna rovnoběžná s hranou dílce, matici pootočíme podobně jako tenzor vodivosti v přednášce o anizotropii a nuly z ní zmizí. Tah pak dílec i zkosí.
-
-### Proč dřevo praská podél vláken
-
-Rozhoduje porovnání napětí s pevností a ta je u dřeva v různých směrech velmi rozdílná. Podél vláken snese řádově desítky megapascalů, v tahu napříč vlákny a ve smyku podél vláken jen jednotky megapascalů.
-
-**Příklad.** Lať je tažena napětím $20\,\mathrm{MPa}$ ve směru své délky, ale vlákna jsou od ní odkloněná o $10^\circ$. Jaké napětí působí napříč vlákny a jaký je smyk podél vláken?
-
-**Řešení.** V osách latě je jediné nenulové napětí $\sigma_x=20\,\mathrm{MPa}$. Po otočení os o úhel $\alpha$ vyjde
-$$\sigma_L=\sigma_x\cos^2\alpha,\qquad\sigma_R=\sigma_x\sin^2\alpha,\qquad|\tau_{LR}|=\sigma_x\sin\alpha\cos\alpha.$$
-Číselně $\sigma_L\approx19{,}4\,\mathrm{MPa}$, $\sigma_R\approx 0{,}6\,\mathrm{MPa}$ a $|\tau_{LR}|\approx 3{,}4\,\mathrm{MPa}$. Podél vláken má dřevo velkou rezervu, ale smyk už tvoří podstatnou část jeho pevnosti. Při dalším zvyšování zátěže proto trhlina poběží podél vláken, i když lať táhneme skoro ve směru vláken. Z toho plyne i praktické pravidlo pro návrh: tenké dílce orientujeme vlákny podél namáhání a v obloucích raději lepíme lamely, než abychom tvar vyřízli z jednoho prkna.
-
-## Napětí v ohybu
-
-Vraťme se k polici. V přednášce o lineární aproximaci jsme viděli, že při ohybu se jedna strana desky prodlužuje, druhá zkracuje a střední vrstva svou délku nemění. Deformace ve vzdálenosti $z$ od střední vrstvy je úměrná $z$ a zakřivení $\frac1R$,
-$$\varepsilon=\frac zR.$$
-Hookův zákon dá napětí $\sigma=E\frac zR$ a z přednášky o integrálu víme, že zakřivení určuje ohybový moment, $\frac 1R=\frac{M}{EI}$. Modul pružnosti se zkrátí,
-
-$$\sigma=\frac{M}{I}\,z.$$ (mk-ohyb)
-
-Napětí roste lineárně od střední vrstvy a největší je na povrchu, pro $z=\frac h2$.
-
-**Příklad (vydrží police?).** Police s rozpětím $L=800\,\mathrm{mm}$, šířkou $b=250\,\mathrm{mm}$ a tloušťkou $h=18\,\mathrm{mm}$ nese zatížení $q=0{,}3\,\mathrm N/\mathrm{mm}$. Určete největší napětí.
-
-**Řešení.** Ohybový moment je největší uprostřed,
-$$M=\frac{qL^2}8=\frac{0{,}3\cdot 800^2}{8}=24\,000\,\mathrm{N\,mm}.$$
-Kvadratický moment známe, $I=\frac{bh^3}{12}=121\,500\,\mathrm{mm}^4$. Na povrchu je
-$$\sigma_{\max}=\frac{M}{I}\cdot\frac h2=\frac{24\,000}{121\,500}\cdot 9\approx 1{,}8\,\mathrm{MPa}.$$
-
-```{figure} napeti_ohyb.png
-Napětí v polici uprostřed rozpětí. Horní povrch je tlačený, dolní tažený a střední vrstva je bez napětí.
-```
-
-Pevnost dřevotřísky v ohybu je řádově $10\,\mathrm{MPa}$. Police má tedy několikanásobnou rezervu a nezlomí se. Přesto se prohne o $5{,}3\,\mathrm{mm}$, což je vidět. U nábytkových desek obvykle rozhoduje *tuhost*, ne pevnost.
-
-```{admonition} Otázka
-:class: tip
-Největší napětí v obdélníkovém průřezu lze psát $\sigma_{\max}=\frac{6M}{bh^2}$. Jak se změní napětí a jak průhyb, zdvojnásobíme-li tloušťku a zatížení zůstane?
-```
-
-```{admonition} Odpověď
-:class: dropdown
-Napětí je nepřímo úměrné $h^2$, klesne tedy na čtvrtinu. Průhyb je nepřímo úměrný $h^3$ a klesne na osminu. Vlastní tíhu přitom zanedbáváme.
-```
-
-## Jak číst mapu ze simulace
-
-Program spočítá v každém místě všechny složky napětí. Obrázek ukazuje jen jednu z nich, a proto vždy zjistěte, kterou.
-
-* **Napětí ve směru osy** ($\sigma_x$) se hodí pro ohýbané a tažené dílce. Kladné je tah, záporné tlak.
-* **Největší hlavní napětí** ukazuje nejsilnější tah bez ohledu na směr. Hodí se pro křehké materiály, například sklo a keramiku.
-* **Redukované napětí** (von Mises) shrnuje všechny složky do jednoho čísla pro srovnání s mezí kluzu. Je určené hlavně pro kovy. Pro dřevo se nehodí, protože nerozlišuje směr vláken.
-* **U dřeva** sledujte zvlášť napětí podél vláken, napříč vlákny a smyk. Každé porovnejte s jinou pevností.
-
-Nejvyšší hodnoty bývají u otvorů, vrubů, ostrých vnitřních rohů a spojů. Zaoblený roh napětí snižuje.
-
-### Rovnováha
-
-Napětí v sousedních místech spolu souvisejí. Na každý kousek materiálu působí síly od okolí a tíha a součet těchto sil musí být nulový. Zápis této podmínky má stejnou stavbu jako ustálená rovnice kontinuity z minulé přednášky,
-$$\operatorname{div}\sigma+\vec f=\vec 0,$$
-kde $\vec f$ je objemová síla, například tíha. Místo tepla tu tělesem „teče“ síla od zatížení k podporám. Spolu s Hookovým zákonem a podmínkami na okraji (kde je výrobek podepřený a kde zatížený) je to úplná úloha, kterou řeší simulační program. Jak ji řeší, uvidíme v poslední přednášce.
-
-## Pro zájemce a další obory
-
-````{prf:algorithm} Mechanika kontinua: o co jde
-:class: dropdown
-
-* Dřevěný trám, sloup, kmen stromu nebo lepený spoj se pod zatížením deformují a uvnitř materiálu vznikají síly, které ho mohou porušit. Abychom mohli posoudit, zda konstrukce vydrží a kolik se prohne, potřebujeme tyto deformace a vnitřní síly popsat čísly a dát je do souvislosti s vnějším zatížením.
-* Uvidíme, že deformace je derivace posunutí podle polohy, vztah mezi deformací a vnitřními silami je konstitutivní zákon (Hookův zákon) a rovnováha sil vede na rovnici se stejnou strukturou, jakou má rovnice kontinuity z přednášky o vektorových polích. Ve 2D a 3D se z čísel stanou matice, tedy tenzory deformace a napětí, a u anizotropního materiálu, jako je dřevo, zprostředkuje vztah mezi nimi matice tuhosti.
-* Získané rovnice umíme řešit jen pro jednoduché tvary těles. Pro ostatní použijeme metodu konečných prvků a na jejím základě spočítáme deformaci dřevěného nosníku. Ukážeme si, že u dřeva záleží nejen na tom, jak je nosník dlouhý, ale i na tom, jak v něm vedou vlákna.
-
-Mechanika kontinua popisuje těleso jako spojité prostředí. Neřešíme jednotlivá vlákna, buňky nebo molekuly, ale veličiny, které jsou funkcemi polohy, například posunutí, deformaci a napětí. To je stejný přístup, jaký jsme použili u transportních dějů, kde jsme vlhkost nebo teplotu také popisovali spojitou funkcí polohy a času. Všechny obrázky a čísla v této přednášce vytvořil skript {download}`simulace.py <simulace.py>`, který používá jen knihovny `numpy` a `matplotlib`.
-
-````
-
-````{prf:algorithm} Deformace prutu: souvislosti a výpočty v programu ANSYS
-:class: dropdown
-
-S deformací prutu jsme se již setkali v přednášce o derivaci, viz {ref}`derivace-strain`. Zopakujme si hlavní myšlenky. Uvažujme přímý prut, jehož osa leží na ose $x$. Prut namáháme ve směru jeho osy, tedy tahem nebo tlakem. Bod, který byl před zatížením v místě $x$, se po zatížení posune do místa $x+u(x)$. Funkci $u(x)$ nazýváme *posunutí*. Kladné posunutí znamená posun ve směru osy $x$.
-
-Deformace je bezrozměrná veličina, protože dělíme délku délkou. Kladná deformace znamená prodloužení (tah), záporná zkrácení (tlak). Hodnoty u stavebních materiálů jsou malé, řádově $10^{-4}$ až $10^{-3}$. Často se proto udávají v procentech nebo v promile.
-
-Všimněte si, že posunutí samo o sobě o namáhání nic neříká. Posuneme-li celý prut o stejnou vzdálenost, je $u$ konstantní, deformace je nulová a materiál není namáhán. Namáhání způsobuje až *nerovnoměrnost* posunutí, a tu měří derivace. Je to stejná situace jako u vedení tepla, kde tok tepla nezpůsobuje teplota, ale její nerovnoměrnost, tedy gradient. Další důvody, proč je deformace pro popis namáhání vhodnější než posunutí, jsme uvedli v části {ref}`derivace-strain`. Tam jsou i výsledky výpočtu v programu ANSYS pro {ref}`prut v tahu <fig-posun-prut>` a pro {ref}`zkušební tyč se zúženou částí <fig-posun-kost>`. Ukazují, že posunutí se po délce prutu sčítá, kdežto deformace popisuje namáhání materiálu v daném místě.
-
-````
 
 ````{prf:algorithm} Příklad: smrkový sloupek
 :class: dropdown
@@ -340,6 +155,56 @@ Rovnice {eq}`mk4` má stejný tvar jako rovnice stacionárního vedení tepla v 
 Rozdíl ve znaménku konstitutivního zákona ($q=-\lambda T'$, ale $\sigma=+Eu'$) je jen konvence: teplo teče proti gradientu, zatímco tah je kladný, když se prut prodlužuje. V rovnici rovnováhy {eq}`mk3` proto vystupuje $-N$ v roli toku. Této analogie se budeme držet i ve více rozměrech. Napětí je v mechanice obdobou toku a rovnice rovnováhy obdobou rovnice kontinuity.
 
 ````
+
+## Deformace v rovině
+
+### Protažení, zkos a otočení
+
+https://youtu.be/5AMXMQyx3jw
+
+V rovině se bod $(x,y)$ posune o vektor $\vec u=(u,v)$, kde $u(x,y)$ je posunutí ve směru osy $x$ a $v(x,y)$ ve směru osy $y$. Použijeme-li na každou složku lineární aproximaci pro dvě proměnné, dostáváme pro sousední bod $(x+\Delta x,y+\Delta y)$
+
+$$\begin{pmatrix}u(x+\Delta x,y+\Delta y)\\v(x+\Delta x,y+\Delta y)\end{pmatrix}\approx\begin{pmatrix}u(x,y)\\v(x,y)\end{pmatrix}+\begin{pmatrix}\frac{\partial u}{\partial x}&\frac{\partial u}{\partial y}\\[2pt]\frac{\partial v}{\partial x}&\frac{\partial v}{\partial y}\end{pmatrix}\begin{pmatrix}\Delta x\\\Delta y\end{pmatrix}.$$
+
+Matice parciálních derivací se nazývá *Jacobiho matice* a značí se $\nabla\vec u$. Podobně jako v 1D, posunutí o konstantní vektor těleso nenamáhá. Celou informaci o tom, jak se okolí bodu deformuje, nese matice $\nabla\vec u$. Rozeberme si význam jejích prvků.
+
+* **Protažení ve směru os.** Úsečka délky $\Delta x$ rovnoběžná s osou $x$ se prodlouží přibližně o $\frac{\partial u}{\partial x}\Delta x$. Relativní prodloužení ve směru osy $x$ je tedy $\varepsilon_x=\frac{\partial u}{\partial x}$, stejně jako v 1D. Podobně $\varepsilon_y=\frac{\partial v}{\partial y}$.
+* **Zkos.** Konec vodorovné úsečky se posune svisle o $\frac{\partial v}{\partial x}\Delta x$, úsečka se tedy pootočí proti směru hodinových ručiček o úhel přibližně $\frac{\partial v}{\partial x}$. Svislá úsečka se podobně pootočí po směru hodinových ručiček o úhel přibližně $\frac{\partial u}{\partial y}$. Pravý úhel mezi nimi se zmenší o
+$$\gamma_{xy}=\frac{\partial u}{\partial y}+\frac{\partial v}{\partial x}.$$
+Tato veličina se nazývá *zkos* (úhlová deformace, anglicky *shear strain*). Čtverec se zkosením mění na kosočtverec.
+* **Otočení.** Pokud je $\frac{\partial v}{\partial x}=-\frac{\partial u}{\partial y}$, otočí se obě úsečky o stejný úhel stejným směrem. Pravý úhel se nezmění, délky také ne. Okolí bodu se jen otočí jako tuhé těleso a materiál není namáhán.
+
+```{figure} obr_deformace.png
+Čtverec (šedě) a jeho obraz po deformaci s danou Jacobiho maticí $\nabla\vec u$ (matice zapsány po řádcích). Při otočení je Jacobiho matice nenulová, ale tenzor deformace $\varepsilon$ je nulový. Posunutí jsou pro názornost velká, ve skutečnosti jsou deformace o několik řádů menší.
+```
+
+### Tenzor malých deformací
+
+Otočení materiál nenamáhá, a proto ho chceme z Jacobiho matice odstranit. Každou čtvercovou matici je možné zapsat jako součet symetrické a antisymetrické matice. Pro Jacobiho matici to znamená
+
+$$\nabla\vec u=\underbrace{\frac12\left(\nabla\vec u+(\nabla\vec u)^T\right)}_{\varepsilon}+\underbrace{\frac12\left(\nabla\vec u-(\nabla\vec u)^T\right)}_{\text{otočení}}.$$
+
+Antisymetrická část má na diagonále nuly a mimo diagonálu $\pm\frac12\left(\frac{\partial v}{\partial x}-\frac{\partial u}{\partial y}\right)$, což je úhel otočení. Symetrická část je *tenzor malých deformací*
+
+$$\varepsilon=\begin{pmatrix}\varepsilon_x&\frac12\gamma_{xy}\\[2pt]\frac12\gamma_{xy}&\varepsilon_y\end{pmatrix}=\begin{pmatrix}\frac{\partial u}{\partial x}&\frac12\left(\frac{\partial u}{\partial y}+\frac{\partial v}{\partial x}\right)\\[2pt]\frac12\left(\frac{\partial u}{\partial y}+\frac{\partial v}{\partial x}\right)&\frac{\partial v}{\partial y}\end{pmatrix}.$$ (mk5)
+
+Na diagonále jsou poměrná prodloužení, mimo diagonálu poloviny zkosů. Z přednášek o vlastních směrech a o [anizotropii](../anizotropie/index.md) o takové matici víme dvě důležité věci. Při otočení souřadné soustavy se transformuje jako tenzor, tedy vzorcem $R^T\varepsilon\,R$. A protože je symetrický, existuje souřadná soustava, ve které je diagonální. Ve směrech vlastních vektorů (*hlavních směrech*) se materiál jen protahuje nebo zkracuje a nezkosí se. Na diagonále jsou pak *hlavní deformace*, tedy vlastní čísla.
+
+Pozor na faktor $\frac12$. V technické literatuře a v programech se často pracuje se zkosem $\gamma_{xy}$, zatímco v tenzoru vystupuje $\varepsilon_{xy}=\frac12\gamma_{xy}$. Je potřeba vždy ověřit, o kterou veličinu jde.
+
+Slovo *malých* v názvu připomíná, že jsme použili lineární aproximaci. Pro velká posunutí a velká otočení (ohnutý prut, kterým otáčíme o desítky stupňů) by tenzor {eq}`mk5` dával nesmyslné výsledky a používají se složitější míry deformace. Pro běžné stavební a nábytkové konstrukce je však lineární teorie zcela postačující.
+
+**Příklad.** Posunutí bodů tenké desky je $u=0{,}002x+0{,}003y$, $v=0{,}001x-0{,}001y$. Určete tenzor deformace, zkos a hlavní deformace.
+
+**Řešení.** Jacobiho matice je sestavená z parciálních derivací,
+$$\nabla\vec u=\begin{pmatrix}0{,}002&0{,}003\\0{,}001&-0{,}001\end{pmatrix}.$$
+Prvky na diagonále zůstanou, prvky mimo diagonálu nahradíme jejich průměrem,
+$$\varepsilon=\begin{pmatrix}0{,}002&0{,}002\\0{,}002&-0{,}001\end{pmatrix}.$$
+Ve směru osy $x$ se tedy materiál prodlužuje o $0{,}2\,\%$, ve směru $y$ se o $0{,}1\,\%$ zkracuje a zkos je $\gamma_{xy}=0{,}003+0{,}001=0{,}004$.
+
+Hlavní deformace jsou vlastní čísla. Pro přehlednost počítáme v tisícinách, tedy s maticí $\begin{pmatrix}2&2\\2&-1\end{pmatrix}$,
+$$(2-\lambda)(-1-\lambda)-4=\lambda^2-\lambda-6=(\lambda-3)(\lambda+2)=0.$$
+Hlavní deformace jsou $0{,}003$ a $-0{,}002$. Největší prodloužení, $0{,}3\,\%$, tedy není ve směru osy $x$, ale ve směru vlastního vektoru $(2,1)$. Kolmo na něj, ve směru $(-1,2)$, se materiál nejvíc zkracuje. V těchto dvou směrech nedochází ke zkosu.
 
 ````{prf:algorithm} Lineární aproximace rovinné transformace
 :class: dropdown
@@ -494,7 +359,34 @@ $$\varepsilon_{ij}=\frac12\left(\frac{\partial u_i}{\partial x_j}+\frac{\partial
 
 ````
 
-````{prf:algorithm} Symetrie tenzoru napětí a hlavní napětí ve 3D
+## Napětí v rovině
+
+### Tenzor napětí
+
+V 1D stačilo k popisu vnitřních sil jedno číslo. Ve 2D a 3D je situace složitější. Představme si, že tělesem vedeme myšlený řez, a uvažujme malou plošku $\Delta S$ tohoto řezu s jednotkovým normálovým vektorem $\vec n$. Materiál na jedné straně řezu působí na materiál na druhé straně silou $\Delta\vec F$. Podíl
+
+$$\vec t=\lim_{\Delta S\to0}\frac{\Delta\vec F}{\Delta S}$$
+
+je *vektor napětí*. Má jednotku pascal a obecně nemá směr normály. Jeho složka ve směru normály je *normálové napětí* (tah nebo tlak), složka v rovině řezu je *smykové napětí*. Vektor napětí závisí nejen na bodě, ale i na orientaci řezu. Představte si dřevěný hranol tažený ve směru osy. Na příčném řezu je velké normálové napětí, na podélném řezu žádné.
+
+Ve 2D si zapamatujme vektory napětí na dvou řezech kolmých k osám:
+
+* na řezu s normálou $\vec n=(1,0)$ je vektor napětí $(\sigma_x,\tau_{xy})$,
+* na řezu s normálou $\vec n=(0,1)$ je vektor napětí $(\tau_{yx},\sigma_y)$.
+
+Zde $\sigma_x$, $\sigma_y$ jsou normálová napětí a $\tau_{xy}$, $\tau_{yx}$ smyková napětí. Ukazuje se, že tyto čtyři hodnoty určují vektor napětí na libovolném řezu. Z rovnováhy sil na malém trojúhelníku, jehož dvě strany jsou rovnoběžné s osami a třetí strana má normálu $\vec n$, se odvodí *Cauchyho vztah*
+
+$$\vec t=\sigma\,\vec n,\qquad \sigma=\begin{pmatrix}\sigma_x&\tau_{xy}\\\tau_{yx}&\sigma_y\end{pmatrix}.$$ (mk6)
+
+Matice $\sigma$ se nazývá *tenzor napětí* (anglicky *stress tensor*). Vektor napětí na libovolném řezu dostaneme vynásobením tenzoru napětí normálovým vektorem. To je zcela analogické k toku vektorového pole. Tam jsme množství veličiny, které projde ploškou, počítali jako skalární součin toku s normálou. Zde potřebujeme vektor (sílu), a proto násobíme maticí.
+
+```{figure} obr_element.png
+Napětí působící na stěny malého obdélníkového elementu materiálu. Kladné normálové napětí je tah, tedy směřuje ven z elementu. Na protilehlých stěnách mají napětí opačný směr. Uvnitř elementu působí objemová síla, například tíha.
+```
+
+Element se neotáčí, a proto musí být smyková napětí na sousedních stěnách stejná, $\tau_{xy}=\tau_{yx}$. Tenzor napětí je tedy symetrický.
+
+````{prf:algorithm} Symetrie tenzoru napětí
 :class: dropdown
 
 Smyková napětí na obrázku elementu tvoří dvě dvojice sil. Napětí $\tau_{xy}$ na svislých stěnách (síla $\tau_{xy}\Delta y$ na rameni $\Delta x$) otáčí elementem proti směru hodinových ručiček, napětí $\tau_{yx}$ na vodorovných stěnách (síla $\tau_{yx}\Delta x$ na rameni $\Delta y$) po směru hodinových ručiček. Element se neotáčí, a proto je součet momentů nulový,
@@ -507,64 +399,77 @@ $$\sigma=\begin{pmatrix}\sigma_x&\tau_{xy}&\tau_{xz}\\\tau_{xy}&\sigma_y&\tau_{y
 
 šest nezávislých složek, stejně jako tenzor deformace.
 
-**Hlavní napětí**
-
-Tenzor napětí se při otočení souřadnic transformuje stejně jako tenzor deformace. Transformaci tenzoru známe z přednášky o [anizotropii](../anizotropie/index.md). Můžeme s ní například tah ve směru jedné osy přepočítat do anatomických směrů dřeva se skloněnými vlákny. V pootočené soustavě se objeví smykové napětí. To je u dřeva důležité, protože jeho pevnost ve smyku podél vláken je více než desetkrát menší než pevnost v tahu.
-
 ````
 
-````{prf:algorithm} Rovnice statické rovnováhy
+### Hlavní napětí
+
+Tenzor napětí se při otočení souřadnic transformuje stejně jako tenzor deformace. Transformaci tenzoru známe z přednášky o [anizotropii](../anizotropie/index.md). Můžeme s ní například tah ve směru jedné osy přepočítat do anatomických směrů dřeva se skloněnými vlákny. V pootočené soustavě se objeví smykové napětí. To je u dřeva důležité, protože jeho pevnost ve smyku podél vláken je více než desetkrát menší než pevnost v tahu podél vláken.
+
+Protože je tenzor napětí symetrický, existují ve 3D tři navzájem kolmé *hlavní směry*, ve kterých je diagonální. Na řezech kolmých k hlavním směrům nepůsobí žádné smykové napětí a normálová napětí na nich, *hlavní napětí*, jsou vlastní čísla tenzoru napětí. Největší hlavní napětí je největší tah, který v daném bodě působí na jakýkoliv řez. Proto se v programech pro výpočet konstrukcí často zobrazují právě hlavní napětí a hlavní směry.
+
+**Příklad (kroucený kolík).** Na povrchu krouceného kolíku působí čistý smyk $\tau=6\,\mathrm{MPa}$. Jaká jsou hlavní napětí?
+
+**Řešení.** Tenzor napětí je $\sigma=\begin{pmatrix}0&6\\6&0\end{pmatrix}$. Vlastní čísla splňují $\lambda^2-36=0$, tedy $\lambda=\pm 6\,\mathrm{MPa}$, a vlastní směry jsou $(1,1)$ a $(1,-1)$. Smyk v osách kolíku je tedy totéž co tah pod úhlem $45^\circ$ a stejně velký tlak kolmo na něj. Zkuste zkroutit křídu. Je křehká a slabá v tahu, a proto se zlomí po šroubovici skloněné o $45^\circ$.
+
+````{prf:algorithm} Příklad: proč trubky praskají podélně
 :class: dropdown
 
-Odvodíme podmínku rovnováhy sil pro malý element materiálu z obrázku výše, stejně jako jsme v přednášce o [vektorových polích](../vektorove_pole/index.md) odvodili rovnici kontinuity bilancí toku přes stěny malého elementu. Element má rozměry $\Delta x$, $\Delta y$ a jednotkovou tloušťku. Na jednotku objemu působí *objemová síla* $\vec f=(f_x,f_y)$, nejčastěji tíha, $\vec f=(0,-\rho g)$.
+<div class='obtekat'>
 
-Sečteme síly ve směru osy $x$. Na pravou stěnu působí síla $\sigma_x(x+\Delta x,y)\Delta y$, na levou $-\sigma_x(x,y)\Delta y$, na horní $\tau_{xy}(x,y+\Delta y)\Delta x$, na dolní $-\tau_{xy}(x,y)\Delta x$ a uvnitř objemová síla $f_x\Delta x\Delta y$. Součet musí být nulový,
+\iffalse
 
-$$\bigl[\sigma_x(x+\Delta x,y)-\sigma_x(x,y)\bigr]\Delta y+\bigl[\tau_{xy}(x,y+\Delta y)-\tau_{xy}(x,y)\bigr]\Delta x+f_x\Delta x\Delta y=0.$$
-
-Vydělíme součinem $\Delta x\Delta y$ a provedeme limitní přechod. Rozdíly se změní v parciální derivace. Stejně postupujeme ve směru osy $y$.
-
-```{prf:definition} Rovnice rovnováhy
-:nonumber:
-Těleso je v rovnováze, pokud složky tenzoru napětí splňují ve 2D rovnice
-
-$$\begin{aligned} \frac{\partial\sigma_x}{\partial x}+\frac{\partial\tau_{xy}}{\partial y}+f_x&=0,\\ \frac{\partial\tau_{xy}}{\partial x}+\frac{\partial\sigma_y}{\partial y}+f_y&=0 \end{aligned}$$ (mk7)
-
-a ve 3D rovnice
-$$\begin{aligned} \frac{\partial\sigma_x}{\partial x}+\frac{\partial\tau_{xy}}{\partial y}+\frac{\partial\tau_{xz}}{\partial z}+f_x&=0,\\ \frac{\partial\tau_{xy}}{\partial x}+\frac{\partial\sigma_y}{\partial y}+\frac{\partial\tau_{yz}}{\partial z}+f_y&=0,\\ \frac{\partial\tau_{xz}}{\partial x}+\frac{\partial\tau_{yz}}{\partial y}+\frac{\partial\sigma_z}{\partial z}+f_z&=0. \end{aligned}$$
-Zkráceně píšeme
-
-$$\operatorname{div}\sigma+\vec f=\vec 0,$$ (mk8)
-
-kde divergence tenzoru znamená divergenci každého jeho řádku.
+```{figure} ../integraly2/hoop_stress.png
+Schema válcové nádoby pod tlakem a řezy, v nichž počítáme namáhání.
 ```
 
-Každá z rovnic {eq}`mk7` má tvar divergence vektorového pole: v první rovnici je to pole $(\sigma_x,\tau_{xy})$, tedy první řádek tenzoru napětí. Řádky tenzoru napětí se tak chovají jako toky, v tomto případě toky síly, a rovnice rovnováhy je obdobou stacionární rovnice kontinuity $\operatorname{div}\vec\jmath=\sigma_{\text{zdroje}}$ se zdroji $\vec f$. Pro jednorozměrný prut přejde {eq}`mk7` na rovnici {eq}`mk3`.
+\fi
 
-Pokud se těleso pohybuje (kmitání, rázy), je na pravé straně místo nuly součin hustoty a zrychlení, $\rho\frac{\partial^2\vec u}{\partial t^2}$. To je druhý Newtonův zákon pro element materiálu. V *statice* se zabýváme tělesy v klidu a pracujeme s rovnicemi {eq}`mk8`.
+\iffalse 
 
-**Okrajové podmínky.** Stejně jako u transportních dějů rozlišujeme dva typy okrajových podmínek.
+```{figure} ../integraly2/impregnacni_komora.jpg
+Znalost napětí, které tlak způsobí na obalu nádoby, je důležitá pro práci s tlakovými a podtlakovými nádobami. Ty jsou nejčastěji cylindrické nebo kulové. Na obrázku unikátní zařízení pro tlakovou impregnaci ve VCJR v Útěchově se soustavou trubek a tlakových  nádob. Zdroj: J. Dömény.
+```
 
-* Na části povrchu je předepsáno posunutí: vetknutí ($\vec u=\vec 0$), kluzná podpora (nulová jen jedna složka posunutí). To je obdoba předepsané teploty na okraji.
-* Na zbytku povrchu je předepsán vektor napětí, tedy podle {eq}`mk6` podmínka $\sigma\vec n=\vec t$, kde $\vec t$ je zatížení povrchu. Na nezatíženém povrchu je $\sigma\vec n=\vec 0$. To je obdoba předepsaného toku na okraji.
+```{figure} ../integraly2/popraskane_trubky.jpg
+Natlakovaná válcová nádoba modeluje i trubku pod tlakem. Takové trubky praskají podélně, protože v tom směru je dvojnásobné tahové napětí. Na obrázku jsou vodovodní trubky roztrhané mrazem. Zdroj: http://datagenetics.com/blog/december22013, Ian Mercer.
+```
+
+\fi
+
+</div>
+
+Uvažujme natlakovanou válcovou nádobu s tlakem $p$, výškou $L$, poloměrem podstavy $r$ a stěnou o tloušťce $t$. 
+
+Vypočteme namáhání silou v ose, tj. namáhání řezu A. Obsah řezu (vyšrafováno červeně) je $2\pi r t$. Na dno a víko působí síla $F=p\pi r^2$ a v řezu A kolmém na osu válce je tahové napětí $$\sigma_{p} = \frac FS=\frac {p\pi r^2}{2\pi rt}=\frac {pr}{2t}.$$ 
+
+Směrem radiálně od osy se tlaková síla rozkládá na celou plochu pláště válce a v tomto směru je tahové napětí minimální. 
+
+Vypočteme poslední složku přispívající k namáhání pláště válce, obvodové napětí. K tomu musíme vypočítat sílu, která působí po obvodě válce, tj. která se snaží válec roztrhnout v řezu B. Tento řez má obsah (červeně vyznačeno) $2Lt$. Nejtěžší bude najít celkovou sílu, která od sebe oddaluje dvě poloviny pláště. To je místo, kde zapojíme integrál. 
+
+Kousek pláště válce odpovídající úhlu $\Delta \alpha$ má obsah $rL\Delta \alpha$ a tlaková síla na tento kousek je součin tlaku a obsahu, tj. $$\Delta F=pS=p Lr\Delta \alpha .$$ Směr je kolmý k plášti válce a s vodorovnou osou svírá úhel $\alpha$.  Průmět této síly do vodorovného směru je $$\Delta F_x=pLr\Delta \alpha \cos \alpha$$ a tyto příspěvky musíme posčítat na intervalu $\alpha \in \left[-\frac\pi 2,\frac \pi 2\right]$. Celková síla, která se snaží nádobu roztrhnout podélně je 
+\dm$$F_x=\int_{-\frac \pi2}^{\frac \pi 2} prL \cos \alpha \,\mathrm d \alpha  =prL [\sin \alpha]_{-\frac \pi 2}^{\frac \pi 2}=prL \left[\sin\frac \pi 2 -\sin\left(-\frac \pi2 \right)\right]=2p rL.$$ Povrch na který tato síla působí odpovídá dvěma podélným hranám (červeně na řezu B), tj. má obsah $2Lt$ a napětí je tedy 
+$$\sigma_{h}=\frac{2pLr}{2Lt}=\frac{pr}t=2\sigma_p.$$ Vidíme, že toto napětí je dvojnásobkem napětí v podélné ose. 
+
+Ještě je vhodné ověřit, že svislý průmět, tj. $$\Delta F_y=pLr\Delta \alpha \sin \alpha$$ k namáhání nepřispívá, protože 
+\dm$$F_y=\int_{-\frac \pi2}^{\frac \pi 2} prL \sin \alpha \,\mathrm d \alpha  =0.$$ To však je možné očekávat i ze symetrie.
+
+Pokud se chcete dozvědět více, zkuste Google a heslo "hoop stress".
 
 ````
 
-````{prf:algorithm} Bilance rovnic a neznámých
-:class: dropdown
+## Hookův zákon v rovině
 
-Shrňme, co máme k dispozici pro trojrozměrné těleso.
+### Izotropní materiál
 
-| Veličina | Počet neznámých funkcí | Rovnice | Počet rovnic |
-|---|---|---|---|
-| posunutí $\vec u$ | 3 | rovnice rovnováhy {eq}`mk8` | 3 |
-| tenzor deformace $\varepsilon$ | 6 | geometrické vztahy {eq}`mk5` | 6 |
-| tenzor napětí $\sigma$ | 6 | konstitutivní zákon | 6 |
-| **celkem** | **15** | | **15** |
+Táhneme-li gumičku, prodlužuje se a zároveň se zužuje. Toto příčné zúžení popisuje *Poissonovo číslo* $\nu$. Při tahu ve směru osy $x$ je
 
-Rovnice rovnováhy a geometrické vztahy platí pro každý materiál. Abychom měli stejně rovnic jako neznámých, chybí šest rovnic, které vyjadřují vlastnosti konkrétního materiálu. To je Hookův zákon pro trojrozměrné těleso.
+$$\varepsilon_x=\frac{\sigma_x}E,\qquad \varepsilon_y=\varepsilon_z=-\nu\,\frac{\sigma_x}E.$$
 
-````
+Pro běžné materiály je $\nu$ mezi $0{,}2$ a $0{,}5$. Působí-li současně napětí ve více směrech, příspěvky se sčítají. Tomu se říká *princip superpozice* a je důsledkem linearity. Smykové napětí způsobí jen zkos, úměrně *modulu pružnosti ve smyku* $G$. V rovině tedy platí
+
+$$\varepsilon_x=\frac{1}{E}(\sigma_x-\nu\sigma_y),\qquad \varepsilon_y=\frac{1}{E}(\sigma_y-\nu\sigma_x),\qquad \gamma_{xy}=\frac{\tau_{xy}}{G}.$$ (mk-rovina)
+
+Dvě čísla, $E$ a $\nu$, popisují izotropní materiál úplně, protože $G=\frac{E}{2(1+\nu)}$.
 
 ````{prf:algorithm} Hookův zákon ve 3D: izotropní materiál, matice poddajnosti a tuhosti
 :class: dropdown
@@ -596,6 +501,16 @@ Matice $S$ typu $6\times6$ se nazývá *matice poddajnosti*, inverzní matice $D
 Nejobecnější lineární vztah mezi šesti a šesti veličinami by měl $36$ konstant. Díky symetrii matice $S$ zbývá jen $21$ nezávislých konstant. Tolik je potřeba k popisu obecného *anizotropního* materiálu, jehož vlastnosti závisí na směru.
 
 ````
+
+### Dřevo
+
+Dřevo má ve směru vláken $L$ a napříč nimi $R$ různé moduly. Pro osy ve směru $L$ a $R$ zapíšeme zákon maticí,
+
+$$\begin{pmatrix}\varepsilon_L\\\varepsilon_R\\\gamma_{LR}\end{pmatrix}=\begin{pmatrix}\frac1{E_L}&-\frac{\nu_{LR}}{E_L}&0\\[2pt]-\frac{\nu_{LR}}{E_L}&\frac1{E_R}&0\\[2pt]0&0&\frac1{G_{LR}}\end{pmatrix}\begin{pmatrix}\sigma_L\\\sigma_R\\\tau_{LR}\end{pmatrix}.$$ (mk-drevo)
+
+Místo dvou konstant potřebujeme čtyři. Pro smrk jsou přibližně $E_L=10\,\mathrm{GPa}$, $E_R=0{,}8\,\mathrm{GPa}$, $G_{LR}=0{,}6\,\mathrm{GPa}$ a $\nu_{LR}=0{,}4$. Podél vláken je tedy smrk asi dvanáctkrát tužší než napříč. Důležitý je i poměr $\frac{E_L}{G_{LR}}\approx 16$. U izotropního materiálu je tento poměr nejvýše $3$. Dřevo je tedy ve smyku podél vláken velmi poddajné.
+
+Nuly v matici znamenají, že normálová napětí nezpůsobují zkosy a smyková napětí nezpůsobují prodloužení. To platí jen v osách $L$ a $R$. V reálném řezivu vlákna nevedou přesně podél osy dílce. Mohou být skloněná kvůli točitosti kmene, kvůli způsobu pořezu nebo v okolí suku. Matici potom pootočíme podobně jako tenzor vodivosti v přednášce o anizotropii a nuly z ní zmizí. Protažení tedy vyvolá i smykové napětí, materiál se při tahu zároveň zkosí. Kvůli malému modulu pružnosti ve smyku sníží i malý sklon vláken tuhost znatelně. Při sklonu vláken $1:10$ (úhel $5{,}7^\circ$) je modul pružnosti smrku podél dílce o $12\,\%$ menší. Proto normy pro třídění řeziva podle pevnosti omezují přípustnou odchylku vláken.
 
 ````{prf:algorithm} Hookův zákon ve 3D: ortotropní materiál, dřevo
 :class: dropdown
@@ -755,6 +670,125 @@ Matice již nemá nuly. Protažení ve směru osy $x$ tedy vyvolá i smykové na
 
 ````
 
+### Proč dřevo praská podél vláken
+
+Rozhoduje porovnání napětí s pevností a ta je u dřeva v různých směrech velmi rozdílná. Podél vláken snese řádově desítky megapascalů, v tahu napříč vlákny a ve smyku podél vláken jen jednotky megapascalů.
+
+**Příklad.** Lať je tažena napětím $20\,\mathrm{MPa}$ ve směru své délky, ale vlákna jsou od ní odkloněná o $10^\circ$. Jaké napětí působí napříč vlákny a jaký je smyk podél vláken?
+
+**Řešení.** V osách latě je jediné nenulové napětí $\sigma_x=20\,\mathrm{MPa}$. Po otočení os o úhel $\alpha$ vyjde
+$$\sigma_L=\sigma_x\cos^2\alpha,\qquad\sigma_R=\sigma_x\sin^2\alpha,\qquad|\tau_{LR}|=\sigma_x\sin\alpha\cos\alpha.$$
+Číselně $\sigma_L\approx19{,}4\,\mathrm{MPa}$, $\sigma_R\approx 0{,}6\,\mathrm{MPa}$ a $|\tau_{LR}|\approx 3{,}4\,\mathrm{MPa}$. Podél vláken má dřevo velkou rezervu, ale smyk už tvoří podstatnou část jeho pevnosti. Při dalším zvyšování zátěže proto trhlina poběží podél vláken, i když lať táhneme skoro ve směru vláken. Z toho plyne i praktické pravidlo pro návrh: tenké dílce orientujeme vlákny podél namáhání a v obloucích raději lepíme lamely, než abychom tvar vyřízli z jednoho prkna.
+
+## Napětí v ohybu
+
+Vraťme se k polici. V přednášce o lineární aproximaci jsme viděli, že při ohybu se jedna strana desky prodlužuje, druhá zkracuje a střední vrstva svou délku nemění. Deformace ve vzdálenosti $z$ od střední vrstvy je úměrná $z$ a zakřivení $\frac1R$,
+$$\varepsilon=\frac zR.$$
+Hookův zákon dá napětí $\sigma=E\frac zR$ a z přednášky o integrálu víme, že zakřivení určuje ohybový moment, $\frac 1R=\frac{M}{EI}$. Modul pružnosti se zkrátí,
+
+$$\sigma=\frac{M}{I}\,z.$$ (mk-ohyb)
+
+Napětí roste lineárně od střední vrstvy a největší je na povrchu, pro $z=\frac h2$.
+
+**Příklad (vydrží police?).** Police s rozpětím $L=800\,\mathrm{mm}$, šířkou $b=250\,\mathrm{mm}$ a tloušťkou $h=18\,\mathrm{mm}$ nese zatížení $q=0{,}3\,\mathrm N/\mathrm{mm}$. Určete největší napětí.
+
+**Řešení.** Ohybový moment je největší uprostřed,
+$$M=\frac{qL^2}8=\frac{0{,}3\cdot 800^2}{8}=24\,000\,\mathrm{N\,mm}.$$
+Kvadratický moment známe, $I=\frac{bh^3}{12}=121\,500\,\mathrm{mm}^4$. Na povrchu je
+$$\sigma_{\max}=\frac{M}{I}\cdot\frac h2=\frac{24\,000}{121\,500}\cdot 9\approx 1{,}8\,\mathrm{MPa}.$$
+
+```{figure} napeti_ohyb.png
+Napětí v polici uprostřed rozpětí. Horní povrch je tlačený, dolní tažený a střední vrstva je bez napětí.
+```
+
+Pevnost dřevotřísky v ohybu je řádově $10\,\mathrm{MPa}$. Police má tedy několikanásobnou rezervu a nezlomí se. Přesto se prohne o $5{,}3\,\mathrm{mm}$, což je vidět. U nábytkových desek obvykle rozhoduje *tuhost*, ne pevnost.
+
+```{admonition} Otázka
+:class: tip
+Největší napětí v obdélníkovém průřezu lze psát $\sigma_{\max}=\frac{6M}{bh^2}$. Jak se změní napětí a jak průhyb, zdvojnásobíme-li tloušťku a zatížení zůstane?
+```
+
+```{admonition} Odpověď
+:class: dropdown
+Napětí je nepřímo úměrné $h^2$, klesne tedy na čtvrtinu. Průhyb je nepřímo úměrný $h^3$ a klesne na osminu. Vlastní tíhu přitom zanedbáváme.
+```
+
+## Jak číst mapu ze simulace
+
+Program spočítá v každém místě všechny složky napětí. Obrázek ukazuje jen jednu z nich, a proto vždy zjistěte, kterou.
+
+* **Napětí ve směru osy** ($\sigma_x$) se hodí pro ohýbané a tažené dílce. Kladné je tah, záporné tlak.
+* **Největší hlavní napětí** ukazuje nejsilnější tah bez ohledu na směr. Hodí se pro křehké materiály, například sklo a keramiku.
+* **Redukované napětí** (von Mises) shrnuje všechny složky do jednoho čísla pro srovnání s mezí kluzu. Je určené hlavně pro kovy. Pro dřevo se nehodí, protože nerozlišuje směr vláken.
+* **U dřeva** sledujte zvlášť napětí podél vláken, napříč vlákny a smyk. Každé porovnejte s jinou pevností.
+
+Nejvyšší hodnoty bývají u otvorů, vrubů, ostrých vnitřních rohů a spojů. Zaoblený roh napětí snižuje.
+
+### Rovnováha
+
+Napětí v sousedních místech spolu souvisejí. Na každý kousek materiálu působí síly od okolí a tíha a součet těchto sil musí být nulový. Zápis této podmínky má stejnou stavbu jako ustálená rovnice kontinuity z minulé přednášky,
+$$\operatorname{div}\sigma+\vec f=\vec 0,$$
+kde $\vec f$ je objemová síla, například tíha. Místo tepla tu tělesem „teče“ síla od zatížení k podporám. Spolu s Hookovým zákonem a podmínkami na okraji (kde je výrobek podepřený a kde zatížený) je to úplná úloha, kterou řeší simulační program. Skládá se ze tří ingrediencí.
+
+1. **Geometrie:** deformace je sestavená z derivací posunutí.
+2. **Konstitutivní zákon:** napětí je úměrné deformaci.
+3. **Rovnováha:** změny napětí od místa k místu vyrovnávají vnější zatížení.
+
+Geometrie a rovnováha platí pro každý materiál. Vlastnosti konkrétního materiálu vstupují jen konstitutivním zákonem. Jak program úlohu řeší, uvidíme v poslední přednášce.
+
+````{prf:algorithm} Rovnice statické rovnováhy
+:class: dropdown
+
+Odvodíme podmínku rovnováhy sil pro malý element materiálu z obrázku výše, stejně jako jsme v přednášce o [vektorových polích](../vektorove_pole/index.md) odvodili rovnici kontinuity bilancí toku přes stěny malého elementu. Element má rozměry $\Delta x$, $\Delta y$ a jednotkovou tloušťku. Na jednotku objemu působí *objemová síla* $\vec f=(f_x,f_y)$, nejčastěji tíha, $\vec f=(0,-\rho g)$.
+
+Sečteme síly ve směru osy $x$. Na pravou stěnu působí síla $\sigma_x(x+\Delta x,y)\Delta y$, na levou $-\sigma_x(x,y)\Delta y$, na horní $\tau_{xy}(x,y+\Delta y)\Delta x$, na dolní $-\tau_{xy}(x,y)\Delta x$ a uvnitř objemová síla $f_x\Delta x\Delta y$. Součet musí být nulový,
+
+$$\bigl[\sigma_x(x+\Delta x,y)-\sigma_x(x,y)\bigr]\Delta y+\bigl[\tau_{xy}(x,y+\Delta y)-\tau_{xy}(x,y)\bigr]\Delta x+f_x\Delta x\Delta y=0.$$
+
+Vydělíme součinem $\Delta x\Delta y$ a provedeme limitní přechod. Rozdíly se změní v parciální derivace. Stejně postupujeme ve směru osy $y$.
+
+```{prf:definition} Rovnice rovnováhy
+:nonumber:
+Těleso je v rovnováze, pokud složky tenzoru napětí splňují ve 2D rovnice
+
+$$\begin{aligned} \frac{\partial\sigma_x}{\partial x}+\frac{\partial\tau_{xy}}{\partial y}+f_x&=0,\\ \frac{\partial\tau_{xy}}{\partial x}+\frac{\partial\sigma_y}{\partial y}+f_y&=0 \end{aligned}$$ (mk7)
+
+a ve 3D rovnice
+$$\begin{aligned} \frac{\partial\sigma_x}{\partial x}+\frac{\partial\tau_{xy}}{\partial y}+\frac{\partial\tau_{xz}}{\partial z}+f_x&=0,\\ \frac{\partial\tau_{xy}}{\partial x}+\frac{\partial\sigma_y}{\partial y}+\frac{\partial\tau_{yz}}{\partial z}+f_y&=0,\\ \frac{\partial\tau_{xz}}{\partial x}+\frac{\partial\tau_{yz}}{\partial y}+\frac{\partial\sigma_z}{\partial z}+f_z&=0. \end{aligned}$$
+Zkráceně píšeme
+
+$$\operatorname{div}\sigma+\vec f=\vec 0,$$ (mk8)
+
+kde divergence tenzoru znamená divergenci každého jeho řádku.
+```
+
+Každá z rovnic {eq}`mk7` má tvar divergence vektorového pole: v první rovnici je to pole $(\sigma_x,\tau_{xy})$, tedy první řádek tenzoru napětí. Řádky tenzoru napětí se tak chovají jako toky, v tomto případě toky síly, a rovnice rovnováhy je obdobou stacionární rovnice kontinuity $\operatorname{div}\vec\jmath=\sigma_{\text{zdroje}}$ se zdroji $\vec f$. Pro jednorozměrný prut přejde {eq}`mk7` na rovnici {eq}`mk3`.
+
+Pokud se těleso pohybuje (kmitání, rázy), je na pravé straně místo nuly součin hustoty a zrychlení, $\rho\frac{\partial^2\vec u}{\partial t^2}$. To je druhý Newtonův zákon pro element materiálu. V *statice* se zabýváme tělesy v klidu a pracujeme s rovnicemi {eq}`mk8`.
+
+**Okrajové podmínky.** Stejně jako u transportních dějů rozlišujeme dva typy okrajových podmínek.
+
+* Na části povrchu je předepsáno posunutí: vetknutí ($\vec u=\vec 0$), kluzná podpora (nulová jen jedna složka posunutí). To je obdoba předepsané teploty na okraji.
+* Na zbytku povrchu je předepsán vektor napětí, tedy podle {eq}`mk6` podmínka $\sigma\vec n=\vec t$, kde $\vec t$ je zatížení povrchu. Na nezatíženém povrchu je $\sigma\vec n=\vec 0$. To je obdoba předepsaného toku na okraji.
+
+````
+
+````{prf:algorithm} Bilance rovnic a neznámých
+:class: dropdown
+
+Shrňme, co máme k dispozici pro trojrozměrné těleso.
+
+| Veličina | Počet neznámých funkcí | Rovnice | Počet rovnic |
+|---|---|---|---|
+| posunutí $\vec u$ | 3 | rovnice rovnováhy {eq}`mk8` | 3 |
+| tenzor deformace $\varepsilon$ | 6 | geometrické vztahy {eq}`mk5` | 6 |
+| tenzor napětí $\sigma$ | 6 | konstitutivní zákon | 6 |
+| **celkem** | **15** | | **15** |
+
+Rovnice rovnováhy a geometrické vztahy platí pro každý materiál. Abychom měli stejně rovnic jako neznámých, chybí šest rovnic, které vyjadřují vlastnosti konkrétního materiálu. To je Hookův zákon pro trojrozměrné těleso.
+
+````
+
 ````{prf:algorithm} Rovnice pro posunutí (Navierovy rovnice)
 :class: dropdown
 
@@ -766,51 +800,13 @@ kde $\Delta$ je Laplaceův operátor aplikovaný na každou složku posunutí. J
 
 ````
 
-````{prf:algorithm} Příklad: proč trubky praskají podélně
-:class: dropdown
+## Shrnutí, hlavní myšlenky
 
-<div class='obtekat'>
-
-\iffalse
-
-```{figure} ../integraly2/hoop_stress.png
-Schema válcové nádoby pod tlakem a řezy, v nichž počítáme namáhání.
-```
-
-\fi
-
-\iffalse 
-
-```{figure} ../integraly2/impregnacni_komora.jpg
-Znalost napětí, které tlak způsobí na obalu nádoby, je důležitá pro práci s tlakovými a podtlakovými nádobami. Ty jsou nejčastěji cylindrické nebo kulové. Na obrázku unikátní zařízení pro tlakovou impregnaci ve VCJR v Útěchově se soustavou trubek a tlakových  nádob. Zdroj: J. Dömény.
-```
-
-```{figure} ../integraly2/popraskane_trubky.jpg
-Natlakovaná válcová nádoba modeluje i trubku pod tlakem. Takové trubky praskají podélně, protože v tom směru je dvojnásobné tahové napětí. Na obrázku jsou vodovodní trubky roztrhané mrazem. Zdroj: http://datagenetics.com/blog/december22013, Ian Mercer.
-```
-
-\fi
-
-</div>
-
-Uvažujme natlakovanou válcovou nádobu s tlakem $p$, výškou $L$, poloměrem podstavy $r$ a stěnou o tloušťce $t$. 
-
-Vypočteme namáhání silou v ose, tj. namáhání řezu A. Obsah řezu (vyšrafováno červeně) je $2\pi r t$. Na dno a víko působí síla $F=p\pi r^2$ a v řezu A kolmém na osu válce je tahové napětí $$\sigma_{p} = \frac FS=\frac {p\pi r^2}{2\pi rt}=\frac {pr}{2t}.$$ 
-
-Směrem radiálně od osy se tlaková síla rozkládá na celou plochu pláště válce a v tomto směru je tahové napětí minimální. 
-
-Vypočteme poslední složku přispívající k namáhání pláště válce, obvodové napětí. K tomu musíme vypočítat sílu, která působí po obvodě válce, tj. která se snaží válec roztrhnout v řezu B. Tento řez má obsah (červeně vyznačeno) $2Lt$. Nejtěžší bude najít celkovou sílu, která od sebe oddaluje dvě poloviny pláště. To je místo, kde zapojíme integrál. 
-
-Kousek pláště válce odpovídající úhlu $\Delta \alpha$ má obsah $rL\Delta \alpha$ a tlaková síla na tento kousek je součin tlaku a obsahu, tj. $$\Delta F=pS=p Lr\Delta \alpha .$$ Směr je kolmý k plášti válce a s vodorovnou osou svírá úhel $\alpha$.  Průmět této síly do vodorovného směru je $$\Delta F_x=pLr\Delta \alpha \cos \alpha$$ a tyto příspěvky musíme posčítat na intervalu $\alpha \in \left[-\frac\pi 2,\frac \pi 2\right]$. Celková síla, která se snaží nádobu roztrhnout podélně je 
-\dm$$F_x=\int_{-\frac \pi2}^{\frac \pi 2} prL \cos \alpha \,\mathrm d \alpha  =prL [\sin \alpha]_{-\frac \pi 2}^{\frac \pi 2}=prL \left[\sin\frac \pi 2 -\sin\left(-\frac \pi2 \right)\right]=2p rL.$$ Povrch na který tato síla působí odpovídá dvěma podélným hranám (červeně na řezu B), tj. má obsah $2Lt$ a napětí je tedy 
-$$\sigma_{h}=\frac{2pLr}{2Lt}=\frac{pr}t=2\sigma_p.$$ Vidíme, že toto napětí je dvojnásobkem napětí v podélné ose. 
-
-Ještě je vhodné ověřit, že svislý průmět, tj. $$\Delta F_y=pLr\Delta \alpha \sin \alpha$$ k namáhání nepřispívá, protože 
-\dm$$F_y=\int_{-\frac \pi2}^{\frac \pi 2} prL \sin \alpha \,\mathrm d \alpha  =0.$$ To však je možné očekávat i ze symetrie.
-
-Pokud se chcete dozvědět více, zkuste Google a heslo "hoop stress".
-
-````
+* Posunutí říká, kam se bod přesunul. Deformace je derivace posunutí a říká, jak je materiál natažený nebo zkosený.
+* Napětí je vnitřní síla na jednotku plochy. S deformací je svazuje Hookův zákon.
+* V rovině jsou deformace i napětí symetrické matice. Jejich vlastní čísla jsou hlavní hodnoty, vlastní vektory hlavní směry. V nich není smyk.
+* Pevnost dřeva silně závisí na směru. Slabá místa jsou tah napříč vlákny a smyk podél vláken.
+* Při ohybu je napětí $\sigma=\frac MIz$, největší na povrchu. V polici je jen asi $1{,}8\,\mathrm{MPa}$, rozhoduje tedy průhyb.
 
 ````{prf:algorithm} Shrnutí mechaniky kontinua a přehled symbolů
 :class: dropdown
@@ -846,17 +842,9 @@ Pokud se chcete dozvědět více, zkuste Google a heslo "hoop stress".
 
 ````
 
-## Shrnutí, hlavní myšlenky
+**Ke zkoušce.** V písemce samostatná úloha z této kapitoly nebývá. Zkouší se však vlastní čísla a vlastní směry matic a tenzory deformace a napětí jsou jejich nejdůležitějším použitím. Odneste si proto hlavně význam hlavních směrů, dále výpočet napětí a prodloužení prutu, určení tenzoru deformace z posunutí a výpočet napětí v ohybu ze zadaného momentu. Hookův zákon pro dřevo stačí umět vysvětlit.
 
-* Posunutí říká, kam se bod přesunul. Deformace je derivace posunutí a říká, jak je materiál natažený nebo zkosený.
-* Napětí je vnitřní síla na jednotku plochy. S deformací je svazuje Hookův zákon.
-* V rovině jsou deformace i napětí symetrické matice. Jejich vlastní čísla jsou hlavní hodnoty, vlastní vektory hlavní směry. V nich není smyk.
-* Pevnost dřeva silně závisí na směru. Slabá místa jsou tah napříč vlákny a smyk podél vláken.
-* Při ohybu je napětí $\sigma=\frac MIz$, největší na povrchu. V polici je jen asi $1{,}8\,\mathrm{MPa}$, rozhoduje tedy průhyb.
-
-**Ke zkoušce** si odneste výpočet napětí a prodloužení prutu, určení tenzoru deformace z posunutí, význam hlavních směrů a výpočet napětí v ohybu ze zadaného momentu. Hookův zákon pro dřevo stačí umět vysvětlit, ne psát zpaměti.
-
-### Vzorové otázky
+### Kontrolní otázky
 
 1. Jaký je rozdíl mezi posunutím a deformací? Uveďte příklad, kdy je posunutí velké a deformace nulová.
 1. Proč dřevo praská podél vláken?

@@ -219,13 +219,13 @@ Gradient je proti schválenému plánu přesunutý z 11. do 10. týdne, protože
 | Posouzení výsledku (řád, předpoklady) | ano | ano |
 | Početní úlohy ze cvičení | ne | ano |
 
-Vzorové otázky z osnovy se dají zveřejnit na konci každé kapitoly. Pro design nahradí část procvičování.
+Kapitoly končí skutečnými otázkami z písemek (`pisemka/`), témata, která písemky nezkoušejí, mají vlastní kontrolní otázky. Pro design nahradí část procvičování.
 
 ## Mapa přesunů
 
 Mapa vznikla před přepracováním a slouží jako přehled, kam se látka přesunula.
 
-**P*n*** je nová přednáška, **C*n*** nové cvičení, **V** volitelný obsah, **V (jiné obory)** sbaleno na konci kapitoly pro budoucí výuku všech oborů. Značka † označuje sekci, která je dnes celá zakomentovaná.
+**P*n*** je nová přednáška, **C*n*** nové cvičení, **V** volitelný obsah, **V (jiné obory)** sbaleno přímo u příslušného tématu pro budoucí výuku všech oborů. Značka † označuje sekci, která je dnes celá zakomentovaná.
 
 ### `derivace_I/index.md`
 
@@ -686,6 +686,6 @@ O spojení je třeba rozhodnout na začátku semestru podle kalendáře. Předn�
 
 Všech 13 přednášek a cvičení 0–13 je přepracováno (27. 12. 2026).
 
-**Nic se nevypouští.** Předmět se má časem znovu přednášet pro všechny obory. Látka mimo nábytek a design je proto sbalená jako volitelný obsah v části „Pro zájemce a další obory“ nebo „Další úlohy“. Text, který už dříve skrývaly komentáře (†), se neobnovoval, zůstává v tagu `vsechny-obory`.
+**Nic se nevypouští.** Předmět se má časem znovu přednášet pro všechny obory. Látka mimo nábytek a design je proto sbalená jako volitelný obsah přímo u tématu, ke kterému patří. Text, který už dříve skrývaly komentáře (†), se neobnovoval, zůstává v tagu `vsechny-obory`.
 
 Pokud se podrobnosti v mapě liší od kapitol, platí kapitoly. Kapitoly `numerika`, `mkp`, `tomograf` a `shrnuti` jsou v obsahu jako rozšiřující.

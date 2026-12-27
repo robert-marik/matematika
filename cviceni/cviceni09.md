@@ -112,6 +112,45 @@ Při hledání vlastních vektorů řešíme soustavy, které mají na pravé st
 1. Determinant je $3\cdot 2-(-6)\cdot 1=12\neq 0$. Jediným řešením je $x=0$, $y=0$. Ověříme to i přímo. Z první rovnice je $x=2y$ a po dosazení do druhé $4y=0$.
 ```
 
+````{prf:algorithm} Soustava lineárních rovnic s nekonečně mnoha řešeními
+:class: dropdown
+
+Vyřešte soustavu rovnic.
+
+$$
+  \begin{pmatrix}
+3 &-1 &-1 &-1\\ 
+2 &1 &1 &-2 \\
+1 &-2 &-2 &1 \\
+3 &-1 &-1 &1 \\
+\end{pmatrix}
+\begin{pmatrix}
+  x_1 \\ x_2 \\x_3\\x_4
+\end{pmatrix} =  \begin{pmatrix}
+  0 \\ 0 \\0\\0
+\end{pmatrix}
+$$
+
+_Soustava s nekonečně mnoha řešeními typicky vychází při
+  hledání vlastních vektorů matice. Na tomto příkladě si osaháme případ
+  homogenní soustavy a jednoparametrického řešení, tj. případ, který
+  při výpočtu vlastních vektorů vychází nejčastěji._
+
+```{prf:example} Řešení
+:class: dropdown
+:nonumber:
+
+První a čtvrtá rovnice mají stejnou levou stranu až na poslední člen. Zapíšeme je jako
+$$3x_1-x_2-x_3=x_4,\qquad 3x_1-x_2-x_3=-x_4.$$
+Musí tedy platit $x_4=-x_4$, neboli $x_4=0$. Zbývají rovnice
+$$3x_1-(x_2+x_3)=0,\qquad 2x_1+(x_2+x_3)=0,\qquad x_1-2(x_2+x_3)=0.$$
+Sečtením prvních dvou dostaneme $5x_1=0$, tedy $x_1=0$. Potom $x_2+x_3=0$ a třetí rovnice je také splněna. Zvolíme $x_2=t$ a všechna řešení jsou
+$$(x_1,x_2,x_3,x_4)=(0,t,-t,0),\qquad t\in\mathbb R.$$
+Řešení tvoří násobky jediného nenulového vektoru $(0,1,-1,0)$, stejně jako u vlastních vektorů.
+```
+
+````
+
 ## Vlastní čísla a vektory matice $2\times 2$
 
 Najděte vlastní čísla matice $$A=\begin{pmatrix}  -2 & 2 \\ 2 &1\end{pmatrix}$$
@@ -179,8 +218,6 @@ Podle očekávání vyšla diagonální matice s vlastními hodnotami v hlavní 
 
 ```
 
-## Další úlohy
-
 ````{prf:algorithm} Poměr délky vzoru a obrazu vektoru
 :class: dropdown
 
@@ -239,42 +276,3 @@ má řešení $x_1=0$ (plyne z první rovnice) a například $x_2=1$ a $x_3=2$ (
 ```
 
 ````
-
-````{prf:algorithm} Soustava lineárních rovnic s nekonečně mnoha řešeními
-:class: dropdown
-
-Vyřešte soustavu rovnic.
-
-$$
-  \begin{pmatrix}
-3 &-1 &-1 &-1\\ 
-2 &1 &1 &-2 \\
-1 &-2 &-2 &1 \\
-3 &-1 &-1 &1 \\
-\end{pmatrix}
-\begin{pmatrix}
-  x_1 \\ x_2 \\x_3\\x_4
-\end{pmatrix} =  \begin{pmatrix}
-  0 \\ 0 \\0\\0
-\end{pmatrix}
-$$
-
-_Soustava s nekonečně mnoha řešeními typicky vychází při
-  hledání vlastních vektorů matice. Na tomto příkladě si osaháme případ
-  homogenní soustavy a jednoparametrického řešení, tj. případ, který
-  při výpočtu vlastních vektorů vychází nejčastěji._
-
-````
-
-```{prf:example} Řešení soustavy čtyř rovnic
-:class: dropdown
-:nonumber:
-
-První a čtvrtá rovnice mají stejnou levou stranu až na poslední člen. Zapíšeme je jako
-$$3x_1-x_2-x_3=x_4,\qquad 3x_1-x_2-x_3=-x_4.$$
-Musí tedy platit $x_4=-x_4$, neboli $x_4=0$. Zbývají rovnice
-$$3x_1-(x_2+x_3)=0,\qquad 2x_1+(x_2+x_3)=0,\qquad x_1-2(x_2+x_3)=0.$$
-Sečtením prvních dvou dostaneme $5x_1=0$, tedy $x_1=0$. Potom $x_2+x_3=0$ a třetí rovnice je také splněna. Zvolíme $x_2=t$ a všechna řešení jsou
-$$(x_1,x_2,x_3,x_4)=(0,t,-t,0),\qquad t\in\mathbb R.$$
-Řešení tvoří násobky jediného nenulového vektoru $(0,1,-1,0)$, stejně jako u vlastních vektorů.
-```

@@ -156,24 +156,6 @@ $$x_T=\frac{\frac 16}{\frac 12}=\frac 13$$
 
 ```
 
-## Záměna pořadí integrace
-
-Oblast $\Omega$ je dána nerovnostmi $0\leq x\leq 2$, $0\leq y\leq x^2$. Vypočtěte $\iint_\Omega xy\,\mathrm dx\,\mathrm dy$ dvěma způsoby, jednou s vnitřním integrálem podle $y$, podruhé podle $x$.
-
-```{prf:example} Řešení
-:class: dropdown
-:nonumber:
-
-Vnitřní integrál podle $y$:
-$$\int_0^2\left[\int_0^{x^2}xy\,\mathrm dy\right]\mathrm dx=\int_0^2x\cdot\frac{x^4}2\,\mathrm dx=\left[\frac{x^6}{12}\right]_0^2=\frac{16}3$$
-Pro opačné pořadí musíme oblast popsat jinak. Hodnoty $y$ jsou od $0$ do $4$ a pro dané $y$ probíhá $x$ od $\sqrt y$ do $2$.
-$$\int_0^4\left[\int_{\sqrt y}^2xy\,\mathrm dx\right]\mathrm dy=\int_0^4y\cdot\frac{4-y}2\,\mathrm dy=\left[y^2-\frac{y^3}6\right]_0^4=16-\frac{32}3=\frac{16}3$$
-Výsledky jsou stejné. Meze se ale nedají jen prohodit, musíme je znovu vyjádřit z popisu oblasti.
-
-```
-
-## Další úlohy
-
 ````{prf:algorithm} Velikost a působiště tlakové síly na hráz přehrady
 :class: dropdown
 
@@ -198,3 +180,19 @@ Síla působí ve dvou třetinách hloubky, tedy níže než v těžišti hráze
 ```
 
 ````
+
+## Záměna pořadí integrace
+
+Oblast $\Omega$ je dána nerovnostmi $0\leq x\leq 2$, $0\leq y\leq x^2$. Vypočtěte $\iint_\Omega xy\,\mathrm dx\,\mathrm dy$ dvěma způsoby, jednou s vnitřním integrálem podle $y$, podruhé podle $x$.
+
+```{prf:example} Řešení
+:class: dropdown
+:nonumber:
+
+Vnitřní integrál podle $y$:
+$$\int_0^2\left[\int_0^{x^2}xy\,\mathrm dy\right]\mathrm dx=\int_0^2x\cdot\frac{x^4}2\,\mathrm dx=\left[\frac{x^6}{12}\right]_0^2=\frac{16}3$$
+Pro opačné pořadí musíme oblast popsat jinak. Hodnoty $y$ jsou od $0$ do $4$ a pro dané $y$ probíhá $x$ od $\sqrt y$ do $2$.
+$$\int_0^4\left[\int_{\sqrt y}^2xy\,\mathrm dx\right]\mathrm dy=\int_0^4y\cdot\frac{4-y}2\,\mathrm dy=\left[y^2-\frac{y^3}6\right]_0^4=16-\frac{32}3=\frac{16}3$$
+Výsledky jsou stejné. Meze se ale nedají jen prohodit, musíme je znovu vyjádřit z popisu oblasti.
+
+```

@@ -1,5 +1,7 @@
 # Optimalizace a rozměrová analýza
 
+https://youtu.be/va5-0hR4tdQ
+
 ```{admonition} O čem je tato přednáška
 **Otázka z praxe.** Z daného archu chceme složit co největší krabici a na box daného objemu chceme spotřebovat co nejméně desky. Jak najít nejlepší rozměry? A co prozradí zmenšený model o skutečném výrobku?
 
@@ -14,7 +16,35 @@ Po této přednášce budete umět
 
 https://youtu.be/E1XxOQDtto0
 
-Úloha *najdi nejlepší návrh* znamená najít místo, kde je sledovaná veličina největší nebo nejmenší.
+Úloha *najdi nejlepší návrh* znamená najít místo, kde je sledovaná veličina největší nebo nejmenší. Zaměříme se na minima a maxima, která jsou lokální (s funkcí pracujeme
+pouze na určitém intervalu, třeba i krátkém).
+
+````{prf:algorithm} Motivace: minimum potenciální energie
+:class: dropdown
+
+\iffalse
+
+<div class='obtekat'>
+
+```{figure} taylor.png
+Znalost minima potenciální energie je často zásadní pro nalezení stabilní konfigurace systému. Od molekul po soustavy těles. Musíme mít univerzální postup, jak tato minima hledat.
+```
+
+</div>
+
+\fi
+
+V příkladě s aproximací potenciálu pomocí Taylorova polynomu se nám
+povedlo potenciál aproximovat pomocí kvadratické funkce v okolí
+vrcholu paraboly. To je častá úloha, protože systémy s potenciální
+energií se často nacházejí ve stavu blízkém minimu této
+energie. Otázka je, jak toto minimum najít. Budeme řešit poněkud
+obecnější úlohu, jak hledat nejenom minimální hodnotu, ale i maximální
+hodnotu.
+
+````
+
+Následující definice si všímají bodů které mají tu vlastnost, že v okolí není možné najít body buď s vyšší funkční hodnotou (potom se jedná o lokální maximum, nikde v okolí mi funkce neukáže více) nebo s nižší funkční hodnotou (analogicky, lokální minimum).
 
 ```{prf:definition} Lokální extrémy
 :nonumber:
@@ -23,16 +53,28 @@ https://youtu.be/E1XxOQDtto0
 * Lokální maximum a lokální minimum společně nazýváme *lokální extrémy*.
 ```
 
-Kde je derivace kladná, tam funkce roste a posunutím doprava hodnotu ještě zvětšíme. Kde je záporná, tam ji zvětšíme posunutím doleva. V takových bodech maximum být nemůže a ze stejného důvodu ani minimum.
+Kde je derivace kladná, tam funkce roste a posunutím doprava hodnotu ještě zvětšíme. Kde je záporná, tam ji zvětšíme posunutím doleva. V takových bodech maximum být nemůže a ze stejného důvodu ani minimum. Funkce tedy nemůže mít lokální extrém v bodě, kde je rostoucí nebo kde je klesající. Tuto skutečnost vyjadřuje pomocí derivací následující věta.
 
 ```{prf:theorem} Fermatova věta, nutná podmínka pro lokální extrém
 :nonumber:
 Má-li funkce $f$ v bodě $x_0$ lokální extrém, potom je derivace funkce $f$ v bodě $x_0$ nulová, nebo neexistuje.
 ```
 
+Předchozí věta představuje *nutnou podmínku* pro lokální extrém. V bodě kde není splněna (tj. pokud je derivace v tomto bodě kladná nebo záporná) extrém nemůže nastat. Tím je eliminováno obrovské množství bodů z definičního oboru funkce. V prakticky využitelných případech nám po této eliminaci často zůstane jenom jediný bod.
+
 Věta neříká, že v bodě s nulovou derivací extrém je. Funkce $x^3$ má v nule nulovou derivaci, a přesto všude roste. O druhu extrému rozhodne změna znaménka derivace.
 
 https://youtu.be/W7Kf-waoHQE
+
+Pokud řešíme úlohu s praktickým zadáním, je z povahy úlohy často
+zřejmé, že lokální extrém požadovaného typu existuje a často to bývá
+jediný bod, kde je derivace nulová. V takovém případě pro identifikaci
+lokálního extrému stačí nutná podmínka. Pokud bodů vyhovujících nutné
+podmínce máme více, nebo pokud je situace méně zřetelná, můžeme
+existenci lokálního extrému posoudit pomocí následující věty. Ta
+představuje *dostatečnou (postačující) podmínku* pro lokální
+extrém. Stačí aby tato podmínka byla splněna a můžeme s jistotou
+usoudit, že v bodě je extrém a jaký.
 
 ```{prf:theorem} Postačující podmínka pro lokální extrém
 :nonumber:
@@ -41,6 +83,15 @@ Buď $f$ funkce spojitá v bodě $x_0$.
 * Mění-li se v bodě $x_0$ znaménko derivace z kladného na záporné, má funkce v bodě $x_0$ lokální maximum.
 * Mění-li se znaménko derivace ze záporného na kladné, má funkce v bodě $x_0$ lokální minimum.
 ```
+
+Podle této věty jsou intervaly monotonie zásadní informací pro
+nalezení lokálních extrémů. Vzhledem k souvislosti monotonie s
+derivací je tedy nutné se věnovat nalezení intervalů, kde má funkce
+kladnou derivaci a intervalů, kde má funkce zápornou derivaci.
+
+**Poznámka.** Lokální extrém nastává tam, kde je funkce spojitá a kde
+se mění monotonie. Nenastává tam, kde se monotonie spojité funkce
+nemění. Přirozeně nenastává ani tam, kde funkce není definována.
 
 Na intervalu, kde je derivace spojitá a není nikde nulová, se její znaménko nemění. Stačí proto dosadit jeden libovolný bod nalevo a jeden napravo od kandidáta.
 
@@ -55,6 +106,61 @@ Na intervalu, kde je derivace spojitá a není nikde nulová, se její znaménko
 |$(2,\infty)$|$3$|$f'(3)=15>0$|roste|
 
 V bodě $-2$ je lokální maximum, v bodě $2$ lokální minimum.
+
+````{prf:algorithm} Bolzanova věta a znaménko funkce
+:class: dropdown
+
+\iffalse
+
+<div class='obtekat'>
+
+```{figure} bolzano.png
+Bolzanova věta je jedna z těch, které člověka nepřekvapí. Pokud se má funkce spojitě přehoupnout z jedné strany osy na druhou, musí tuto osu někde protnout.
+```
+
+</div>
+
+\fi
+
+Pro nalezení intervalů, kde je výraz závislý na jedné proměnné kladný
+a kde záporný je vynikajícím nástrojem Bolzanova věta představená v
+následujících odstavcích. Hodí se například pro nalezení intervalů,
+kde má funkce kladnou a kde zápornou derivaci, což využijeme při
+nalezení intervalů, kde je funkce rostoucí a kde klesající.
+
+Bolzanova věta je poměrně názorné tvrzení. Hlavním přínosem pražského
+matematika Bernarda Bolzana bylo, že si uvědomil, že toto tvrzení není
+snadným důsledkem definice spojitosti a že přes názornost tohoto
+tvrzení je nutno podat jeho přesný důkaz, který rozhodně není
+jednoduchý. Jiná, zdánlivě nevinná tvrzení, však pravdivá být
+nemusí. Zde se nabízí souvislost se spojitostí funkce a nakreslitelností jedním tahem. Bolzano například našel funkci, která je spojitá, ale její
+graf je tak komplikovaný, že se nedá nakreslit.
+
+Podmínka $f(a)f(b)<0$ v následující větě znamená, že funkční hodnoty
+funkce $f$ v bodech $a$ a $b$ se liší znaménkem.
+
+```{prf:theorem} Bolzanova věta
+:nonumber:
+ Nechť $f$ je spojitá funkce na intervalu $[a,b]$ a $f(a)f(b)<0$. Potom existuje $c$ na intervalu $(a,b)$ takové, že platí $f(c)=0.$
+```
+
+
+**Důsledek.**
+
+* Na intervalu, kde je funkce spojitá a různá od nuly, se zachovává
+znaménko funkce, tj. funkce je zde buď pořád kladná nebo pořád
+záporná. Mezi oběma variantami se můžeme rozhodnout testováním
+znaménka funkce v jednom libovolném bodě intervalu.
+* Na intervalu, kde má funkce spojitou a od nuly různou derivaci, se
+zachovává monotonie funkce, tj. funkce je zde buď pořád rostoucí nebo
+pořád klesající. Mezi oběma variantami se můžeme rozhodnout testováním
+monotonie (tj. znaménka derivace) v jednom libovolném bodě intervalu.
+
+**Příklad.** Najděte lokální extrém funkce $y=\frac x{x^2+1}$. Derivace je $y'=\frac{(1+x)(1-x)}{(x^2+1)^2}$. 
+
+**Příklad.** Najděte lokální extrém funkce $y=\frac{x^3}{x+2}$. Derivace je $y'=\frac{2(x+3)x^2}{(x+2)^2}$.
+
+````
 
 ## Od zadání k optimu
 
@@ -100,7 +206,7 @@ Derivace je nulová pro $a^3=64$, tedy $a=4$. Pro menší $a$ je záporná a pro
 <div class='obtekat'>
 
 ```{figure} nosnik.png
-K problému vyřezání co nejtužšího nosníku z kulatiny.
+K problému vyřezání co nejtužšího nosníku. Budeme předpokládat krásný kmen, dokonalý válec bez vad, které by nás limitovaly při plánování, jak má výsledný trám vypadat.
 ```
 
 </div>
@@ -109,129 +215,24 @@ K problému vyřezání co nejtužšího nosníku z kulatiny.
 
 **Řešení.** Z minulé přednášky víme, že tuhost je úměrná součinu $bh^3$, kde $b$ je šířka a $h$ výška průřezu. Úlohu zjednodušíme dvěma triky.
 
-*Trik 1: vhodná jednotka.* Délky budeme měřit v násobcích průměru, takže $d=1$. Z Pythagorovy věty je $b^2+h^2=1$, tedy $b=\sqrt{1-h^2}$.
+*Trik 1: vhodná jednotka.* Délky budeme měřit v násobcích průměru. Proto je
+$d=1$. Můžeme tedy bez újmy na obecnosti předpokládat, že kulatina má
+jednotkový průměr. Z Pythagorovy věty (nakreslete si průřez, tj. obdélník vepsaný do
+kružnice) plyne $b^2+h^2=1$, tedy $b=\sqrt{1-h^2}$. Úloha má fyzikální smysl na intervalu $(0,1)$.
 
-*Trik 2: druhá mocnina.* Kladná veličina je největší tam, kde je největší její druhá mocnina. Místo výrazu $h^3\sqrt{1-h^2}$ proto budeme maximalizovat
+*Trik 2: druhá mocnina.* Protože uvažujeme jenom kladné délky, je funkce kladná a bude maximální tam, kde bude maximální její druhá mocnina. Místo výrazu $h^3\sqrt{1-h^2}$ proto budeme maximalizovat
 $$f(h)=(bh^3)^2=(1-h^2)h^6=h^6-h^8.$$
+Výhoda je zřejmá: místo součinu dvou
+funkcí, z nichž jedna je navíc složená, studujeme dvoučlenný
+polynom.
 
 Derivace
 $$\frac{\mathrm df}{\mathrm dh}=6h^5-8h^7=2h^5(3-4h^2)$$
 je pro kladné $h$ nulová, je-li $h^2=\frac 34$. Znaménko se zde mění z kladného na záporné, jde tedy o maximum. Vychází
 $$h=\frac{\sqrt 3}2,\qquad b=\sqrt{1-\frac 34}=\frac 12.$$
-Nejtužší nosník má poměr výšky a šířky $\sqrt 3:1$, přibližně $1{,}73:1$.
+Nejtužší nosník má poměr výšky a šířky $\sqrt 3:1$, přibližně $1{,}73:1$, a jeho šířka je rovna polovině průměru.
 
 **Pozor na to, co optimalizujeme.** Nejvíc dřeva využije průřez čtvercový. Pevnost v ohybu je úměrná $bh^2$ a nejpevnější nosník má poměr stran $\sqrt 2:1$. Pro každé kritérium vychází jiný tvar. Výpočet neodpoví na otázku, které kritérium je správné. To musí rozhodnout návrhář.
-
-### Když je optimum na kraji
-
-Nulová derivace není jediná možnost. Chceme-li co nejlehčí polici, hmotnost s tloušťkou stále roste a nikde nemá nulovou derivaci. Nejlehčí je tedy nejtenčí deska, která ještě splní podmínku na průhyb. V praxi se to stává často. Optimum leží na hranici dané normou, pevností nebo tím, co se vyrábí. Proto vždy kontrolujeme i krajní hodnoty intervalu.
-
-```{admonition} Otázka
-:class: tip
-Výrobce chce minimalizovat cenu boxu. Dno je z dvakrát dražšího materiálu než stěny. Bude optimální box vyšší, nebo nižší než v našem příkladu?
-```
-
-```{admonition} Odpověď
-:class: dropdown
-Vyšší a užší, protože se vyplatí šetřit na dně. Cena je úměrná výrazu $2a^2+\frac{128}{a}$. Derivace $4a-\frac{128}{a^2}$ je nulová pro $a^3=32$, tedy $a\approx 3{,}17\,\mathrm{dm}$ a $v\approx 3{,}17\,\mathrm{dm}$. Box vyjde krychlový.
-```
-
-## Rozměrová analýza a zmenšené modely
-
-https://youtu.be/C4_3IbbLpiI
-
-Některé vlastnosti výrobku lze odhadnout jen z jednotek, bez podrobného výpočtu.
-
-### Podobnost
-
-Zvětšíme-li všechny rozměry tělesa $k$-krát, zvětší se všechny jeho plochy $k^2$-krát a objemy $k^3$-krát. Platí to pro krychli i pro křeslo.
-
-**Příklad.** Model židle v měřítku $1:5$ ze stejného materiálu váží $40\,\mathrm g$. Skutečná židle bude vážit $5^3\cdot 40\,\mathrm g=5\,\mathrm{kg}$. Na její povrch bude potřeba $5^2=25$krát víc laku.
-
-Odtud plyne důležité varování. Hmotnost roste s třetí mocninou rozměru, ale průřez nohou, které ji nesou, jen s druhou. Napětí od vlastní tíhy je proto u skutečného výrobku pětkrát větší než u modelu. Co drží jako model, nemusí držet ve skutečnosti.
-
-### Bezrozměrné veličiny
-
-Fyzikální zákon nemůže záviset na tom, jestli měříme v milimetrech, nebo v palcích. Musí proto jít zapsat pomocí veličin, které žádnou jednotku nemají.
-
-```{prf:theorem} Buckinghamova věta, Pi-teorém
-:nonumber:
-Vztah mezi $n$ veličinami, jejichž jednotky lze sestavit z $m$ nezávislých jednotek, je možno zapsat jako vztah mezi $n-m$ bezrozměrnými veličinami.
-```
-
-**Příklad (průhyb police).** Průhyb $w$ (m) závisí na rozpětí $L$ (m), tloušťce $h$ (m), zatížení na jednotku plochy $p$ (Pa) a modulu pružnosti $E$ (Pa). Šířka roli nehraje, protože dvě stejné police vedle sebe se prohnou stejně jako jedna. Máme $n=5$ veličin a $m=2$ nezávislé jednotky, metr a pascal. Stačí tedy tři bezrozměrné veličiny, například
-$$\frac wL,\qquad \frac hL,\qquad \frac pE,$$
-a mezi nimi musí platit vztah $$\frac wL=F\left(\frac hL,\frac pE\right).$$
-Místo závislosti na čtyřech veličinách stačí zkoumat závislost na dvou. To výrazně sníží počet potřebných pokusů.
-
-Vzorec pro průhyb police, který známe z minulé přednášky, tomu opravdu odpovídá. Pro $q=pb$ vyjde
-$$\frac wL=\frac{5}{32}\cdot\frac pE\left(\frac Lh\right)^3.$$
-
-**Co z toho plyne pro model.** Zmenšíme-li polici ve všech rozměrech pětkrát a použijeme stejný materiál i stejné zatížení na jednotku plochy, zůstanou $\frac hL$ i $\frac pE$ stejné. Stejný je tedy i poměr $\frac wL$. Průhyb naměřený na modelu stačí vynásobit pěti.
-
-Je-li však zatížením vlastní tíha desky, je $p=\rho gh$ a při zvětšení roste. Dvakrát větší police se vlastní tíhou prohne v poměru k rozpětí dvakrát víc, v milimetrech čtyřikrát víc.
-
-
-## Pro zájemce a další obory
-
-````{prf:algorithm} Bolzanova věta a znaménko funkce
-:class: dropdown
-
-<div class='obtekat'>
-
-\iffalse
-
-```{figure} bolzano.png
-Bolzanova věta je jedna z těch, které člověka nepřekvapí. Pokud se má funkce spojitě přehoupnout z jedné strany osy na druhou, musí tuto osu někde protnout.
-```
-
-\fi
-
-</div>
-
-Pro nalezení intervalů, kde je výraz závislý na jedné proměnné kladný
-a kde záporný je vynikajícím nástrojem Bolzanova věta představená v
-následujících odstavcích. Hodí se například pro nalezení intervalů,
-kde má funkce kladnou a kde zápornou derivaci, což využijeme při
-nalezení intervalů, kde je funkce rostoucí a kde klesající.
-
-Bolzanova věta je poměrně názorné tvrzení. Hlavním přínosem pražského
-matematika Bernarda Bolzana bylo, že si uvědomil, že toto tvrzení není
-snadným důsledkem definice spojitosti a že přes názornost tohoto
-tvrzení je nutno podat jeho přesný důkaz, který rozhodně není
-jednoduchý. Jiná, zdánlivě nevinná tvrzení, však pravdivá být
-nemusí. Zde se nabízí souvislost se spojitostí funkce a nakreslitelností jedním tahem. Bolzano například našel funkci, která je spojitá, ale její
-graf je tak komplikovaný, že se nedá nakreslit.
-
-Podmínka $f(a)f(b)<0$ v následující větě znamená, že funkční hodnoty
-funkce $f$ v bodech $a$ a $b$ se liší znaménkem.
-
-```{prf:theorem} Bolzanova věta
-:nonumber:
- Nechť $f$ je spojitá funkce na intervalu $[a,b]$ a $f(a)f(b)<0$. Potom existuje $c$ na intervalu $(a,b)$ takové, že platí $f(c)=0.$
-```
-
-
-**Důsledek.**
-
-* Na intervalu, kde je funkce spojitá a různá od nuly, se zachovává
-znaménko funkce, tj. funkce je zde buď pořád kladná nebo pořád
-záporná. Mezi oběma variantami se můžeme rozhodnout testováním
-znaménka funkce v jednom libovolném bodě intervalu.
-* Na intervalu, kde má funkce spojitou a od nuly různou derivaci, se
-zachovává monotonie funkce, tj. funkce je zde buď pořád rostoucí nebo
-pořád klesající. Mezi oběma variantami se můžeme rozhodnout testováním
-monotonie (tj. znaménka derivace) v jednom libovolném bodě intervalu.
-
-**Poznámka.** Lokální extrém nastává tam, kde je funkce spojitá a kde
-se mění monotonie. Nenastává tam, kde se monotonie spojité funkce
-nemění. Přirozeně nenastává ani tam, kde funkce není definována.
-
-**Příklad.** Najděte lokální extrém funkce $y=\frac x{x^2+1}$. Derivace je $y'=\frac{(1+x)(1-x)}{(x^2+1)^2}$. 
-
-**Příklad.** Najděte lokální extrém funkce $y=\frac{x^3}{x+2}$. Derivace je $y'=\frac{2(x+3)x^2}{(x+2)^2}$.
-
-````
 
 ````{prf:algorithm} Příklad: kritická tloušťka izolace trubky
 :class: dropdown
@@ -455,31 +456,66 @@ Pro zajímavost: u dřeva jako nelineárního anizotropního materiálu je nutn�
 
 ````
 
-````{prf:algorithm} Motivace: minimum potenciální energie
-:class: dropdown
+### Když je optimum na kraji
 
-\iffalse
+Nulová derivace není jediná možnost. Chceme-li co nejlehčí polici, hmotnost s tloušťkou stále roste a nikde nemá nulovou derivaci. Nejlehčí je tedy nejtenčí deska, která ještě splní podmínku na průhyb. V praxi se to stává často. Optimum leží na hranici dané normou, pevností nebo tím, co se vyrábí. Proto vždy kontrolujeme i krajní hodnoty intervalu.
 
-<div class='obtekat'>
-
-```{figure} taylor.png
-Znalost minima potenciální energie je často zásadní pro nalezení stabilní konfigurace systému. Od molekul po soustavy těles. Musíme mít univerzální postup, jak tato minima hledat.
+```{admonition} Otázka
+:class: tip
+Výrobce chce minimalizovat cenu boxu. Dno je z dvakrát dražšího materiálu než stěny. Bude optimální box vyšší, nebo nižší než v našem příkladu?
 ```
 
-</div>
+```{admonition} Odpověď
+:class: dropdown
+Vyšší a užší, protože se vyplatí šetřit na dně. Cena je úměrná výrazu $2a^2+\frac{128}{a}$. Derivace $4a-\frac{128}{a^2}$ je nulová pro $a^3=32$, tedy $a\approx 3{,}17\,\mathrm{dm}$ a $v\approx 3{,}17\,\mathrm{dm}$. Box vyjde krychlový.
+```
 
-\fi
+## Rozměrová analýza a zmenšené modely
 
-V příkladě s aproximací potenciálu pomocí Taylorova polynomu se nám
-povedlo potenciál aproximovat pomocí kvadratické funkce v okolí
-vrcholu paraboly. To je častá úloha, protože systémy s potenciální
-energií se často nacházejí ve stavu blízkém minimu této
-energie. Otázka je, jak toto minimum najít. Budeme řešit poněkud
-obecnější úlohu, jak hledat nejenom minimální hodnotu, ale i maximální
-hodnotu. Zaměříme se na minima a maxima, která jsou lokální (s funkcí pracujeme
-pouze na určitém intervalu, třeba i krátkém). 
+https://youtu.be/C4_3IbbLpiI
 
-````
+Naučíme se, že některé vztahy mezi veličinami se dají určit z
+fyzikálních jednotek těchto veličin. Některé vlastnosti výrobku tak lze odhadnout bez podrobného výpočtu.
+
+### Podobnost
+
+Zvětšíme-li všechny rozměry tělesa $k$-krát, zvětší se všechny jeho plochy $k^2$-krát a objemy $k^3$-krát. Platí to pro krychli i pro křeslo. To je princip
+známý z elementární matematiky jako podobnost. Proto objem koule o
+poloměru $r$ je objem koule o jednotkovém poloměru vynásobený faktorem
+$r^3$ a analogické tvrzení platí i pro krychli. Podobnost nacházíme i
+v živé přírodě. Výrazná je například u ryb, kdy velká ryba je často
+tvarově blízká zvětšené malé rybě (viz S. Vogel, Comparative
+biomechanics, kap. 3). V technických aplikacích najdeme stejný princip
+u skladování sypkého materiálu (písek nasypaný na hromadu zaujme tvar
+kužele, úhel u vrcholu je daný vlastnostmi písku) nebo vyprazdňování
+nádrže ve tvaru trychtýře (tekutina má tvar kužele s úhlem u vrcholu
+daným trychtýřem).
+
+**Příklad.** Model židle v měřítku $1:5$ ze stejného materiálu váží $40\,\mathrm g$. Skutečná židle bude vážit $5^3\cdot 40\,\mathrm g=5\,\mathrm{kg}$. Na její povrch bude potřeba $5^2=25$krát víc laku.
+
+Odtud plyne důležité varování. Hmotnost roste s třetí mocninou rozměru, ale průřez nohou, které ji nesou, jen s druhou. Napětí od vlastní tíhy je proto u skutečného výrobku pětkrát větší než u modelu. Co drží jako model, nemusí držet ve skutečnosti.
+
+### Bezrozměrné veličiny
+
+Rozšíření myšlenky podobnosti je rozměrová analýza. Fyzikální zákon nemůže záviset na tom, jestli měříme v milimetrech, nebo v palcích. Musí proto jít zapsat pomocí veličin, které žádnou jednotku nemají.
+
+```{prf:theorem} Buckinghamova věta, Pi-teorém
+:nonumber:
+Vztah mezi $n$ veličinami, jejichž jednotky lze sestavit z $m$ nezávislých jednotek, je možno zapsat jako vztah mezi $n-m$ bezrozměrnými veličinami.
+```
+
+**Příklad (průhyb police).** Průhyb $w$ (m) závisí na rozpětí $L$ (m), tloušťce $h$ (m), zatížení na jednotku plochy $p$ (Pa) a modulu pružnosti $E$ (Pa). Šířka roli nehraje, protože dvě stejné police vedle sebe se prohnou stejně jako jedna. Máme $n=5$ veličin a $m=2$ nezávislé jednotky, metr a pascal. Stačí tedy tři bezrozměrné veličiny, například
+$$\frac wL,\qquad \frac hL,\qquad \frac pE,$$
+a mezi nimi musí platit vztah $$\frac wL=F\left(\frac hL,\frac pE\right).$$
+Místo závislosti na čtyřech veličinách stačí zkoumat závislost na dvou. To výrazně sníží počet potřebných pokusů. Vztah mezi veličinami jsme přitom odhalili jenom z fyzikálních jednotek, bez hlubší znalosti
+fyzikálního pozadí. Stačí identifikovat relevantní parametry.
+
+Vzorec pro průhyb police, který známe z minulé přednášky, tomu opravdu odpovídá. Pro $q=pb$ vyjde
+$$\frac wL=\frac{5}{32}\cdot\frac pE\left(\frac Lh\right)^3.$$
+
+**Co z toho plyne pro model.** Zmenšíme-li polici ve všech rozměrech pětkrát a použijeme stejný materiál i stejné zatížení na jednotku plochy, zůstanou $\frac hL$ i $\frac pE$ stejné. Stejný je tedy i poměr $\frac wL$. Průhyb naměřený na modelu stačí vynásobit pěti.
+
+Je-li však zatížením vlastní tíha desky, je $p=\rho gh$ a při zvětšení roste. Dvakrát větší police se vlastní tíhou prohne v poměru k rozpětí dvakrát víc, v milimetrech čtyřikrát víc.
 
 ````{prf:algorithm} Rozměrová analýza: další příklady
 :class: dropdown
@@ -496,24 +532,7 @@ Nejslavnější aplikace rozměrové analýzy a Buckinghamova $\Pi$-teorému je 
 
 \fi
 
-Naučíme se, že některé vztahy mezi veličinami se dají určit z
-fyzikálních jednotek těchto veličin.
-
-Existují tělesa, která jsou závislá jenom na jednom délkovém parametru
-a pokud tento délkový parametr zvětšíme $k$-krát, povrchy a obsahy na
-tomto tělese se zvětšují $k^2$-krát a objemy $k^3$-krát. To je princip
-známý z elementární matematiky jako podobnost. Proto objem koule o
-poloměru $r$ je objem koule o jednotkovém poloměru vynásobený faktorem
-$r^3$ a analogické tvrzení platí i pro krychli. Podobnost nacházíme i
-v živé přírodě. Výrazná je například u ryb, kdy velká ryba je často
-tvarově blízká zvětšené malé rybě (viz S. Vogel, Comparative
-biomechanics, kap. 3). V technických aplikacích najdeme stejný princip
-u skladování sypkého materiálu (písek nasypaný na hromadu zaujme tvar
-kužele, úhel u vrcholu je daný vlastnostmi písku) nebo vyprazdňování
-nádrže ve tvaru trychtýře (tekutina má tvar kužele s úhlem u vrcholu
-daným trychtýřem).
-
-Rozšíření myšlenky podobnosti je rozměrová analýza. Ta je založená na poznatku,
+Rozměrová analýza je založená na poznatku,
 že fyzikální zákony je možno vyjadřovat v různých jednotkách. Formální
 postup umožňuje například následující věta.
 
@@ -530,10 +549,8 @@ $$\pi_1=f(\pi_2,\dots,\pi_{n-m}).$$
 
 Formální tvar a metoda výběru bezrozměrných parametrů jsou v tuto
 chvíli pro nás poměrně komplikované a proto bude nejjednodušší si
-problematiku ukázat na příkladech. Jejich hlavním smyslem je to, že
-vztah mezi veličinami odhalíme (až na detaily typu multiplikativní
-konstanta) jenom z fyzikálních jednotek, bez hlubší znalosti
-fyzikálního pozadí. Stačí identifikovat relevantní parametry.
+problematiku ukázat na příkladech. Vztah mezi veličinami
+odhalíme až na detaily typu multiplikativní konstanta.
 
 **Příklad (vztah mezi rychlostí, dráhou a dobou u pohybu konstantní rychlostí).** U pohybu konstantní rychlostí jsou relevantní parametry rychlost $v$ v kilometrech za hodinu, doba $t$ v hodinách a dráha $s$ v kilometrech. To jsou tři veličiny vyjádřené pomocí dvou základních jednotek. Existuje tedy jediná bezrozměrná veličina, pomocí které je možno zapsat souvislost mezi parametry pohybu. Tu je možno sestavit jediným možným způsobem (až na případné mocniny) a to ve tvaru $$\pi_1=\frac{vt}{s}.$$ Podle Buckinghamova teorému tato veličina musí být konstantní, tj. musí platit $\frac{vt}{s}=k$ pro nějakou konstantu $k$. Prozkoumáním modelového případu, kdy rychlost, dráha i čas jsou jednotkové, vidíme, že konstanta musí být rovna jedné a proto platí $$\frac{vt}{s}=1.$$ Odsud již snadno nalezneme $v=\frac{s}{t}$ a další variace vzorce pro rovnoměrný pohyb tak jak je známe ze základní školy.
 
@@ -606,17 +623,33 @@ porovnání se třemi na sobě volně položenými.
 
 ````
 
+
 ## Shrnutí, hlavní myšlenky
 
-* Extrém může nastat jen tam, kde je derivace nulová nebo neexistuje, případně na kraji intervalu.
-* O druhu extrému rozhoduje změna znaménka derivace.
+* Derivace dokáže detekovat růst a klesání funkce a díky tomu dokážeme také detekovat body, kde se růst zastaví a změní na klesání nebo naopak. Tyto body nás přirozeně zajímají, protože v těchto bodech je studovaná veličina maximální nebo minimální a to má dopad při minimalizaci nákladů, maximalizaci pevnosti či zisku a jiných úlohách z praktického života.
+* Extrém může nastat jen tam, kde je derivace nulová nebo neexistuje, případně na kraji intervalu. O druhu extrému rozhoduje změna znaménka derivace.
 * Klíčem k úloze je určit, co optimalizujeme, co můžeme měnit a co je dáno. Omezení slouží k vyloučení proměnných.
 * V okolí optima se výsledek mění jen málo. Malá odchylka od optima je levná.
-* Při zvětšení $k$-krát rostou plochy $k^2$-krát a objemy $k^3$-krát. Bezrozměrné veličiny umožňují přenést výsledek z modelu na skutečný výrobek.
+* Silným nástrojem dokáží být i jednodušší postupy, jako například rozměrová analýza. Při zvětšení $k$-krát rostou plochy $k^2$-krát a objemy $k^3$-krát. Bezrozměrné veličiny umožňují přenést výsledek z modelu na skutečný výrobek.
 
-**Ke zkoušce** si odneste postup řešení optimalizační úlohy, výpočet v rozsahu krabice nebo boxu a pravidla pro změnu měřítka. Buckinghamovu větu stačí umět vysvětlit na příkladu police.
+**Ke zkoušce** si odneste souvislost derivace s růstem a klesáním funkce a to, jakou hodnotu má derivace v místě, kde je veličina největší nebo nejmenší. Právě na to se písemky ptají. Celá optimalizační úloha ani rozměrová analýza se v písemkách z posledních let neobjevily. Jejich zvládnutí si ověříte na kontrolních otázkách a na cvičení.
 
-### Vzorové otázky
+### Otázky z písemek
+
+1. Funkce $\rho(T)$ udává hustotu vody v závislosti na teplotě $T$. Při teplotě $4\,{}^\circ\mathrm{C}$ má voda největší hustotu. Jakou hodnotu má v tomto bodě derivace $\frac{\mathrm d\rho}{\mathrm dT}$ a proč? Co je možné říci o znaménku této derivace pro teploty mezi $0\,{}^\circ\mathrm{C}$ a $4\,{}^\circ\mathrm{C}$ a co pro teploty nad $4\,{}^\circ\mathrm{C}$?
+1. Derivace souvisí s monotonií funkce (růstem a klesáním). Jak? Zformulujte příslušná tvrzení.
+1. Napište, jak by bylo slovně možno interpretovat skutečnost, že derivace průměrné denní teploty v určitém týdnu je nulová. (Pokud takový případ nemůže nastat, vysvětlete proč.)
+1. Na rozdíl od řady jiných živočichů jsou malé ryby přibližně zmenšeniny velkých ryb a proto je u nich hmotnost přibližně úměrná třetí mocnině délky. Najděte souvislost mezi rychlostí, s jakou roste hmotnost kapra, a rychlostí, s jakou roste délka kapra.
+
+```{admonition} Odpovědi
+:class: dropdown
+1. V bodě maxima je derivace nulová, tečna ke grafu je vodorovná. Kdyby byla derivace kladná nebo záporná, funkce by v tomto bodě rostla nebo klesala a maximum by zde být nemohlo. Mezi $0\,{}^\circ\mathrm{C}$ a $4\,{}^\circ\mathrm{C}$ hustota s teplotou roste, derivace je kladná. Nad $4\,{}^\circ\mathrm{C}$ hustota klesá, derivace je záporná.
+1. Má-li funkce na intervalu kladnou derivaci, je na tomto intervalu rostoucí. Má-li na intervalu zápornou derivaci, je na něm klesající.
+1. Průměrná denní teplota se během týdne neměnila, neoteplovalo se ani neochlazovalo. Je-li derivace nulová jenom v jednom okamžiku, teplota se v něm přestala měnit, například dosáhla maxima nebo minima.
+1. Je-li $m$ hmotnost a $\ell$ délka, platí $m=k\ell^3$. Derivováním podle času dostaneme $\displaystyle\frac{\mathrm dm}{\mathrm dt}=3k\ell^2\,\frac{\mathrm d\ell}{\mathrm dt}$. Při stejné rychlosti růstu délky tedy hmotnost velkého kapra roste rychleji než hmotnost malého.
+```
+
+### Kontrolní otázky
 
 1. Najděte lokální extrém funkce $f(x)=x^2-6x+1$ a určete jeho druh.
 1. Obdélníkový panel má mít obvod $4\,\mathrm m$ a co největší obsah. Co je proměnná, co omezení a co se optimalizuje? Jaké rozměry vyjdou?

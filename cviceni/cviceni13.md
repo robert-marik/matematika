@@ -1,8 +1,8 @@
-# Soustavy rovnic, opakování a ukázková písemka
+# Soustavy rovnic, opakování semestru
 
 > * Zapíšeme soustavu rovnic maticí a vyřešíme ji přímo i Jacobiho metodou.
 > * Sestavíme malou úlohu metody konečných prvků.
-> * Zopakujeme semestr na ukázkové písemce.
+> * Zopakujeme semestr na úlohách z jednotlivých témat.
 
 ## Soustava rovnic jako násobení matic
 
@@ -147,9 +147,9 @@ Kolegyně počítala průhyb lavice na třech sítích a dostala $3{,}1\,\mathrm
 
 ```
 
-## Ukázková písemka: společná část
+## Opakování: společné úlohy
 
-Tato část je pro průmyslový design i výrobu nábytku.
+Tyto úlohy jsou pro průmyslový design i výrobu nábytku. Skutečné otázky z písemek najdete na konci jednotlivých přednášek.
 
 1. Lepený spoj chladne podle funkce $T=20+60e^{-0{,}1t}$, kde $T$ je ve stupních Celsia a $t$ v minutách. Vypočtěte $T'(10)$, uveďte jednotku a slovní význam.
 1. Průhyb police je úměrný čtvrté mocnině rozpětí. Odhadněte pomocí derivace, o kolik procent vzroste, zvětší-li se rozpětí o $3\,\%$.
@@ -171,7 +171,7 @@ Tato část je pro průmyslový design i výrobu nábytku.
 
 ```
 
-## Ukázková písemka: část pro výrobu nábytku
+## Opakování: úlohy pro výrobu nábytku
 
 1. Otevřený box se čtvercovým dnem má mít objem $108\,\mathrm{dm}^3$. Najděte rozměry, při kterých je spotřeba desky na dno a čtyři stěny nejmenší. Tloušťku desky zanedbejte.
 1. Vlhkost dílce tloušťky $20\,\mathrm{mm}$ je v hloubce $x$ dána funkcí $w(x)=14-0{,}06(x-10)^2$ v procentech. Vypočtěte střední hodnotu vlhkosti.

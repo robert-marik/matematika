@@ -217,53 +217,10 @@ Levá bočnice skříňky má na výkresu vrcholy $(0,0)$, $(300,0)$, $(300,720)
 1. Ne. Vyšlo by $(300-x,\ y)$, tedy zrcadlení podle přímky $x=150$. Pravá bočnice by se překrývala s levou.
 ```
 
-## Obraz skříňky na papíře
-
-Kabinetní promítání znázorní prostorové těleso v rovině tak, že šířku a výšku kreslí ve skutečné velikosti a hloubku šikmo pod úhlem $45^\circ$ a v poloviční délce. Šířku označíme $x$, hloubku $y$ a výšku $z$.
-
-1. Kam se v obrázku zobrazí jednotkové vektory ve směru os? Sestavte matici promítání řádu $2\times3$.
-1. Skříňka je široká $800$, hluboká $400$ a vysoká $720$ milimetrů. Kam se zobrazí její horní zadní pravý roh $(800,400,720)$?
-1. Dá se z obrázku bodu zjistit, kde bod v prostoru leží?
-
-```{prf:example} Řešení
-:class: dropdown
-:nonumber:
-
-1. Šířka $(1,0,0)$ se zobrazí na $(1,0)$ a výška $(0,0,1)$ na $(0,1)$. Hloubka $(0,1,0)$ se zobrazí na vektor délky $\frac12$ pod úhlem $45^\circ$, tedy na $\left(\frac12\cos45^\circ,\ \frac12\sin45^\circ\right)\approx(0{,}354;\ 0{,}354)$. Obrazy jsou sloupci matice
-   $$M=\begin{pmatrix}1&0{,}354&0\\0&0{,}354&1\end{pmatrix}.$$
-1. $$M\begin{pmatrix}800\\400\\720\end{pmatrix}\approx\begin{pmatrix}800+141\\141+720\end{pmatrix}=\begin{pmatrix}941\\861\end{pmatrix}$$
-1. Ne. Na stejné místo papíru se promítne mnoho různých bodů. Například body $(0{,}354;\,0;\,0{,}354)$ a $(0,1,0)$ mají stejný obraz. Při promítání se jeden rozměr ztrácí.
-```
-
-## Zaoblená hrana jako Bézierova křivka
-
-Profil hrany stolové desky tvoří Bézierova křivka s řídicími body $P_0=(0,0)$, $P_1=(0,40)$, $P_2=(40,40)$ v milimetrech.
-
-1. Najděte předpis křivky a její bod pro $t=\frac12$.
-1. Určete směry tečen na koncích. Naváže na křivku bez zlomu vodorovná horní plocha desky a svislá boční plocha?
-1. Je křivka čtvrtkružnicí se středem $(40,0)$ a poloměrem $40\,\mathrm{mm}$?
-1. Deska je široká $600\,\mathrm{mm}$ a protější hrana má stejný profil. Jaké má řídicí body?
-
-```{prf:example} Řešení
-:class: dropdown
-:nonumber:
-
-1. Z definice $P(t)=(1-t)^2P_0+2t(1-t)P_1+t^2P_2$ dostáváme
-   $$x(t)=40t^2,\qquad y(t)=80t(1-t)+40t^2=80t-40t^2.$$
-   Pro $t=\frac12$ je to bod $(10,30)$.
-1. Derivace je $P'(t)=(80t,\ 80-80t)$. Na začátku má směr $(0,80)$, tedy svislý, na konci $(80,0)$, tedy vodorovný. Obě plochy navazují bez zlomu.
-1. Není. Bod $(10,30)$ má od středu $(40,0)$ vzdálenost $\sqrt{30^2+30^2}\approx 42{,}4\,\mathrm{mm}$, ne $40\,\mathrm{mm}$. Rozdíl je malý, ale kružnici touto křivkou přesně zapsat nejde.
-1. Zrcadlíme podle přímky $x=300$, bod $(x,y)$ přejde do $(600-x,\ y)$. Stačí zobrazit řídicí body, vyjde $(600,0)$, $(600,40)$ a $(560,40)$.
-```
-
-## Další úlohy
-
-V následujících úlohách znamená zápis $(a,b,c)^T$ sloupcový vektor se složkami $a$, $b$, $c$.
-
 ````{prf:algorithm} Matice derivování
 :class: dropdown
 
-**Matice derivování**
+V této úloze znamená zápis $(a,b,c)^T$ sloupcový vektor se složkami $a$, $b$, $c$.
 
 Ukažte, že matice 
 $A=\begin{pmatrix}  0 & 0 & 0 \\  2 & 0 & 0 \\  0 & 1 & 0\end{pmatrix}$ je matice derivování polynomů stupně nejvýše $2$, pokud polynom $ax^2+bx+c$ ztotožníme s vektorem $\begin{pmatrix}  a \\ b\\c\end{pmatrix}$.  Vysvětlete, jak bychom
@@ -301,6 +258,24 @@ $$  A^2=   \begin{pmatrix}  0 & 0 & 0 \\  0 & 0 & 0 \\  2 & 0 & 0\end{pmatrix}, 
 
 ````
 
+## Obraz skříňky na papíře
+
+Kabinetní promítání znázorní prostorové těleso v rovině tak, že šířku a výšku kreslí ve skutečné velikosti a hloubku šikmo pod úhlem $45^\circ$ a v poloviční délce. Šířku označíme $x$, hloubku $y$ a výšku $z$.
+
+1. Kam se v obrázku zobrazí jednotkové vektory ve směru os? Sestavte matici promítání řádu $2\times3$.
+1. Skříňka je široká $800$, hluboká $400$ a vysoká $720$ milimetrů. Kam se zobrazí její horní zadní pravý roh $(800,400,720)$?
+1. Dá se z obrázku bodu zjistit, kde bod v prostoru leží?
+
+```{prf:example} Řešení
+:class: dropdown
+:nonumber:
+
+1. Šířka $(1,0,0)$ se zobrazí na $(1,0)$ a výška $(0,0,1)$ na $(0,1)$. Hloubka $(0,1,0)$ se zobrazí na vektor délky $\frac12$ pod úhlem $45^\circ$, tedy na $\left(\frac12\cos45^\circ,\ \frac12\sin45^\circ\right)\approx(0{,}354;\ 0{,}354)$. Obrazy jsou sloupci matice
+   $$M=\begin{pmatrix}1&0{,}354&0\\0&0{,}354&1\end{pmatrix}.$$
+1. $$M\begin{pmatrix}800\\400\\720\end{pmatrix}\approx\begin{pmatrix}800+141\\141+720\end{pmatrix}=\begin{pmatrix}941\\861\end{pmatrix}$$
+1. Ne. Na stejné místo papíru se promítne mnoho různých bodů. Například body $(0{,}354;\,0;\,0{,}354)$ a $(0,1,0)$ mají stejný obraz. Při promítání se jeden rozměr ztrácí.
+```
+
 ````{prf:algorithm} Matice projekce
 :class: dropdown
 
@@ -328,3 +303,24 @@ a tento výpočet potvrzuje, že neexistuje inverzní matice.
 ```
 
 ````
+
+## Zaoblená hrana jako Bézierova křivka
+
+Profil hrany stolové desky tvoří Bézierova křivka s řídicími body $P_0=(0,0)$, $P_1=(0,40)$, $P_2=(40,40)$ v milimetrech.
+
+1. Najděte předpis křivky a její bod pro $t=\frac12$.
+1. Určete směry tečen na koncích. Naváže na křivku bez zlomu vodorovná horní plocha desky a svislá boční plocha?
+1. Je křivka čtvrtkružnicí se středem $(40,0)$ a poloměrem $40\,\mathrm{mm}$?
+1. Deska je široká $600\,\mathrm{mm}$ a protější hrana má stejný profil. Jaké má řídicí body?
+
+```{prf:example} Řešení
+:class: dropdown
+:nonumber:
+
+1. Z definice $P(t)=(1-t)^2P_0+2t(1-t)P_1+t^2P_2$ dostáváme
+   $$x(t)=40t^2,\qquad y(t)=80t(1-t)+40t^2=80t-40t^2.$$
+   Pro $t=\frac12$ je to bod $(10,30)$.
+1. Derivace je $P'(t)=(80t,\ 80-80t)$. Na začátku má směr $(0,80)$, tedy svislý, na konci $(80,0)$, tedy vodorovný. Obě plochy navazují bez zlomu.
+1. Není. Bod $(10,30)$ má od středu $(40,0)$ vzdálenost $\sqrt{30^2+30^2}\approx 42{,}4\,\mathrm{mm}$, ne $40\,\mathrm{mm}$. Rozdíl je malý, ale kružnici touto křivkou přesně zapsat nejde.
+1. Zrcadlíme podle přímky $x=300$, bod $(x,y)$ přejde do $(600-x,\ y)$. Stačí zobrazit řídicí body, vyjde $(600,0)$, $(600,40)$ a $(560,40)$.
+```

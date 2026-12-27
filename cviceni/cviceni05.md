@@ -28,144 +28,6 @@ Najděte následující integrály.
 
 ```
 
-## Střední hodnota funkce
-
-Určete střední hodnotu funkce na zadaném intervalu.
-
-1. funkce $\sqrt x$ na intervalu $[1,4]$
-1. funkce $\sin x$ na intervalu $[0,\pi]$
-1. funkce $\sin x$ na intervalu $[0,2\pi]$
-1. funkce $ax^2$ na intervalu $[0,1]$
-
-V posledním příkladě určete hodnotu konstanty $a$ tak, aby střední hodnota byla rovna jedné.
-
-```{prf:example} Řešení
-:class: dropdown
-:nonumber:
-
-1. $\frac 13\int_1^4\sqrt x\,\mathrm dx=\frac 13\left[\frac 23x^{3/2}\right]_1^4=\frac 29(8-1)=\frac{14}9\approx 1{,}56$. Průměr krajních hodnot je $1{,}5$.
-1. $\frac 1\pi\int_0^\pi\sin x\,\mathrm dx=\frac 1\pi\left[-\cos x\right]_0^\pi=\frac 2\pi\approx 0{,}64$
-1. $\frac 1{2\pi}\int_0^{2\pi}\sin x\,\mathrm dx=\frac 1{2\pi}\left[-\cos x\right]_0^{2\pi}=0$. Kladná a záporná část se vyruší.
-1. $\int_0^1ax^2\,\mathrm dx=\left[\frac{ax^3}3\right]_0^1=\frac a3$. Střední hodnota je rovna jedné pro $a=3$.
-
-```
-
-## Průměrná vlhkost dílce
-
-V dílci tloušťky $16\,\mathrm{mm}$ byly naměřeny tyto hodnoty vlhkosti. Jedna strana schla rychleji.
-
-|Hloubka (mm)|0|4|8|12|16|
-|:---|---:|---:|---:|---:|---:|
-|Vlhkost (%)|7|10|13|12|8|
-
-1. Vypočtěte střední hodnotu vlhkosti lichoběžníkovým pravidlem a porovnejte ji s prostým průměrem.
-1. Vypočtěte střední hodnotu jen z hodnot v hloubkách 0, 8 a 16 mm. Co lze z porovnání obou výsledků usoudit?
-1. Sušina dílce má hmotnost $4\,\mathrm{kg}$. Vlhkost je poměr hmotnosti vody a sušiny. Kolik vody dílec obsahuje?
-
-```{prf:example} Řešení
-:class: dropdown
-:nonumber:
-
-1. Krok je $4\,\mathrm{mm}$.
-$$\int_0^{16}u\,\mathrm dx\approx\frac 42\bigl(7+2\cdot 10+2\cdot 13+2\cdot 12+8\bigr)=170,\qquad \mu=\frac{170}{16}\approx 10{,}6\,\%$$
-Prostý průměr je $\frac{50}5=10\,\%$.
-1. S krokem $8\,\mathrm{mm}$ vychází $\frac 82(7+2\cdot 13+8)=164$ a $\mu=10{,}25\,\%$. Rozdíl proti jemnějšímu dělení je necelé $0{,}4$ procentního bodu. Dá se očekávat, že další zjemnění by výsledek změnilo ještě méně, asi o desetinu procentního bodu.
-1. Rozhoduje střední hodnota, $0{,}106\cdot 4\approx 0{,}42\,\mathrm{kg}$ vody.
-
-```
-
-## Hmotnost trámu s proměnnou vlhkostí
-
-\iffalse
-
-```{figure} molo.jpg
-pixabay.com
-```
-
-\fi
-
-Svislý trám mola má délku $H=3\,\mathrm m$ a konstantní průřez o obsahu $S=0{,}04\,\mathrm m^2$. Blízkost hladiny způsobila, že směrem dolů roste vlhkost, a tedy i hustota dřeva. V hloubce $h$ metrů pod horním koncem je hustota
-$$\rho(h)=\rho_0(1+kh),$$
-kde $\rho_0=500\,\mathrm{kg}/\mathrm m^3$ je hustota dřeva nahoře a $k=0{,}1\,\mathrm m^{-1}$. Trám nemůžeme zvážit, protože je součástí mola. Určete jeho hmotnost výpočtem. Lze použít průměr hustoty na horním a dolním konci?
-
-```{prf:example} Řešení
-:class: dropdown
-:nonumber:
-
-Kousek trámu délky $\Delta h$ má objem $S\,\Delta h$ a hmotnost $\rho(h)S\,\Delta h$. Příspěvky sečteme integrálem.
-$$\begin{aligned}
-m&=\int_0^HS\rho_0(1+kh)\,\mathrm dh=S\rho_0\left[h+\frac{kh^2}2\right]_0^H=S\rho_0H\left(1+\frac{kH}2\right)\\
-&=0{,}04\cdot 500\cdot 3\cdot 1{,}15=69\,\mathrm{kg}
-\end{aligned}$$
-Hustota je lineární funkcí polohy. Její střední hodnota je proto průměrem krajních hodnot, $\frac{500+650}2=575\,\mathrm{kg}/\mathrm m^3$, a stačí ji vynásobit objemem $0{,}12\,\mathrm m^3$. Výsledek je stejný. Pro nelineární závislost by to neplatilo.
-
-```
-
-## Energie z tahové zkoušky spoje
-
-Při zkoušce kolíkového spoje byla měřena síla v závislosti na posunutí.
-
-|Posunutí (mm)|0|0,5|1,0|1,5|2,0|2,5|
-|:---|---:|---:|---:|---:|---:|---:|
-|Síla (kN)|0|1,2|2,2|2,9|3,3|3,4|
-
-1. Odhadněte práci potřebnou k posunutí o $2{,}5\,\mathrm{mm}$.
-1. Jak velká by byla práce, kdyby síla rostla až do $3{,}4\,\mathrm{kN}$ lineárně? Proč je skutečná práce větší?
-
-```{prf:example} Řešení
-:class: dropdown
-:nonumber:
-
-1. Práce je integrál síly podle dráhy. Lichoběžníkové pravidlo s krokem $0{,}5\,\mathrm{mm}$ dává
-$$W\approx\frac{0{,}5}2\bigl(0+2\cdot 1{,}2+2\cdot 2{,}2+2\cdot 2{,}9+2\cdot 3{,}3+3{,}4\bigr)=5{,}65\,\mathrm{kN}\,\mathrm{mm}=5{,}65\,\mathrm J.$$
-1. Plocha pod přímkou je trojúhelník, $\frac 12\cdot 2{,}5\cdot 3{,}4=4{,}25\,\mathrm J$. Skutečný graf nejprve strmě roste a potom se zplošťuje, leží tedy nad přímkou. Spoj pohltí více energie, protože se v něm materiál trvale deformuje.
-
-```
-
-## Práce na pružině v různých jednotkách
-
-Síla působící na pružinu je úměrná
-deformaci pružiny. Natáhneme-li pružinu z rovnovážného stavu o hodnotu
-$x$, je nutno působit silou $kx$, kde $k$ je konstanta (tuhost
-pružiny). Vypočtěte práci nutnou k natažení pružiny z nedeformovaného
-stavu o jednotkovou délku a poté o délku $l$.
-
-Po obecném výpočtu vypočtěte práci pro pružinu o zadané tuhosti $k$ a
-deformaci $\Delta x$. Výpočet proveďte určitým integrálem třikrát,
-postupně pro jednotku délky centimetr, decimetr a metr. Až po
-dokončení výpočtu převeďte na joule (newton krát metr).
-
-$$k=10 \,\mathrm{N}/\mathrm{cm}=100 \,\mathrm{N}/\mathrm{dm}=1000 \,\mathrm{N}/\mathrm{m}, \qquad \Delta x=10\,\mathrm{cm}=1\,\mathrm{dm}=0.1\,\mathrm{m}$$
-
-_Všimněte si, že v každém případě se integruje jiná funkce a v jiných
-mezích. Protože však všechny výpočty charakterizují stejnou situaci,
-výsledky jsou po převedení na stejné jednotky stejné, což je
-očekávané. 
-Změna jednotek je speciální případ substituce, kdy proměnnou, podle
-které integrujeme, nahradíme proměnnou jinou._
-
-```{prf:example} Řešení
-:class: dropdown
-:nonumber:
-
-Jednotková délka:
-$$W=\int_0^1 F\,\mathrm dx = \int_0^1 kx\,\mathrm dx = \left[k\frac 12 x^2\right]_0^1=\frac 12 k-0=\frac 12 k$$
-
-Délka $l$:
-$$W=\int_0^l F\,\mathrm dx = \int_0^l kx\,\mathrm dx = \left[k\frac 12 x^2\right]_0^l=\frac 12 kl^2-0=\frac 12 kl^2$$
-
-Výpočet v centimetrech:
-$$W=\int_0^{10}  10 x\,\mathrm dx = \left[5 x^2\right]_0^{10}=5\times 100=500\,\mathrm N \mathrm{cm}=5\,\mathrm N\mathrm m$$
-
-Výpočet v decimetrech:
-$$W=\int_0^{1}  100 x\,\mathrm dx = \left[50 x^2\right]_0^{1}=50\,\mathrm N \mathrm{dm}=5\,\mathrm N\mathrm m$$
-
-Výpočet v metrech:
-$$W=\int_0^{0.1}  1000 x\,\mathrm dx = \left[500 x^2\right]_0^{0.1}=500\times 0.01\,\mathrm N \mathrm{m}=5\,\mathrm N \mathrm{m}$$
-```
-
-## Další úlohy
-
 ````{prf:algorithm} Integrace substituční metodou
 :class: dropdown
 
@@ -219,6 +81,28 @@ Kontrola [zde](https://sagecell.sagemath.org/?z=eJwljMEKwjAQRO-F_sPcuolVUfAi9EvE
 ```
 
 ````
+
+## Střední hodnota funkce
+
+Určete střední hodnotu funkce na zadaném intervalu.
+
+1. funkce $\sqrt x$ na intervalu $[1,4]$
+1. funkce $\sin x$ na intervalu $[0,\pi]$
+1. funkce $\sin x$ na intervalu $[0,2\pi]$
+1. funkce $ax^2$ na intervalu $[0,1]$
+
+V posledním příkladě určete hodnotu konstanty $a$ tak, aby střední hodnota byla rovna jedné.
+
+```{prf:example} Řešení
+:class: dropdown
+:nonumber:
+
+1. $\frac 13\int_1^4\sqrt x\,\mathrm dx=\frac 13\left[\frac 23x^{3/2}\right]_1^4=\frac 29(8-1)=\frac{14}9\approx 1{,}56$. Průměr krajních hodnot je $1{,}5$.
+1. $\frac 1\pi\int_0^\pi\sin x\,\mathrm dx=\frac 1\pi\left[-\cos x\right]_0^\pi=\frac 2\pi\approx 0{,}64$
+1. $\frac 1{2\pi}\int_0^{2\pi}\sin x\,\mathrm dx=\frac 1{2\pi}\left[-\cos x\right]_0^{2\pi}=0$. Kladná a záporná část se vyruší.
+1. $\int_0^1ax^2\,\mathrm dx=\left[\frac{ax^3}3\right]_0^1=\frac a3$. Střední hodnota je rovna jedné pro $a=3$.
+
+```
 
 ````{prf:algorithm} Vedení tepla stěnou s konstantní vodivostí
 :class: dropdown
@@ -285,6 +169,30 @@ $$Q=\frac{k (T_1)+k (T_2)}{2}\frac{T_1-T_2}{d}.$$
 
 ````
 
+## Průměrná vlhkost dílce
+
+V dílci tloušťky $16\,\mathrm{mm}$ byly naměřeny tyto hodnoty vlhkosti. Jedna strana schla rychleji.
+
+|Hloubka (mm)|0|4|8|12|16|
+|:---|---:|---:|---:|---:|---:|
+|Vlhkost (%)|7|10|13|12|8|
+
+1. Vypočtěte střední hodnotu vlhkosti lichoběžníkovým pravidlem a porovnejte ji s prostým průměrem.
+1. Vypočtěte střední hodnotu jen z hodnot v hloubkách 0, 8 a 16 mm. Co lze z porovnání obou výsledků usoudit?
+1. Sušina dílce má hmotnost $4\,\mathrm{kg}$. Vlhkost je poměr hmotnosti vody a sušiny. Kolik vody dílec obsahuje?
+
+```{prf:example} Řešení
+:class: dropdown
+:nonumber:
+
+1. Krok je $4\,\mathrm{mm}$.
+$$\int_0^{16}u\,\mathrm dx\approx\frac 42\bigl(7+2\cdot 10+2\cdot 13+2\cdot 12+8\bigr)=170,\qquad \mu=\frac{170}{16}\approx 10{,}6\,\%$$
+Prostý průměr je $\frac{50}5=10\,\%$.
+1. S krokem $8\,\mathrm{mm}$ vychází $\frac 82(7+2\cdot 13+8)=164$ a $\mu=10{,}25\,\%$. Rozdíl proti jemnějšímu dělení je necelé $0{,}4$ procentního bodu. Dá se očekávat, že další zjemnění by výsledek změnilo ještě méně, asi o desetinu procentního bodu.
+1. Rozhoduje střední hodnota, $0{,}106\cdot 4\approx 0{,}42\,\mathrm{kg}$ vody.
+
+```
+
 ````{prf:algorithm} Střední hodnota tepelné vodivosti dané tabulkou
 :class: dropdown
 
@@ -339,8 +247,37 @@ použít přímo lichoběžníkové pravidlo.
 
 ````
 
+## Hmotnost trámu s proměnnou vlhkostí
+
+\iffalse
+
+```{figure} molo.jpg
+pixabay.com
+```
+
+\fi
+
+Svislý trám mola má délku $H=3\,\mathrm m$ a konstantní průřez o obsahu $S=0{,}04\,\mathrm m^2$. Blízkost hladiny způsobila, že směrem dolů roste vlhkost, a tedy i hustota dřeva. V hloubce $h$ metrů pod horním koncem je hustota
+$$\rho(h)=\rho_0(1+kh),$$
+kde $\rho_0=500\,\mathrm{kg}/\mathrm m^3$ je hustota dřeva nahoře a $k=0{,}1\,\mathrm m^{-1}$. Trám nemůžeme zvážit, protože je součástí mola. Určete jeho hmotnost výpočtem. Lze použít průměr hustoty na horním a dolním konci?
+
+```{prf:example} Řešení
+:class: dropdown
+:nonumber:
+
+Kousek trámu délky $\Delta h$ má objem $S\,\Delta h$ a hmotnost $\rho(h)S\,\Delta h$. Příspěvky sečteme integrálem.
+$$\begin{aligned}
+m&=\int_0^HS\rho_0(1+kh)\,\mathrm dh=S\rho_0\left[h+\frac{kh^2}2\right]_0^H=S\rho_0H\left(1+\frac{kH}2\right)\\
+&=0{,}04\cdot 500\cdot 3\cdot 1{,}15=69\,\mathrm{kg}
+\end{aligned}$$
+Hustota je lineární funkcí polohy. Její střední hodnota je proto průměrem krajních hodnot, $\frac{500+650}2=575\,\mathrm{kg}/\mathrm m^3$, a stačí ji vynásobit objemem $0{,}12\,\mathrm m^3$. Výsledek je stejný. Pro nelineární závislost by to neplatilo.
+
+```
+
 ````{prf:algorithm} Růst populace a přežívání jedinců
 :class: dropdown
+
+_Trošku náročnější aplikace integrálu. Je zadána rychlost růstu populace a zajímá nás cílový stav. Tohoto cílového stavu se však dožije z každé kohorty jenom určité procento jedinců._
 
 \iffalse 
 
@@ -393,6 +330,8 @@ kde i tento integrál se dá vypočítat přímou integrací pomocí vzorce.
 ````{prf:algorithm} Rodičovské stromy
 :class: dropdown
 
+_Další trošku náročnější aplikace integrálu. Jak je v úlohách na integrál obvyklé, potřebujeme posčítat příspěvky k aditivní veličině, jejíž hodnota nás zajímá. V tomto případě potřebujeme posčítat příspěvky z kruhové oblasti okolo stromu._
+
 \iffalse 
 
 ```{figure} zaludy.jpg
@@ -433,3 +372,66 @@ který můžeme vypočítat pomocí substituce $-r^2=t$.
 ```
 
 ````
+
+## Energie z tahové zkoušky spoje
+
+Při zkoušce kolíkového spoje byla měřena síla v závislosti na posunutí.
+
+|Posunutí (mm)|0|0,5|1,0|1,5|2,0|2,5|
+|:---|---:|---:|---:|---:|---:|---:|
+|Síla (kN)|0|1,2|2,2|2,9|3,3|3,4|
+
+1. Odhadněte práci potřebnou k posunutí o $2{,}5\,\mathrm{mm}$.
+1. Jak velká by byla práce, kdyby síla rostla až do $3{,}4\,\mathrm{kN}$ lineárně? Proč je skutečná práce větší?
+
+```{prf:example} Řešení
+:class: dropdown
+:nonumber:
+
+1. Práce je integrál síly podle dráhy. Lichoběžníkové pravidlo s krokem $0{,}5\,\mathrm{mm}$ dává
+$$W\approx\frac{0{,}5}2\bigl(0+2\cdot 1{,}2+2\cdot 2{,}2+2\cdot 2{,}9+2\cdot 3{,}3+3{,}4\bigr)=5{,}65\,\mathrm{kN}\,\mathrm{mm}=5{,}65\,\mathrm J.$$
+1. Plocha pod přímkou je trojúhelník, $\frac 12\cdot 2{,}5\cdot 3{,}4=4{,}25\,\mathrm J$. Skutečný graf nejprve strmě roste a potom se zplošťuje, leží tedy nad přímkou. Spoj pohltí více energie, protože se v něm materiál trvale deformuje.
+
+```
+
+## Práce na pružině v různých jednotkách
+
+Síla působící na pružinu je úměrná
+deformaci pružiny. Natáhneme-li pružinu z rovnovážného stavu o hodnotu
+$x$, je nutno působit silou $kx$, kde $k$ je konstanta (tuhost
+pružiny). Vypočtěte práci nutnou k natažení pružiny z nedeformovaného
+stavu o jednotkovou délku a poté o délku $l$.
+
+Po obecném výpočtu vypočtěte práci pro pružinu o zadané tuhosti $k$ a
+deformaci $\Delta x$. Výpočet proveďte určitým integrálem třikrát,
+postupně pro jednotku délky centimetr, decimetr a metr. Až po
+dokončení výpočtu převeďte na joule (newton krát metr).
+
+$$k=10 \,\mathrm{N}/\mathrm{cm}=100 \,\mathrm{N}/\mathrm{dm}=1000 \,\mathrm{N}/\mathrm{m}, \qquad \Delta x=10\,\mathrm{cm}=1\,\mathrm{dm}=0.1\,\mathrm{m}$$
+
+_Všimněte si, že v každém případě se integruje jiná funkce a v jiných
+mezích. Protože však všechny výpočty charakterizují stejnou situaci,
+výsledky jsou po převedení na stejné jednotky stejné, což je
+očekávané. 
+Změna jednotek je speciální případ substituce, kdy proměnnou, podle
+které integrujeme, nahradíme proměnnou jinou._
+
+```{prf:example} Řešení
+:class: dropdown
+:nonumber:
+
+Jednotková délka:
+$$W=\int_0^1 F\,\mathrm dx = \int_0^1 kx\,\mathrm dx = \left[k\frac 12 x^2\right]_0^1=\frac 12 k-0=\frac 12 k$$
+
+Délka $l$:
+$$W=\int_0^l F\,\mathrm dx = \int_0^l kx\,\mathrm dx = \left[k\frac 12 x^2\right]_0^l=\frac 12 kl^2-0=\frac 12 kl^2$$
+
+Výpočet v centimetrech:
+$$W=\int_0^{10}  10 x\,\mathrm dx = \left[5 x^2\right]_0^{10}=5\times 100=500\,\mathrm N \mathrm{cm}=5\,\mathrm N\mathrm m$$
+
+Výpočet v decimetrech:
+$$W=\int_0^{1}  100 x\,\mathrm dx = \left[50 x^2\right]_0^{1}=50\,\mathrm N \mathrm{dm}=5\,\mathrm N\mathrm m$$
+
+Výpočet v metrech:
+$$W=\int_0^{0.1}  1000 x\,\mathrm dx = \left[500 x^2\right]_0^{0.1}=500\times 0.01\,\mathrm N \mathrm{m}=5\,\mathrm N \mathrm{m}$$
+```

@@ -14,6 +14,8 @@ Po této přednášce budete umět
 
 https://youtu.be/trdMQ6WOGlk
 
+Pokud nerovnoměrnost v prostorovém rozložení skalární veličiny iniciuje nějaký děj, je nutné znát směr, ve kterém tato veličina roste nebo klesá. Například nerovnoměrnost v prostorovém rozložení teploty dává vznik toku tepla. V jednorozměrném případě je situace jednoduchá a stačí se řídit znaménkem derivace. Ve dvourozměrném nebo trojrozměrném případě je bohužel situace složitější ale i zde máme nástroj pro detekci směrů ve kterých veličina roste nebo klesá a také intenzity tohoto růstu nebo poklesu.
+
 Teplota v desce závisí na poloze, $T=T(x,y)$. Parciální derivace $\frac{\partial T}{\partial x}$ říká, jak se teplota mění ve vodorovném směru, a $\frac{\partial T}{\partial y}$, jak se mění ve svislém směru. Když obě čísla zapíšeme do jednoho vektoru, dostaneme informaci o změně ve všech směrech najednou.
 
 ```{prf:definition} Gradient
@@ -36,13 +38,28 @@ $$\nabla f:=\left(\frac{\partial f}{\partial
 
 Čáry spojující místa se stejnou teplotou se nazývají *izotermy*. Podél izotermy se teplota nemění, a gradient je proto na ni kolmý.
 
+````{prf:algorithm} Vektorové funkce a operátor nabla
+:class: dropdown
+
+Výstupem vektorové funkce je vektor. Vstupem je buď reálné číslo (funkce jedné proměnné), nebo vektor. V prvním případě se jedná o parametrickou křivku v [rovině](https://sagecell.sagemath.org/?z=eJxTVghILErMTS0pykzOrlSoSkxJzEtUyC7KLMtO5OXi5SqxLUss0lAvUdfk5SqAq4wvyMkv0YhOzi_WKNHUUSjOzAPSsToKGgY6BZmamgDCkhs_&lang=sage&interacts=eJyLjgUAARUAuQ==) nebo v [prostoru](https://sagecell.sagemath.org/?z=eJxTVghILErMTS0pykzOrlSoSkxJzEtUyC7KLMtO5OXi5SqxLUss0lAvUdfk5SqAq4wvyMkvMU7RiC7RSs4v1ijR1FEo0SrOzAOxSmJ1FDQMdMy0CjI1NQHngx4S&lang=sage&interacts=eJyLjgUAARUAuQ==), ve druhém případě bývá zpravidla na vstupu stejný počet veličin jako na výstupu a jedná se o vektorové pole (každému bodu v rovině je přiřazen [rovinný vektor](https://sagecell.sagemath.org/?z=eJyr0KnUqbItSyzSUK9QqFSoUtfk5SrIyS-JL0tNLskvik_LTM1J0dDQrdSp0NRR0KjQ0TXUMQSxKqGsxOICoMr4osSSzHxbQ00A7BcYPA==&lang=sage&interacts=eJyLjgUAARUAuQ==) nebo každému bodu v prostoru je přiřazen prostorový vektor). Vektory zapisujeme pomocí jejich komponent následovně.
+$$\vec F=(P,Q,R)=P\vec i+Q\vec j+R\vec k = P\vec e_1+Q\vec e_2+R\vec e_3$$
+
+**Poznámka.** Formálně též často píšeme
+$$\left(\frac{\partial}{\partial x},\frac\partial{\partial y}\right)f,$$
+kde
+$\nabla=\left(\frac{\partial}{\partial x},\frac\partial{\partial
+    y}\right)$ je operátor, se kterým pracujeme jako s
+vektorem. Nazývá se *nabla* nebo *Hamiltonův operátor*. 
+
+````
+
 ## Podnět a odezva
 
 Nerovnoměrné rozložení teploty je *podnět*, který vyvolá *odezvu*, tok tepla. U nerovnoměrné vlhkosti je odezvou tok vody. Podnět i odezva mají velikost a směr, a jsou to tedy vektory.
 
 V první přednášce jsme pro tok tepla v jednom směru používali Fourierův zákon $q=-\lambda\frac{\mathrm dT}{\mathrm dx}$. V rovině nahradí derivaci gradient. Aby se vodivost nepletla s vlastním číslem $\lambda$, budeme ji zde značit $k$ a píšeme
 $$\vec q=-k\nabla T.$$
-Tok míří přesně tam, kam teplota nejrychleji klesá. Ve dřevě to ale tak jednoduché není.
+Záporné znaménko vyjadřuje, že gradient míří k vyšší teplotě, ale teplo teče k nižší. Tok míří přesně tam, kam teplota nejrychleji klesá. Ve dřevě to ale tak jednoduché není.
 
 \iffalse 
 
@@ -79,13 +96,26 @@ $$\vec q=-K\nabla T$$ (anizotropie-fourier)
 * **Ortotropní materiál** má navzájem kolmé význačné směry s různými vlastnostmi. Takové je dřevo, překližka nebo tkanina s kolmými vlákny. V osách mířících do těchto směrů je matice diagonální a na diagonále má pro každý směr jedno číslo.
 * **Anizotropní materiál** má vlastnosti závislé na směru. Je to nejobecnější případ a ortotropní materiál je jeho zvláštním případem.
 
-Matice ortotropního materiálu je diagonální jen ve správně zvolených osách. Dřevo neví, jak jsme si nakreslili výkres. Pokud osy výkresu nemíří podél vláken, vypadá matice jinak, i když je materiál stále stejný.
+Matice ortotropního materiálu je diagonální jen ve správně zvolených osách. Pokud osy výkresu nemíří podél vláken, vypadá matice jinak, i když je materiál stále stejný.
 
 **Příklad (vlákna podél hrany).** Dřevo má podél vláken vodivost $0{,}30$ a napříč $0{,}15\,\mathrm{W}/(\mathrm{m\cdot K})$. Osa $x$ míří podél vláken, a proto
 $$K=\begin{pmatrix}0{,}30&0\\0&0{,}15\end{pmatrix}.$$
 Pokud teplota klesá ve směru $x$ nebo ve směru $y$, teče teplo stejným směrem. Klesá-li ale stejně rychle v obou směrech, je podnět $-\nabla T$ násobkem vektoru $(1,1)$ a odezva násobkem vektoru $(0{,}30;\,0{,}15)$. Teplo teče víc podél vláken.
 
 ## Vlákna šikmo k hraně
+
+Chování libovolného systému nezávisí na souřadné soustavě, ve které tento systém popisujeme. Opravdu, dřevo neví, jak jsme si zvolili osy  soustavy souřadnic. Ani, zda používáme pravoúhlou soustavu či jinou. Už vůbec dřevo nepozná, zda úlohu řešíme v pravotočivé či levotočivé soustavě souřadnic. Vhodná volba souřadné soustavy přirozeně neovlivní chování systému. Může ale značně usnadnit výpočty. Proto například při studiu obdélníkového objektu volíme osy ve směru hran. Proto například při studiu dřeva volíme souřadné osy v anatomických směrech dřeva. Tyto dva požadavky jsou částečně proti sobě v případě, že studujeme obdélníkový materiál s hranami jdoucími jiným směrem, než jsou anatomické směry dřeva. Naučíme se s tímto problémem vypořádat. Naučíme se používat matice k přechodu mezi souřadnými soustavami. Naučíme se transformovat fyzikální vlastnosti popsané maticemi z jedné soustavy do druhé.
+
+V inženýrských problémech je častou aplikací lineární algebry
+transformace úlohy do vhodných souřadnic, ve kterých je popis
+jednodušší. Zpravidla se jedná o prosté otočení. Toto se používá při
+studiu dřeva, které má anatomicky význačné směry, při studiu
+vrstvených materiálů, při studiu chování vodorovně uložených
+geologických vrstev. Nemusí však vždy jít jenom o materiál s
+charakteristickými směry. Transformace mezi souřadnicemi se používá
+například v letectví, kdy je jedna souřadná soustava spojena s trupem
+a další dvě jsou pootočené ve směru křídel šípovitě připojených k
+trupu.
 
 Nyní dílec vyřízneme tak, že vlákna svírají s hranou, tedy s osou $x$, úhel $\theta=30^\circ$ proti směru hodinových ručiček. Vlastnosti známe v osách vláken, ale pokles teploty a tok chceme v osách dílce. Musíme mezi nimi přecházet.
 
@@ -94,141 +124,6 @@ https://youtu.be/uOmV6DGMPbw
 Slouží k tomu matice rotace
 $$R=\begin{pmatrix}\cos\theta&-\sin\theta\\\sin\theta&\cos\theta\end{pmatrix}.$$
 Její první sloupec je jednotkový vektor ve směru vláken a druhý sloupec jednotkový vektor kolmo na vlákna, oba zapsané v osách dílce. Násobením maticí $R$ proto převedeme souřadnice **z os vláken do os dílce**. Zpátky, z os dílce do os vláken, vede inverzní matice $R^{-1}=R^T$.
-
-### Výpočet ve třech krocích
-
-**Příklad.** Teplota v dílci klesá ve směru osy $x$ o $1\,^\circ\mathrm C$ na každém centimetru, tj. o $100\,^\circ\mathrm C$ na metr. Jaký je tok tepla?
-
-**Řešení.** Podnět v osách dílce je $-\nabla T=(100,0)$.
-
-1. *Podnět převedeme do os vláken.*
- $$R^T\begin{pmatrix}100\\0\end{pmatrix}=\begin{pmatrix}100\cos 30^\circ\\-100\sin 30^\circ\end{pmatrix}\approx\begin{pmatrix}86{,}6\\-50\end{pmatrix}$$
-1. *V osách vláken vypočítáme tok.* Zde je matice diagonální a každou složku stačí vynásobit její vodivostí.
- $$\begin{pmatrix}0{,}30&0\\0&0{,}15\end{pmatrix}\begin{pmatrix}86{,}6\\-50\end{pmatrix}\approx\begin{pmatrix}26{,}0\\-7{,}5\end{pmatrix}$$
-1. *Tok převedeme zpět do os dílce.*
- $$R\begin{pmatrix}26{,}0\\-7{,}5\end{pmatrix}\approx\begin{pmatrix}26{,}3\\6{,}5\end{pmatrix}$$
-
-Tok má i svislou složku, přestože se teplota ve svislém směru nemění. Od osy $x$ je odchýlený o úhel, pro který platí $\operatorname{tg}\varphi=\frac{6{,}5}{26{,}3}$, tedy asi o $14^\circ$ směrem k vláknům.
-
-```{figure} vlakna_tok.png
-Teplota klesá zleva doprava, izotermy jsou svislé (tečkovaně). Vlákna odkloněná o $30^\circ$ stáčejí tok tepla asi o $14^\circ$.
-```
-
-### Jedna matice místo tří kroků
-
-Postup platí pro jakýkoliv podnět. Tři násobení za sebou proto můžeme spojit do jedné matice.
-
-```{prf:theorem} Matice materiálu v osách dílce
-:nonumber:
-Jsou-li vlastnosti materiálu v osách vláken popsány maticí $K$ a vlákna jsou odkloněna od osy $x$ dílce o úhel $\theta$ proti směru hodinových ručiček, popisuje materiál v osách dílce matice
-$$K'=RKR^T,\qquad R=\begin{pmatrix}\cos\theta&-\sin\theta\\\sin\theta&\cos\theta\end{pmatrix}.$$
-Zpět do os vláken vede vztah $K=R^TK'R$.
-```
-
-Vzorec čteme zprava doleva: převeď podnět do os vláken, vynásob vodivostmi, převeď výsledek zpět. Pro náš dílec vychází
-$$K'=R\begin{pmatrix}0{,}30&0\\0&0{,}15\end{pmatrix}R^T\approx\begin{pmatrix}0{,}263&0{,}065\\0{,}065&0{,}188\end{pmatrix}.$$
-První sloupec je odezva na jednotkový podnět ve směru $x$. Po vynásobení stem dostaneme stejný tok $(26{,}3;\,6{,}5)$ jako předtím.
-
-**Pozor na směr otáčení.** V literatuře i ve volitelné části níže najdete také vzorec $R^TAR$. Není v tom rozpor, jen se přechází opačným směrem, z původních os do pootočených. Zaměnit oba vzorce je snadné, a výsledek proto vždy zkontrolujte.
-
-* Větší číslo na diagonále patří té ose dílce, která je blíž k vláknům.
-* Pokud vlákna stoupají zleva doprava a podél vláken je vodivost větší, jsou čísla mimo diagonálu kladná. Klesají-li, jsou záporná.
-* Součet čísel na diagonále se otočením nemění, zde $0{,}263+0{,}188\approx 0{,}30+0{,}15$. Nemění se ani determinant.
-
-### Co říkají čísla mimo diagonálu
-
-Čísla mimo diagonálu vyjadřují, že podnět v jedné ose vyvolá odezvu také ve druhé ose. Jsou-li nulová, míří osy do význačných směrů materiálu. Jsou-li nenulová, stáčí se odezva stranou.
-
-|Úhel vláken|Matice $K'$|Odchylka toku|
-|:---|:---:|---:|
-|$0^\circ$|$\begin{pmatrix}0{,}300&0\\0&0{,}150\end{pmatrix}$|$0^\circ$|
-|$30^\circ$|$\begin{pmatrix}0{,}263&0{,}065\\0{,}065&0{,}188\end{pmatrix}$|$14^\circ$|
-|$45^\circ$|$\begin{pmatrix}0{,}225&0{,}075\\0{,}075&0{,}225\end{pmatrix}$|$18^\circ$|
-|$60^\circ$|$\begin{pmatrix}0{,}188&0{,}065\\0{,}065&0{,}263\end{pmatrix}$|$19^\circ$|
-|$90^\circ$|$\begin{pmatrix}0{,}150&0\\0&0{,}300\end{pmatrix}$|$0^\circ$|
-
-U vlhkosti bývá rozdíl mezi podélným a příčným směrem mnohem větší než dvojnásobný, a stáčení je proto výraznější.
-
-```{admonition} Otázka
-:class: tip
-Pro dílec s vlákny pod úhlem $45^\circ$ jsou obě čísla na diagonále stejná. Je tedy materiál v osách dílce izotropní?
-```
-
-```{admonition} Odpověď
-:class: dropdown
-Není. Čísla mimo diagonálu nejsou nulová a tok se od směru poklesu teploty odchyluje asi o $18^\circ$. O izotropní materiál by šlo, jen kdyby byla matice násobkem jednotkové matice.
-```
-
-## Anatomické směry jako vlastní směry
-
-Teče-li teplo přesně ve směru poklesu teploty, je $K'\vec u$ násobkem $\vec u$. To je definice vlastního vektoru z minulé přednášky. **Význačné směry materiálu jsou vlastní směry jeho matice a vlastní čísla jsou vodivosti v těchto směrech.**
-
-Pro náš dílec to ověříme na směru vláken $(\cos 30^\circ,\sin 30^\circ)\approx(0{,}866;\,0{,}5)$.
-$$\begin{pmatrix}0{,}263&0{,}065\\0{,}065&0{,}188\end{pmatrix}\begin{pmatrix}0{,}866\\0{,}5\end{pmatrix}\approx\begin{pmatrix}0{,}260\\0{,}150\end{pmatrix}\approx 0{,}30\begin{pmatrix}0{,}866\\0{,}5\end{pmatrix}$$
-Vlastní číslo je opravdu $0{,}30$. Kolmý směr má vlastní číslo $0{,}15$.
-
-Úlohu lze i obrátit. Změříme-li materiál, u kterého vlákna nevidíme, například slisovaný kompozit nebo dýhovanou desku, najdeme z naměřené symetrické matice směr vláken i obě vodivosti výpočtem vlastních vektorů a vlastních čísel.
-
-```{prf:remark} Diagonální tvar materiálových vlastností dřeva
-:nonumber:
- Typickým ortotropním materiálem je dřevo. Pokud transformujeme tenzor difuzní matice pro dřevo na diagonální tvar, jsou diagonální prvky v poměru přibližně $D_L:D_R:D_T=35:3:2$ (P. Horáček, Fyzikální a mechanické vlastnosti dřeva, 2008 , str. 65). Ortotropní charakter má však nejenom transport tekutin, ale i sesychání a bobtnání. V tomto případě však naopak v podélném směru dřevo bobtná nejméně a tenzor popisující bobtnání má po transformaci na diagonální tvar v diagonále prvky v poměru přibližně $\alpha_T:\alpha_R:\alpha_L=20:10:1$ (P. Horáček, Fyzikální a mechanické vlastnosti dřeva, 2008 , str. 38).
-```
-
-Stejně jako vodivost se chovají i další vlastnosti dřeva, zejména sesychání a bobtnání. Dílec s vlákny podél hrany při změně vlhkosti změní rozměry, ale zůstane pravoúhlý. Šikmo vyříznutý dílec se navíc zkosí a jeho rohy už pravoúhlé nebudou.
-
-## Překližka a kompozit: anizotropie na míru
-
-Známe-li matici jedné vrstvy, můžeme navrhnout celou desku. Mají-li vrstvy stejnou tloušťku a teplo teče v rovině desky, je matice desky průměrem matic jednotlivých vrstev.
-
-**Příklad (vrstvy křížem).** Deska má stejný počet vrstev s vlákny ve směru $x$ a ve směru $y$.
-$$\frac 12\begin{pmatrix}0{,}30&0\\0&0{,}15\end{pmatrix}+\frac 12\begin{pmatrix}0{,}15&0\\0&0{,}30\end{pmatrix}=\begin{pmatrix}0{,}225&0\\0&0{,}225\end{pmatrix}$$
-Vyšel násobek jednotkové matice. Deska se v rovině chová pro vedení tepla izotropně, i když je složená z ortotropních vrstev.
-
-**Příklad (třívrstvá překližka).** Skutečné překližky mívají lichý počet vrstev, aby byly souměrné podle prostřední vrstvy a nekroutily se. Pro tři stejné vrstvy ve směrech $x$, $y$, $x$ vyjde diagonální matice s čísly
-$$\frac{0{,}30+0{,}15+0{,}30}3=0{,}25,\qquad \frac{0{,}15+0{,}30+0{,}15}3=0{,}20.$$
-Rozdíl mezi směry je mnohem menší než u masivu, ale úplně nezmizel.
-
-Křížením se vyrovnává i bobtnání a tuhost. U nich ale nestačí jednoduchý průměr, protože se slepené vrstvy navzájem drží a na ohybu se nejvíc podílejí vnější vrstvy. Základní myšlenka je však stejná, co jedna vrstva v daném směru neumí, doplní sousední.
-
-Vrstvením se dá anizotropie také využít. U lyže, luku nebo kompozitového rámu klademe vlákna záměrně tam, kde má být výrobek tuhý, a jinde materiálem šetříme.
-
-```{admonition} Otázka
-:class: tip
-Kompozit má polovinu vrstev s vlákny pod úhlem $+30^\circ$ a polovinu pod úhlem $-30^\circ$ k hraně. Budou v matici celé desky nenulová čísla mimo diagonálu?
-```
-
-```{admonition} Odpověď
-:class: dropdown
-Nebudou. Vrstvy s opačným sklonem mají mimo diagonálu opačná čísla $0{,}065$ a $-0{,}065$ a v průměru se vyruší. Deska má matici s čísly $0{,}263$ a $0{,}188$ na diagonále, je tedy ortotropní s význačnými směry podél hran.
-```
-
-## Pro zájemce a další obory
-
-````{prf:algorithm} Motivace: chování materiálu nezávisí na volbě souřadnic
-:class: dropdown
-
-> **Motivace**.
->
-> * Chování libovolného systému nezávisí na souřadné soustavě, ve které tento systém popisujeme. Opravdu, dřevo neví, jak jsme si zvolili osy  soustavy souřadnic. Ani, zda používáme pravoúhlou soustavu či jinou. Už vůbec dřevo nepozná, zda úlohu řešíme v pravotočivé či levotočivé soustavě souřadnic. Vhodná volba souřadné soustavy přirozeně neovlivní chování systému. Může ale značně usnadnit výpočty. Proto například při studiu obdélníkového objektu volíme osy ve směru hran. Proto například při studiu dřeva volíme souřadné osy v anatomických směrech dřeva. Tyto dva požadavky jsou částečně proti sobě v případě, že studujeme obdélníkový materiál s hranami jdoucími jiným směrem, než jsou anatomické směry dřeva. Naučíme se s tímto problémem vypořádat. Naučíme se používat matice k přechodu mezi souřadnými soustavami. Naučíme se transformovat fyzikální vlastnosti popsané maticemi z jedné soustavy do druhé. 
-
-````
-
-````{prf:algorithm} Vektorové funkce a operátor nabla
-:class: dropdown
-
-Výstupem vektorové funkce je vektor. Vstupem je buď reálné číslo (funkce jedné proměnné), nebo vektor. V prvním případě se jedná o parametrickou křivku v [rovině](https://sagecell.sagemath.org/?z=eJxTVghILErMTS0pykzOrlSoSkxJzEtUyC7KLMtO5OXi5SqxLUss0lAvUdfk5SqAq4wvyMkv0YhOzi_WKNHUUSjOzAPSsToKGgY6BZmamgDCkhs_&lang=sage&interacts=eJyLjgUAARUAuQ==) nebo v [prostoru](https://sagecell.sagemath.org/?z=eJxTVghILErMTS0pykzOrlSoSkxJzEtUyC7KLMtO5OXi5SqxLUss0lAvUdfk5SqAq4wvyMkvMU7RiC7RSs4v1ijR1FEo0SrOzAOxSmJ1FDQMdMy0CjI1NQHngx4S&lang=sage&interacts=eJyLjgUAARUAuQ==), ve druhém případě bývá zpravidla na vstupu stejný počet veličin jako na výstupu a jedná se o vektorové pole (každému bodu v rovině je přiřazen [rovinný vektor](https://sagecell.sagemath.org/?z=eJyr0KnUqbItSyzSUK9QqFSoUtfk5SrIyS-JL0tNLskvik_LTM1J0dDQrdSp0NRR0KjQ0TXUMQSxKqGsxOICoMr4osSSzHxbQ00A7BcYPA==&lang=sage&interacts=eJyLjgUAARUAuQ==) nebo každému bodu v prostoru je přiřazen prostorový vektor). Vektory zapisujeme pomocí jejich komponent následovně.
-$$\vec F=(P,Q,R)=P\vec i+Q\vec j+R\vec k = P\vec e_1+Q\vec e_2+R\vec e_3$$
-
-Pokud nerovnoměrnost v prostorovém rozložení skalární veličiny iniciuje nějaký děj, je nutné znát směr, ve kterém tato veličina roste nebo klesá. To jsme viděli například u rovnice vedení tepla, kde nerovnoměrnost v prostorovém rozložení teploty dává vznik toku tepla. V jednorozměrném případě byla situace jednoduchá a stačí se řídit znaménkem derivace. Ve dvourozměrném nebo trojrozměrném případě je bohužel situace složitější ale i zde máme nástroj pro detekci směrů ve kterých veličina roste nebo klesá a také intenzity tohoto růstu nebo poklesu.
-
-**Poznámka.** Formálně též často píšeme
-$$\left(\frac{\partial}{\partial x},\frac\partial{\partial y}\right)f,$$
-kde
-$\nabla=\left(\frac{\partial}{\partial x},\frac\partial{\partial
-    y}\right)$ je operátor, se kterým pracujeme jako s
-vektorem. Nazývá se *nabla* nebo *Hamiltonův operátor*. 
-
-````
 
 ````{prf:algorithm} Matice přechodu mezi souřadnými soustavami
 :class: dropdown
@@ -255,23 +150,60 @@ Ve výše uvedeném kontextu se tato matice nazývá maticí přechodu mezi obě
 vektoru v jedné souřadné soustavě pomocí souřadnic vektoru v souřadné soustavě vzniklé pootočením díky vztahu $$\begin{pmatrix}x\\y\end{pmatrix}_{\mathcal B}=R\begin{pmatrix}x'\\y'\end{pmatrix}_{\mathcal B'}.$$
 Tato matice má inverzní matici a proto evidentně můžeme mezi souřadnicemi přecházet i v opačném směru vztahem $$R^{-1}\begin{pmatrix}x\\y\end{pmatrix}_{\mathcal B} = \begin{pmatrix}x'\\y'\end{pmatrix}_{\mathcal B'}.$$
 
-V inženýrských problémech je častou aplikací lineární algebry
-transformace úlohy do vhodných souřadnic, ve kterých je popis
-jednodušší. Zpravidla se jedná o prosté otočení. Toto se používá při
-studiu dřeva, které má anatomicky význačné směry, při studiu
-vrstvených materiálů, při studiu chování vodorovně uložených
-geologických vrstev. Nemusí však vždy jít jenom o materiál s
-charakteristickými směry. Transformace mezi souřadnicemi se používá
-například v letectví, kdy je jedna souřadná soustava spojena s trupem
-a další dvě jsou pootočené ve směru křídel šípovitě připojených k
-trupu.
-
 Matici transformace popisující otočení souřadnic budeme zkráceně označovat $R$, pokud budeme potřebovat zdůraznit velikost úhlu, použijeme $R(\theta)$ a pokud budeme potřebovat matici rozepsat ve složkách, budeme zkracovat výrazy $\cos\theta$ a $\sin\theta$ na $C$ a $S$ a psát
 $$R= \begin{pmatrix}  C & -S \\ S & C\end{pmatrix}.$$
 Potom například platí
 $$R^{-1}=\begin{pmatrix}  C & S \\ -S & C\end{pmatrix}.$$
 
 ````
+
+### Výpočet ve třech krocích
+
+**Příklad.** Teplota v dílci klesá ve směru osy $x$ o $1\,^\circ\mathrm C$ na každém centimetru, tj. o $100\,^\circ\mathrm C$ na metr. Jaký je tok tepla?
+
+**Řešení.** Podnět v osách dílce je $-\nabla T=(100,0)$.
+
+1. *Podnět převedeme do os vláken.*
+ $$R^T\begin{pmatrix}100\\0\end{pmatrix}=\begin{pmatrix}100\cos 30^\circ\\-100\sin 30^\circ\end{pmatrix}\approx\begin{pmatrix}86{,}6\\-50\end{pmatrix}$$
+1. *V osách vláken vypočítáme tok.* Zde je matice diagonální a každou složku stačí vynásobit její vodivostí.
+ $$\begin{pmatrix}0{,}30&0\\0&0{,}15\end{pmatrix}\begin{pmatrix}86{,}6\\-50\end{pmatrix}\approx\begin{pmatrix}26{,}0\\-7{,}5\end{pmatrix}$$
+1. *Tok převedeme zpět do os dílce.*
+ $$R\begin{pmatrix}26{,}0\\-7{,}5\end{pmatrix}\approx\begin{pmatrix}26{,}3\\6{,}5\end{pmatrix}$$
+
+Tok má i svislou složku, přestože se teplota ve svislém směru nemění. Od osy $x$ je odchýlený o úhel, pro který platí $\operatorname{tg}\varphi=\frac{6{,}5}{26{,}3}$, tedy asi o $14^\circ$ směrem k vláknům.
+
+```{figure} vlakna_tok.png
+Teplota klesá zleva doprava, izotermy jsou svislé (tečkovaně). Vlákna odkloněná o $30^\circ$ stáčejí tok tepla asi o $14^\circ$.
+```
+
+Stejný postup se používá, i když chceme najít deformaci vyvolanou působícím napětím. Protože konstanty udávající materiálovou odezvu máme změřeny v anatomických směrech dřeva, je nutno nejprve zjistit, jaké namáhání je v těchto směrech, pomocí materiálových konstant zjistíme, jaká je deformace v těchto směrech a poté zpětnou transformací přepočítáme tuto deformaci do původních souřadnic.
+
+### Jedna matice místo tří kroků
+
+Postup platí pro jakýkoliv podnět. Tři násobení za sebou proto můžeme spojit do jedné matice.
+
+```{prf:theorem} Matice materiálu v osách dílce
+:nonumber:
+Jsou-li vlastnosti materiálu v osách vláken popsány maticí $K$ a vlákna jsou odkloněna od osy $x$ dílce o úhel $\theta$ proti směru hodinových ručiček, popisuje materiál v osách dílce matice
+$$K'=RKR^T,\qquad R=\begin{pmatrix}\cos\theta&-\sin\theta\\\sin\theta&\cos\theta\end{pmatrix}.$$
+Zpět do os vláken vede vztah $K=R^TK'R$.
+```
+
+Vzorec čteme zprava doleva: převeď podnět do os vláken, vynásob vodivostmi, převeď výsledek zpět. Pro náš dílec vychází
+$$K'=R\begin{pmatrix}0{,}30&0\\0&0{,}15\end{pmatrix}R^T\approx\begin{pmatrix}0{,}263&0{,}065\\0{,}065&0{,}188\end{pmatrix}.$$
+První sloupec je odezva na jednotkový podnět ve směru $x$. Po vynásobení stem dostaneme stejný tok $(26{,}3;\,6{,}5)$ jako předtím.
+
+**Pozor na směr otáčení.** V literatuře i ve sbalených blocích níže najdete také vzorec $R^TAR$. Není v tom rozpor, jen se přechází opačným směrem, z původních os do pootočených. Zaměnit oba vzorce je snadné, a výsledek proto vždy zkontrolujte.
+
+* Větší číslo na diagonále patří té ose dílce, která je blíž k vláknům.
+* Pokud vlákna stoupají zleva doprava a podél vláken je vodivost větší, jsou čísla mimo diagonálu kladná. Klesají-li, jsou záporná.
+* Součet čísel na diagonále se otočením nemění, zde $0{,}263+0{,}188\approx 0{,}30+0{,}15$. Nemění se ani determinant.
+
+Transformace tenzorů je užitečná a důležitá činnost. Bohužel však vzorce s touto transformací spojené nejsou natolik zapamatovatelné, aby bylo obvyklé s nimi pracovat. Možnosti jsou v zásadě tři.
+
+* Mít vzorce v psané podobě po ruce a pouze do nich dosazovat.
+* Mít k dispozici jednoduše zapamatovatelný postup, jak s transformacemi pracovat. Takový postup existuje, nazývá se [Mohrova kružnice](https://cs.wikipedia.org/wiki/Mohrova_kru%C5%BEnice) a po zapracování se jedná o efektivní grafickou metodu pro transformaci tenzorů. Zpravidla je v literatuře popsána pro tenzor napětí, funguje však obecně.
+* Pracovat pouze s elementárními prostředky lineární algebry. Na rozdíl od předchozích bodů máme přehled o tom, co a proč děláme (oproti vzorcům) a nemusíme se učit další metodu (oproti Mohrově kružnici).
 
 ````{prf:algorithm} Zobrazení v různých soustavách souřadnic
 :class: dropdown
@@ -298,18 +230,6 @@ $$Y'=(P^{-1}AP)X'.$$ V pootočených souřadnicích $\mathcal B'$ je tedy zobraz
 maticí $P^{-1}AP$. Pro vhodně zvolenou matici $P$ může být matice v
 nové bázi podstatně jednodušší než matice v bázi původní.
 
-
-Častým úkolem je zapsat vztahy mezi veličinami tak, aby byly co
-nejjednodušší a proto jeden z častých úkolů v lineární algebře bývá
-takovou šikovnou bázi nalézt. Nastíníme nejoptimističtější variantu
-postupu, případné detaily a řešení zádrhelů je možné najít v odborné
-literatuře. Zpravidla vyjadřujeme zobrazení v bázi tvořené
-ortonormálními vlastními vektory matice $A$. Sloupce matice $P$ jsou
-vlastní vektory matice $A$. Pokud je matice $A$ symetrická, je matice
-$P$ navíc ortogonální, její inverze je tedy matice
-transponovaná. Tomuto procesu se říká diagonalizace matice, protože
-$P^{-1}AP$ vychází diagonální a v diagonále vychází právě vlastní
-čísla matice.
 
 Stejným způsobem se transformují i fyzikální veličiny popisované maticemi, nazývané tenzory.
 
@@ -355,9 +275,7 @@ napětí vyjádřen v anatomických směrech dřeva. Úloha je v knize vyřešen
 $(x_1,x_2)$ označíme $(x,y)$, osa $x$ směřuje vodorovně vpravo (v obrázku $x_2$) a osa $y$ nahoru (v obrázku $x_1$). Tenzor napětí je $A=\begin{pmatrix}  0 & 0\\0& 10\end{pmatrix}$ (tah pouze ve směru osy $y$). Souřadnice je nutno pootočit o $30$ stupňů po směru hodinových ručiček, tj. v záporném směru. Nový tenzor napětí (viz [Sage](https://sagecell.sagemath.org/?z=eJx9ULtuwzAM3A34HwhkiCzIrVwXQRcPSZYODVB4NTIorhArsSVDD6PJH_U7-mOVH6mRoQUX8ng83HEBb0JypqUAVh_5QTMCrVJWldxDClIKxrpWOo-Cabh28JqHQcc0WtqKW7aMwiDPGma1-ERFUSqDBjwisRFy6vekmAcyc_Z7f72brymhnkpJQoeNq3idxSl9TF4obkUYtFpIC0gilD8Yd5hksrgnRhHe4Xt8hCOv1NcC3tX1yE59wEaVYoijuktZwVl5e47ASUh2hmunai6_v0CZSxho9pG1orcQBuv7oGlKsV-PiVZj7_3309PzvIJf4pBq84_I7WxSWf0psp1FktvXxqdJtMZbvIl-AGVpkmc=&lang=sage&interacts=eJyLjgUAARUAuQ==) nebo [Python](https://sagecell.sagemath.org/?z=eJxVjj0OwyAMhXck7sBoIoioulXKEbKwogyooQpScRA_Unv7koih8fQ--z3bPsQ9FYY1xC-zmWGkhJK6ufeEcUx29RYzyLviR391L6ahbK5Y_qCEtUqu1IQtNwZbkv-AMU0_99xtQjbMHjsuwlxYXMzLcp6Zp_91SqiWUuKm-jgmjwU0yONNPsyDhlPxHzCvP64=&lang=python&interacts=eJyLjgUAARUAuQ==)) je $$R(30^\circ)AR(-30^\circ)=\begin{pmatrix}   2.5 & -4.3\\-4.3&  7.5\end{pmatrix}.$$ V nových souřadnicích je směr $y'$ podélný a proto $\sigma_{RR}=2.5$
 a $\sigma_{LL}=7.5$. Mimodiagonální složka udává komponentu $\sigma_{RL}=-4.3$, smykové napětí. Tento výsledek je stejný, jako výsledek získaný jiným postupem v knize, pomocí směrových kosinů. Použili jsme však jenom základní nástroje lineární algebry.
 
-Výše uvedený výpočet se používá, když chceme najít deformaci vyvolanou působícím napětím. Protože konstanty udávající materiálovou odezvu máme změřeny v anatomických směrech dřeva, je nutno nejprve zjistit, jaké namáhání je v těchto směrech, pomocí materiálových konstant zjistíme, jaká je deformace v těchto směrech a poté zpětnou transformací přepočítáme tuto deformaci do původních souřadnic.
-
-Stejný výpočet používáme, pokud se snažíme transformovat působící napětí při posouzení, jaké smykové a jaké normálové napětí působí na šikmý lepený spoj. Pokud je spoj pod úhlem $30$ stupňů a v ose $y$ působí tahové napětí $10\,\mathrm{MPa}$, potom  normálové napětí namáhající tento spoj je $7.5\,\mathrm{MPa}$ a smykové napětí $4.3\,\mathrm{MPa}$.
+Výše uvedený výpočet používáme, pokud se snažíme transformovat působící napětí při posouzení, jaké smykové a jaké normálové napětí působí na šikmý lepený spoj. Pokud je spoj pod úhlem $30$ stupňů a v ose $y$ působí tahové napětí $10\,\mathrm{MPa}$, potom  normálové napětí namáhající tento spoj je $7.5\,\mathrm{MPa}$ a smykové napětí $4.3\,\mathrm{MPa}$.
 
 ````
 
@@ -376,7 +294,7 @@ Schopnost transformovat tenzory napětí nebo deformace  je důležitá u studia
 
 \fi
 
-Úloha na transformaci tenzoru, kterou řešíme v bloku o transformaci tenzoru napětí, je
+Úloha na transformaci tenzoru, kterou jsme řešili v předchozím bloku, je
 v aplikacích velmi důležitá. Proto existuje řada grafických nebo
 inženýrských metod na řešení tohoto úkolu. Tyto metody jsou důvtipné a názorné, například metoda Mohrovy kružnice, oproti lineární algebře však mají zásadní nevýhodu: uživatel se musí stále učit něco nového a dostává návod "jak", nikoliv "proč". Použitím aparátu lineární algebry, stejně jako dokážeme v pootočených souřadnicích vyjádřit libovolné zobrazení, dokážeme vyjádřit v pootočených souřadnicích i libovolný tenzor. Vzorce jsou stejné a navíc při otočení v rovině je matice rotace ortogonální, tj. inverzní matice je maticí transponovanou. Pro symetrický tenzor $A=\begin{pmatrix}  a_{11} & a_{12} \\ a_{12} & a_{22}\end{pmatrix}$
 dostáváme v souřadnicích otočených o úhel $\theta$ proti směru hodinových ručiček
@@ -410,7 +328,7 @@ $$
 To znamená, že lokální extrémy diagonálních prvků nastávají v
 okamžiku, kdy jsou prvky mimo diagonálu nulové. Toto pozorování
 perfektně ladí s výsledky, které známe v lineární algebře i bez hledání
-lokálních extrémů a bez derivací. Naznačili jsme to v hlavní části přednášky u anatomických směrů. Souvisí s vlastními
+lokálních extrémů a bez derivací. Náznak tohoto konceptu uvidíme níže u anatomických směrů. Souvisí s vlastními
 vektory matice.
 
 **Pozor.** V případě tenzoru deformace se někdy namísto
@@ -424,7 +342,48 @@ deformací uvažován.
 
 ````
 
-````{prf:algorithm} Diagonální tvar, znaménko determinantu a možnosti výpočtu
+### Co říkají čísla mimo diagonálu
+
+Čísla mimo diagonálu vyjadřují, že podnět v jedné ose vyvolá odezvu také ve druhé ose. Jsou-li nulová, míří osy do význačných směrů materiálu. Jsou-li nenulová, stáčí se odezva stranou.
+
+|Úhel vláken|Matice $K'$|Odchylka toku|
+|:---|:---:|---:|
+|$0^\circ$|$\begin{pmatrix}0{,}300&0\\0&0{,}150\end{pmatrix}$|$0^\circ$|
+|$30^\circ$|$\begin{pmatrix}0{,}263&0{,}065\\0{,}065&0{,}188\end{pmatrix}$|$14^\circ$|
+|$45^\circ$|$\begin{pmatrix}0{,}225&0{,}075\\0{,}075&0{,}225\end{pmatrix}$|$18^\circ$|
+|$60^\circ$|$\begin{pmatrix}0{,}188&0{,}065\\0{,}065&0{,}263\end{pmatrix}$|$19^\circ$|
+|$90^\circ$|$\begin{pmatrix}0{,}150&0\\0&0{,}300\end{pmatrix}$|$0^\circ$|
+
+U vlhkosti bývá rozdíl mezi podélným a příčným směrem mnohem větší než dvojnásobný, a stáčení je proto výraznější.
+
+```{admonition} Otázka
+:class: tip
+Pro dílec s vlákny pod úhlem $45^\circ$ jsou obě čísla na diagonále stejná. Je tedy materiál v osách dílce izotropní?
+```
+
+```{admonition} Odpověď
+:class: dropdown
+Není. Čísla mimo diagonálu nejsou nulová a tok se od směru poklesu teploty odchyluje asi o $18^\circ$. O izotropní materiál by šlo, jen kdyby byla matice násobkem jednotkové matice.
+```
+
+## Anatomické směry jako vlastní směry
+
+Teče-li teplo přesně ve směru poklesu teploty, je $K'\vec u$ násobkem $\vec u$. To je definice vlastního vektoru z minulé přednášky. **Význačné směry materiálu jsou vlastní směry jeho matice a vlastní čísla jsou vodivosti v těchto směrech.**
+
+Pro náš dílec to ověříme na směru vláken $(\cos 30^\circ,\sin 30^\circ)\approx(0{,}866;\,0{,}5)$.
+$$\begin{pmatrix}0{,}263&0{,}065\\0{,}065&0{,}188\end{pmatrix}\begin{pmatrix}0{,}866\\0{,}5\end{pmatrix}\approx\begin{pmatrix}0{,}260\\0{,}150\end{pmatrix}\approx 0{,}30\begin{pmatrix}0{,}866\\0{,}5\end{pmatrix}$$
+Vlastní číslo je opravdu $0{,}30$. Kolmý směr má vlastní číslo $0{,}15$.
+
+Úlohu lze i obrátit. Změříme-li materiál, u kterého vlákna nevidíme, například slisovaný kompozit nebo dýhovanou desku, najdeme z naměřené symetrické matice směr vláken i obě vodivosti výpočtem vlastních vektorů a vlastních čísel.
+
+```{prf:remark} Diagonální tvar materiálových vlastností dřeva
+:nonumber:
+ Typickým ortotropním materiálem je dřevo. Pokud transformujeme tenzor difuzní matice pro dřevo na diagonální tvar, jsou diagonální prvky v poměru přibližně $D_L:D_R:D_T=35:3:2$ (P. Horáček, Fyzikální a mechanické vlastnosti dřeva, 2008 , str. 65). Ortotropní charakter má však nejenom transport tekutin, ale i sesychání a bobtnání. V tomto případě však naopak v podélném směru dřevo bobtná nejméně a tenzor popisující bobtnání má po transformaci na diagonální tvar v diagonále prvky v poměru přibližně $\alpha_T:\alpha_R:\alpha_L=20:10:1$ (P. Horáček, Fyzikální a mechanické vlastnosti dřeva, 2008 , str. 38).
+```
+
+Stejně jako vodivost se chovají i další vlastnosti dřeva, zejména sesychání a bobtnání. Dílec s vlákny podél hrany při změně vlhkosti změní rozměry, ale zůstane pravoúhlý. Šikmo vyříznutý dílec se navíc zkosí a jeho rohy už pravoúhlé nebudou.
+
+````{prf:algorithm} Diagonální tvar a znaménko determinantu
 :class: dropdown
 
 \iffalse 
@@ -459,13 +418,33 @@ navíc fyzikální význam a vzhledem ke své povaze pro ni platí speciální
 transformační pravidla. Nicméně je to mimo jiné i matice a proto vše
 výše uvedené platí i pro tenzory.
 
-Transformace tenzorů je užitečná a důležitá činnost. Bohužel však vzorce s touto transformací spojené nejsou natolik zapamatovatelné, aby bylo obvyklé s nimi pracovat. Možnosti jsou v zásadě tři.
-
-* Mít vzorce v psané podobě po ruce a pouze do nich dosazovat.
-* Mít k dispozici jednoduše zapamatovatelný postup, jak s transformacemi pracovat. Takový postup existuje, nazývá se [Mohrova kružnice](https://cs.wikipedia.org/wiki/Mohrova_kru%C5%BEnice) a po zapracování se jedná o efektivní grafickou metodu pro transformaci tenzorů. Zpravidla je v literatuře popsána pro tenzor napětí, funguje však obecně.
-* Pracovat pouze s elementárními prostředky lineární algebry. Na rozdíl od předchozích bodů máme přehled o tom, co a proč děláme (oproti vzorcům) a nemusíme se učit další metodu (oproti Mohrově kružnici).
-
 ````
+
+## Překližka a kompozit: anizotropie na míru
+
+Známe-li matici jedné vrstvy, můžeme navrhnout celou desku. Mají-li vrstvy stejnou tloušťku a teplo teče v rovině desky, je matice desky průměrem matic jednotlivých vrstev.
+
+**Příklad (vrstvy křížem).** Deska má stejný počet vrstev s vlákny ve směru $x$ a ve směru $y$.
+$$\frac 12\begin{pmatrix}0{,}30&0\\0&0{,}15\end{pmatrix}+\frac 12\begin{pmatrix}0{,}15&0\\0&0{,}30\end{pmatrix}=\begin{pmatrix}0{,}225&0\\0&0{,}225\end{pmatrix}$$
+Vyšel násobek jednotkové matice. Deska se v rovině chová pro vedení tepla izotropně, i když je složená z ortotropních vrstev.
+
+**Příklad (třívrstvá překližka).** Skutečné překližky mívají lichý počet vrstev, aby byly souměrné podle prostřední vrstvy a nekroutily se. Pro tři stejné vrstvy ve směrech $x$, $y$, $x$ vyjde diagonální matice s čísly
+$$\frac{0{,}30+0{,}15+0{,}30}3=0{,}25,\qquad \frac{0{,}15+0{,}30+0{,}15}3=0{,}20.$$
+Rozdíl mezi směry je mnohem menší než u masivu, ale úplně nezmizel.
+
+Křížením se vyrovnává i bobtnání a tuhost. U nich ale nestačí jednoduchý průměr, protože se slepené vrstvy navzájem drží a na ohybu se nejvíc podílejí vnější vrstvy. Základní myšlenka je však stejná, co jedna vrstva v daném směru neumí, doplní sousední.
+
+Vrstvením se dá anizotropie také využít. U lyže, luku nebo kompozitového rámu klademe vlákna záměrně tam, kde má být výrobek tuhý, a jinde materiálem šetříme.
+
+```{admonition} Otázka
+:class: tip
+Kompozit má polovinu vrstev s vlákny pod úhlem $+30^\circ$ a polovinu pod úhlem $-30^\circ$ k hraně. Budou v matici celé desky nenulová čísla mimo diagonálu?
+```
+
+```{admonition} Odpověď
+:class: dropdown
+Nebudou. Vrstvy s opačným sklonem mají mimo diagonálu opačná čísla $0{,}065$ a $-0{,}065$ a v průměru se vyruší. Deska má matici s čísly $0{,}263$ a $0{,}188$ na diagonále, je tedy ortotropní s význačnými směry podél hran.
+```
 
 ## Shrnutí, hlavní myšlenky
 
@@ -475,12 +454,30 @@ Transformace tenzorů je užitečná a důležitá činnost. Bohužel však vzor
 * Nuly mimo diagonálu znamenají, že osy míří do význačných směrů materiálu. Tyto směry jsou vlastními směry matice.
 * Kladením vrstev křížem anizotropii potlačíme, kladením jedním směrem ji využijeme.
 
-**Ke zkoušce** si odneste výpočet gradientu jednoduché funkce, rozdíl mezi izotropním, ortotropním a anizotropním materiálem, výpočet toku pro zadanou matici a význam čísel mimo diagonálu. Vztah $K'=RKR^T$ stačí umět vysvětlit po krocích.
+**Ke zkoušce** si odneste výpočet toku pro zadaný gradient a matici včetně směru a vysvětlení záporného znaménka, rozhodnutí, kdy stačí skalár a kdy je potřeba matice, způsob, jak získat diagonální tvar matice, a využití matice rotace. Rozdíl mezi izotropním a anizotropním materiálem se zkouší také u difuzní rovnice. Vztah $K'=RKR^T$ stačí umět vysvětlit po krocích.
 
-### Vzorové otázky
+### Otázky z písemek
+
+1. Gradient teploty $\nabla T$ a součinitel tepelné vodivosti $\lambda$ jsou $$\nabla T=\begin{pmatrix}-1\\2\end{pmatrix}\quad\text{a}\quad\lambda=\begin{pmatrix}1&0{,}4\\0{,}4&2\end{pmatrix}.$$ Vypočtěte tok tepla $-\lambda\nabla T$ a rozhodněte, kterým směrem teplo teče. (Zda doprava, doleva nahoru, doprava a mírně dolů a podobně.)
+1. Tenzorový součinitel tepelné vodivosti $A$ a gradient teploty $\vec u$ jsou $$A=\begin{pmatrix}2&-0{,}1\\-0{,}1&3\end{pmatrix}\qquad\text{a}\qquad\vec u=\begin{pmatrix}2\\-1\end{pmatrix}.$$ Určete tok tepla $-A\vec u$ a vysvětlete, proč je v tomto vzorci záporné znaménko.
+1. Fourierův zákon popisuje, jaký tok tepla je vyvolán spádem teploty: tok je součinem součinitele tepelné vodivosti $\lambda$ a spádu teploty. V jakých případech stačí pracovat se skalární hodnotou $\lambda$ a v jakých případech musí být $\lambda$ matice?
+1. Když už matice v konstitučních zákonech musíme použít, jak se zpravidla zajišťuje, aby matice byly diagonální?
+1. Předpokládejme, že studujeme difuzi vody ve dřevě a známe matici difuzních koeficientů. Jakou výhodu získáváme, když volíme osy soustavy souřadnic ve směru vlastních vektorů této matice?
+1. Napište, jak vypadá matice popisující rotaci v dvourozměrném prostoru. Napište, jak vypadá matice inverzní a jak je možno tyto matice využít k transformaci tenzorů do jiné soustavy souřadnic.
+
+```{admonition} Odpovědi
+:class: dropdown
+1. $-\lambda\nabla T=-\begin{pmatrix}-1+0{,}8\\-0{,}4+4\end{pmatrix}=\begin{pmatrix}0{,}2\\-3{,}6\end{pmatrix}$. Teplo teče dolů a mírně doprava.
+1. $-A\vec u=-\begin{pmatrix}4+0{,}1\\-0{,}2-3\end{pmatrix}=\begin{pmatrix}-4{,}1\\3{,}2\end{pmatrix}$. Gradient míří ve směru růstu teploty, ale teplo teče z teplejšího místa do chladnějšího, tedy ve směru poklesu.
+1. Skalární hodnota stačí v izotropním materiálu, který má ve všech směrech stejné vlastnosti. Tok má potom vždy směr poklesu teploty. V anizotropním materiálu, například ve dřevě, se směr toku a směr poklesu teploty mohou lišit a $\lambda$ musí být matice.
+1. Osy soustavy souřadnic volíme ve směru vlastních vektorů matice, tedy ve význačných směrech materiálu. U dřeva jsou to anatomické směry. Známe-li matici v jiných osách, najdeme její vlastní vektory a do nových os ji přepočítáme.
+1. Matice je v těchto osách diagonální a na diagonále má vlastní čísla, tedy difuzní koeficienty v jednotlivých směrech. Pokles koncentrace ve směru osy vyvolá tok jen ve směru téže osy. Výpočty i zápis rovnic se tím zjednoduší.
+1. $R=\begin{pmatrix}\cos\theta&-\sin\theta\\\sin\theta&\cos\theta\end{pmatrix}$, $R^{-1}=R^T=\begin{pmatrix}\cos\theta&\sin\theta\\-\sin\theta&\cos\theta\end{pmatrix}$. Tenzor $A$ má v osách pootočených o úhel $\theta$ vyjádření $R^{-1}AR$. Zpět do původních os přejdeme opačným postupem, matici v pootočených osách násobíme zleva maticí $R$ a zprava maticí $R^{-1}$.
+```
+
+### Kontrolní otázky
 
 1. Teplota v desce je $T(x,y)=50-2x+y$. Určete gradient a směr, ve kterém teplota nejrychleji klesá.
-1. Kdy má tok stejný směr jako pokles teploty? Odpovězte pro izotropní i ortotropní materiál.
 1. Materiál má v osách dílce matici $K=\begin{pmatrix}0{,}25&0{,}05\\0{,}05&0{,}25\end{pmatrix}$ a teplota klesá ve směru $x$. Bude mít tok svislou složku? Pod jakým úhlem půjdou význačné směry?
 1. Co prozradí nuly mimo diagonálu v matici materiálu?
 1. Proč se vrstvy překližky kladou křížem?
@@ -488,7 +485,6 @@ Transformace tenzorů je užitečná a důležitá činnost. Bohužel však vzor
 ```{admonition} Odpovědi
 :class: dropdown
 1. Gradient je $(-2,1)$. Teplota nejrychleji klesá ve směru $(2,-1)$.
-1. V izotropním materiálu vždy. V ortotropním jen tehdy, když teplota klesá v některém význačném směru, u dřeva například podél vláken nebo kolmo na ně.
 1. Ano. Odezva na podnět $(1,0)$ je $(0{,}25;\,0{,}05)$, tok se odchýlí asi o $11^\circ$. Vlastní vektory jsou $(1,1)$ a $(1,-1)$, význačné směry tedy svírají s hranou úhel $45^\circ$. Vodivosti v nich jsou $0{,}30$ a $0{,}20$.
 1. Osy, ve kterých je matice zapsaná, míří do význačných směrů materiálu. Podnět podél osy vyvolá odezvu jen podél stejné osy.
 1. Vlastnosti jednotlivých vrstev se zprůměrují a rozdíl mezi podélným a příčným směrem se zmenší. Deska pak méně pracuje a její vlastnosti méně závisejí na směru.

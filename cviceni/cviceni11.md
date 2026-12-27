@@ -6,6 +6,8 @@
 
 ## Výpočet parciálních derivací
 
+Jedná se o výpočet jednoduchých derivací, ale tentokrát funkce dvou proměnných.  Není to nic nového: proměnnou, přes kterou se nederivuje, považujte za parametr (konstantu). A rovnice s parametrem derivovat umíme.
+
 1. $\frac{\partial }{\partial x}(x^2y+2xy^3+x+1)$
 1. $\frac{\partial }{\partial y}(x^2y+2xy^3+x+1)$
 1. $\frac{\partial }{\partial x}(5x^4y^3-3xy^5+x^2)$
@@ -42,6 +44,24 @@ Dveře mají z obou stran krycí desku tloušťky $3\,\mathrm{mm}$ s vodivostí 
 
 ```
 
+````{prf:algorithm} Tok vody rourou s pískem
+:class: dropdown
+
+Roura je dlouhá $L=5\,\mathrm m$, má průměr $d=0{,}8\,\mathrm m$ a je zanesená pískem. Koeficient filtrace z Darcyho zákona
+$$q=-K\frac{\mathrm dh}{\mathrm ds}$$
+má hodnotu $K=3\,\mathrm m/\mathrm{den}$, kde $q$ je tok na metr čtvereční a $\frac{\mathrm dh}{\mathrm ds}$ hydraulický gradient (rozdíl výšek při atmosférickém tlaku, nebo odpovídající rozdíl tlaků, vztažený na jednotku vodorovné délky). Jedna strana roury je o $h=1{,}6\,\mathrm m$ výše než druhá a roura je na obou koncích zaplavená vodou po horní okraj. Vypočtěte tok vody rourou. Zkrácení vodorovné vzdálenosti konců při šikmém položení roury neuvažujte. (*Podle Charles Fitts, Groundwater Science.*)
+
+*V tomto příkladě přepočítáváme na základě materiálových vlastností rozdíl výšek na tok vody. Snadnost příkladu tkví v tom, že podél celé roury předpokládáme konstantní fyzikální charakteristiky, a proto například hydraulický gradient počítáme z celé délky roury. V obecném případě musíme mít informaci ne o průměrných změnách hydraulické výšky, ale o změnách okamžitých. Proto je podíl nutno nahradit derivací (v jednorozměrném případě) nebo gradientem (ve vícerozměrném případě). Stejně se pracuje s Fickovým zákonem pro pohyb vody ve dřevě, roli písku hraje dřevo a roli rozdílu výšek hraje rozdíl koncentrací. Analogický je i Fourierův zákon, ale místo vody teče teplo a namísto rozdílu výšek pracujeme s rozdílem teplot.*
+
+```{prf:example} Řešení
+:class: dropdown
+:nonumber:
+
+Tok ($Q$) určíme vynásobením toku jednotkovou plochou ($q$) s obsahem průřezu roury ($S=\pi\left(\frac d2\right)^2$). Hydraulický gradient určíme z rozdílu výšek a vodorovné vzdálenosti, tj. $\frac{\mathrm dh}{\mathrm ds}=\frac hL$. Odsud pro velikost toku dostáváme
+$$|Q|=\pi\left(\frac d2\right)^2K\frac hL=0{,}48\,\mathrm m^3/\mathrm{den}.$$
+```
+````
+
 ## Vlhkost uvnitř schnoucí desky
 
 V desce tloušťky $20\,\mathrm{mm}$ je v určitém okamžiku koncentrace vody $$c(x)=80-0{,}4(x-10)^2,$$ kde $x$ je vzdálenost od levého povrchu v milimetrech a $c$ je v kilogramech na metr krychlový. Difuzní koeficient $D$ je konstantní.
@@ -61,6 +81,94 @@ V desce tloušťky $20\,\mathrm{mm}$ je v určitém okamžiku koncentrace vody $
 1. V toku by $D$ záviselo na $c$, a tedy i na $x$. Při derivování toku bychom ho nesměli vytknout a místo $D\frac{\partial^2 c}{\partial x^2}$ by musela zůstat kvaziderivace $\frac{\partial}{\partial x}\left(D\frac{\partial c}{\partial x}\right)$.
 
 ```
+
+````{prf:algorithm} Veličiny z rovnice vedení tepla
+:class: dropdown
+
+V případech, kdy je nutno uvažovat vedení tepla (vysoké Biotovo číslo), postupujeme podle rovnice vedení tepla, kterou jsme na přednášce odvodili pro jednorozměrný případ ve tvaru
+$$\varrho c \frac{\partial T}{\partial t}=\frac{\partial}{\partial x}\Bigl(\lambda\frac{\partial T}{\partial x}\Bigr).$$  Typickým případem vedení tepla v jedné dimenzi je vedení tepla ve stěně. 
+
+Uvažujme jednorozměrnou úlohu s vedením tepla. Osa $x$ směřuje doprava, teplota v bodě $x$ a čase $t$ je $T(x,t)$ ve stupních Celsia. Tok tepla v čase $t$ a v bodě $x$ je $q(x,t)$ v joulech za sekundu. Kladný tok je ve směru osy $x$.
+Podle Fourierova zákona je $$q=-\lambda \frac{\partial T}{\partial x}.$$
+
+Budeme uvažovat jednorozměrný objekt, tyč nebo stěnu. Počáteční teplota je $0\,^{\circ}\mathrm{C}$, pravý konec udržujeme na této teplotě, levý konec ohříváme na $20\,^{\circ}\mathrm{C}$ a udržujeme na této teplotě. Ve zbytku tyče (stěny) se postupně nastolí rovnováha vlivem vedení tepla.
+
+Vyjádřete následující veličiny a určete jejich znaménko.
+
+1.  Rychlost, s jakou v daném místě a čase roste teplota jako funkce času.
+1.  Rychlost, s jakou v daném místě a čase roste teplota jako funkce polohy, tj. jak rychle  roste teplota směrem doprava.
+1.  Rychlost, s jakou klesá teplota jako funkce polohy, tj. směrem doprava.
+1.  Rychlost, se kterou roste (směrem doprava) tok tepla jako funkce polohy.
+1.  Rychlost, se kterou klesá (směrem doprava) tok tepla jako funkce polohy.
+
+_Tato úloha je jednoduchá a vlastně není na počítání, ale jenom na ujasnění si toho, co derivace vyjadřují a kdy jsou kladné a kdy záporné. To je nutné znát při zadávání modelů do numerických simulací._
+
+```{prf:example} Řešení
+:class: dropdown
+:nonumber:
+
+Shrneme si, co je možné očekávat během průběhu děje. U studené tyče ohřejeme levý konec a teplotu udržujeme, pravý konec udržujeme na nízké teplotě. Tyč se postupně ohřeje a pořád, během dosahování rovnováhy i po nastolení rovnováhy, bude blíž k teplému konci teplota vyšší. Směrem doprava tedy teplota bude klesat a tím směrem také poteče teplo. Po dosažení rovnováhy bude toto teplo stejné, jako energie, kterou musíme na ohřívaném konci dodávat a na ochlazovaném konci odebírat. Než však nastane rovnováha, musí se všechny části tyče prohřát na cílovou teplotu. To znamená, že při předávání tepla směrem k chladnějšímu konci musí část tepla zůstat v daném místě jako vnitřní energie a projeví se zvýšením teploty. Do dosažení rovnovážného stavu tyč vede teplo, ale každá část tyče předává dál jenom část tepla, protože další část použije na zvýšení své teploty. Proto platí, že čím více jsme napravo, tím méně tam teče tepla. 
+
+1. Rychlost, s jakou v daném místě a čase roste teplota jako funkce času, je $\frac {\partial T}{\partial t}$ a tato derivace je v každém bodě kladná, protože tyč se ohřívá. Po čase se asi ustálí rovnováha a derivace bude nulová, teplota se přestane měnit. Měříme ve stupních Celsia za sekundu.
+  $\left[\frac {\partial T}{\partial t}\right]={}^\circ\mathrm{C}\,\mathrm{s}^{-1}$
+1. Rychlost, s jakou v daném místě a čase roste teplota jako funkce polohy, tj. jak rychle roste teplota směrem doprava, je $\frac {\partial T}{\partial x}$ a tato derivace je záporná, protože vlevo je horký konec a teplota směrem doprava klesá. Měříme ve stupních Celsia na metr.
+    $\left[\frac {\partial T}{\partial x}\right]={}^\circ\mathrm{C}\,\mathrm{m}^{-1}$
+1. Rychlost, s jakou klesá teplota jako funkce polohy, tj. směrem doprava, je $-\frac {\partial T}{\partial x}$ a tato veličina je kladná, protože vlevo je horký konec a teplota směrem doprava opravdu klesá. Měříme ve stupních Celsia na metr.
+        $\left[-\frac {\partial T}{\partial x}\right]={}^\circ\mathrm{C}\,\mathrm{m}^{-1}$
+1. Rychlost, se kterou roste (směrem doprava) tok tepla jako funkce polohy, je $\frac {\partial q}{\partial x}$. Teplo teče doprava a přitom se spotřebovává, protože se ohřívá tyč. Proto tok klesá a parciální derivace je záporná.
+  Měříme v joulech za sekundu na metr.
+          $\left[\frac {\partial q}{\partial x}\right]=\mathrm{J}\,\mathrm{s}^{-1}\,\mathrm{m}^{-1}$
+1. Rychlost, se kterou klesá (směrem doprava) tok tepla jako funkce polohy, je $-\frac {\partial q}{\partial x}$ a tato veličina je kladná, což plyne z předchozího bodu a z toho, že jsme změnili znaménko. Tato veličina udává, kolik tepla za jednotku času ubude v toku na metrovém úseku tyče. Ze zákona zachování energie se toto teplo nemůže "ztratit", ale použije se na zvýšení teploty, což je právě obsahem rovnice vedení tepla. Měříme v joulech za sekundu na metr.
+            $\left[-\frac {\partial q}{\partial x}\right]=\mathrm{J}\,\mathrm{s}^{-1}\,\mathrm{m}^{-1}$ 
+
+```
+
+````
+
+````{prf:algorithm} Odvození rovnice vedení tepla v 1D
+:class: dropdown
+
+Zapište kvantitativně následující zákony.
+
+1. Tok tepla (směrem doprava) je úměrný rychlosti, s jakou klesá teplota (směrem doprava).
+1. Rychlost, s jakou v daném bodě ubývá tok tepla jako funkce polohy, je úměrná rychlosti, s jakou roste teplota v daném bodě jako funkce času. Teplo, které „ztratíme“ na toku, se projeví odpovídajícím zvýšením teploty.
+
+Poté oba zákony spojte do jednoho vztahu a odvodíte rovnici vedení tepla v 1D. Ukažte, že pokud bude tyč homogenní, po nastolení rovnováhy bude teplota lineární funkcí polohy.
+
+```{prf:example} Řešení
+:class: dropdown
+:nonumber:
+
+1. $q=-k_1\frac{\partial T}{\partial x}$, kde $k_1$ je konstanta úměrnosti a $-\frac{\partial T}{\partial x}$ udává, jak klesá teplota směrem doprava.
+1. $-\frac{\partial q}{\partial x}=k_2\frac{\partial T}{\partial t}$, kde $k_2$ je konstanta úměrnosti a $\frac{\partial T}{\partial t}$ udává, jak roste teplota jako funkce času.
+
+Spojením dostaneme
+$$-\frac{\partial}{\partial x}\left(-k_1\frac{\partial T}{\partial x}\right)=k_2\frac{\partial T}{\partial t}$$
+a po úpravě
+$$k_2\frac{\partial T}{\partial t}=\frac{\partial}{\partial x}\left(k_1\frac{\partial T}{\partial x}\right).$$
+Častěji se tato rovnice píše ve tvaru
+$$\rho c\frac{\partial T}{\partial t}=\frac{\partial}{\partial x}\left(k_1\frac{\partial T}{\partial x}\right),$$
+protože konstantu $k_2$ můžeme vyjádřit pomocí hustoty $\rho$ a měrné tepelné kapacity $c$.
+
+V rovnovážném stavu je derivace podle času nulová. Pro homogenní tyč je $k_1$ konstanta, a proto $k_1\frac{\partial^2T}{\partial x^2}=0$. Druhá derivace podle $x$ je tedy nulová, což znamená, že $T$ je vzhledem k $x$ lineární.
+```
+````
+
+````{prf:algorithm} Divergence v 1D a snížení průtoku při kapkové závlaze
+:class: dropdown
+
+Při kapkové závlaze uvažujme trubici, která má podél své délky otvory a těmito otvory uniká voda k rostlinám. Víme, že na úseku 15 metrů se sníží průtok z $20$ litrů za minutu na $19$ litrů za minutu. Předpokládejme, že otvory pro zavlažování jsou rovnoměrně rozloženy podél celé délky. Jaká je lineární hustota zdrojů podél trubice?
+
+*Tento příklad ukazuje, že změna v toku souvisí se zdroji. Pokles toku signalizuje, že voda někam mizí, což je v tomto případě žádoucí jev. Ztráta na průtoku je vlastně záporně vzatá divergence. V odvození rovnice kontinuity postupujeme stejně jako v tomto případě, jenom uvažujeme proměnné parametry (derivace místo podílu), trojrozměrný prostor (tři směry místo jednoho) a možnost, že změna toku může kromě zdrojů a spotřebičů být způsobena i akumulací.*
+
+```{prf:example} Řešení
+:class: dropdown
+:nonumber:
+
+Na úseku $15\,\mathrm m$ se „ztratí“ litr vody za minutu a tento litr se spotřebuje ve spotřebiči, tj. ve zdroji se zápornou vydatností. Vydatnost zdrojů je
+$$\sigma=-\frac{1\,\mathrm l/\mathrm{min}}{15\,\mathrm m}=-0{,}067\,\mathrm l\,\mathrm m^{-1}\,\mathrm{min}^{-1}.$$
+```
+````
 
 ## Rovnice vedení tepla ve dvourozměrném materiálu
 
@@ -99,6 +207,13 @@ $$\nabla \cdot\vec q=\frac{ \partial}{\partial x} (-15x^2-4y)+\frac{\partial }{\
 1. Pro $x>0$ je tato divergence záporná a tok tepla slábne. To znamená, že se deska ohřívá. V každém místě a tedy i uprostřed. 
 ```
 
+Příklad je co do matematického aparátu triviální (derivace polynomu a násobení matice $2\times2$ se sloupcovým vektorem), ale spojuje spoustu dovedností do řetězce, který už má reálné využití. Ve výpočtech je hlavně nutné  neztratit hlavní linii. Nesoustředit se na detaily, ale na to, co se vlastně počítá a jak na to.
+
+* Výpočtem derivací teploty podle prostorových souřadnic vypočítáme, jak se mění teplota podél osy $x$ a podél osy $y$. Z toho poté určíme vektor (gradient), ukazující, kterým směrem teplota roste a jak intenzivní tento růst je. 
+* Vynásobením gradientu záporným znaménkem a maticí se součinitelem tepelné vodivosti určíme, jakým směrem teče teplo a jak intenzivně. Tuto informaci budeme mít pro všechny body uvažované množiny a dosazením se můžeme podívat, jestli v jednom konkrétním bodě je tok do studované množiny nebo ven.
+* Když máme tok, můžeme vypočítat divergenci a v každém bodě budeme mít informaci, zda tok v daném bodě slábne či zesiluje a jak intenzivně. 
+* Pokud máme dodatečnou informaci, můžeme říci, na úkor čeho je zeslabování nebo zesilování toku realizováno. Pokud například nejsou zdroje a tok slábne, znamená to, že z toku se teplo "odpojuje a zůstává v materiálu" a to znamená, že v daném místě roste teplota.
+
 ## Difuzní rovnice ve 2D
 
 \iffalse 
@@ -108,6 +223,8 @@ Difuzní rovnice dokáže například objasnit i modelování chemických reakc�
 ```
 
 \fi 
+
+V následujícím příkladě se trénuje rozepsání rovnice do souřadnic a posouzení, jestli je stacionární, se zdroji atd. To není vlastně žádná matematika ani počítání a dá se to odhalit na první pohled. Toto je také většinou jediné, co člověk s rovnicí dělá. Kromě toho ji už jenom "nacpe" do výpočetního prostředí.
 
 Rozepište difuzní rovnici
 $$\frac{\partial u}{\partial t}=\sigma+\nabla\cdot (D\nabla u)$$
@@ -145,84 +262,10 @@ $$0 =\sigma + D \frac{\partial^2 u}{\partial x^2} + D \frac{\partial^2 u}{\parti
 
 ```
 
-## Okrajové podmínky pro rovnici vedení tepla
-
-  K modelu stěny pomocí rovnice vedení tepla je ještě nutné přidat podmínky související s počátečním stavem (počáteční podmínky) a s chováním na okrajích (okrajové podmínky).
-
-  Nechť stěna je na intervalu $x\in[0,L]$, $x=0$ je vnitřní okraj a $x=L$ je vnější okraj. Výraz $-k\frac{\partial T}{\partial x}$ udává tok tepla ve směru osy $x$. Tok ve směru osy $x$ má kladné znaménko. Naformulujte okrajové podmínky v následujících scénářích.
-
-1.  Zvenku dokonale izolovaná stěna. Na hranici $x=L$ nedochází k toku tepla.
-1.  Vnitřní část stěny je udržovaná na konstantní teplotě $T=23^\circ \mathrm C$.
-1.  Stěna je zvenku osvětlená a zahřívaná Sluncem. Na vnější hranici je konstantní tok tepla směrem do stěny.
-1.  Stěna je zvenku ochlazována prouděním vzduchu. Tok tepla mezi stěnou a okolím je úměrný rozdílu teplot stěny a okolí.
-1.  Stěna je zevnitř ohřívána prouděním vzduchu od radiátorů. Tok tepla mezi stěnou a okolím je úměrný rozdílu teplot stěny a okolí.
-
-_Zpracováno podle Cengel: Mass and heat transfer._
-
-```{prf:example} Řešení
-:class: dropdown
-:nonumber:
-
-Je-li podmínka na teplotu, figuruje v matematické formulaci $T$ vypočtená v bodě $x=0$ nebo $x=L$ podle toho, jedná-li se o vnitřní nebo vnější část stěny. 
-$T$ je funkce polohy, tj. $T=T(x).$ Je-li podmínka na tok, figuruje v matematické formulaci tok ve tvaru $-k\frac{\partial T}{\partial x}$, opět vypočtená v jednom z krajních bodů.
-
-1.  Nulový tok pro $x=L$ znamená $-k\frac{\partial T}{\partial x}(L)=0$, což je ekvivalentní $\frac{\partial T}{\partial x}(L)=0.$
-1.  Teplota 23 stupňů pro $x=0$ znamená $T(0)=23$
-1.  $-k\frac{\partial T}{\partial x}(L)=-Q$, kde $Q$ je teplo za jednotku času dodané ze Slunce. Jedná se o výkon Slunce dopadající na stěnu vynásobený koeficientem absorpce, protože část tepelného výkonu se odráží. Záporné znaménko je proto, že teplo teče do stěny, tj. proti směru osy $x$.
-1.  $-k\frac{\partial T}{\partial x}(L)=h(T(L)-T_{\text{okolí}})$, kde $h$ je koeficient přestupu tepla.
-1.  $-k\frac{\partial T}{\partial x}(0)=h(T_{\text{místnost}}-T(0))$, kde $h$ je koeficient přestupu tepla.
-
-Všimněte si, že poslední dvě podmínky se liší znaménkem u $T$. To proto, že v jednom případě je kladný směr toku tepla do materiálu a jednou z materiálu. Pokud chceme mít popis jednotný, nebo nezávislý na zvolené souřadné soustavě, formulujeme podmínky pro tok tepla ven z materiálu. Tento tok získáme tak, že tok tepla vynásobíme skalárně s jednotkovým vektorem směřujícím ven z materiálu kolmo na jeho povrch. V tomto případě by pro tok ze stěny do místnosti bylo $k\frac{\partial T}{\partial x}(0)=h(T(0)-T_{\text{místnost}})$. Tento tok by byl záporný, protože ve skutečnosti teplo uniká z místnosti stěnou ven.
-
-```
-
-## Další úlohy
-
-````{prf:algorithm} Veličiny z rovnice vedení tepla
-:class: dropdown
-
-V případech, kdy je nutno uvažovat vedení tepla (vysoké Biotovo číslo), postupujeme podle rovnice vedení tepla, kterou jsme na přednášce odvodili pro jednorozměrný případ ve tvaru
-$$\varrho c \frac{\partial T}{\partial t}=\frac{\partial}{\partial x}\Bigl(\lambda\frac{\partial T}{\partial x}\Bigr).$$  Typickým případem vedení tepla v jedné dimenzi je vedení tepla ve stěně. 
-
-Uvažujme jednorozměrnou úlohu s vedením tepla. Osa $x$ směřuje doprava, teplota v bodě $x$ a čase $t$ je $T(x,t)$ ve stupních Celsia. Tok tepla v čase $t$ a v bodě $x$ je $q(x,t)$ v joulech za sekundu. Kladný tok je ve směru osy $x$.
-Podle Fourierova zákona je $$q=-\lambda \frac{\partial T}{\partial x}.$$
-
-Budeme uvažovat jednorozměrný objekt, tyč nebo stěnu. Počáteční teplota je $0\,^{\circ}\mathrm{C}$, pravý konec udržujeme na této teplotě, levý konec ohříváme na $20\,^{\circ}\mathrm{C}$ a udržujeme na této teplotě. Ve zbytku tyče (stěny) se postupně nastolí rovnováha vlivem vedení tepla.
-
-Vyjádřete následující veličiny a určete jejich znaménko.
-
-1.  Rychlost, s jakou v daném místě a čase roste teplota jako funkce času.
-1.  Rychlost, s jakou v daném místě a čase roste teplota jako funkce polohy, tj. jak rychle  roste teplota směrem doprava.
-1.  Rychlost, s jakou klesá teplota jako funkce polohy, tj. směrem doprava.
-1.  Rychlost, se kterou roste (směrem doprava) tok tepla jako funkce polohy.
-1.  Rychlost, se kterou klesá (směrem doprava) tok tepla jako funkce polohy.
-
-_Tato úloha je jednoduchá a vlastně není na počítání, ale jenom na ujasnění si toho, co derivace vyjadřují a kdy jsou kladné a kdy záporné. To je nutné znát při zadávání modelů do numerických simulací. Výpočet za člověka udělají počítače, ale slovní interpretaci ani kontrolu, že je model relevantní a nemá popletená znaménka, za člověka nikdo neudělá. Používáme postup všeobecně přijímaný ve fyzikálních modelech. To však někdy nekoresponduje s výpočetními nástroji. Například ANSYS, nejpoužívanější program na výpočet modelů typu rovnice vedení tepla, používá pro zadání okrajových podmínek nikoliv tok ven z tělesa, ale tok dovnitř tělesa. Tedy pro fyzika a výpočtáře mají tyto podmínky opačné znaménko. Proto je potřeba vědět, co se počítá, jak se systém chová, jak se to projeví na jeho vlastnostech a potom zkontrolovat, jestli to tak vychází i ve výpočetním modelu, jestli nepočítáme něco nesmyslného._
-
-```{prf:example} Řešení
-:class: dropdown
-:nonumber:
-
-Shrneme si, co je možné očekávat během průběhu děje. U studené tyče ohřejeme levý konec a teplotu udržujeme, pravý konec udržujeme na nízké teplotě. Tyč se postupně ohřeje a pořád, během dosahování rovnováhy i po nastolení rovnováhy, bude blíž k teplému konci teplota vyšší. Směrem doprava tedy teplota bude klesat a tím směrem také poteče teplo. Po dosažení rovnováhy bude toto teplo stejné, jako energie, kterou musíme na ohřívaném konci dodávat a na ochlazovaném konci odebírat. Než však nastane rovnováha, musí se všechny části tyče prohřát na cílovou teplotu. To znamená, že při předávání tepla směrem k chladnějšímu konci musí část tepla zůstat v daném místě jako vnitřní energie a projeví se zvýšením teploty. Do dosažení rovnovážného stavu tyč vede teplo, ale každá část tyče předává dál jenom část tepla, protože další část použije na zvýšení své teploty. Proto platí, že čím více jsme napravo, tím méně tam teče tepla. 
-
-1. Rychlost, s jakou v daném místě a čase roste teplota jako funkce času, je $\frac {\partial T}{\partial t}$ a tato derivace je v každém bodě kladná, protože tyč se ohřívá. Po čase se asi ustálí rovnováha a derivace bude nulová, teplota se přestane měnit. Měříme ve stupních Celsia za sekundu.
-  $\left[\frac {\partial T}{\partial t}\right]={}^\circ\mathrm{C}\,\mathrm{s}^{-1}$
-1. Rychlost, s jakou v daném místě a čase roste teplota jako funkce polohy, tj. jak rychle roste teplota směrem doprava, je $\frac {\partial T}{\partial x}$ a tato derivace je záporná, protože vlevo je horký konec a teplota směrem doprava klesá. Měříme ve stupních Celsia na metr.
-    $\left[\frac {\partial T}{\partial x}\right]={}^\circ\mathrm{C}\,\mathrm{m}^{-1}$
-1. Rychlost, s jakou klesá teplota jako funkce polohy, tj. směrem doprava, je $-\frac {\partial T}{\partial x}$ a tato veličina je kladná, protože vlevo je horký konec a teplota směrem doprava opravdu klesá. Měříme ve stupních Celsia na metr.
-        $\left[-\frac {\partial T}{\partial x}\right]={}^\circ\mathrm{C}\,\mathrm{m}^{-1}$
-1. Rychlost, se kterou roste (směrem doprava) tok tepla jako funkce polohy, je $\frac {\partial q}{\partial x}$. Teplo teče doprava a přitom se spotřebovává, protože se ohřívá tyč. Proto tok klesá a parciální derivace je záporná.
-  Měříme v joulech za sekundu na metr.
-          $\left[\frac {\partial q}{\partial x}\right]=\mathrm{J}\,\mathrm{s}^{-1}\,\mathrm{m}^{-1}$
-1. Rychlost, se kterou klesá (směrem doprava) tok tepla jako funkce polohy, je $-\frac {\partial q}{\partial x}$ a tato veličina je kladná, což plyne z předchozího bodu a z toho, že jsme změnili znaménko. Tato veličina udává, kolik tepla za jednotku času ubude v toku na metrovém úseku tyče. Ze zákona zachování energie se toto teplo nemůže "ztratit", ale použije se na zvýšení teploty, což je právě obsahem rovnice vedení tepla. Měříme v joulech za sekundu na metr.
-            $\left[-\frac {\partial q}{\partial x}\right]=\mathrm{J}\,\mathrm{s}^{-1}\,\mathrm{m}^{-1}$ 
-
-```
-
-````
-
 ````{prf:algorithm} Stacionární vedení tepla, lineární materiál
 :class: dropdown
+
+Tento a následující příklad jsou jenom reformulace příkladů, kterým jsme se věnovali ve cvičení s integrálem. Nyní to stejné jenom s jiným názvoslovím a aparátem difuzní rovnice. Abychom viděli, že to stejné "vypadne" i z obecného modelu.
 
 Najděte rozložení teploty v homogenní stěně při stacionárním vedení tepla a v materiálu s lineární materiálovou odezvou (koeficient tepelné vodivosti je konstantní).
 Jinými slovy, najděte všechny funkce splňující
@@ -283,6 +326,8 @@ krajích stěny.
 ````{prf:algorithm} Stacionární vedení tepla v žebru chladiče
 :class: dropdown
 
+Příklad je ukázka, že i když je náš svět trojrozměrný, někdy je možné dimenzi úloh redukovat. Třeba i tak, že se nějaká věc započítá méně přirozeným způsobem. Modelový příklad je žebro chladiče. Dvojrozměrné nebo trojrozměrné (podle toho, bereme-li ho jako placku nebo jako těleso). Teplo se předává plochou žebra do okolí. Kdybychom chtěli studovat žebro jednodimenzionálně ve směru od součástky ven, můžeme předávání tepla do okolí modelovat tak, že podél žebra jsou spotřebiče, které teplo ze žebra odstraňují. Výkon těchto spotřebičů souvisí s teplotou. Vede to na jednoduchou jednodimenzionální rovnici, se kterou se v numerických výpočtech manipuluje lépe, než s rovnicí dvoudimenzionální.
+
 \iffalse 
 
 ```{figure} chladic.jpg
@@ -314,86 +359,6 @@ Ke stejnému závěru je možné dojít i přesnou analýzou ve 3D, viz Cengel, 
 
 ```
 
-````
-
-````{prf:algorithm} Komentář k úlohám o difuzní rovnici
-:class: dropdown
-
-Tento komentář se týká původního pořadí úloh: difuzní rovnice ve 2D, lineární materiál, nelineární materiál, žebro chladiče, parciální derivace, dvourozměrný materiál. Nejzásadnější jsou první a poslední z nich.
-
-* V prvním příkladě se trénuje rozepsání rovnice do souřadnic a posouzení, jestli je stacionární, se zdroji atd. To není vlastně žádná matematika ani počítání a dá se to odhalit na první pohled. Toto je také většinou jediné, co člověk s rovnicí dělá. Kromě toho ji už jenom "nacpe" do výpočetního prostředí. 
-* Druhý a třetí příklad jsou jenom reformulace příkladů, kterým jsme se věnovali ve cvičení s integrálem. Nyní to stejné jenom s jiným názvoslovím a aparátem difuzní rovnice. Abychom viděli, že to stejné "vypadne" i z obecného modelu.
-* Čtvrtý příklad je ukázka, že i když je náš svět trojrozměrný, někdy je možné dimenzi úloh redukovat. Třeba i tak, že se nějaká věc započítá méně přirozeným způsobem. Modelový příklad je žebro chladiče. Dvojrozměrné nebo trojrozměrné (podle toho, bereme-li ho jako placku nebo jako těleso). Teplo se předává plochou žebra do okolí. Kdybychom chtěli studovat žebro jednodimenzionálně ve směru od součástky ven, můžeme předávání tepla do okolí modelovat tak, že podél žebra jsou spotřebiče, které teplo ze žebra odstraňují. Výkon těchto spotřebičů souvisí s teplotou. Vede to na jednoduchou jednodimenzionální rovnici, se kterou se v numerických výpočtech manipuluje lépe, než s rovnicí dvoudimenzionální. 
-* Pátý příklad je výpočet jednoduchých derivací, ale tentokrát funkce dvou proměnných.  Není to nic nového: proměnnou, přes kterou se nederivuje, považujte za parametr (konstantu). A rovnice s parametrem derivovat umíme. 
-* Poslední příklad je co do matematického aparátu triviální (derivace polynomu a násobení 2x2 matice se sloupcovým vektorem), ale spojuje spoustu dovedností do řetězce, který už má reálné využití. Ve výpočtech je hlavně nutné  neztratit hlavní linii. Nesoustředit se na detaily, ale na to, co se vlastně počítá a jak na to.
-    * Výpočtem derivací teploty podle prostorových souřadnic vypočítáme, jak se mění teplota podél osy x a podél osy y. Z toho poté určíme vektor (gradient), ukazující, kterým směrem teplota roste a jak intenzivní tento růst je. 
-    * Vynásobením gradientu záporným znaménkem a maticí se součinitelem tepelné vodivosti určíme, jakým směrem teče teplo a jak intenzivně. Tuto informaci budeme mít pro všechny body uvažované množiny a dosazením se můžeme podívat, jestli v jednom konkrétním bodě je tok do studované množiny nebo ven.
-    * Když máme tok, můžeme vypočítat divergenci a v každém bodě budeme mít informaci, zda tok v daném bodě slábne či zesiluje a jak intenzivně. 
-    * Pokud máme dodatečnou informaci, můžeme říci, na úkor čeho je zeslabování nebo zesilování toku realizováno. Pokud například nejsou zdroje a tok slábne, znamená to, že z toku se teplo "odpojuje a zůstává v materiálu" a to znamená, že v daném místě roste teplota.
-
-````
-
-````{prf:algorithm} Odvození rovnice vedení tepla v 1D
-:class: dropdown
-
-Zapište kvantitativně následující zákony.
-
-1. Tok tepla (směrem doprava) je úměrný rychlosti, s jakou klesá teplota (směrem doprava).
-1. Rychlost, s jakou v daném bodě ubývá tok tepla jako funkce polohy, je úměrná rychlosti, s jakou roste teplota v daném bodě jako funkce času. Teplo, které „ztratíme“ na toku, se projeví odpovídajícím zvýšením teploty.
-
-Poté oba zákony spojte do jednoho vztahu a odvodíte rovnici vedení tepla v 1D. Ukažte, že pokud bude tyč homogenní, po nastolení rovnováhy bude teplota lineární funkcí polohy.
-
-```{prf:example} Řešení
-:class: dropdown
-:nonumber:
-
-1. $q=-k_1\frac{\partial T}{\partial x}$, kde $k_1$ je konstanta úměrnosti a $-\frac{\partial T}{\partial x}$ udává, jak klesá teplota směrem doprava.
-1. $-\frac{\partial q}{\partial x}=k_2\frac{\partial T}{\partial t}$, kde $k_2$ je konstanta úměrnosti a $\frac{\partial T}{\partial t}$ udává, jak roste teplota jako funkce času.
-
-Spojením dostaneme
-$$-\frac{\partial}{\partial x}\left(-k_1\frac{\partial T}{\partial x}\right)=k_2\frac{\partial T}{\partial t}$$
-a po úpravě
-$$k_2\frac{\partial T}{\partial t}=\frac{\partial}{\partial x}\left(k_1\frac{\partial T}{\partial x}\right).$$
-Častěji se tato rovnice píše ve tvaru
-$$\rho c\frac{\partial T}{\partial t}=\frac{\partial}{\partial x}\left(k_1\frac{\partial T}{\partial x}\right),$$
-protože konstantu $k_2$ můžeme vyjádřit pomocí hustoty $\rho$ a měrné tepelné kapacity $c$.
-
-V rovnovážném stavu je derivace podle času nulová. Pro homogenní tyč je $k_1$ konstanta, a proto $k_1\frac{\partial^2T}{\partial x^2}=0$. Druhá derivace podle $x$ je tedy nulová, což znamená, že $T$ je vzhledem k $x$ lineární.
-```
-````
-
-````{prf:algorithm} Tok vody rourou s pískem
-:class: dropdown
-
-Roura je dlouhá $L=5\,\mathrm m$, má průměr $d=0{,}8\,\mathrm m$ a je zanesená pískem. Koeficient filtrace z Darcyho zákona
-$$q=-K\frac{\mathrm dh}{\mathrm ds}$$
-má hodnotu $K=3\,\mathrm m/\mathrm{den}$, kde $q$ je tok na metr čtvereční a $\frac{\mathrm dh}{\mathrm ds}$ hydraulický gradient (rozdíl výšek při atmosférickém tlaku, nebo odpovídající rozdíl tlaků, vztažený na jednotku vodorovné délky). Jedna strana roury je o $h=1{,}6\,\mathrm m$ výše než druhá a roura je na obou koncích zaplavená vodou po horní okraj. Vypočtěte tok vody rourou. Zkrácení vodorovné vzdálenosti konců při šikmém položení roury neuvažujte. (*Podle Charles Fitts, Groundwater Science.*)
-
-*V tomto příkladě přepočítáváme na základě materiálových vlastností rozdíl výšek na tok vody. Snadnost příkladu tkví v tom, že podél celé roury předpokládáme konstantní fyzikální charakteristiky, a proto například hydraulický gradient počítáme z celé délky roury. V obecném případě musíme mít informaci ne o průměrných změnách hydraulické výšky, ale o změnách okamžitých. Proto je podíl nutno nahradit derivací (v jednorozměrném případě) nebo gradientem (ve vícerozměrném případě). Stejně se pracuje s Fickovým zákonem pro pohyb vody ve dřevě, roli písku hraje dřevo a roli rozdílu výšek hraje rozdíl koncentrací. Analogický je i Fourierův zákon, ale místo vody teče teplo a namísto rozdílu výšek pracujeme s rozdílem teplot.*
-
-```{prf:example} Řešení
-:class: dropdown
-:nonumber:
-
-Tok ($Q$) určíme vynásobením toku jednotkovou plochou ($q$) s obsahem průřezu roury ($S=\pi\left(\frac d2\right)^2$). Hydraulický gradient určíme z rozdílu výšek a vodorovné vzdálenosti, tj. $\frac{\mathrm dh}{\mathrm ds}=\frac hL$. Odsud pro velikost toku dostáváme
-$$|Q|=\pi\left(\frac d2\right)^2K\frac hL=0{,}48\,\mathrm m^3/\mathrm{den}.$$
-```
-````
-
-````{prf:algorithm} Divergence v 1D a snížení průtoku při kapkové závlaze
-:class: dropdown
-
-Při kapkové závlaze uvažujme trubici, která má podél své délky otvory a těmito otvory uniká voda k rostlinám. Víme, že na úseku 15 metrů se sníží průtok z $20$ litrů za minutu na $19$ litrů za minutu. Předpokládejme, že otvory pro zavlažování jsou rovnoměrně rozloženy podél celé délky. Jaká je lineární hustota zdrojů podél trubice?
-
-*Tento příklad ukazuje, že změna v toku souvisí se zdroji. Pokles toku signalizuje, že voda někam mizí, což je v tomto případě žádoucí jev. Ztráta na průtoku je vlastně záporně vzatá divergence. V odvození rovnice kontinuity postupujeme stejně jako v tomto případě, jenom uvažujeme proměnné parametry (derivace místo podílu), trojrozměrný prostor (tři směry místo jednoho) a možnost, že změna toku může kromě zdrojů a spotřebičů být způsobena i akumulací.*
-
-```{prf:example} Řešení
-:class: dropdown
-:nonumber:
-
-Na úseku $15\,\mathrm m$ se „ztratí“ litr vody za minutu a tento litr se spotřebuje ve spotřebiči, tj. ve zdroji se zápornou vydatností. Vydatnost zdrojů je
-$$\sigma=-\frac{1\,\mathrm l/\mathrm{min}}{15\,\mathrm m}=-0{,}067\,\mathrm l\,\mathrm m^{-1}\,\mathrm{min}^{-1}.$$
-```
 ````
 
 ````{prf:algorithm} Pokles hladiny podzemní vody při ustáleném rovinném proudění
@@ -508,3 +473,36 @@ Prozkoumáme podruhé rovinné proudění, kterému jsme se věnovali v úloze o
 1. Platí $hh'=\frac12(h^2)'$ a po dosazení $0=k\left(\frac12(h^2)'\right)'$. Po vydělení rovnice konstantou $k$ a vynásobení faktorem $2$ dostaneme $0=(h^2)''$. Druhá derivace funkce $h^2$ tedy musí být nula. Proto je $h^2$ nutně lineární funkcí proměnné $x$, tj. existují konstanty $C_1$ a $C_2$ tak, že platí $h^2=C_1x+C_2$. Křivka odpovídá výsledku úlohy o poklesu hladiny, kde je $h^2=\frac{-2q}kx+\text{const}$.
 ```
 ````
+
+## Okrajové podmínky pro rovnici vedení tepla
+
+  K modelu stěny pomocí rovnice vedení tepla je ještě nutné přidat podmínky související s počátečním stavem (počáteční podmínky) a s chováním na okrajích (okrajové podmínky).
+
+  Nechť stěna je na intervalu $x\in[0,L]$, $x=0$ je vnitřní okraj a $x=L$ je vnější okraj. Výraz $-k\frac{\partial T}{\partial x}$ udává tok tepla ve směru osy $x$. Tok ve směru osy $x$ má kladné znaménko. Naformulujte okrajové podmínky v následujících scénářích.
+
+1.  Zvenku dokonale izolovaná stěna. Na hranici $x=L$ nedochází k toku tepla.
+1.  Vnitřní část stěny je udržovaná na konstantní teplotě $T=23^\circ \mathrm C$.
+1.  Stěna je zvenku osvětlená a zahřívaná Sluncem. Na vnější hranici je konstantní tok tepla směrem do stěny.
+1.  Stěna je zvenku ochlazována prouděním vzduchu. Tok tepla mezi stěnou a okolím je úměrný rozdílu teplot stěny a okolí.
+1.  Stěna je zevnitř ohřívána prouděním vzduchu od radiátorů. Tok tepla mezi stěnou a okolím je úměrný rozdílu teplot stěny a okolí.
+
+_Zpracováno podle Cengel: Mass and heat transfer._
+
+```{prf:example} Řešení
+:class: dropdown
+:nonumber:
+
+Je-li podmínka na teplotu, figuruje v matematické formulaci $T$ vypočtená v bodě $x=0$ nebo $x=L$ podle toho, jedná-li se o vnitřní nebo vnější část stěny. 
+$T$ je funkce polohy, tj. $T=T(x).$ Je-li podmínka na tok, figuruje v matematické formulaci tok ve tvaru $-k\frac{\partial T}{\partial x}$, opět vypočtená v jednom z krajních bodů.
+
+1.  Nulový tok pro $x=L$ znamená $-k\frac{\partial T}{\partial x}(L)=0$, což je ekvivalentní $\frac{\partial T}{\partial x}(L)=0.$
+1.  Teplota 23 stupňů pro $x=0$ znamená $T(0)=23$
+1.  $-k\frac{\partial T}{\partial x}(L)=-Q$, kde $Q$ je teplo za jednotku času dodané ze Slunce. Jedná se o výkon Slunce dopadající na stěnu vynásobený koeficientem absorpce, protože část tepelného výkonu se odráží. Záporné znaménko je proto, že teplo teče do stěny, tj. proti směru osy $x$.
+1.  $-k\frac{\partial T}{\partial x}(L)=h(T(L)-T_{\text{okolí}})$, kde $h$ je koeficient přestupu tepla.
+1.  $-k\frac{\partial T}{\partial x}(0)=h(T_{\text{místnost}}-T(0))$, kde $h$ je koeficient přestupu tepla.
+
+Všimněte si, že poslední dvě podmínky se liší znaménkem u $T$. To proto, že v jednom případě je kladný směr toku tepla do materiálu a jednou z materiálu. Pokud chceme mít popis jednotný, nebo nezávislý na zvolené souřadné soustavě, formulujeme podmínky pro tok tepla ven z materiálu. Tento tok získáme tak, že tok tepla vynásobíme skalárně s jednotkovým vektorem směřujícím ven z materiálu kolmo na jeho povrch. V tomto případě by pro tok ze stěny do místnosti bylo $k\frac{\partial T}{\partial x}(0)=h(T(0)-T_{\text{místnost}})$. Tento tok by byl záporný, protože ve skutečnosti teplo uniká z místnosti stěnou ven.
+
+```
+
+Výpočet za člověka udělají počítače, ale slovní interpretaci ani kontrolu, že je model relevantní a nemá popletená znaménka, za člověka nikdo neudělá. Používáme postup všeobecně přijímaný ve fyzikálních modelech. To však někdy nekoresponduje s výpočetními nástroji. Například ANSYS, nejpoužívanější program na výpočet modelů typu rovnice vedení tepla, používá pro zadání okrajových podmínek nikoliv tok ven z tělesa, ale tok dovnitř tělesa. Tedy pro fyzika a výpočtáře mají tyto podmínky opačné znaménko. Proto je potřeba vědět, co se počítá, jak se systém chová, jak se to projeví na jeho vlastnostech a potom zkontrolovat, jestli to tak vychází i ve výpočetním modelu, jestli nepočítáme něco nesmyslného.

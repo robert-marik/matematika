@@ -28,7 +28,7 @@ Jak plyne z předešlých odstavců, předmět se malinko liší od obecně zam�
 
 ## Jak s textem pracovat
 
-- **Přednášky** jsou uzavřené a dají se studovat bez cvičení. Každá začíná otázkou z praxe a končí shrnutím a vzorovými otázkami s odpověďmi.
+- **Přednášky** jsou uzavřené a dají se studovat bez cvičení. Každá začíná otázkou z praxe a končí shrnutím a otázkami s odpověďmi. Pokud se téma objevuje u zkoušky, jsou to otázky ze starších písemek.
 - **Hlavní příklady** jsou z výroby nábytku a průmyslového designu. Nejčastěji se vrací police (průhyb, tolerance, průřez, simulace) a dřevěný dílec (teplo, vlhkost, vlákna).
-- **Rozbalovací bloky** označené jako volitelný obsah nejsou potřeba ke zkoušce, pokud není řečeno jinak. Najdete v nich podrobnější teorii a příklady z krajinářství, lesnictví, arboristiky, hydrologie a dalších oborů.
+- **Rozbalovací bloky** označené jako volitelný obsah nejsou potřeba ke zkoušce, pokud není řečeno jinak. Jsou přímo u tématu, které rozvíjejí. Najdete v nich podrobnější teorii a příklady z krajinářství, lesnictví, arboristiky, hydrologie a dalších oborů.
 - **Cvičení** jsou číslovaná stejně jako přednášky a procvičují jejich obsah. První společné cvičení je opakování ze střední školy.
