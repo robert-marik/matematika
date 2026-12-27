@@ -1,4 +1,8 @@
-# Matice
+# Matice a transformace tvaru
+
+> * Procvičíme maticový součin.
+> * Naučíme se číst a psát matice transformací a skládat je ve správném pořadí.
+> * Vypočteme jednoduchou Bézierovu křivku.
 
 ## Násobení matic
 Vynásobte matice $A$ a $B$ pro obě pořadí násobení.
@@ -77,31 +81,23 @@ V případě součinů s diagonální maticí se diagonálními prvky násobí o
 
 ```
 
-## Soustava rovnic jako násobení matic
+## Co dělá matice s dílcem
 
-Zapište soustavu rovnic pomocí maticového násobení
-$$
-  \begin{aligned}
-2x_1-3x_2+2x_3&{}=12\\
-2x_1+\phantom{1}x_2+\phantom{1}x_3&{}=21\\
--x_1+3x_2+\phantom{1}x_3&{}=0\\
-\end{aligned}
-$$
+Obdélníkový dílec má vrcholy $(0,0)$, $(4,0)$, $(4,2)$ a $(0,2)$. Určete, na jaký útvar ho zobrazí následující matice, a obrazy načrtněte.
+$$A=\begin{pmatrix}\frac12&0\\0&2\end{pmatrix},\quad B=\begin{pmatrix}-1&0\\0&1\end{pmatrix},\quad C=\begin{pmatrix}1&1\\0&1\end{pmatrix},\quad D=\begin{pmatrix}0&-1\\1&0\end{pmatrix}.$$
 
 ```{prf:example} Řešení
 :class: dropdown
 :nonumber:
 
-$$
-  \begin{pmatrix}
-  2 & -3 & 2 \\ 2 & 1 & 1 \\ -1 & 3& 1
-\end{pmatrix}
-\begin{pmatrix}
-  x_1\\x_2\\x_3
-\end{pmatrix} = \begin{pmatrix}
-  12\\21\\0
-\end{pmatrix}
-$$
+Počátek zůstává na místě. Zbývající vrcholy vynásobíme maticí.
+
+|Matice|Obraz $(4,0)$|Obraz $(4,2)$|Obraz $(0,2)$|Význam|
+|:---|:---|:---|:---|:---|
+|$A$|$(2,0)$|$(2,4)$|$(0,4)$|vodorovně poloviční, svisle dvojnásobný|
+|$B$|$(-4,0)$|$(-4,2)$|$(0,2)$|zrcadlení podle osy $y$|
+|$C$|$(4,0)$|$(6,2)$|$(2,2)$|zkosení na rovnoběžník|
+|$D$|$(0,4)$|$(-2,4)$|$(-2,0)$|otočení o $90^\circ$ proti směru hodin|
 ```
 
 ## Timmyho transformace
@@ -148,7 +144,7 @@ $$R_\theta=   \begin{pmatrix}
     \sin\theta & \cos\theta
   \end{pmatrix}.
 $$
-Násobením ověřte, že matice otočení o úhel $-\theta$ je k této matici inverzní.
+Násobením ověřte, že otočení o úhel $-\theta$ a potom o úhel $\theta$ vrátí vše na původní místo, tj. že součin obou matic je jednotková matice. (Matici s touto vlastností nazýváme inverzní, viz přednáška 9.)
 
 _Návod:_ Funkce kosinus je sudá funkce a funkce sinus je lichá funkce. Proto platí $$\cos(-\theta)=\cos \theta \qquad\text{a}\qquad \sin(-\theta)=-\sin \theta.$$
 
@@ -176,8 +172,8 @@ $$\sin^2\theta + \cos^2\theta=1.$$
 
 Transformace pomocí násobení matic zachovává počátek a nemůže proto charakterizovat například posunutí roviny. Pokud chceme mít
 pomocí maticového násobení realizováno i posunutí, musíme zavést
-homogenní souřadnice a ztotožnit bod $(x,y)$ s vektorem
-$(x,y,1)^T$. Ukažte, že matice
+homogenní souřadnice a ztotožnit bod $(x,y)$ se sloupcovým vektorem
+se složkami $x$, $y$, $1$. Ukažte, že matice
 $$P_{a,b}= \begin{pmatrix}
   1& 0& a\\
   0 & 1 & b\\
@@ -195,44 +191,79 @@ součinu ověřte, že součin těchto matic je jednotková matice.
 Platí
 $$ \begin{pmatrix}  1& 0& a\\  0 & 1 & b\\  0& 0& 1\end{pmatrix}\begin{pmatrix}  x\\y\\1\end{pmatrix} = \begin{pmatrix}  x+a\\y+b\\1\end{pmatrix} $$
 a vidíme, že k souřadnici $x$ se přičítá $a$ a k souřadnici $y$ se přičítá $b$.
-Inverzní zobrazení bude posunutí o $a$ doleva a o $b$ dolů, tj. 
+Opačná transformace bude posunutí o $a$ doleva a o $b$ dolů, tj. 
 $$   \begin{pmatrix}  1& 0& -a\\  0 & 1 & -b\\  0& 0& 1\end{pmatrix}.$$
 Přímým výpočtem vidíme, že platí
 $$ \begin{pmatrix}  1& 0& a\\  0 & 1 & b\\  0& 0& 1\end{pmatrix}  \begin{pmatrix}  1& 0& -a\\  0 & 1 & -b\\  0& 0& 1\end{pmatrix}=   \begin{pmatrix}  1& 0& 0\\  0 & 1 & 0\\  0& 0& 1\end{pmatrix}.$$
 
 ```
 
-## Matice, zachovávající význačné směry
+## Pravá a levá bočnice
 
-Dřevo má tři výrazné
-směry a pokud máme možnost zvolit souřadnou soustavu tak, aby tyto
-směry byly dány vektory $(1,0,0)^T$, $(0,1,0)^T$ a $(0,0,1)^T$, formulace
-fyzikálních zákonů se zjednoduší. Nyní si ukážeme proč. Najděte
+Levá bočnice skříňky má na výkresu vrcholy $(0,0)$, $(300,0)$, $(300,720)$, $(0,720)$ v milimetrech a otvor pro závěs se středem $(37,100)$. Pravou bočnici chceme získat zrcadlením podle svislé hrany $x=300$.
 
-1.  nejobecnější matici $3\times 3$, která zachovává směr vektoru $(1,0,0)^T$,
-1.  nejobecnější symetrickou matici $3\times 3$, která zachovává směr vektoru $(1,0,0)^T$,
-1.  nejobecnější symetrickou matici $3\times 3$, která zachovává směr vektorů $(1,0,0)^T$, $(0,1,0)^T$, $(0,0,1)^T$.
-
-_V tomto příkladě uvidíme, že matice zachovávající směr os souřadnic jsou v určitém smyslu pěkné._
+1. Napište matici tohoto zrcadlení v homogenních souřadnicích. Návod: posuňte hranu do osy $y$, zrcadlete a posuňte zpět.
+1. Kde bude otvor na pravé bočnici?
+1. Vyšla by stejná matice, kdybychom rovinu zrcadlili podle osy $y$ a potom ji posunuli o $300\,\mathrm{mm}$ doprava?
 
 ```{prf:example} Řešení
 :class: dropdown
 :nonumber:
 
-ad 1.
-$$  \begin{pmatrix}    a & b & c \\ d & e & f \\ g& h& i \end{pmatrix}  \begin{pmatrix}    1\\0\\0  \end{pmatrix}   =   \begin{pmatrix}    a \\ d \\g  \end{pmatrix}$$ 
-a vektory $(1,0,0)^T$
-a $(a,d,g)^T$ musí mít stejný směr. Proto $d=g=0$ a nejobecnější matice s danou vlastností je matice, která ve druhém a třetím řádku začíná nulou.
-$$     \begin{pmatrix}    a & b & c \\ 0 & e & f \\ 0& h& i \end{pmatrix}$$
-ad 2. Jako minulý případ, ale aby byla matice symetrická, musí být také $b=c=0$ a $h=f$, tj.
-$$     \begin{pmatrix}    a & 0 & 0 \\ 0 & e & f \\ 0& f& i \end{pmatrix}.$$
-
-ad 3. Jako minulý případ, ale ještě se musí zachovávat směry vektorů $(0,1,0)^T$ a $(0,0,1)^T$. Platí
-$$    \begin{pmatrix}    a & 0 & 0 \\ 0 & e & f \\ 0& f& i \end{pmatrix}  \begin{pmatrix}    0 \\1\\0  \end{pmatrix}   =   \begin{pmatrix}    0 \\ e\\f  \end{pmatrix},\quad    \begin{pmatrix}    a & 0 & 0 \\ 0 & e & f \\ 0& f& i \end{pmatrix}  \begin{pmatrix}    0 \\0\\1  \end{pmatrix}   =   \begin{pmatrix}    0 \\ f\\i \end{pmatrix}$$
-a aby vzor a obraz měly stejný směr, musí být $f=0$. Nejobecnější symetrická matice, která zachovává směr všech tří základních bázových vektorů, je matice, která má mimo hlavní diagonálu nuly.
+1. Operace zapisujeme odprava v pořadí, v jakém je provádíme,
+   $$\begin{pmatrix}1&0&300\\0&1&0\\0&0&1\end{pmatrix}\begin{pmatrix}-1&0&0\\0&1&0\\0&0&1\end{pmatrix}\begin{pmatrix}1&0&-300\\0&1&0\\0&0&1\end{pmatrix}=\begin{pmatrix}-1&0&600\\0&1&0\\0&0&1\end{pmatrix}.$$
+   Bod $(x,y)$ přejde do bodu $(600-x,\ y)$. Kontrola: body na hraně $x=300$ zůstávají na místě.
+1. Střed otvoru bude v bodě $(600-37,\ 100)=(563,\ 100)$.
+1. Ne. Vyšlo by $(300-x,\ y)$, tedy zrcadlení podle přímky $x=150$. Pravá bočnice by se překrývala s levou.
 ```
 
-## Matice derivování
+## Obraz skříňky na papíře
+
+Kabinetní promítání znázorní prostorové těleso v rovině tak, že šířku a výšku kreslí ve skutečné velikosti a hloubku šikmo pod úhlem $45^\circ$ a v poloviční délce. Šířku označíme $x$, hloubku $y$ a výšku $z$.
+
+1. Kam se v obrázku zobrazí jednotkové vektory ve směru os? Sestavte matici promítání řádu $2\times3$.
+1. Skříňka je široká $800$, hluboká $400$ a vysoká $720$ milimetrů. Kam se zobrazí její horní zadní pravý roh $(800,400,720)$?
+1. Dá se z obrázku bodu zjistit, kde bod v prostoru leží?
+
+```{prf:example} Řešení
+:class: dropdown
+:nonumber:
+
+1. Šířka $(1,0,0)$ se zobrazí na $(1,0)$ a výška $(0,0,1)$ na $(0,1)$. Hloubka $(0,1,0)$ se zobrazí na vektor délky $\frac12$ pod úhlem $45^\circ$, tedy na $\left(\frac12\cos45^\circ,\ \frac12\sin45^\circ\right)\approx(0{,}354;\ 0{,}354)$. Obrazy jsou sloupci matice
+   $$M=\begin{pmatrix}1&0{,}354&0\\0&0{,}354&1\end{pmatrix}.$$
+1. $$M\begin{pmatrix}800\\400\\720\end{pmatrix}\approx\begin{pmatrix}800+141\\141+720\end{pmatrix}=\begin{pmatrix}941\\861\end{pmatrix}$$
+1. Ne. Na stejné místo papíru se promítne mnoho různých bodů. Například body $(0{,}354;\,0;\,0{,}354)$ a $(0,1,0)$ mají stejný obraz. Při promítání se jeden rozměr ztrácí.
+```
+
+## Zaoblená hrana jako Bézierova křivka
+
+Profil hrany stolové desky tvoří Bézierova křivka s řídicími body $P_0=(0,0)$, $P_1=(0,40)$, $P_2=(40,40)$ v milimetrech.
+
+1. Najděte předpis křivky a její bod pro $t=\frac12$.
+1. Určete směry tečen na koncích. Naváže na křivku bez zlomu vodorovná horní plocha desky a svislá boční plocha?
+1. Je křivka čtvrtkružnicí se středem $(40,0)$ a poloměrem $40\,\mathrm{mm}$?
+1. Deska je široká $600\,\mathrm{mm}$ a protější hrana má stejný profil. Jaké má řídicí body?
+
+```{prf:example} Řešení
+:class: dropdown
+:nonumber:
+
+1. Z definice $P(t)=(1-t)^2P_0+2t(1-t)P_1+t^2P_2$ dostáváme
+   $$x(t)=40t^2,\qquad y(t)=80t(1-t)+40t^2=80t-40t^2.$$
+   Pro $t=\frac12$ je to bod $(10,30)$.
+1. Derivace je $P'(t)=(80t,\ 80-80t)$. Na začátku má směr $(0,80)$, tedy svislý, na konci $(80,0)$, tedy vodorovný. Obě plochy navazují bez zlomu.
+1. Není. Bod $(10,30)$ má od středu $(40,0)$ vzdálenost $\sqrt{30^2+30^2}\approx 42{,}4\,\mathrm{mm}$, ne $40\,\mathrm{mm}$. Rozdíl je malý, ale kružnici touto křivkou přesně zapsat nejde.
+1. Zrcadlíme podle přímky $x=300$, bod $(x,y)$ přejde do $(600-x,\ y)$. Stačí zobrazit řídicí body, vyjde $(600,0)$, $(600,40)$ a $(560,40)$.
+```
+
+## Další úlohy
+
+V následujících úlohách znamená zápis $(a,b,c)^T$ sloupcový vektor se složkami $a$, $b$, $c$.
+
+````{prf:algorithm} Matice derivování
+:class: dropdown
+
+**Matice derivování**
 
 Ukažte, že matice 
 $A=\begin{pmatrix}  0 & 0 & 0 \\  2 & 0 & 0 \\  0 & 1 & 0\end{pmatrix}$ je matice derivování polynomů stupně nejvýše $2$, pokud polynom $ax^2+bx+c$ ztotožníme s vektorem $\begin{pmatrix}  a \\ b\\c\end{pmatrix}$.  Vysvětlete, jak bychom
@@ -268,9 +299,12 @@ $$  A^2=   \begin{pmatrix}  0 & 0 & 0 \\  0 & 0 & 0 \\  2 & 0 & 0\end{pmatrix}, 
 
 ```
 
-## Matice projekce (volitelný obsah)
+````
 
-Matice $P=\begin{pmatrix}  \cos^2 \alpha & \cos \alpha \sin \alpha \\  \cos\alpha\sin\alpha & \sin^2 \alpha\end{pmatrix}$ reprezentuje kolmou projekci na přímku, která jde počátkem soustavy souřadnic a svírá s kladnou částí osy $x$ úhel $\alpha$.
+````{prf:algorithm} Matice projekce
+:class: dropdown
+
+Matice $P=\begin{pmatrix}  \cos^2 \alpha & \cos \alpha \sin \alpha \\  \cos\alpha\sin\alpha & \sin^2 \alpha\end{pmatrix}$ reprezentuje kolmou projekci na přímku, která jde počátkem soustavy souřadnic a svírá s kladnou částí osy $x$ úhel $\alpha$. Druhá část úlohy využívá inverzní matici a determinant z přednášky 9.
 
 1. Ukažte, že platí $P^2=P$.
 1. Ukažte, (nemusíte výpočtem, například graficky, nebo využitím
@@ -293,4 +327,4 @@ a tento výpočet potvrzuje, že neexistuje inverzní matice.
 
 ```
 
-
+````

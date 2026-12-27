@@ -11,8 +11,8 @@ cd $directory
 
 cp python.tex python_kopie.tex
 
-sed -i 's/\\chapter{Výpočet derivací}/\\part{Cvičení}\\input cviceni_definice.tex\n\\chapter{Výpočet derivací}/' python.tex
-sed -i 's/\\chapter{Derivace funkce}/\\part{Přednášky}\\input prednasky_definice.tex\n\\chapter{Derivace funkce}/' python.tex
+sed -i 's/\\chapter{Výpočet derivací a rychlost změny}/\\part{Cvičení}\\input cviceni_definice.tex\n\\chapter{Výpočet derivací a rychlost změny}/' python.tex
+sed -i 's/\\chapter{Derivace jako rychlost změny}/\\part{Přednášky}\\input prednasky_definice.tex\n\\chapter{Derivace jako rychlost změny}/' python.tex
 
 
 sed -i 's/\\def\\sphinxdocclass{report}/\\def\\sphinxdocclass{book}/' python.tex

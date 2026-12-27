@@ -135,6 +135,50 @@ veličina se nazývá Fourierovo číslo. Obdobným postupem získáme jiná
 pole ve dřevě je v publikaci Horáček P., Fyzikální a mechanické
 vlastnosti dřeva. Viz též [eopora](https://is.mendelu.cz/eknihovna/opory/zobraz_cast.pl?cast=9180), rovnice (144) a rovnice následující.
 
+## Konečné diference a aproximace derivace
+
+https://youtu.be/U93Q3XaDnDA
+
+\iffalse
+
+<div class='obtekat'>
+
+```{figure} ../derivace_II/diference.png
+V praxi často pracujeme s daty získanými po skocích. Místo spojité funkce (křivky) tedy máme funkci definovanou v bodech (diskrétní funkce). I zde je nutné mít možnost měření rychlosti změny, která je co nejvíce kompatibilní s derivací.
+```
+
+```{figure} ../derivace_II/pisarky.jpg
+Tramvajový most v Brně Pisárkách z předpjatého betonu. Vede do zatáčky a ve stoupání. Analyticky vyřešit namáhání takového mostu je nereálné, podobné úlohy se řeší převodem úlohy obsahující derivace na úlohy lineární algebry. Podobné síly mohou vznikat i v dřevěných konstrukcích a to i v případě, že  nosníky primárně nekonstruujeme jako předpjaté. Zdroj: vlastní.
+```
+
+</div>
+
+\fi
+
+Pro numerické řešení rovnic obsahujících derivace je vhodné umět nahradit derivace veličinami, se kterými se lépe pracuje v numerických výpočtech. 
+
+Základním přístupem je vynechání limitního přechodu v definici derivace $$\frac{\mathrm df}{\mathrm dx}=\lim_{h\to 0}\frac{f(x+h)-f(x)}{h}.$$ Tedy $$\frac{\mathrm df}{\mathrm dx}\approx\frac{f(x+h)-f(x)}{h}.$$ Okamžitá rychlost je nahrazena průměrnou rychlostí na intervalu $(x,x+h).$ Tento podíl se nazývá *dopředná poměrná diference*. Analogicky je definována vztahem $$\frac{\mathrm df}{\mathrm dx}\approx\frac{f(x)-f(x-h)}{h}$$ *zpětná poměrná diference*.
+
+Lepší aproximace derivace vychází z Taylorova polynomu druhého řádu napsaného pro $f(x+h)$ a $f(x-h)$, tj. ze vztahů
+$$\begin{aligned}
+f(x+h)&\approx f(x)+f'(x)h+\frac 12 f''(x)h^2,\\
+f(x-h)&\approx f(x)-f'(x)h+\frac 12 f''(x)h^2.
+\end{aligned}$$
+
+*  Pokud tyto vztahy odečteme, dostaneme 
+$$
+f(x+h)-f(x-h)\approx2f'(x)h.
+$$
+a odsud dostáváme aproximaci první derivace pomocí *centrální diference* ve tvaru 
+$$ \frac{\mathrm d f}{\mathrm dx}=f'(x)\approx  \frac{f(x+h)-f(x-h)}{2h}.$$
+Protože používáme aproximaci kvadratickým polynomem, je aproximace derivace pomocí centrální diference přesnější než aproximace pomocí dopředné diference.
+*  Pokud tyto vztahy sečteme, dostaneme 
+$$
+f(x+h)+f(x-h)\approx 2f(x)+ f''(x)h^2
+$$
+a odsud dostáváme aproximaci druhé derivace
+$$ \frac{\mathrm d^2f}{\mathrm dx^2}=f''(x)\approx  \frac{f(x-h)-2f(x)+f(x+h)}{h^2}.  $$
+
 ## Metoda konečných diferencí
 
 Vraťme se s aparátem matematického popisu vedení tepla k úloze hledání
@@ -240,4 +284,3 @@ Model podzemní vody mezi rovnoběžnými řekami.
 ```
 
 Poslední model je model podzemní vody s konstantními piezometrickými hladinami podél dvou rovnoběžných stran (mohou být například dvě řeky) a s rovnoměrně rozloženými zdroji (například nad oblastí jsou rovnoměrné srážky a voda rovnoměrně zasakuje). Řešením modelu vidíme odkud teče voda do které řeky. Tím je možno například usuzovat, kde po případné kontaminaci provádět sanační práce.
-

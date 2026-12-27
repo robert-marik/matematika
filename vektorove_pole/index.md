@@ -1,4 +1,247 @@
-# Vektorová pole, tok, zákony zachování
+# Teplo a vlhkost v materiálu
+
+```{admonition} O čem je tato přednáška
+**Otázka z praxe.** Stěna z dřevěné desky a izolace dělí teplou místnost od chladného okolí. Kolik tepla jí proteče a na které vrstvě teplota klesne nejvíc? A proč silný dílec schne tak neúměrně déle než tenký?
+
+Po této přednášce budete umět
+
+* spočítat ustálený tok tepla vrstvenou stěnou,
+* vysvětlit, co udává divergence toku, a v jednoduchém případě ji spočítat,
+* přečíst rovnici vedení tepla a difuzní rovnici jako bilanci,
+* poznat z tvaru rovnice, za jakých předpokladů platí,
+* zapsat, co se děje na povrchu materiálu.
+```
+
+## Tok a jeho příčina
+
+https://youtu.be/ULoUeHincbM
+
+Příroda vyrovnává rozdíly. Teplo teče z teplého místa do chladného a voda ve dřevě z vlhkého místa do suchého. Takovým dějům říkáme *transportní*. Popíšeme je jedním společným způsobem a potom jen vyměníme názvy veličin.
+
+*Hustota toku* $\vec q$ je vektor. Jeho směr říká, kudy veličina teče, a velikost, kolik jí za jednotku času projde jednotkovou plochou postavenou kolmo na tok. U tepla ji měříme ve wattech na metr čtvereční. Není-li plocha kolmá na tok, počítá se jen složka toku ve směru její jednotkové normály $\vec n$, tedy skalární součin $\vec q\cdot\vec n$.
+
+https://youtu.be/xUhAudBfGLo
+
+V minulé přednášce jsme viděli, že nerovnoměrnost popisuje gradient a že tok je na něm závislý lineárně. Pro teplo a vlhkost to říkají dva zákony.
+
+|Zákon|Co teče|Co tok vyvolá|Vztah|
+|:---|:---|:---|:---|
+|Fourierův|teplo|spád teploty $T$|$\vec q=-\lambda\nabla T$|
+|Fickův|vlhkost|spád koncentrace vody $c$|$\vec J=-D\nabla c$|
+
+Gradient míří tam, kde veličina roste. Záporné znaménko proto znamená, že tok směřuje tam, kde veličina klesá. *Tepelná vodivost* $\lambda$ a *difuzní koeficient* $D$ jsou vlastnosti materiálu. U izotropního materiálu jsou to čísla, u dřeva matice. Ve vhodně natočených osách je matice diagonální a stačí znát vodivost podél vláken a napříč vlákny.
+
+V jednom směru se z gradientu stane obyčejná derivace a vrátíme se ke vztahu $q=-\lambda\frac{\mathrm dT}{\mathrm dx}$ z první přednášky.
+
+## Ustálený tok stěnou
+
+Začneme nejjednodušší situací. Povrchy stěny mají dlouho stálé teploty a uvnitř se už nic nemění. Tomu říkáme *ustálený* neboli *stacionární* stav. Teplo se ve stěně nehromadí, a proto každou vrstvou protéká stejný tok.
+
+V homogenní vrstvě tloušťky $d$ je při stálém toku stálý i spád teploty. Teplota se mění lineárně a platí
+$$q=\lambda\frac{\Delta T}{d},\qquad\text{neboli}\qquad \Delta T=q\,\frac{d}{\lambda}=qR.$$
+Podíl $R=\frac d\lambda$ se nazývá *tepelný odpor* vrstvy. U vrstev za sebou se poklesy teploty sčítají, a proto se sčítají i odpory.
+
+**Příklad (dřevo a izolace).** Stěna má dřevěnou desku tloušťky $20\,\mathrm{mm}$ s vodivostí $\lambda=0{,}15\,\mathrm W/(\mathrm m\,\mathrm K)$ a izolaci tloušťky $100\,\mathrm{mm}$ s vodivostí $0{,}04\,\mathrm W/(\mathrm m\,\mathrm K)$. Povrch dřeva má teplotu $20\,^\circ\mathrm C$ a povrch izolace $0\,^\circ\mathrm C$. Určete tok tepla a teplotu na rozhraní.
+
+**Řešení.** Odpory vrstev jsou
+$$R_1=\frac{0{,}02}{0{,}15}\approx 0{,}133,\qquad R_2=\frac{0{,}1}{0{,}04}=2{,}5,\qquad R=R_1+R_2\approx 2{,}633\,\mathrm m^2\mathrm K/\mathrm W.$$
+Tok je
+$$q=\frac{20}{2{,}633}\approx 7{,}6\,\mathrm W/\mathrm m^2.$$
+Na dřevě klesne teplota o $qR_1\approx 1{,}0\,^\circ\mathrm C$, na izolaci o $qR_2\approx 19{,}0\,^\circ\mathrm C$. Na rozhraní je tedy asi $19\,^\circ\mathrm C$.
+
+```{figure} stena.png
+Teplota ve stěně v ustáleném stavu. Tok je v obou vrstvách stejný. V izolaci je proto spád teploty strmější, protože má menší vodivost.
+```
+
+Celý odpor stěny určuje téměř jen izolace. Dvakrát silnější dřevo by tok snížilo o necelých $5\,\%$, dvakrát silnější izolace skoro na polovinu.
+
+```{admonition} Otázka
+:class: tip
+Pořadí vrstev otočíme. Změní se tok tepla? Změní se teplota na rozhraní?
+```
+
+```{admonition} Odpověď
+:class: dropdown
+Součet odporů se nezmění, a proto se nezmění ani tok. Teplota na rozhraní se však změní výrazně. Na izolaci, která je teď na teplé straně, klesne o $19\,^\circ\mathrm C$ a na rozhraní bude jen asi $1\,^\circ\mathrm C$. Dřevo by bylo celé v chladu a mohla by na něm kondenzovat vlhkost. Proto na pořadí vrstev záleží.
+```
+
+## Když se teplota mění: bilance
+
+https://youtu.be/22F5frFRI60
+
+Při zahřívání se tok od místa k místu liší. Sledujme úsek dílce, do kterého zleva vtéká $10$ joulů za sekundu a zprava odtéká jen $8$ joulů. Rozdíl, tedy $2$ jouly za sekundu, v úseku zůstává a materiál se ohřívá.
+
+> Kolik do místa přiteče a neodteče, to v něm zůstane.
+
+manim:Heat|1tbe5YUvoqg|Rovnice vedení tepla. Animace jak se chová teplo při jednorozměrném transportu a odvození rovnice vedení tepla.
+
+Přepíšeme tuto větu do derivací. Derivace $\frac{\partial q}{\partial x}$ říká, jak tok podél osy $x$ zesiluje. Materiálu přibývá teplo tam, kde tok *slábne*, tedy rychlostí $-\frac{\partial q}{\partial x}$. Rychlost ohřívání $\frac{\partial T}{\partial t}$ je této hodnotě úměrná. Na ohřátí jednotkového objemu o jeden stupeň je třeba teplo $\varrho c$, kde $\varrho$ je hustota a $c$ měrná tepelná kapacita. Dostáváme
+$$\varrho c\frac{\partial T}{\partial t}=-\frac{\partial q}{\partial x}.$$
+Dosadíme Fourierův zákon $q=-\lambda\frac{\partial T}{\partial x}$ a oba zápory se zruší. Výsledkem je **rovnice vedení tepla**
+
+$$\varrho c\frac{\partial T}{\partial t}=\frac{\partial}{\partial x}\left(\lambda\frac{\partial T}{\partial x}\right).$$ (vp-teplo1d)
+
+|Část rovnice|Význam|
+|:---|:---|
+|$\frac{\partial T}{\partial t}$|jak rychle se dané místo ohřívá|
+|$\frac{\partial T}{\partial x}$|jak prudce teplota roste ve směru osy $x$|
+|$-\lambda\frac{\partial T}{\partial x}$|tok tepla|
+|$\frac{\partial}{\partial x}\left(\lambda\frac{\partial T}{\partial x}\right)$|jak rychle tok slábne, tedy kolik tepla v místě zůstává|
+
+## Divergence
+
+https://youtu.be/wrYpaPerg3M
+
+V desce nebo v hranolu teče teplo více směry najednou. Zesílení toku musíme sečíst přes všechny směry. Pro tok $\vec q=(P,Q,R)$ přispívá směr $x$ hodnotou $\frac{\partial P}{\partial x}$, směr $y$ hodnotou $\frac{\partial Q}{\partial y}$ a směr $z$ hodnotou $\frac{\partial R}{\partial z}$.
+
+\iffalse
+
+<div class='obtekat'>
+
+```{figure} divergence.png
+Divergence a tok pole $\vec q=(0,Q, R)$ tělesem nenulového objemu. Tok je zobrazen vždy ve středu stěny. Červené vektory vstupují do krychle a příslušné toky se počítají záporně. Modré vystupují ven a počítají se kladně. V tomto případě je celková bilance kladná, z objemu více vyteče, než vteče dovnitř. Divergence je kladná. Pokud v krychli množství veličiny neubývá, musí tam být zdroj této veličiny.
+```
+
+</div>
+
+\fi
+
+```{prf:definition} Divergence
+:nonumber:
+ *Divergence* vektorového pole $\vec F$ v daném bodě je převis toku vektorového pole z tohoto místa nad tokem do tohoto místa. Tento tok se počítá přes hranici infinitezimálně malého referenčního tělesa a je vztažený na jednotku objemu. Divergenci vektorového pole $\vec F$ označujeme $\nabla\cdot\vec F$ nebo $\mathop{\mathrm{div}} \vec F$.
+```
+
+
+```{prf:theorem} Výpočet divergence
+:nonumber:
+
+Pro vektorovou funkci $$\vec F=(P,Q,R)=P\vec i + Q\vec j + R\vec k,$$ kde $P$, $Q$ a $R$ jsou funkce tří proměnných $x$, $y$ a $z$ vypočteme divergenci vztahem 	  $$\nabla\cdot\vec F=\mathop{\mathrm{div}}\vec F=\frac{\partial P}{\partial x}+\frac{\partial Q}{\partial y}+\frac{\partial R}{\partial z}.$$
+Pro vektorovou funkci dvou proměnných vypočteme divergenci analogicky, pouze chybí třetí člen. 
+```
+
+Divergence je číslo přiřazené každému místu. Je-li kladná, z místa více vytéká, než do něj vtéká. Je-li záporná, je tomu naopak.
+
+### Výpočet gradientu a divergence
+
+https://youtu.be/UzT_PDj5ukY
+
+**Příklad.** Teplota v desce je $T(x,y)=60-x^2-2y^2$ a materiál je izotropní s vodivostí $\lambda$. Pro jednoduchost počítáme bez jednotek. Určete tok tepla, jeho divergenci a rozhodněte, zda se deska ohřívá, nebo chladne. Zdroje tepla v ní nejsou.
+
+**Řešení.** Postupujeme ve třech krocích.
+
+1. Gradient sestavíme z parciálních derivací,
+   $$\nabla T=\begin{pmatrix}\frac{\partial T}{\partial x}\\[2pt]\frac{\partial T}{\partial y}\end{pmatrix}=\begin{pmatrix}-2x\\-4y\end{pmatrix}.$$
+1. Tok je záporný gradient vynásobený vodivostí,
+   $$\vec q=-\lambda\nabla T=\begin{pmatrix}2\lambda x\\4\lambda y\end{pmatrix}.$$
+   Například v bodě $(1,2)$ je $\vec q=\lambda\,(2,8)^T$. Teplo teče od středu ven, protože uprostřed je deska nejteplejší.
+1. Divergence je
+   $$\nabla\cdot\vec q=\frac{\partial}{\partial x}(2\lambda x)+\frac{\partial}{\partial y}(4\lambda y)=2\lambda+4\lambda=6\lambda.$$
+   Je kladná. Z každého místa více tepla odtéká, než do něj přitéká, a deska proto chladne.
+
+Všimněte si pořadí operací. Gradient dělá z čísla vektor, divergence z vektoru opět číslo.
+
+## Rovnice kontinuity
+
+https://youtu.be/_iHeE-9DJrA
+
+Bilanci teď zapíšeme obecně. Veličinu, kterou sledujeme, nazveme *stavová veličina* a její množství v jednotce objemu označíme $u$. Může se přemisťovat tokem $\vec\jmath$ a může vznikat ve zdrojích s vydatností $\sigma$. Spotřebiče bereme jako záporné zdroje.
+
+> Přírůstek množství veličiny je součtem přírůstku ze zdrojů a přírůstku způsobeného tokem.
+
+Přírůstek způsobený tokem je zeslabení toku, tedy $-\nabla\cdot\vec\jmath$. Dostáváme **rovnici kontinuity**
+
+$$\underbrace{\frac{\partial u}{\partial t}}_{\text{přírůstek}}=\underbrace{\ \sigma\ }_{\text{zdroje}}\ \underbrace{-\nabla\cdot\vec\jmath}_{\text{zeslabení toku}}.$$ (vp-kontinuita)
+
+Rovnice nic neříká o materiálu. Je to čisté účetnictví a platí pro teplo, vlhkost i vzduch.
+
+```{admonition} Otázka
+:class: tip
+Tepelná fólie pod deskou stolu dodává stále stejné teplo a teplota desky se už ustálila. Je divergence toku v místě fólie kladná, záporná, nebo nulová?
+```
+
+```{admonition} Odpověď
+:class: dropdown
+Kladná. V ustáleném stavu je $\frac{\partial u}{\partial t}=0$, a proto $\nabla\cdot\vec\jmath=\sigma$. Zdroj je kladný a teplo z místa fólie odtéká. Kladná divergence tedy nemusí znamenat ochlazování. Ochlazování znamená jen tehdy, když v místě není zdroj.
+```
+
+## Difuzní rovnice
+
+https://youtu.be/MH8IzenZZCo
+
+Do bilance dosadíme materiálový zákon $\vec\jmath=-D\nabla u$. Dva zápory dají plus a vznikne **difuzní rovnice**
+
+$$\frac{\partial u}{\partial t}=\sigma+\nabla\cdot\bigl(D\nabla u\bigr).$$ (vp-difuze)
+
+Pro naše materiály ji potřebujeme ve dvou podobách.
+
+* **Vedení tepla.** Místo množství tepla sledujeme teplotu, proto vlevo přibude součin $\varrho c$,
+$$\varrho c\frac{\partial T}{\partial t}=\nabla\cdot(\lambda\nabla T).$$
+* **Vlhkost ve dřevě.** Stavovou veličinou je koncentrace vody $c$ a zdroje nejsou,
+$$\frac{\partial c}{\partial t}=\nabla\cdot(D\nabla c).$$
+V odborné literatuře o dřevě se jí říká *druhý Fickův zákon*. Popisuje sušení dřeva i to, jak hotový nábytek přijímá vlhkost ze vzduchu.
+
+Zvolíme-li osy ve směru vláken a napříč, je matice $D$ diagonální a ve dvou rozměrech platí
+$$\frac{\partial c}{\partial t}=\frac{\partial}{\partial x}\left(D_x\frac{\partial c}{\partial x}\right)+\frac{\partial}{\partial y}\left(D_y\frac{\partial c}{\partial y}\right).$$
+
+### Proč silný dílec schne tak dlouho
+
+V přednášce o diferenciálních rovnicích jsme vlhkost dílce popsali jediným číslem. Difuzní rovnice sleduje vlhkost v každém místě a prozradí i vliv tloušťky. Stačí k tomu rozměrová analýza.
+
+**Příklad.** Voda z dílce uniká dvěma protilehlými plochami. Cesta ze středu na povrch má délku $\ell$, tedy polovinu tloušťky. Jak závisí doba schnutí na $\ell$?
+
+**Řešení.** Pro stálý difuzní koeficient platí $\frac{\partial c}{\partial t}=D\frac{\partial^2c}{\partial x^2}$. Difuzní koeficient má jednotku $\mathrm m^2/\mathrm s$. Z veličin $D$ a $\ell$ lze čas sestavit jen jedním způsobem,
+$$t\sim\frac{\ell^2}{D}.$$
+Dvakrát silnější dílec tedy schne čtyřikrát déle. Řádově pro $D=5\cdot10^{-10}\,\mathrm m^2/\mathrm s$ a dílec tloušťky $20\,\mathrm{mm}$, kde $\ell=0{,}01\,\mathrm m$, vychází
+$$t\sim\frac{(0{,}01)^2}{5\cdot 10^{-10}}=2\cdot 10^5\,\mathrm s\approx 2{,}3\text{ dne}.$$
+Není to přesná doba sušení, jen její měřítko. Skutečný difuzní koeficient závisí na dřevině, teplotě i vlhkosti.
+
+Stejná úvaha platí pro prohřívání dílce v lisu. Dvakrát silnější vrstva se prohřívá čtyřikrát déle.
+
+## Jak rovnici číst a zjednodušit
+
+https://youtu.be/5hy6lB1O4KQ
+
+Difuzní rovnici budete nejčastěji zadávat do programu nebo hledat v literatuře. Důležité je poznat, co která podoba předpokládá. Vyjdeme z obecného tvaru ve dvou rozměrech
+
+$$\frac{\partial u}{\partial t}=\sigma+\frac{\partial}{\partial x}\left(D_x\frac{\partial u}{\partial x}\right)+\frac{\partial}{\partial y}\left(D_y\frac{\partial u}{\partial y}\right).$$ (vp-obecna)
+
+Výrazu $\frac{\partial}{\partial x}\left(D_x\frac{\partial u}{\partial x}\right)$, ve kterém je mezi dvěma derivacemi ještě koeficient, se říká *kvaziderivace*. Je-li $D_x$ konstanta, smíme ji vytknout před derivaci a zbude násobek druhé derivace,
+$$\frac{\partial}{\partial x}\left(D_x\frac{\partial u}{\partial x}\right)=D_x\frac{\partial^2u}{\partial x^2}.$$
+
+|Co v rovnici vidíme|Co to znamená|
+|:---|:---|
+|chybí $\frac{\partial u}{\partial t}$|děj je *stacionární*, tedy ustálený|
+|chybí $\sigma$|nejsou zdroje ani spotřebiče|
+|chybí derivace podle $y$|úloha je jednorozměrná|
+|místo $D_x$, $D_y$ je jediné $D$|materiál je *izotropní*|
+|druhé derivace místo kvaziderivací|materiál je *homogenní* a materiálový zákon *lineární*, $D$ je konstanta|
+
+Každé zjednodušení má cenu. Rovnice se snáz řeší, ale popíše méně jevů.
+
+**Příklad.** Co předpokládá rovnice $0=\lambda\frac{\partial^2T}{\partial x^2}$ a jaké má řešení?
+
+**Řešení.** Děj je ustálený, bez zdrojů, jednorozměrný a vodivost je všude stejná. Druhá derivace je nulová, první je proto konstantní a teplota je lineární funkce $T=C_1x+C_2$. Přesně takový průběh jsme měli v každé vrstvě stěny. Dvě konstanty určíme ze dvou podmínek na okrajích.
+
+**Příklad.** Můžeme takto zjednodušit rovnici pro celou stěnu ze dřeva a izolace?
+
+**Řešení.** Ne. Vodivost se na rozhraní mění, a proto musí zůstat uvnitř derivace. Platí $\frac{\mathrm d}{\mathrm dx}\left(\lambda\frac{\mathrm dT}{\mathrm dx}\right)=0$, tedy tok $\lambda\frac{\mathrm dT}{\mathrm dx}$ je konstantní, ale spád teploty ne. Druhou derivaci smíme použít jen uvnitř jednotlivých vrstev.
+
+## Co se děje na povrchu: okrajové podmínky
+
+Rovnice popisuje vnitřek materiálu. Program ji nevyřeší, dokud mu neřekneme, co se děje na povrchu a jaký byl stav na začátku. Nechť je stěna na intervalu $0\leq x\leq L$. Podmínky na pravém povrchu $x=L$ jsou nejčastěji tří druhů.
+
+|Situace|Zápis|
+|:---|:---|
+|povrch má danou teplotu, například se dotýká vyhřáté desky lisu|$T(L)=T_1$|
+|povrch je dokonale izolovaný, tok je nulový|$-\lambda\frac{\partial T}{\partial x}(L)=0$|
+|povrch ochlazuje vzduch, tok je úměrný rozdílu teplot|$-\lambda\frac{\partial T}{\partial x}(L)=\alpha\bigl(T(L)-T_{\text{okolí}}\bigr)$|
+
+Číslo $\alpha$ je součinitel přestupu tepla. Pro vlhkost jsou podmínky stejné. Čelo dílce natřené nepropustným nátěrem odpovídá nulovému toku. U nestacionárního děje přidáme ještě *počáteční podmínku*, tedy rozložení teploty nebo vlhkosti v čase $t=0$.
+
+## Pro zájemce a další obory
+
+````{prf:algorithm} Poznámky k samostudiu
+:class: dropdown
 
 > **Poznámky k samostudiu:**
 >
@@ -11,23 +254,23 @@
 >   $${\color{blue}\frac{\partial u}{\partial t}} = {\color{green}\sigma} +
 \frac{\partial }{\partial x}\left(D_x\frac{\partial u}{\partial x}\right)+
 \frac{\partial }{\partial y}\left(D_y\frac{\partial u}{\partial y}\right)$$ 
->    je potřeba se dívat, zda je v rovnici derivace podle času (posoudíme stacionárnost a nestacionárnost, tady vyznačeno modře), zda je tam člen bez derivací (posoudíme existenci zdrojů a spotřebičů, tady odpovídající člen je a je vyznačen zeleně), zda jsou difuzní konstanty pro jednotlivé směry odlišeny či nikoliv a zda prostorové souřadnice jsou ve výrazech s kvaziderivacemi, nebo s druhými derivacemi. To je snadné, jenom je potřeba vědět, na co se dívat.
+>    je potřeba se dívat, zda je v rovnici derivace podle času (posoudíme stacionárnost a nestacionárnost, tady vyznačeno modře), zda je tam člen bez derivací (posoudíme existenci zdrojů a spotřebičů, tady odpovídající člen je a je vyznačen zeleně), zda jsou difuzní konstanty pro jednotlivé směry odlišeny či nikoliv a zda prostorové souřadnice jsou ve výrazech s kvaziderivacemi, nebo s druhými derivacemi. (Kvaziderivace je výraz $\frac{\partial }{\partial x}\left(D_x\frac{\partial u}{\partial x}\right)$. Je-li $D_x$ konstanta, přejde na násobek druhé derivace $D_x\frac{\partial^2 u}{\partial x^2}$.) To je snadné, jenom je potřeba vědět, na co se dívat.
 
+````
 
-https://youtu.be/DonzhFhcyQ4
-
-## Připomenutí derivací
+````{prf:algorithm} Připomenutí derivací
+:class: dropdown
 
 Derivace umožňují studovat a popisovat změny veličin, vyjadřovat kvantitativně jejich vzájemné souvislosti.
 
-### (Obyčejná) derivace $\frac{\mathrm df}{\mathrm dt}$. 
+**(Obyčejná) derivace $\frac{\mathrm df}{\mathrm dt}$.**
 
 * S touto derivací se pracuje u funkce jedné proměnné $f(t)$. Např. $f(t)=kt^2$, kde $k$ je parametr (reálné číslo).
 * Derivace je okamžitá rychlost změny veličiny $f$ vzhledem k $t$, tj. nárůst veličiny $f$ vyvolaný jednotkovým nárůstem veličiny $t$. (Prakticky však veličinu $t$ změníme o malou hodnotu a nárůst přepočítáme na jednotkovou změnu.)
 * Jednotka derivace je stejná, jako bychom veličiny $f$ a $t$ dělili.
 * V modelech a při praktickém využití pracujeme s definicí derivace jako s rychlostí změny. Při výpočtu ale využíváme dostupné vzorce pro výpočet derivace. Například pro funkci z prvního bodu platí $\frac{\mathrm df}{\mathrm dt}=2kt.$
 
-### Parciální derivace $\frac{\partial f}{\partial t}$, $\frac{\partial f}{\partial x}$, $\dots$. 
+**Parciální derivace $\frac{\partial f}{\partial t}$, $\frac{\partial f}{\partial x}$, $\dots$.**
 
 * S touto derivací se pracuje u funkce více proměnných, typicky $f(x,y,z,t)$. Např. $f(x,y,z,t)=xt^2$
 * Jedná se o obyčejnou derivaci podle jedné proměnné, přičemž ostatní proměnné považujeme za parametry. Tj. v případě funkce z minulého bodu je $\frac{\partial f}{\partial t}=2xt$, $\frac{\partial f}{\partial x}=t^2$,  $\frac{\partial f}{\partial y}=\frac{\partial f}{\partial z}=0$.
@@ -39,9 +282,10 @@ $$\nabla f =\begin{pmatrix}\frac{\partial f}{\partial x}\\\mathstrut \frac{\part
 Pro úsporu místa jej někdy píšeme v transponovaném tvaru
 $$\nabla f =\left(\frac{\partial f}{\partial x},\frac{\partial f}{\partial y},\frac{\partial f}{\partial z}\right)^T.$$ Gradient je vektor, který má směr odpovídající směru nejrychlejšího růstu skalární veličiny a velikost odpovídá změně veličiny na jednotku délky.
 
-## Transportní jevy
+````
 
-https://youtu.be/ULoUeHincbM
+````{prf:algorithm} Transportní jevy podrobněji
+:class: dropdown
 
 \iffalse 
 
@@ -96,9 +340,91 @@ se naučili jako jednu z aplikací parciálních derivací: jedná se o
 záporně vzatou derivaci podle prostorové proměnné vynásobenou
 fyzikální materiálovou konstantou. Ještě se musíme naučit měřit intenzitu toku a její změny ve dvou nebo třech dimenzích.
 
-## Tok a gradient v konstitutivních zákonech
+````
 
-https://youtu.be/xUhAudBfGLo 
+````{prf:algorithm} Rovnice vedení tepla v 1D krok za krokem
+:class: dropdown
+
+Studujme vedení tepla v jednorozměrné tyči. Teplota je funkcí dvou
+proměnných, polohy a času. Tedy $T=T(t,x).$ Parciální derivace $\frac{\partial T}{\partial t}$ udává jak rychle (například ve stupních Celsia za hodinu) roste v daném místě teplota. V různých částech tyče může být tato veličina jiná a vždy se vztahuje k danému bodu. Přirozeně se mění i v čase, například  v prostředí s konstantní teplotou postupně systém dospěje do stavu se stacionárním rozložením teploty, kdy teplota v žádném místě ani neroste ani neklesá a parciální derivace podle času je nulová. Derivace $\frac{\partial T}{\partial x}$ udává jak prudce (například ve stupních Celsia na centimetr) roste teplota ve směru osy $x$. 
+
+```{prf:remark} Poznámka
+:nonumber:
+Potřebujeme fyzikální zákony řídící vedení tepla.  Bez nich matematika
+model vedení tepla nemá jak naformulovat. Tyto zákony je potřeba matematice dodat "zvenku", z aplikované vědy. Tou je v tomto případě fyzika, jindy může být biologie nebo geologie. Jakmile jsou potřebné zákony a případně materiálové vztahy k dispozici, stává se problém čistě matematickým a fyzika přijde ke slovu při závěrečné interpretaci. Použijeme následující fyzikální fakta. 
+
+* Rozdílem teplot je způsoben tok tepla. Velikost toku tepla je úměrná
+teplotnímu rozdílu a teplo teče z místa s větší teplotou do místa s menší teplotou.
+* Teplota se zvyšuje dodáním tepla. Změna teploty je úměrná dodanému teplu.
+```
+
+\iffalse
+
+<div class='obtekat'>
+
+```{figure} ../derivace_I/domek.png
+Jednorozměrná je například úloha, kde tok v jednom směru je dominantní a toky jiným směrem zanedbatelné. Například okno nebo stěna domu. Zdroj: Cengel, Ghajar: Heat and Mass Transfer.
+```
+
+```{figure} ../derivace_I/octave.png
+Ukázka možného výstupu z rovnice vedení tepla. Vodorovně je poloha v tyči, svisle čas, barva označuje teplotu. Dole je počáteční stav, nulová teplota podél celé tyče. Po ohřátí pravého konce na 100 stupňů a udržování levého konce na nulové teplotě se postupně nastolí rovnováha s lineárním teplotním profilem (teplota rovnoměrně roste doprava). Časový průběh toho, jak se od pravého konce postupně ohřívají jednotlivé části tyče, získáme řešením rovnice vedení tepla. Teplotní profily pro jednotlivé časy získáme na vodorovných řezech v obrázku. Vývoj teploty v pevně sledovaných bodech získáme na svislých řezech.
+```
+
+</div>
+
+\fi
+
+V dalším už nastupuje matematický popis a ve vhodných chvílích vždy
+použijeme výše uvedené fyzikální zákony. Mluvíme o teple, ale jako
+mechanický model si můžeme představit proudění tekutiny (pro
+jednoduchou představu) nebo proudění vlhkosti (pro odvození rovnice
+difuze namísto rovnice vedení tepla). Budeme uvažovat libovolné místo materiálu a budeme matematicky vyjadřovat děje, které přispívají ke změně teploty.
+
+* Rychlost s jakou v daném místě roste teplota (v čase) je $$\frac{\partial T}{\partial t}$$ a měříme ji například ve stupních Celsia za minutu. Tato rychlost je úměrná rychlosti s jakou do daného místa dodáváme teplo. Proto v dalším budeme hledat rychlost dodávání tepla do daného místa a poté se sem vrátíme a dáme tuto rychlost do souvislosti s rychlostí růstu teploty.
+  * Je-li například parciální derivace $\frac{\partial T}{\partial t}$ rovna $2^{\circ}\mathrm{C}/\mathrm{min}$, znamená to, že v daném místě roste teplota v čase rychlostí dva stupně Celsia za minutu. 
+  * Pokud je parciální derivace záporná a rovna například hodnotě $-2^{\circ}\mathrm{C}/\mathrm{min}$, znamená to, že teplota v tomto místě klesá rychlostí dva stupně Celsia za minutu.
+* Rychlost s jakou v daném místě roste teplota jako funkce polohy je $\frac{\partial T}{\partial x}$ a měříme ji například ve stupních Celsia na centimetr. 
+  * Je-li například parciální derivace $\frac{\partial T}{\partial x}$ rovna $2^{\circ}\mathrm{C}/\mathrm{cm}$, znamená to, že v daném místě roste teplota ve směru osy $x$ tak, že na každém centimetru naroste o dva stupně Celsia. 
+  * Pokud je parciální derivace záporná a rovna například hodnotě $-2^{\circ}\mathrm{C}/\mathrm{cm}$, znamená to, že ve směru osy $x$ teplota klesá a na každém centimetru klesne o dva stupně Celsia.
+* Pro přepočet nerovnoměrného rozložení teploty na tok tepla nás zajímá nikoliv jak teplota v prostoru roste, ale jak klesá. Proto musíme vzít derivaci podle prostorové proměnné záporně, abychom dostali pokles teploty. Tento pokles vynásobíme konstantou, která převede spád teploty na tok tepla. Tuto konstantu označíme $k$ (nazývá se součinitel tepelné vodivosti a dodá nám ji fyzika, přesněji Fourierův zákon) a tok tepla $q$ ve směru osy $x$ je $$q=-k\frac{\partial T}{\partial x}.$$ To je veličina, která udává, kolik joulů tepla proteče průřezem za jednotku času. 
+  * Je-li $q$ rovno $7\,\mathrm{J}/\mathrm{min}$ znamená to, že průřezem proteče ve směru osy $x$ sedm joulů za minutu. 
+  * Je-li $q$ záporné a rovno $-7\,\mathrm{J}/\mathrm{min}$, znamená to, že sedm joulů za minutu proteče v daném místě proti směru osy $x$.
+* Pokud do daného místa přitéká teplo stejnou rychlostí jako odtéká, teplota se nemění a dané místo se ani neohřívá ani neochlazuje. Intenzita ochlazování je dána bilancí mezi přítokem a odtokem. Můžeme si to představit tak, že z tepla které do daného bodu přiteče, se část "oddělí" a přispěje k navýšení teploty a zbytek teče dál. Pro zjištění, kolik tepla se z toku "oddělí" a způsobí v daném místě navýšení teploty potřebujeme vědět, jak rychle v daném místě tok klesá jako funkce proměnné $x$. Nárůst určíme derivací podle $x$ a pokles z nárůstu uděláme změnou znaménka. Pokles toku tepla je tedy $$-\frac{\partial q}{\partial x}= -\frac{\partial }{\partial x}\left(-k\frac{\partial T}{\partial x}\right)= \frac{\partial }{\partial x}\left(k\frac{\partial T}{\partial x}\right).
+$$ 
+  * Například pokles $-\frac{\partial q}{\partial x}=2\,\mathrm{J}/(\mathrm{min}\,\mathrm{cm})$ toku $q=10\,\mathrm{J}/\mathrm{min}$ znamená, že o centimetr dál ve směru osy $x$ proteče průřezem směrem doprava už nikoliv deset, ale pouze osm joulů za minutu. 
+  * Stejný pokles u toku $q=-10\,\mathrm{J}/\mathrm{min}$ znamená, že v daném místě proteče směrem doleva deset joulů za minutu, ale o centimetr více vpravo je o $2$ méně, tj. $-10-2=-12$ a směrem doleva teče dvanáct joulů za minutu. 
+  * V obou případech intenzita toku klesá podél tohoto toku. Tok slábne.
+* Pokles toku vypočtený v předchozím bodě je úměrný rychlosti růstu teploty. Příslušné konstanty úměrnosti dodá fyzika a platí
+$$\frac{\partial}{\partial x}\left(k\frac{\partial T}{\partial x}\right)=\rho c\frac{\partial T}{\partial t},$$
+kde $c$ je měrná tepelná kapacita a $\rho$ je hustota. (V tomto případě je hustota vztažena ne k jednotce objemu, jak jsme zvyklí, ale k jednotce délky. Jedná se tedy o lineární hustotu, tj. v gramech na centimetr. Měrná tepelná kapacita je jako obvykle vztažena k jednotce hmotnosti.) 
+  * Například pokles $-\frac{\partial q}{\partial x}=2\,\mathrm{J}/(\mathrm{min}\,\mathrm{cm})$ toku $q=10\,\mathrm{J}/\mathrm{min}$ znamená, že o centimetr dál ve směru osy $x$ proteče průřezem směrem doprava už nikoliv deset, ale pouze osm joulů za minutu. Tedy každou minutu se v jednom centimetru délky od toku "odpojí" energie o velikosti dva jouly a ta se "uloží" do materiálu. Navenek se to projeví ohřevem, přičemž hrají roli fyzikální vlastnosti materiálu.
+* Rovnice odvozená v předchozím kroku se nazývá **rovnice vedení tepla** a dokáže modelovat například prostup tepla stěnou domu. Tato rovnice zachycuje matematicky to, jak funguje vedení tepla. 
+
+**Shrnutí.** V odvození vidíme, že rovnice vedení tepla je vlastně
+bilance toku tepla. Hodnota o kolik se v daném místě snižuje tok tepla
+udává, kolik tepla se v daném místě spotřebovalo. Tato spotřeba tepla
+se projeví zvýšením teploty v daném bodě.
+
+|Část rovnice vedení tepla|Slovní interpretace|
+|:---|:---|
+|$\color{red}\displaystyle\frac{\partial T}{\partial t}$|Rychlost s jakou roste v daném místě teplota jako funkce času.|
+|$\displaystyle\frac{\partial T}{\partial x}$|Rychlost s jakou roste v daném okamžiku teplota podél tyče.|
+|$\displaystyle-\frac{\partial T}{\partial x}$|Rychlost s jakou klesá v daném okamžiku teplota podél tyče. Záporně  vzatá rychlost růstu.|
+|$\displaystyle-k\frac{\partial T}{\partial x}$|Tok tepla. Podle Fourierova zákona je úměrný rychlosti s jakou klesá teplota.|
+|$\displaystyle\frac{\partial}{\partial x}\left(-k\frac{\partial T}{\partial x}\right)$|Rychlost s jakou roste tok tepla podél tyče.|
+|$\displaystyle-\frac{\partial}{\partial x}\left(-k\frac{\partial T}{\partial x}\right)$|Rychlost s jakou klesá tok tepla podél tyče. Toto teplo zůstává v daném místě tyče a projeví se nárůstem teploty v tomto místě.|
+|$\color{red}\displaystyle\frac{\partial}{\partial x}\left(k\frac{\partial T}{\partial x}\right)$|Upravený výraz z předchozího řádku. Rychlost s jakou klesá tok tepla podél tyče.|
+|Rovnice vedení tepla|Červené výrazy jsou si úměrné.|
+
+```{prf:remark}
+:nonumber:
+Vyřešit rovnici vedení tepla je bohužel možné jenom v poměrně speciálních případech, které jsou z praktického hlediska málo významné. Existuje však řada numerických metod jak tuto rovnici vyřešit přibližnými metodami. Tato rovnice je potom "schována" například v softwarech umožňujících vizualizovat tepelné namáhání v okolí kritických prvků staveb, jako jsou okna. Všimněte si univerzálnosti této rovnice. Stejná rovnice, jakou můžeme použít pro posouzení teplotního komfortu ve stavbě, dokáže modelovat například vliv stromu na tepelnou pohodu v městském prostředí nebo prostup tepla do dřeva při jeho tepelné modifikaci.
+```
+
+````
+
+````{prf:algorithm} Konstitutivní zákony: tok a gradient
+:class: dropdown
 
 ```{prf:remark} Konstitutivní zákony
 :nonumber:
@@ -142,8 +468,6 @@ záleží na konkrétní situaci, zvyklostech v příslušném podoboru, nebo
 na přístupu autora. Není proto naší ambicí vést výklad dopodrobna,
 všímejme si jenom základních myšlenek.
 
-## Vícerozměrné konstitutivní zákony
-
 Zákony uvedené níže byly často odvozeny v jednorozměrném případě a letmo zmíněny v přednášce Derivace II. V moderní formulaci používáme obecný vektorový zápis, který zohledňuje i směr. Konstanta úměrnosti potom zprostředkovává vztah mezi dvěma
 vektory. Jedná se tedy z matematického pohledu o matici, která umožní
 nejenom změnit délku vektoru a jeho jednotku, ale i směr. Tato matice
@@ -154,8 +478,6 @@ kontextu. (Obecněji je možno považovat skalární veličiny a vektory za
 tenzory nižších řádů, toto my však dělat nebudeme.)
 
 [Vizualizace toku a vrstevnic pro anizotropní materiál, kdy tok není vždy kolmý na směr maximálního spádu stavové veličiny.](https://sagecell.sagemath.org/?z=eJxlT89ugyAcvpv4DqSpEVvs1K2Xpexkeu5h2cV1hlmorCgN0E76TnuKvdhQu6zJOPwI34_vH4MdshHOZt1bNr-fWTc738txQ4ziHSyKJUq2qEhQut1GvmfkAcf5jC32iuw4bQ0sHL_fNPRCO-zU4sUSZYvlFbIYWhSnKHPvWjhOa_FD4nu6lp-wNo2Ak1WdPb0obei55RUFBDiT1Z0DwfrUHir6CKaAjTFBoMF0EgBBDO3gCLpzK6fCnLPTpf3-Aq4DH-g5DvQ0DEZW_o_wLA_uU5y_tuRdkF-vG4oL9GflextcydbIkyqPQhrI0NB9mBaB607ja12HNOSIww9qQgQYFwKvidA06oU2816iPNPKSFUyTsWud0NglBwuO5gOgTe9wF7zC8VpggDRR0cslespcRr9AMQpj4Y=&lang=sage&interacts=eJyLjgUAARUAuQ==) 
-
-### Fickův zákon (difuze)
 
 V roce 1855 německý lékař A. Fick objevil, že difuzní tok $\vec J$
 (množství látky které projde při difuzi jednotkovou plochou za
@@ -168,7 +490,32 @@ stejné, je $D$ tenzor. Z fyzikálních důvodů je tenzor $D$ symetrický.
 
 Difuzí se například dřevo zbavuje vlhkosti při vysoušení.
 
-### Darcyho zákon (proudění podzemní vody)
+\iffalse
+
+<div class='obtekat'>
+
+```{figure} rozhrani.png
+Na hranici tělesa je tok tepla dán okrajovou podmínkou vyjádřenou Fourierovým zákonem.  Zdroj: Cengel, Ghajar: Heat and Mass Transfer.
+```
+
+</div>
+
+\fi
+
+Fourierův zákon se týká vedení tepla a vyjadřuje, 
+že vektor hustoty tepelného toku $\vec q$ vyvolaného gradientem teploty $\nabla T$
+je dán vztahem 
+$$\vec q=-k\nabla T.$$ 
+Je-li materiál anizotropní, což je nejobecnější
+případ, je veličina $k$ symetrickým
+tenzorem. Je-li materiál izotropní, je
+$k$ skalární veličinou, případně skalární veličina násobená
+jednotkovou maticí, pokud potřebujeme zachovat její maticový charakter.
+
+````
+
+````{prf:algorithm} Darcyho zákon (proudění podzemní vody)
+:class: dropdown
 
 \iffalse
 
@@ -205,31 +552,10 @@ vlastně o celkovou energii vody s tím, že některé části považujeme za
 zanedbatelné. Například často neuvažujeme
 kinetickou energii nebo osmózu a kapilární jevy.
 
-### Fourierův zákon (vedení tepla)
+````
 
-\iffalse
-
-<div class='obtekat'>
-
-```{figure} rozhrani.png
-Na hranici tělesa je tok tepla dán okrajovou podmínkou vyjádřenou Fourierovým zákonem.  Zdroj: Cengel, Ghajar: Heat and Mass Transfer.
-```
-
-</div>
-
-\fi
-
-Fourierův zákon se týká vedení tepla a vyjadřuje, 
-že vektor hustoty tepelného toku $\vec q$ vyvolaného gradientem teploty $\nabla T$
-je dán vztahem 
-$$\vec q=-k\nabla T.$$ 
-Je-li materiál anizotropní, což je nejobecnější
-případ, je veličina $k$ symetrickým
-tenzorem. Je-li materiál izotropní, je
-$k$ skalární veličinou, případně skalární veličina násobená
-jednotkovou maticí, pokud potřebujeme zachovat její maticový charakter.
-
-### Soretův efekt (termodifuze)
+````{prf:algorithm} Soretův efekt (termodifuze)
+:class: dropdown
 
 Tok tepla je vyvolaný nerovnoměrným rozložením teploty. Difuze chemické
 látky je vyvolána nerovnoměrným rozložením koncentrace této
@@ -241,7 +567,10 @@ kde $s$ je koeficient termodifuze.
 
 Rozeznáváme kladný a záporný Soretův efekt. Při kladném dochází k transportu ve směru klesající teploty, při záporném naopak ve směru rostoucí teploty. To je v kontrastu s ostatními konstitutivními zákony, kde tok proudí vždy jenom do míst s menší hustotou stavové veličiny. Viz Wikipedia a heslo Thermophoresis.
 
-## Speciální případy vztahu mezi gradientem a tokem
+````
+
+````{prf:algorithm} Tok ve složkách pro anizotropní, ortotropní a izotropní materiál
+:class: dropdown
 
 \iffalse
 
@@ -257,13 +586,13 @@ Formálně jsou všechny konstitutivní zákony stejné a jsou stejné i jako z�
 
 Uvažujme vztah mezi gradientem a tokem ve tvaru $$\vec j=-K\nabla u ,$$ kde $K$ je symetrický tenzor. Gradient má ve trojrozměrném případě vyjádření $$\nabla u  =\left(\frac{\partial u }{\partial x},\frac{\partial u }{\partial y},\frac{\partial u }{\partial z}\right)^T$$ a ve 2D $$\nabla u  =\left(\frac{\partial u }{\partial x},\frac{\partial u }{\partial y}\right)^T,$$ kde horní index $T$ značí transponovanou matici, tj. jedná se o sloupcový vektor.
 
-### Obecný případ (anizotropní)
+**Obecný případ (anizotropní)**
 
 Veličina $K$ je matice $$K=\begin{pmatrix}  k_{11}& k_{12} & k_{13}\\  k_{21}& k_{22} & k_{23}\\  k_{31}& k_{32} & k_{33}\end{pmatrix}$$ jejíž komponenty splňují $k_{ij}=k_{ji}$. Často jsou všechny veličiny kladné a prvky v hlavní diagonále jsou dominantní.
 
 Komponenty vektoru $\vec j=(j_x, j_y, j_z)^T$ jsou $$\begin{aligned}  j_x&=-k_{11}\frac{\partial u }{\partial x}-k_{12}\frac{\partial u }{\partial y}-k_{13}\frac{\partial u }{\partial z},\\  j_y&=-k_{21}\frac{\partial u }{\partial x}-k_{22}\frac{\partial u }{\partial y}-k_{23}\frac{\partial u }{\partial z},\\  j_z&=-k_{31}\frac{\partial u }{\partial x}-k_{32}\frac{\partial u }{\partial y}-k_{33}\frac{\partial u }{\partial z},\end{aligned}$$ což zjistíme prostým maticovým násobením. Prostor pro další úpravu není.
 
-### Ortotropní případ, vhodně zvolené osy
+**Ortotropní případ, vhodně zvolené osy**
 
 \iffalse
 
@@ -308,30 +637,19 @@ souřadnic. Pokud bychom neměli možnost zvolit
 soustavu souřadnic tak, aby matice byla diagonální, máme alespoň
 jistotu, že vlastní čísla zůstanou stejná. 
 
-### Ortotropní případ ve 2D
+**Ortotropní případ ve 2D**
 
 Stejné jako ve 3D, pouze chybí třetí rovnice.
 
-### Izotropní případ
+**Izotropní případ**
 
 Stejné jako ortotropní případ, ale navíc platí $k_{11}=k_{22}=k_{33}=k.$ Potom
 $\vec j=-k\nabla u$, kde $k$ je konstanta a vektory toku a gradientu mají opačný směr.
 
-## Divergence
+````
 
-https://youtu.be/wrYpaPerg3M
-
-\iffalse
-
-<div class='obtekat'>
-
-```{figure} divergence.png
-Divergence a tok pole $\vec q=(0,Q, R)$ tělesem nenulového objemu. Tok je zobrazen vždy ve středu stěny. Červené vektory vstupují do krychle a příslušné toky se počítají záporně. Modré vystupují ven a počítají se kladně. V tomto případě je celková bilance kladná, z objemu více vyteče, než vteče dovnitř. Divergence je kladná. Pokud v krychli množství veličiny neubývá, musí tam být zdroj této veličiny.
-```
-
-</div>
-
-\fi
+````{prf:algorithm} Divergence podrobněji
+:class: dropdown
 
 Budeme sledovat tok vektorového pole a bude nás zajímat, o kolik se tok v daném místě mění.
 
@@ -343,38 +661,8 @@ Budeme sledovat tok vektorového pole a bude nás zajímat, o kolik se tok v d
 * Celková změna toku bude součtem všech tří příspěvků. Pokud je kladná, znamená to, že z daného místa více veličiny vytéká, než kolik teče dovnitř. Pokud je záporná, je tomu naopak. Jestli se v případě nerovnováhy v daném místě může proudící veličina tvořit nebo spotřebovávat nebo akumulovat nebo jestli v daném místě může ubývat z tohoto rozboru nezjistíme. Záleží na charakteru proudící veličiny a na okolnostech s tímto prouděním spojených. Tuto informaci nám pro další popis musí dodat externí věda (obecná fyzika, fyzika materiálu, fyzika životního prostředí, hydrologie, pedologie, ...).
 * Při preciznější argumentaci dávající do souvislosti parciální derivace jednotlivých komponent toku s tím, co se reálně s vektorovým polem děje, je nutné si pomoci stejně jako u derivací, tj. uvažovat ne dané místo, ale jistý konečně velký objem (viz obrázek), vztáhnout dané veličiny na jednotku objemu a rozměry tohoto objemu limitně stáhnout k nule. Toto však již přesahuje ambice v našem kurzu a jedná se o formalismus, kterému se vyhneme přímým představením hotového výsledku.
 
-<!--
-Budeme sledovat tok vektorového pole ze zvoleného 
-místa. Vyjádříme bilanci, o kolik je větší tok vektorového pole z daného místa ven ve srovnání s tokem tohoto pole dovnitř (viz krychlička na obrázku). Protože
-záleží na objemu, ve kterém tok sledujeme, je  vztáhneme tento tok na
-jednotku objemu.
-
-Fyzikálně tok ven uvažujeme jako kladný a tok dovnitř jako záporný. Velikost toku rovinnou plochou určíme jako součin vektorového pole v tomto místě a  obsahu plochy.
-Celkový tok $\vec q=(0,q_y,q_z)$ do krychle na obrázku je součtem toků levou boční stěnou a dolní stěnou, tj. 
-$$Q_{in}=-q _y\Delta x \Delta z - q _z\Delta x \Delta y.$$
-Podobně tok ven z krychle je  $$Q_{out}=\left(q_z+\frac {\partial q_z}{\partial z}\Delta z\right)\Delta x\Delta y + \left(q_y+\frac {\partial q_y}{\partial y}\Delta y\right)\Delta x\Delta z$$
-a celková bilance je 
-$$Q_{in}+Q_{out}= \left(\frac {\partial q_y}{\partial y}+\frac {\partial q_z}{\partial z}\right)\Delta x\Delta y\Delta z.
-$$
-V případě proudění i v ose $x$ bude přítomen ještě další analogický člen charakterizující tuto dodatečnou položku. 
-
--->
 
 Výše uvedenými úvahami je motivována následující definice a věta. (Definice je maličko nepřesná, protože nemáme nástroje pro pečlivější formulaci.)
-
-```{prf:definition} Divergence
-:nonumber:
- *Divergence* vektorového pole $\vec F$ v daném bodě je převis toku vektorového pole z tohoto místa nad tokem do tohoto místa. Tento tok se počítá přes hranici infinitezimálně malého referenčního tělesa a je vztažený na jednotku objemu. Divergenci vektorového pole $\vec F$ označujeme $\nabla\cdot\vec F$ nebo $\mathop{\mathrm{div}} \vec F$.
-```
-
-
-```{prf:theorem} Výpočet divergence
-:nonumber:
-
-Pro vektorovou funkci $$\vec F=(P,Q,R)=P\vec i + Q\vec j + R\vec k,$$ kde $P$, $Q$ a $R$ jsou funkce tří proměnných $x$, $y$ a $z$ vypočteme divergenci vztahem 	  $$\nabla\cdot\vec F=\mathop{\mathrm{div}}\vec F=\frac{\partial P}{\partial x}+\frac{\partial Q}{\partial y}+\frac{\partial R}{\partial z}.$$
-Pro vektorovou funkci dvou proměnných vypočteme divergenci analogicky, pouze chybí třetí člen. 
-```
-
 
 ```{prf:remark} Fyzikální interpretace divergence
 :nonumber:
@@ -406,15 +694,10 @@ nekončí. Jsou to například uzavřené křivky nebo křivky odcházející do
 Například stacionární magnetické pole je
 nezřídlové. Absence zdrojů magnetického pole se projevuje tak, že rozříznutím tyčového magnetu vzniknou dva menší plnohodnotné magnety. Nevznikne samostatný jižní pól a samostatný severní pól magnetu. To je rozdíl oproti poli elektrickému, kdy rozdělením tyče s opačně nabitými konci vznikne jedna kladně nabitá a jedna záporně nabitá tyč poloviční délky.
 
-## Výpočet gradientu a divergence
+````
 
-https://youtu.be/UzT_PDj5ukY
-
-Viz přednáška. 
-
-## Rovnice kontinuity
-
-https://youtu.be/_iHeE-9DJrA
+````{prf:algorithm} Rovnice kontinuity podrobněji
+:class: dropdown
 
 \iffalse 
 
@@ -473,13 +756,10 @@ pro rovnici popisující vedení tepla na stranách 88 a 89.
 
 V této rovnici není zahrnut případ, kdy se veličina přenáší ještě i prouděním hmotného prostředí (konvekce).
 
-\iffalse
+````
 
-`ww2:problems/difuzni_rce/interpretace_clenu.pg`
-
-\fi
-
-## Rovnice mělké vody
+````{prf:algorithm} Rovnice mělké vody
+:class: dropdown
 
 <div class='obtekat'>
 
@@ -508,7 +788,10 @@ převést na tvar pracující jenom se stavovou veličinou $h$, je nutné uděla
 nějaké dodatečné předpoklady, jako například pracovat s konkrétním
 tvarem koryta.
 
-## Proudění tekutiny v mechanice kontinua
+````
+
+````{prf:algorithm} Proudění tekutiny v mechanice kontinua
+:class: dropdown
 
 \iffalse
 
@@ -535,9 +818,10 @@ průřezem.
 
 [Středoškolský makroskopický tvar](https://cs.wikipedia.org/wiki/Rovnice_kontinuity#Rovnice_kontinuity_ve_st%C5%99edo%C5%A1kolsk%C3%A9_fyzice) jednorozměrné rovnice kontinuity pro proudění nestlačitelné tekutiny je $$S u = \mathrm{konst}.$$
 
-## Difuzní rovnice
+````
 
-https://youtu.be/MH8IzenZZCo
+````{prf:algorithm} Difuzní rovnice podrobněji
+:class: dropdown
 
 Difuzní rovnice je rovnice kontinuity s dosazeným konstitutivním vztahem
 pro tok.  Použijeme-li pro kvantifikaci souvislosti toku a gradientu
@@ -570,7 +854,10 @@ který se nazývá *difuzní rovnice*.
 * Rovnice jako celek vyjadřuje, že navýšení hustoty stavové veličiny (tj. množství stavové veličiny v jednotkovém objemu) je součtem navýšení díky zdrojům a navýšení díky zeslabení toku v daném místě.
 ```
 
-## Vedení tepla
+````
+
+````{prf:algorithm} Vedení tepla podrobněji
+:class: dropdown
 
 \iffalse
 
@@ -617,16 +904,11 @@ Na rozhraní vrstev ve vrstveném materiálu je spojité teplotní pole a tok te
 
 \fi
 
-\iffalse
-
-`ww2:problems/difuzni_rce/vedeni_tepla_vypocet.pg`
-
-\fi
 
 Tato rovnice je zobecnění rovnice vedení tepla v jedné dimenzi, kterou jsme
 odvodili primitivními prostředky (jenom pomocí parciálních derivací, bez gradientu a divergence) ve tvaru
 $$\rho c\frac{\partial T}{\partial t}=\frac{\partial}{\partial x}\left(D\frac{\partial T}{\partial x}\right)$$
-v úvodní přednášce.
+v této přednášce výše.
 
 Rovnice vedení tepla se používá například při *tepelné ochraně budov*, při modelování *tepelných ostrovů* v krajině, při *tepelné modifikaci dřeva*, nebo při studiu *permafrostu*. 
 
@@ -636,7 +918,10 @@ V některých případech nemusí být člen charakterizující zdroje
 nulový. Teplo může vznikat například při tření nebo při průchodu
 elektrického proudu transformací z jiného druhu energie. Dále teplo vzniká například při betonování po [přidání vody do cementu](http://www.ebeton.cz/pojmy/hydratacni-teplo), známý je problém jak [uchladit Hooverovu přehradu](http://www.ebeton.cz/encyklopedie/hooverova-prehrada) při stavbě.
 
-## Voda v porézním materiálu 
+````
+
+````{prf:algorithm} Voda v porézním materiálu
+:class: dropdown
 
 \iffalse
 
@@ -661,8 +946,7 @@ $$
 	  $$
   Tato rovnice se používá například při modelování procesu
   *sušení dřeva* v sušárnách nebo při modelování *dřeva
-    ve vlhkém prostředí*. Stejná rovnice napsaná pro vzduch se používá
-  k modelování proudění v atmosféře při *předpovídání počasí*.
+    ve vlhkém prostředí*. Pro proudění vzduchu v atmosféře se naproti tomu používá rovnice kontinuity, ve které je tok dán rychlostí větru. Je jednou z rovnic pro *předpovídání počasí*.
 
 V literatuře věnované problematice dřeva se rovnice difuze použitá na modelování vlhkosti ve dřevě označuje jako Druhý Fickův zákon (A. Požgaj a kol., Štruktúra a vlastnosti dreva, str. 202, P. Horáček, Fyzikální a mechanické vlastnosti dřeva I, str. 60).
 
@@ -673,7 +957,10 @@ používáme Fickův zákon, ovšem složky difuzního koeficientu
 nepovažujeme za konstanty, jsou závislé na $c$ a jejím prostřednictvím
 i na $x$.
 
-## Rovnice podzemní vody
+````
+
+````{prf:algorithm} Rovnice podzemní vody
+:class: dropdown
 
 \iffalse
 
@@ -722,9 +1009,10 @@ $$ {S_S\frac{\partial h}{\partial t}=  \sigma + \nabla\cdot \bigl(T\nabla h\bigr
 U proudění s napjatou hladinou (mezi dvěma nepropustnými vrstvami, angl. *confined aquifer*) transmisivita závisí pouze na fyzikálních vlastnostech zvodně. Například pro homogenní izotropní materiál je konstantní. U proudění s volnou hladinou (bez horní nepropustné vrstvy, angl. *unconfined aquifer*) je transmisivita úměrná tloušťce vrstvy obsahující vodu. Zpravidla nulovou hodnotu piezometrické hladiny volíme na dolní nepropustné vrstvě a potom platí $T=kh$, kde $k$ závisí pouze na fyzikálních vlastnostech půdy. Proto se často rovnice podzemní vody pro proudění s volnou hladinou zapisuje ve tvaru
 $$ {S_S\frac{\partial h}{\partial t}=  \sigma + \nabla\cdot \bigl(kh\nabla h\bigr).}$$
 
-## Rovnice vedení tepla ve 2D v různých podmínkách
+````
 
-https://youtu.be/5hy6lB1O4KQ
+````{prf:algorithm} Rovnice vedení tepla ve 2D v různých podmínkách
+:class: dropdown
 
 \iffalse
 
@@ -750,12 +1038,12 @@ Uvažujme rovnici vedení tepla ve dvou rozměrech a v prostředí bez zdrojů.
 
 $$\rho c\frac{\partial T}{\partial t}=\nabla\cdot (D\nabla T)$$ (VP3)
 
-### Stacionární stav
+**Stacionární stav**
 
 Stacionární stav znamená, že stavové veličiny nezávisí na čase. Derivace podle času je v takovém případě nulová. Rovnice {eq}`VP3` se redukuje na 
 $$\nabla\cdot (D\nabla T)=0.$$
 
-### Homogenní izotropní materiál a lineární materiálové vztahy
+**Homogenní izotropní materiál a lineární materiálové vztahy**
 
 Materiál má ve všech místech (homogenní) a ve všech směrech (izotropní) stejné vlastnosti.
 Veličina $D$ je reálná skalární veličina (konstanta).
@@ -767,7 +1055,7 @@ $$\rho c\frac{\partial T}{\partial t}=D\left(\frac{\partial^2 T}{\partial x^2}+\
 Pro $\tau=\frac{Dt}{\rho c}$ (změna jednotky času) dostáváme
 $$\frac{\partial T}{\partial \tau}=\frac{\partial^2 T}{\partial x^2}+\frac{\partial^2 T}{\partial y^2}.$$
 
-### Ortotropní materiál, nehomogenní nebo nelineární
+**Ortotropní materiál, nehomogenní nebo nelineární**
 
 Materiál má dva charakteristické směry související s rovinami
 symetrie. Zvolíme soustavu souřadnic tak, aby osy byly orientovány ve
@@ -777,13 +1065,16 @@ Veličina $D$ je diagonální matice. Pro $$D=\begin{pmatrix}D_x & 0\\ 0& D_y\en
 $$\rho c\frac{\partial T}{\partial t}=\frac{\partial }{\partial x}\left(D_x\frac{\partial T}{\partial x}\right)
 +\frac{\partial }{\partial y}\left(D_y\frac{\partial T}{\partial y}\right).$$
 
-### Homogenní ortotropní materiál a lineární materiálové vztahy
+**Homogenní ortotropní materiál a lineární materiálové vztahy**
 
 Materiál má dva charakteristické směry související s rovinami symetrie a materiálové charakteristiky jsou ve všech místech stejné a nezávislé na $T$.
 Stejné jako předchozí případ, ale $D_x$ a $D_y$ jsou konstanty. Podle pravidla pro derivaci konstantního násobku se rovnice {eq}`VP3` redukuje na 
 $$\rho c\frac{\partial T}{\partial t}=D_x\frac{\partial^2 T}{\partial x^2}+D_y\frac{\partial^2 T}{\partial y^2}.$$
 
-## Umění identifikace předpokladů z tvaru difuzní rovnice
+````
+
+````{prf:algorithm} Umění identifikace předpokladů z tvaru difuzní rovnice
+:class: dropdown
 
 Jasná kuchařka, jak identifikovat předpoklady vedoucí ke konkrétní formě difuzní rovnice může vypadat následovně. Obecný tvar v kartézských souřadnicích je
 $$\frac{\partial u}{\partial t} =\sigma +
@@ -799,35 +1090,15 @@ a pokud máte před sebou podobnou rovnici, ve které některý člen chybí, zn
 * Jsou všechny difuzní koeficienty stejné (například $D$), nebo jsou odlišeny (například indexy $D_x$, $D_y$, $D_z$)? Pokud jsou stejné, jedná se o _izotropní_ materiál a rovnice dokáže popsat pouze materiál mající ve všech směrech stejné vlastnosti. Pokud jsou difuzní koeficienty odlišeny, jedná se o _anizotropní_ nebo _ortotropní_ materiál a dokážeme s ní popsat i materiály mající díky své struktuře jiné vlastnosti v jednotlivých směrech.
 * Jsou difuzní koeficienty uvnitř derivací ve členech typu $$\frac{\partial }{\partial x}\left(D_x\frac{\partial u}{\partial x}\right)$$ nebo jsou difuzní členy zjednodušeny do tvaru $$D_x\frac{\partial ^2 u}{\partial x^2}$$ s druhými derivacemi? Pokud jsou zjednodušeny do druhého tvaru se součinem difuzního koeficientu a druhé derivace, znamená to, že rovnice je sice jednodušší, ale rovnice je schopna popsat pouze materiál, který je _homogenní_ a konstitutivní zákon v tomto materiálu je _lineární_. V opačném případě (nehomogenita materiálu, nelinearita materiálu, případně obojí) necháváme difuzní koeficienty uvnitř derivace, tak jak to je v obecném případě. Rovnice je komplikovanější, ale umožňuje práci s obecnějšími materiály.
 
-\iffalse
+````
 
-`ww2:problems/difuzni_rce/predpoklady.pg`
-
-\fi
-
-## Shrnutí, hlavní myšlenky
-
-https://youtu.be/TjyB3kP2uXE
-
-\iffalse
-
-<div class='obtekat'>
-
-```{figure} ../message.jpg
-A jaká je hlavní message? Zdroj: pixabay.com
-```
-
-</div>
-
-\fi
+````{prf:algorithm} Shrnutí více matematickou formou
+:class: dropdown
 
 * Pomocí gradientu a aparátu lineární algebry můžeme vyjádřit vztah mezi pohybem fyzikální veličiny a mechanismem, který tento pohyb iniciuje. Většinou se jedná o vztah mezi vektorovým polem toku a gradientem jistého skalárního pole. 
 * Pomocí parciálních derivací a divergence dokážeme určit, jestli se v nějakém místě veličina proudící tímto místem "ztrácí" nebo "přibývá".
 * Dokážeme dokonce s rozumnou interpretací, čím případné ubývání přenášené veličiny může být způsobeno (zdroje a spotřebiče nebo akumulace v daném místě), zformulovat rovnici, která dané proudění plně popisuje. Výsledkem jsou rovnice vedení tepla, rovnice difuze, rovnice proudění podzemní vody a jiné.
 * Obecná rovnice odvozená podle předchozích bodů je obecná a pro práci na konkrétní úloze se ji snažíme nějak blíže specifikovat. Například zjednodušit, pokud máme informaci o charakteru materiálových vztahů (lineární/nelineární) a materiálu (homogenní/nehomogenní). Jiným zjednodušením je, pokud se zajímáme o stacionární stav, který se nastolí po dosažení rovnováhy.
-* Posláním široké škály příkladů různých specifikací rovnice kontinuity (vedení tepla, proudění povrchové a podzemní vody a další) je, aby si student uvědomil široký záběr obecné formulace rovnice kontinuity. Na zkoušku se naučte obecnou rovnici a jenom informativně si přečtěte její speciální případy. Obory pracující se dřevem (dřevařství, nábytek, dřevostavby) si uložte do paměti rovnice popisující modelování tepla a vlhkosti ve dřevě. Budou se vám hodit  ve studiu. Na krajinářství se zase zaměřte na modelování vody, mělké i podzemní.
-
-## Shrnutí více matematickou formou
 
 * Ukázali jsme si, že má smysl založit model na bilanci, která vyjadřuje, že rychlost růstu stavové veličiny je součtem příspěvku vygenerovaného zdroji a příspěvku přineseného tokem.
 * Rychlost růstu je derivace podle času, $$\frac {\partial u}{\partial t}.$$
@@ -851,10 +1122,13 @@ Tato formulace je jednodušší než předešlá, protože obsahuje druhé deriv
 $$ 0= D_x\frac{\partial^2 u }{\partial x^2 } + D_y\frac{\partial^2 u }{\partial y^2 } . 
 $$ (S)
 
-Tato rovnice je jednodušší než "plná rovnice" {eq}`N` a proto ji dokážeme řešit i ve složitějších podmínkách. Někdy například umíme vyřešit nestacionární rovnici {eq}`N` a máme dynamiku jak rychle roste stavová veličina, například jak rychle roste teplota v materiálu. To je nejlepší scénář, někdy však může být nerealizovatelný. Někdy ale umíme vyřešit jenom stacionární rovnici {eq}`S` a najdeme jenom rozložení stavové veličiny po dosažení rovnovážného stavu. To je také dobrá a užitečná informace sama o sobě. Navíc může sloužit jako odrazový můstek k řešení nestacionární rovnice {eq}`N` tak, že od stacionárního řešení postupujeme zpětně v čase.
-* Pokud je materiál z předchozího bodu ještě navíc izotropní, tj.  pokud má stejné vlastnosti ve všech směrech, je $D_x=D_y$ a rovnici je možno vydělit do tvaru $$ 0= \frac{\partial^2 u }{\partial x^2 } + \frac{\partial^2 u }{\partial y^2 } .$$ O této rovnici si ukážeme, že zapojením druhých diferencí pro numerickou aproximaci druhé derivace se model redukuje na soustavu lineárních rovnic.
+Tato rovnice je jednodušší než "plná rovnice" {eq}`N` a proto ji dokážeme řešit i ve složitějších podmínkách. Někdy například umíme vyřešit nestacionární rovnici {eq}`N` a máme dynamiku jak rychle roste stavová veličina, například jak rychle roste teplota v materiálu. To je nejlepší scénář, někdy však může být nerealizovatelný. Někdy ale umíme vyřešit jenom stacionární rovnici {eq}`S` a najdeme jenom rozložení stavové veličiny po dosažení rovnovážného stavu. To je také dobrá a užitečná informace sama o sobě. Navíc může sloužit jako odrazový můstek k řešení nestacionární rovnice {eq}`N` tak, že nestacionární řešení hledáme jako součet stacionárního řešení a odchylky, která s časem mizí.
+* Pokud je materiál z předchozího bodu ještě navíc izotropní, tj.  pokud má stejné vlastnosti ve všech směrech, je $D_x=D_y$ a rovnici je možno vydělit do tvaru $$ 0= \frac{\partial^2 u }{\partial x^2 } + \frac{\partial^2 u }{\partial y^2 } .$$ V přednášce o soustavách rovnic uvidíme, že zapojením druhých diferencí pro numerickou aproximaci druhé derivace se model redukuje na soustavu lineárních rovnic.
 
-## Praktická aplikace (zajímavost z jiné oblasti než nauky o materiálu)
+````
+
+````{prf:algorithm} Difuzní rovnice a šíření epidemie
+:class: dropdown
 
 Jste frustrovaní, že k rovnici nemáme řešení? Bohužel ho není obecně možné najít. Rovnici dokážeme přesně vyřešit jenom ve velmi speciálních případech. I bez vyřešení však z rovnice získáváme užitečné informace. Navíc rovnice může být stavebním kamenem složitějšího modelu. Místo slibů konkrétní příklad zase na jiné (ale aktuální) téma. 
 
@@ -870,7 +1144,7 @@ což je přesně rovnice, se kterou jsme pracovali zde. Je to rovnice ve své  n
 * nehomogenitu v šíření (například ve městech je jiná rychlost šíření než na venkově) a
 * existenci zdrojů (vir se umí množit). 
 
-Tato rovnice se řeší pro Německo, což znemožňuje kvůli složité geometrii nalezení analytického přesného řešení. To totiž umíme v prakticky použitelné formě najít jenom pro obdélník a několik málo dalších množin. Proto se tento model řeší numericky. V prvním odstavci podkapitoly 4 článku je numerický model pro jednotlivé spolkové země označen číslem (7) a redukce na soustavu lineárních rovnic (8). V následujícím odstavci je zmíněna Jacobiho metoda pro numerické řešení soustav lineárních rovnic. S touto metodou jsme se setkali v předchozí přednášce o soustavách rovnic. 
+Tato rovnice se řeší pro Německo, což znemožňuje kvůli složité geometrii nalezení analytického přesného řešení. To totiž umíme v prakticky použitelné formě najít jenom pro obdélník a několik málo dalších množin. Proto se tento model řeší numericky. V prvním odstavci podkapitoly 4 článku je numerický model pro jednotlivé spolkové země označen číslem (7) a redukce na soustavu lineárních rovnic (8). V následujícím odstavci je zmíněna Jacobiho metoda pro numerické řešení soustav lineárních rovnic. S touto metodou se setkáme v přednášce o soustavách rovnic. 
 
 Model je dokonce možné doplnit dynamikou růstu zahrnující nárůst nejenom vlivem difuze, ale i vlivem množení viru v daném místě. Přesněji, v odstavci 6 odkazovaného článku se model doplňuje rovnicemi (9) až (11)  ve tvaru
 $$\begin{aligned}
@@ -880,3 +1154,34 @@ $$\begin{aligned}
 \end{aligned} $$
 Toto jsou již naši staří známí ze světa derivací funkce jedné proměnné. Například první rovnice vyjadřuje, že počet $S_j$ lidí zdravých a náchylných k onemocnění COVID19 ve spolkové zemi s indexem $j$ se snižuje rychlostí přímo úměrnou současně množství náchylných lidí a množství $I_j$ infikovaných lidí a nepřímo úměrnou celkové velikosti populace v této zemi $N_j$. Konstanta úměrnosti je $\kappa_j$ a abychom se mohli spolehnout na to, že tato konstanta je kladná, je úbytek skupiny dosud zdravých lidí zachycen záporným znaménkem na pravé straně rovnice. Podobně je možné interpretovat další rovnice, je to vlastně klasický [SIR model epidemie](https://www.matfyz.cz/clanky/matematika-koronaviru-matematicke-modely-sireni-epidemie). Prolistujte si výše odkazovaný anglický článek o modelování epidemie v Německu a všimněte si, že se nic ručně nemusí počítat. Rovnice se nasimulují v počítači a člověk jenom plní ty úlohy, které počítače neumí a nikdy umět nemůžou: sestaví model na základě své představy o fungování procesu a poté interpretuje výstup ze simulace.
 
+````
+
+## Shrnutí, hlavní myšlenky
+
+https://youtu.be/TjyB3kP2uXE
+
+* Tok míří proti gradientu a velikost mu dává materiál. Pro teplo platí Fourierův zákon, pro vlhkost Fickův.
+* V ustáleném stavu teče všemi vrstvami stěny stejný tok. Tepelné odpory $\frac d\lambda$ se sčítají.
+* Divergence udává, o kolik více z místa vytéká, než do něj vtéká.
+* Rovnice kontinuity je bilance. Přírůstek je součet zdrojů a zeslabení toku.
+* Difuzní rovnice je bilance spojená s materiálovým zákonem. Řídí se jí teplo i vlhkost.
+* Z tvaru rovnice poznáme předpoklady. Doba schnutí i prohřívání roste s druhou mocninou tloušťky.
+
+**Ke zkoušce** si odneste výpočet toku vrstvenou stěnou, význam jednotlivých členů difuzní rovnice, čtení předpokladů z jejího tvaru a jednoduchý výpočet gradientu a divergence. Obecná odvození stačí umět vysvětlit slovy.
+
+### Vzorové otázky
+
+1. Co vyjadřují jednotlivé členy rovnice $\frac{\partial u}{\partial t}=\sigma+\nabla\cdot(D\nabla u)$?
+1. Který člen zmizí v ustáleném stavu? Znamená ustálený stav, že teplo neteče?
+1. Jaký předpoklad stojí za zápisem $\lambda\frac{\partial^2T}{\partial x^2}$ místo $\frac{\partial}{\partial x}\left(\lambda\frac{\partial T}{\partial x}\right)$?
+1. Deska z masivu tloušťky $30\,\mathrm{mm}$ má $\lambda=0{,}15\,\mathrm W/(\mathrm m\,\mathrm K)$. Jaký tok jí prochází, je-li rozdíl povrchových teplot $10\,^\circ\mathrm C$?
+1. Vypočtěte divergenci pole $\vec q=(3x,-y)$. Teče někde víc ven, nebo dovnitř?
+
+```{admonition} Odpovědi
+:class: dropdown
+1. Zleva: rychlost přibývání veličiny v daném místě, vydatnost zdrojů a zeslabení toku, tedy to, co tok v místě zanechá.
+1. Zmizí $\frac{\partial u}{\partial t}$. Teplo teče dál, jen se rozložení teploty nemění. Do každého místa přitéká stejně, jako z něj odtéká.
+1. Vodivost $\lambda$ je konstanta. Materiál je tedy homogenní a jeho vodivost nezávisí na teplotě.
+1. $q=0{,}15\cdot\frac{10}{0{,}03}=50\,\mathrm W/\mathrm m^2$.
+1. $\nabla\cdot\vec q=3-1=2$. Divergence je všude kladná, z každého místa více vytéká, než do něj vtéká.
+```

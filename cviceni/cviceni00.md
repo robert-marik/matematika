@@ -1,16 +1,130 @@
-# Úvod
+# Opakování ze střední školy
 
-Toto cvičení je pouze pro případ, že v týdenním rozvrhu cvičení předchází přednášce. V první úloze si připomeneme exponenciální funkci a jednu její zajímavou vlastnost (neintuitivní rychlost růstu). V dalších úlohách se podíváme na výpočet rychlosti, protože na to navazujeme na přednášce. A na závěr něco k soustavám lineárních rovnic.
-
-## Informační zdroje
-
-* [Moodle na MENDELU, předmět Matematika](https://moodle.mendelu.cz/course/view.php?id=968). Přihlášení přes Shibboleth pomocí údajů pro přihlášení do UIS. Poté pro zápis do předmětu použijete kód rozlišující formu studia (presenční versus kombinovaná). Zde jsou učební materiály, podmínky pro ukončení. Odsud se autentizujete do systému pro domácí úkoly.
-* WeBWorK na UM. Systém pro domácí úkoly. Přístup je automaticky z Moodle opory. Domácí úkoly se otevírají a uzavírají podle nastaveného harmonogramu. Plněním těchto nepovinných domácích úkolů si můžete výrazně snížit laťku nutnou pro překonání zkoušky a vylepšit známku. Více viz podmínky pro ukončení předmětu v Moodle.
+> * Připomeneme si jednotky, úměrnost, mocniny a exponenciální funkci. Nic z toho není nové, ale budeme to potřebovat celý semestr.
+> * Připravíme si pojem průměrné rychlosti, na který navazuje první přednáška.
 
 
-## Bakterie _Escherichia coli_ (_E. coli_)
+Učební materiály a podmínky pro ukončení předmětu jsou v [Moodle na MENDELU, předmět Matematika](https://moodle.mendelu.cz/course/view.php?id=968). Přihlašuje se přes Shibboleth pomocí údajů do UIS.
+
+## Hmotnost police
+
+Police z dřevotřískové desky má rozměry $800\times 250\times 18\,\mathrm{mm}$. Hustota desky je $650\,\mathrm{kg}/\mathrm{m}^3$.
+
+1. Určete objem v metrech krychlových a hmotnost v kilogramech.
+1. Jak se hmotnost změní, když se všechny tři rozměry zdvojnásobí?
+
+```{prf:example} Řešení
+:class: dropdown
+:nonumber:
+
+1. Rozměry převedeme na metry, $V=0{,}8\cdot 0{,}25\cdot 0{,}018=0{,}0036\,\mathrm{m}^3$. Hmotnost je $m=\rho V=650\cdot 0{,}0036=2{,}34\,\mathrm{kg}$.
+1. Objem je součin tří délek, zvětší se tedy $2^3=8$krát. Stejně se zvětší i hmotnost, na $18{,}7\,\mathrm{kg}$.
+
+```
+
+## Přímá a nepřímá úměrnost mocninám
+
+Průhyb police je přímo úměrný čtvrté mocnině rozpětí a nepřímo úměrný třetí mocnině tloušťky.
+
+1. Zapište tuto závislost vzorcem s konstantou úměrnosti.
+1. Kolikrát se průhyb zvětší, když rozpětí vzroste z $800\,\mathrm{mm}$ na $1000\,\mathrm{mm}$?
+1. Kolikrát se změní průhyb, když se místo tloušťky $18\,\mathrm{mm}$ použije $22\,\mathrm{mm}$?
+
+```{prf:example} Řešení
+:class: dropdown
+:nonumber:
+
+1. Označíme-li $w$ průhyb, $L$ rozpětí a $h$ tloušťku, platí $$w=k\frac{L^4}{h^3}.$$
+1. Poměr průhybů je $\left(\frac{1000}{800}\right)^4=1{,}25^4\approx 2{,}44$. Rozpětí vzrostlo o čtvrtinu, průhyb na více než dvojnásobek.
+1. Poměr je $\left(\frac{18}{22}\right)^3\approx 0{,}55$. Průhyb klesne téměř na polovinu.
+
+Konstantu $k$ jsme k porovnání nepotřebovali, v poměru se vykrátí.
+
+```
+
+## Mocniny a odmocniny
+
+Zapište pomocí jediné mocniny $x^n$, případně jako součet násobků mocnin.
+
+1. $\sqrt x$
+1. $\frac 1{x^3}$
+1. $\frac{1}{\sqrt x}$
+1. $x\sqrt x$
+1. $\frac{x^3+4}{x^2}$
+1. $\sqrt x\,(x+1)$
+
+```{prf:example} Řešení
+:class: dropdown
+:nonumber:
+
+1. $x^{\frac 12}$
+1. $x^{-3}$
+1. $x^{-\frac 12}$
+1. $x^{\frac 32}$
+1. $x+4x^{-2}$
+1. $x^{\frac 32}+x^{\frac 12}$
+
+```
+
+## Exponenciální funkce a logaritmus
+
+Dílec vyjmutý z lisu chladne podle funkce $$T=20+60e^{-kt},$$ kde $T$ je teplota ve stupních Celsia a $t$ čas v minutách. Po deseti minutách má dílec teplotu $50\,^\circ\mathrm{C}$.
+
+1. Jakou teplotu měl dílec na začátku a k jaké teplotě se blíží?
+1. Určete konstantu $k$.
+1. Za jak dlouho klesne teplota na $35\,^\circ\mathrm{C}$?
+
+```{prf:example} Řešení
+:class: dropdown
+:nonumber:
+
+1. Pro $t=0$ je $T=20+60=80\,^\circ\mathrm{C}$. Pro velká $t$ je exponenciála zanedbatelná a teplota se blíží k $20\,^\circ\mathrm{C}$, tedy k teplotě okolí.
+1. Z rovnice $50=20+60e^{-10k}$ plyne $e^{-10k}=\frac 12$. Logaritmováním $-10k=\ln\frac 12=-\ln 2$ a $k=\frac{\ln 2}{10}\approx 0{,}069\,\mathrm{min}^{-1}$.
+1. Rozdíl od teploty okolí má být $15\,^\circ\mathrm{C}$, tedy čtvrtina původního rozdílu. Za každých deset minut se rozdíl zmenší na polovinu, výsledek je tedy $20$ minut.
+
+```
+
+## Rychlost se může měnit
+
+\iffalse 
+
+```{figure} Pisa_experiment.png
+Šikmá věž v Pise, na které prováděl své slavné experimenty s volným pádem G. Galilei, autor: Theresa Knott, <https://commons.wikimedia.org/wiki/File:Pisa_experiment.png>
+```
+
+\fi
+
+Uvažujme tři různé děje, kde nějaká veličina roste v čase.
+
+* Dráha $s$ automobilu roste s časem $t$ podle funkce $$s=60t,$$
+  kde dráhu a čas měříme v kilometrech a hodinách.
+* Dráha $s$ objektu padajícího volným pádem (ve vakuu nebo při zanedbání odporu vzduchu) roste s časem $t$ podle funkce $$s=5t^2,$$ kde dráhu měříme v metrech a čas v sekundách. Na obrázku je Galileův experiment ukazující, že rychlost volného pádu nesouvisí s hmotností, ale je opravdu jenom funkcí času.
+* Počet bakterií _E. coli_, které se dělí každých dvacet minut, jako funkce času $t$ v hodinách. Z jedné bakterie jich vznikne $N=2^{3t}.$
+
+Porovnejte průměrnou rychlost za první dvě jednotky času (první dvě hodiny pro auto a bakterie, resp. první dvě sekundy v případě volného pádu) a za časový interval od 2 do 4 hodin resp. sekund.
+
+Shrňte své pozorování a pokuste se odhadnout, pro jaké funkční závislosti budou
+průměrné rychlosti stejné, ať použijeme libovolný interval. (Možná pomůže obrázek.)
 
 
+```{prf:example} Řešení
+:class: dropdown
+:nonumber:
+
+U auta jsou obě průměrné rychlosti stejné a budou stejné i pro jakýkoliv jiný časový úsek.
+
+U volného pádu a růstu bakterií průměrná rychlost roste.
+
+Průměrná rychlost nezávisí na intervalu, pokud je grafem přímka, tj. pro lineární funkce. 
+
+Obrázky je možné vygenerovat pomocí [Wolfram Alpha](https://www.wolframalpha.com/input?i=draw+2%5E%283t%29) (jednoduché, rychlé) nebo pomocí [Pythonu](https://gist.github.com/robert-marik/d61794d36e9caf503dba96c61c856981) (vyspělejší postup, může být součástí složitější simulace, není nutné se bát syntaxe příkazů, pokud využijeme pomoc umělé inteligence).
+
+```
+
+## Další úlohy
+
+````{prf:algorithm} Bakterie Escherichia coli
+:class: dropdown
 
 \iffalse 
 
@@ -54,45 +168,10 @@ což je více než hmotnost Země.
 
 ```
 
-## Rychlost se může měnit
+````
 
-\iffalse 
-
-```{figure} Pisa_experiment.png
-Šikmá věž v Pise, na které prováděl své slavné experimenty s volným pádem G. Galilei, autor: Theresa Knott, <https://commons.wikimedia.org/wiki/File:Pisa_experiment.png>
-```
-
-\fi
-
-Uvažujme tři různé děje, kde nějaká veličina roste v čase.
-
-* Dráha $s$ automobilu roste s časem $t$ podle funkce $$s=60t,$$
-  kde dráhu a čas měříme v kilometrech a hodinách.
-* Dráha $s$ objektu padajícího volným pádem (ve vakuu nebo při zanedbání odporu vzduchu) roste s časem $t$ podle funkce $$s=5t^2,$$ kde dráhu měříme v metrech a čas v sekundách. Na obrázku je Galileův experiment ukazující, že rychlost volného pádu nesouvisí s hmotností, ale je opravdu jenom funkcí času.
-* Počet bakterií _E. coli_ z předchozího příkladu jako funkce času v hodinách.
-
-Porovnejte průměrnou rychlost za první dvě jednotky času (první dvě hodiny pro auto a bakterie, resp. první dvě sekundy v případě volného pádu) a za časový interval od 2 do 4 hodin resp. sekund.
-
-Shrňte své pozorování a pokuste se odhadnout, pro jaké funkční závislosti budou
-průměrné rychlosti stejné, ať použijeme libovolný interval. (Možná pomůže obrázek.)
-
-
-```{prf:example} Řešení
+````{prf:algorithm} Rychlost nemusí být jenom pro funkce času: lanovka
 :class: dropdown
-:nonumber:
-
-U auta jsou obě průměrné rychlosti stejné a budou stejné i pro jakýkoliv jiný časový úsek.
-
-U volného pádu a růstu bakterií průměrná rychlost roste.
-
-Průměrná rychlost nezávisí na intervalu, pokud je grafem přímka, tj. pro lineární funkce. 
-
-Obrázky je možné vygenerovat pomocí [Wolfram Alpha](https://www.wolframalpha.com/input?i=draw+2%5E%283t%29) (jednoduché, rychlé) nebo pomocí [Pythonu](https://gist.github.com/robert-marik/d61794d36e9caf503dba96c61c856981) (vyspělejší postup, může být součástí složitější simulace, není nutné se bát syntaxe příkazů, pokud využijeme pomoc umělé inteligence).
-
-```
-
-
-## Rychlost nemusí být jenom pro funkce času
 
 \iffalse 
 
@@ -119,8 +198,10 @@ $$\frac{131}{207}=0.63$$
 
 ```
 
-## Rychlost může záviset na jiné rychlosti
+````
 
+````{prf:algorithm} Rychlost může záviset na jiné rychlosti: jeskyně
+:class: dropdown
 
 \iffalse 
 
@@ -145,8 +226,4 @@ Pro jiné hodnoty je rychlost poklesu hladiny v centimetrech za den rovna rychlo
 
 ```
 
-## Soustavy lineárních rovnic
-
-Soustavy dvou rovnic o dvou neznámých můžeme řešit dosazovací nebo sčítací metodou. Dosazovací metoda je jednodušší, ale sčítací metodu je snadné rozšířit na libovolný počet rovnic a libovolný počet neznámých. Zopakujeme si (ze střední školy) obě metody.
-
-
+````

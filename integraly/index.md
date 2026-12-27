@@ -1,48 +1,250 @@
-# Integrál, integrál a integrál
+# Integrál: od změny k celku
+
+```{admonition} O čem je tato přednáška
+**Otázka z praxe.** Na polici postavíme řadu knih. O kolik se prohne uprostřed? Vzorec, který jsme zatím používali hotový, si dnes odvodíme.
+
+Derivace udělá z veličiny rychlost její změny. *Integrál* jde opačným směrem. Po této přednášce budete umět
+
+* najít veličinu, známe-li rychlost její změny a výchozí stav,
+* vypočítat celkovou změnu veličiny určitým integrálem,
+* sečíst příspěvky veličiny, která se spojitě mění,
+* vysvětlit, co je ohybový moment, a vypočítat z něj průhyb police.
+```
 
 https://youtu.be/w2qTl73CsnI
 
-Naučili jsme se pracovat s derivacemi, tedy s rychlostí změny.
-Známe-li funkci a zderivujeme ji, dostaneme rychlost změny. Pokud potom
-původní funkci "ztratíme" a zůstane nám jenom derivace, je otázka,
-jestli dokážeme původní funkci z této derivace najít. Odpověď zní, že v
-jistém smyslu ano. Spojení "v jistém smyslu" naznačuje, že souvislost
-nebude tak snadná jako je souvislost u navzájem inverzních
-funkcí. Derivováním totiž můžeme ztratit aditivní konstanty, které v
-derivaci dávají nulu a zpětně není možné rekonstruovat, derivováním
-jaké konstanty jsme tuto nulu dostali. A protože problém uchopíme
-poněkud obecněji, uvedeme si dokonce hned tři různé "protijedy" na
-derivování.
+## Od rychlosti zpět k veličině
 
-Jeden představíme jako opak derivace (**neurčitý integrál**), druhý
-jako změnu funkce vypočtenou ze zadané rychlosti změny (**Newtonův určitý
-integrál**) a třetí jako náhradu součtu pro případ, kdy potřebujeme
-sčítat nekonečně mnoho příspěvků, z nichž každý má v podstatě nulovou
-hodnotu (**Riemannův určitý integrál**).
+https://youtu.be/lfg_ylc87NQ
 
-Intervalem $I$ budeme rozumět otevřený interval.
+Známe rychlost, s jakou se veličina mění, a chceme znát veličinu samotnou. Hledáme tedy funkci, jejíž derivace je zadaná.
 
-\iffalse 
+```{prf:definition} Primitivní funkce a neurčitý integrál
+:nonumber:
+Řekneme, že funkce $F$ je *primitivní funkcí* k funkci $f$ na intervalu $I$, jestliže platí $$F'(x)=f(x)$$ na intervalu $I$. Množina všech primitivních funkcí k funkci $f$ se nazývá *neurčitý integrál* funkce $f$ a značí $$\int f(x)\,\mathrm dx.$$
+```
 
-**Motivace:  Jak z rychlosti změny vypočítat změnu?**
+**Příklad.** Funkce $x^2$ má primitivní funkci $\frac 13x^3$. Stejně dobře ale poslouží $\frac 13x^3+7$ nebo $\frac 13x^3-\pi$, protože derivace konstanty je nula. Všechny možnosti zapíšeme najednou,
+$$\int x^2\,\mathrm dx=\frac 13x^3+C.$$
 
-Derivace umožní z veličiny v prvním sloupci získat veličinu v
-pravém sloupci. Pohledem na tyto příklady věříme, že bude fungovat i
-něco, co naopak z rychlosti zrekonstruuje původní veličinu, která se
-touto rychlostí mění.
+```{prf:theorem} Jednoznačnost primitivní funkce
+:nonumber:
+Primitivní funkce je dána jednoznačně, až na aditivní konstantu. Je-li $F$ primitivní funkcí k $f$ na intervalu $I$, mají všechny primitivní funkce k $f$ na tomto intervalu tvar $F(x)+C$, kde $C\in\mathbb R$.
+```
 
-Závislá proměnná|Derivace podle času|
-|------------------------|------------------------|
-|veličina $x$|rychlost růstu veličiny $x$|
-|výška stromu|rychlost růstu do výšky|
-|objem kmene stromu (smrk)|rychlost růstu ve smyslu přírůstu dřevní hmoty|
-|dráha|rychlost|
-|rychlost|zrychlení|
-|všeobecná cenová hladina (cca náklady na živobytí)|inflace|
+Konstanta $C$ se nazývá *integrační konstanta*. Není to formalita. Derivováním jsme ztratili informaci o výchozím stavu a samotná rychlost nám ji nevrátí. Z tachometru poznáme, kolik kilometrů jsme ujeli, ale ne odkud jsme vyjeli.
 
-\fi
+### Vzorce
 
-````{prf:algorithm} Ukázka úlohy vedoucí na problém nalézt funkci, mající známou derivaci.
+Vzorce pro integrování jsou vzorce pro derivování čtené pozpátku.
+
+|Funkce $f(x)$|Integrál $\int f(x)\,\mathrm dx$| |Funkce $f(x)$|Integrál $\int f(x)\,\mathrm dx$|
+|:---|:---|:---|:---|:---|
+|$k$ (konstanta)|$kx+C$| |$e^x$|$e^x+C$|
+|$x^n$, $n\neq-1$|$\displaystyle\frac{x^{n+1}}{n+1}+C$| |$e^{ax}$, $a\neq 0$|$\displaystyle\frac 1a e^{ax}+C$|
+|$\displaystyle\frac 1x$|$\ln\lvert x\rvert+C$| |$\cos x$|$\sin x+C$|
+| | | |$\sin x$|$-\cos x+C$|
+
+```{prf:theorem} Linearita neurčitého integrálu
+:nonumber:
+Integrál součtu je součet integrálů a konstantu lze vytknout před integrál,
+$$\int \bigl(f+g\bigr)\,\mathrm dx=\int f\,\mathrm dx+\int g\,\mathrm dx,\qquad \int cf\,\mathrm dx=c\int f\,\mathrm dx.$$
+```
+
+**Příklad.** Odmocniny a zlomky přepíšeme na mocniny, stejně jako při derivování.
+$$\begin{aligned}
+\int \bigl(6x^2-4x+5\bigr)\,\mathrm dx&=6\cdot\frac{x^3}3-4\cdot\frac{x^2}{2}+5x+C=2x^3-2x^2+5x+C\\
+\int\frac{4}{x^3}\,\mathrm dx&=4\int x^{-3}\,\mathrm dx=4\cdot\frac{x^{-2}}{-2}+C=-\frac{2}{x^2}+C\\
+\int\sqrt x\,\mathrm dx&=\int x^{1/2}\,\mathrm dx=\frac{x^{3/2}}{3/2}+C=\frac 23x^{3/2}+C
+\end{aligned}$$
+Výsledek si můžeme vždy zkontrolovat derivováním.
+
+Pozor, pro součin a podíl funkcí podobně jednoduché pravidlo neexistuje. Složitější integrály přenecháme počítači, například [WolframAlpha](https://www.wolframalpha.com/).
+
+### Konstantu určí výchozí stav
+
+```{prf:remark} Veličina vypočtená z rychlosti své změny
+:nonumber:
+ Pokud se veličina $f(t)$ mění v čase rychlostí $r(t)$, platí $$f(t)=\int r(t)\,\mathrm dt,$$ přičemž pravá strana je dána jednoznačně až na aditivní konstantu. To koresponduje s pozorováním, že rychlost změn k jednoznačné identifikaci časového průběhu měnící se veličiny nestačí. Je potřeba mít zadán ještě výchozí stav.
+```
+
+**Příklad (chladnoucí dílec).** Dílec vyjmutý z lisu má teplotu $80\,^\circ\mathrm C$ a chladne rychlostí
+$$\frac{\mathrm dT}{\mathrm dt}=-6e^{-0{,}1t}\,^\circ\mathrm C/\mathrm{min},$$
+kde $t$ je čas v minutách. Jakou teplotu má v čase $t$?
+
+**Řešení.** Teplota je integrálem své rychlosti,
+$$T=\int -6e^{-0{,}1t}\,\mathrm dt=\frac{-6}{-0{,}1}e^{-0{,}1t}+C=60e^{-0{,}1t}+C.$$
+Na začátku, pro $t=0$, má být $T=80$. Po dosazení $80=60e^0+C$ a odsud $C=20$. Teplota je
+$$T=\bigl(20+60e^{-0{,}1t}\bigr)\,^\circ\mathrm C.$$
+Konstanta $20\,^\circ\mathrm C$ je teplota, ke které se dílec blíží, tedy teplota okolí.
+
+## Určitý integrál jako celková změna
+
+https://youtu.be/t3oJxxPZxkY
+
+Často nepotřebujeme celý průběh veličiny, ale jen to, o kolik se změnila. Na to integrační konstanta není potřeba, protože se při odečtení vyruší.
+
+```{prf:definition} Určitý integrál, Newtonova definice
+:nonumber:
+Buď $F$ primitivní funkce k funkci $f$ na intervalu $I$ a $[a,b]\subset I$. *Určitým integrálem funkce $f$ na intervalu $[a,b]$* rozumíme číslo $$\int_a^b f(x)\,\mathrm dx:=F(b)-F(a).$$
+```
+
+Rozdíl $F(b)-F(a)$ zapisujeme při výpočtu také $[F(x)]_a^b$. Například
+$$\int_0^1x^2\,\mathrm dx=\left[\frac 13x^3\right]_0^1=\frac 13\cdot 1^3-\frac 13\cdot 0^3=\frac 13.$$
+
+```{prf:remark} Změna veličiny vypočtená pomocí rychlosti
+:nonumber:
+ Pokud se veličina $f(t)$ mění v časovém intervalu od $t=a$ do $t=b$ rychlostí $r(t)$, je změna veličiny $f$ za tento časový interval rovna $$\Delta f=f(b)-f(a)=\int_a^b r(t)\,\mathrm dt.$$
+```
+
+**Příklad (chladnoucí dílec, pokračování).** O kolik klesne teplota dílce za prvních deset minut a o kolik za dalších deset?
+
+**Řešení.** Počáteční teplotu tentokrát nepotřebujeme.
+$$\begin{aligned}
+\int_0^{10}-6e^{-0{,}1t}\,\mathrm dt&=\left[60e^{-0{,}1t}\right]_0^{10}=60e^{-1}-60\approx-37{,}9\,^\circ\mathrm C\\
+\int_{10}^{20}-6e^{-0{,}1t}\,\mathrm dt&=\left[60e^{-0{,}1t}\right]_{10}^{20}=60e^{-2}-60e^{-1}\approx-14{,}0\,^\circ\mathrm C
+\end{aligned}$$
+Záporný výsledek znamená pokles. Druhých deset minut přinese méně než polovinu poklesu z prvních deseti.
+
+Na proměnné nezáleží. Místo času to může být poloha. Známe-li, jak rychle se teplota mění napříč stěnou, dostaneme integrálem rozdíl teplot mezi jejími povrchy.
+
+## Určitý integrál jako součet příspěvků
+
+https://youtu.be/iKG-4g864Q4
+
+manimp:UrcityIntegral|Určitý integrál dokáže nahradit součin v případě, že koeficient násobící měnící se veličinu není konstantní.
+
+<div class='obtekat'>
+
+```{figure} 1.png
+Obsah pod konstantní funkcí.
+```
+
+```{figure} 2.png
+Obsah pod funkcí po částech konstantní.
+```
+
+```{figure} 3.png
+Obsah pod obecnou funkcí je $\int_a^b f(x)\,\mathrm dx$.
+```
+
+</div>
+
+Řada vzorců má tvar součinu. Dráha je rychlost krát čas, síla je zatížení na jednotku délky krát délka, obsah obdélníka je výška krát šířka. Všechny předpokládají, že první činitel je konstantní. Co když není?
+
+* Je-li $f$ konstantní, stačí součin $f\,\Delta x$.
+* Je-li $f$ konstantní po částech, sečteme součiny za jednotlivé části, $f_1\Delta x_1+f_2\Delta x_2$.
+* Mění-li se $f$ spojitě, rozdělíme interval $[a,b]$ na mnoho malých částí délky $\Delta x$. Na každé z nich je $f$ skoro konstantní a příspěvky opět sečteme.
+
+Čím jemnější dělení, tím přesnější součet. V limitě, kdy se délka částí blíží k nule, dostaneme *Riemannův určitý integrál*
+$$\int_a^b f(x)\,\mathrm dx=\lim_{\Delta x\to 0}\sum f(x_i)\,\Delta x.$$
+Odtud pochází i zápis. Znak $\int$ je protažené písmeno S jako součet a $\mathrm dx$ připomíná velmi malé $\Delta x$. Geometricky jde pro kladnou funkci o obsah plochy mezi grafem a osou $x$.
+
+**Příklad (nerovnoměrně zatížená police).** Police délky $800\,\mathrm{mm}$ nese knihy, které jsou vpravo větší. Zatížení na jednotku délky je $q(x)=0{,}1+0{,}0005x$ newtonů na milimetr, vlevo tedy $0{,}1$ a vpravo $0{,}5\,\mathrm N/\mathrm{mm}$. Jakou silou působí knihy celkem?
+
+**Řešení.** Polici rozdělíme na čtyři části dlouhé $200\,\mathrm{mm}$ a na každé počítáme se zatížením na jejím levém konci.
+$$F\approx(0{,}1+0{,}2+0{,}3+0{,}4)\cdot 200=200\,\mathrm N$$
+Skutečná síla je větší, protože zatížení doprava roste. Zjemníme dělení.
+
+|Počet částí|4|8|100|limita|
+|:---|---:|---:|---:|---:|
+|Součet|200 N|220 N|238,4 N|240 N|
+
+Limitu dá přímo integrál,
+$$F=\int_0^{800}\bigl(0{,}1+0{,}0005x\bigr)\,\mathrm dx=\left[0{,}1x+0{,}00025x^2\right]_0^{800}=80+160=240\,\mathrm N.$$
+
+Všimněme si, co jsme udělali. Součet nekonečně mnoha příspěvků jsme vypočítali pomocí primitivní funkce. Že obě pojetí určitého integrálu dávají stejné číslo, zaručuje jedna z nejdůležitějších vět matematiky.
+
+```{prf:theorem} Newtonova–Leibnizova věta
+:nonumber:
+Je-li $f$ spojitá funkce na intervalu $[a,b]$ a $F$ její primitivní funkce, je limita součtů $\sum f(x_i)\,\Delta x$ rovna $F(b)-F(a)$.
+```
+
+Nadále proto mluvíme prostě o určitém integrálu. Úlohu sestavíme jako součet příspěvků a vypočítáme ji pomocí primitivní funkce.
+
+## Jak se prohne police
+
+Vraťme se k polici z přednášky o lineární aproximaci. Má délku $L=800\,\mathrm{mm}$, leží na koncích na podpěrách a nese zatížení $q=0{,}3\,\mathrm N/\mathrm{mm}$. Cestu k průhybu rozdělíme na tři kroky.
+
+### Krok 1: ohybový moment
+
+Kdo zkoušel povolit zarezlý šroub, ví, že nezáleží jen na síle, ale i na délce klíče. Otáčivý účinek síly vyjadřuje *moment síly*,
+$$\text{moment}=\text{síla}\times\text{rameno},$$
+kde rameno je kolmá vzdálenost síly od místa, kolem kterého se otáčí. Jednotkou je newton krát metr, u nábytku častěji newton krát milimetr. Síla $100\,\mathrm N$ na klíči dlouhém $0{,}2\,\mathrm m$ má moment $20\,\mathrm N\,\mathrm m$.
+
+Podobně působí síly na polici. Myšlenkově ji v místě $x$ rozřízneme a podíváme se na síly, které působí na její levou část.
+
+* Podpěra tlačí nahoru. Celé zatížení je $qL$ a každá podpěra nese polovinu, tedy $\frac{qL}2$. Rameno vzhledem k řezu je $x$.
+* Knihy na levé části tlačí dolů silou $qx$. Jejich působiště je uprostřed této části, rameno je tedy $\frac x2$.
+
+Oba účinky působí proti sobě a rozdíl je *ohybový moment* v místě $x$,
+$$M(x)=\frac{qL}2\cdot x-qx\cdot\frac x2=\frac q2\,x(L-x).$$
+Tímto momentem se snaží vnější síly polici v řezu ohnout a materiál v řezu mu musí odolat.
+
+Na podpěrách, pro $x=0$ a $x=L$, je moment nulový. Největší je uprostřed, kde má hodnotu
+$$M\left(\frac L2\right)=\frac{qL^2}{8}=\frac{0{,}3\cdot 800^2}{8}=24\,000\,\mathrm N\,\mathrm{mm}=24\,\mathrm N\,\mathrm m.$$
+Proto se přetížená police láme uprostřed.
+
+```{figure} police_moment.png
+Police zatížená knihami (nahoře), ohybový moment (uprostřed) a průhyb (dole). Průhyb je kladný směrem dolů, svislá osa je proto otočená.
+```
+
+### Krok 2: moment určuje zakřivení
+
+Ohybový moment desku zakřivuje. Čím větší je moment, tím větší je zakřivení, a čím tužší je deska, tím je zakřivení menší. Pro malé deformace je tato závislost lineární, stejně jako ostatní materiálové zákony. Zakřivení málo skloněné křivky udává druhá derivace. Označíme-li $y(x)$ průhyb police v místě $x$ kladný směrem dolů, platí
+
+$$EI\,\frac{\mathrm d^2y}{\mathrm dx^2}=-M(x).$$ (integraly-ohyb)
+
+Součin $EI$ je *ohybová tuhost*. Modul pružnosti $E$ popisuje materiál a *kvadratický moment průřezu* $I$ popisuje tvar průřezu. Odkud se $I$ bere, vysvětlíme v přednášce o integrálu přes průřez. Dnes ho vezmeme jako zadané číslo. Pro naši polici je
+$$E=2500\,\mathrm{MPa},\qquad I=121\,500\,\mathrm{mm}^4,\qquad EI=3{,}0375\cdot 10^8\,\mathrm N\,\mathrm{mm}^2.$$
+Znaménko minus souvisí s volbou směru. Průhyb nejprve roste a od středu zase klesá, sklon se tedy zleva doprava zmenšuje a druhá derivace je záporná.
+
+### Krok 3: dvakrát integrujeme
+
+Známe druhou derivaci, hledáme funkci. Dosadíme moment,
+$$EI\,y''=-\frac q2\bigl(Lx-x^2\bigr),$$
+a integrujeme. Při každé integraci přibude jedna konstanta.
+$$\begin{aligned}
+EI\,y'&=-\frac q2\left(\frac{Lx^2}{2}-\frac{x^3}{3}\right)+C_1\\
+EI\,y&=-\frac q2\left(\frac{Lx^3}{6}-\frac{x^4}{12}\right)+C_1x+C_2
+\end{aligned}$$
+
+Konstanty určíme z toho, jak je police uložená. Na podpěrách se nemůže prohnout, proto $y(0)=0$ a $y(L)=0$. Takovým podmínkám říkáme *okrajové podmínky*.
+
+* Z podmínky $y(0)=0$ plyne $C_2=0$.
+* Z podmínky $y(L)=0$ plyne $\displaystyle C_1L=\frac q2\left(\frac{L^4}{6}-\frac{L^4}{12}\right)=\frac{qL^4}{24}$, a tedy $\displaystyle C_1=\frac{qL^3}{24}$.
+
+Po dosazení a úpravě má prohnutá police tvar
+
+$$y(x)=\frac{q}{24EI}\bigl(x^4-2Lx^3+L^3x\bigr).$$ (integraly-pruhyb)
+
+Největší průhyb je uprostřed. Pro $x=\frac L2$ je závorka rovna $\frac{L^4}{16}-\frac{L^4}{4}+\frac{L^4}{2}=\frac{5L^4}{16}$ a dostáváme
+$$w=\frac{5qL^4}{384EI}=\frac{5\cdot 0{,}3\cdot 800^4}{384\cdot 3{,}0375\cdot 10^8}\approx 5{,}3\,\mathrm{mm}.$$
+
+To je hledaný vzorec. Pochází z jediné rovnice o zakřivení, dvou integrací a dvou podmínek na okrajích. Počítáme průhyb krátce po zatížení. Desky na bázi dřeva se pod trvalým zatížením prohýbají dál a po letech může být průhyb výrazně větší.
+
+```{prf:remark} Rovnice ohybu ze zatížení
+:nonumber:
+Druhá derivace momentu $M(x)=\frac q2(Lx-x^2)$ je $-q$. Když tedy rovnici {eq}`integraly-ohyb` dvakrát zderivujeme, dostaneme
+$$EI\,\frac{\mathrm d^4y}{\mathrm dx^4}=q.$$
+Tato rovnice nevyžaduje předem znát moment. Integruje se čtyřikrát, a proto potřebuje čtyři okrajové podmínky. Pro volně položenou polici to jsou $y=0$ a $y''=0$ na obou koncích, protože na podpěře je nulový průhyb i ohybový moment.
+```
+
+```{admonition} Otázka
+:class: tip
+Konce police pevně zasadíme do boků skříně tak, že se nemohou ani natočit. Říkáme, že je police *vetknutá*. Jak se změní okrajové podmínky? Bude průhyb větší, nebo menší?
+```
+
+```{admonition} Odpověď
+:class: dropdown
+Na koncích bude nulový průhyb a také nulový sklon, tedy $y=0$ a $y'=0$. Podmínka $y''=0$ už neplatí, protože uložení na desku působí momentem. Rovnice $EIy^{(4)}=q$ má s těmito podmínkami řešení
+$$y=\frac{q}{24EI}\,x^2(L-x)^2$$
+a uprostřed vychází $\frac{qL^4}{384EI}\approx 1{,}05\,\mathrm{mm}$. To je pětkrát méně než u volně položené police. Skutečné spoje jsou někde mezi oběma případy.
+```
+
+## Pro zájemce a další obory
+
+````{prf:algorithm} Tvar nosného lana zavěšeného mostu
 :class: dropdown
 
 **Motivace: Jak z derivace křivky získat rovnici křivky?**
@@ -104,42 +306,44 @@ redukuje na případ pohybu konstantní rychlostí ($s=vt$) a na střední
 případě obecné rychlosti, měnící se libovolně. Přesně to je úkol pro
 neurčitý integrál.
 
+**Příklad.** Výše je popsáno, že křivka,
+která je přirozená pro nosné lano zavěšeného mostu, splňuje rovnici
+$$y'=\frac{\mu g}{T}x.$$ Pouze za této podmínky bude lano namáháno ve
+směru své nejvyšší pevnosti, tj. v podélném směru, ve směru své
+osy. Integrací získáme $$y=\int \frac{\mu g}{T}x\,\mathrm dx=\frac{\mu
+g}{2T }x^2+C.$$ Lano tedy bude v každém bodě namáháno ve směru své osy
+pokud má tvar paraboly. Prohnutí paraboly (koeficient u $x^2$) je dáno
+hmotností mostu a tahem napínajícím lano.
+
 ````
 
-## Neurčitý integrál
+````{prf:algorithm} Veličiny a rychlosti jejich změny
+:class: dropdown
 
-https://youtu.be/lfg_ylc87NQ
+\iffalse 
 
-Představíme nástroj, který nám umožní odpovědět na následující otázky.
+**Motivace:  Jak z rychlosti změny vypočítat změnu?**
 
-* Je znám směr křivky v každém bodě (tj. směr tečny, derivace). Jaká
-je rovnice křivky?
-* Je známa rychlost, s jakou se mění veličina $f$. Jaká je rovnice
-udávající závislost veličiny $f$ na čase?
+Derivace umožní z veličiny v prvním sloupci získat veličinu v
+pravém sloupci. Pohledem na tyto příklady věříme, že bude fungovat i
+něco, co naopak z rychlosti zrekonstruuje původní veličinu, která se
+touto rychlostí mění.
 
-```{prf:definition} Neurčitý integrál
-:nonumber:
- Řekneme, že funkce $F$ je *primitivní funkcí* k funkci $f$ na intervalu $I$, jestliže platí $$F'(x)=f(x)$$ na intervalu $I$. Množina všech primitivních funkcí k funkci $f$ se nazývá *neurčitý integrál* funkce $f$ a značí $$\int f(x)\,\mathrm dx.$$
-```
+Závislá proměnná|Derivace podle času|
+|------------------------|------------------------|
+|veličina $x$|rychlost růstu veličiny $x$|
+|výška stromu|rychlost růstu do výšky|
+|objem kmene stromu (smrk)|rychlost růstu ve smyslu přírůstu dřevní hmoty|
+|dráha|rychlost|
+|rychlost|zrychlení|
+|všeobecná cenová hladina (cca náklady na živobytí)|inflace|
 
+\fi
 
-Otázkou existence primitivní funkce se budeme zabývat na další
-přednášce. Otázku (ne-)jednoznačnosti řeší následující věta.
+````
 
-```{prf:theorem} Jednoznačnost primitivní funkce
-:nonumber:
- Primitivní funkce je dána jednoznačně, až na aditivní konstantu.
-
-* Je-li $F$ primitivní funkcí k funkci $f$ na intervalu $I$,
-platí totéž i pro funkci $G(x)=F(x)+c$, kde $c\in\mathbb R$.
-* Jsou-li $F$ a $G$ primitivní funkce k téže funkci $f$ na
-intervalu $I$, existuje $c\in\mathbb R$ takové, že
-$$     F(x)=G(x)+c $$ na $I$.
-```
-
-
-**Příklad.** Funkce $x^2$ má primitivní funkce například $\frac 13 x^3$, nebo $\frac 13 x^3+7$,  nebo $\frac 13 x^3+\pi$, protože derivace všech těchto tří funkcí je $x^2$. Platí $$\int x^2 \,\mathrm dx=\frac 13 x^3+c,\qquad c\in\mathbb R.$$
-
+````{prf:algorithm} Úplný přehled vzorců pro integrování
+:class: dropdown
 
 ```{prf:remark} Vzorce pro výpočet integrálu
 
@@ -163,40 +367,14 @@ Následující vzorce jsou zpravidla vzorce pro derivování napsané naopak (in
 
 ```
 
-```{prf:theorem} Linearita neurčitého integrálu
-:nonumber:
-Neurčitý integrál zachovává součet a násobení konstantou. Tedy pro libovolné funkce $f$, $g$ a libovolnou konstantu $c$ platí $$
-\begin{aligned}
-  \int f+g\,\mathrm dx&=\int f\,\mathrm dx + \int g\,\mathrm dx,\\
-  \int cf\,\mathrm dx&=c\int f\,\mathrm dx.
-\end{aligned}
-$$
-```
-
-
 **Příklad.**
 
 $$\int 2x^4-e^{4x}+\frac 1x\,\mathrm dx=\frac 25 x^5 -\frac 14 e^{4x}+\ln |x|+C$$
 
-\iffalse
+````
 
-Integrování si také můžete procvičit v následujících cvičeních.
-
-`ww2:problems/integraly_vypocet/01.pg`
-
-`ww2:problems/integraly_vypocet/02.pg`
-
-`ww2:problems/integraly_vypocet/03.pg`
-
-`ww2:problems/integraly_vypocet/04.pg`
-
-`ww2:problems/integraly_vypocet/05.pg`
-
-`ww2:problems/integraly_vypocet/06.pg`
-
-\fi
-
-### Funkční předpis z rychlosti změny a výchozího stavu
+````{prf:algorithm} Vlhkost dřeva elektrickou metodou
+:class: dropdown
 
 \iffalse
 
@@ -236,71 +414,7 @@ t}\right)\,{}^\circ \mathrm C.$$
 
 **Poznámka (vlhkost dřeva elektrickou metodou).** Podobný výpočet se využívá u měření elektrického odporu dřeva pro stanovení vlhkosti. Protože elektrický odpor dřeva je velký, není vhodné pro určení elektrického odporu použít Ohmův zákon a změřený proud a napětí. Jedna z možností je měření času nutného k nabití nebo vybití kondenzátoru přes odpor. V případě nabíjení proud exponenciálně klesá (zdůvodníme později v přednášce věnované diferenciálním rovnicím) a proto (díky elektrickým vlastnostem kondenzátoru) exponenciálně klesá i rychlost, s jakou roste napětí na kondenzátoru. Toto napětí je nutné pro výpočet odporu. Pokud známe rychlost, s jakou se napětí mění, určíme napětí integrováním a znalostí napětí na začátku nabíjení.
 
-```{prf:remark} Veličina vypočtená z rychlosti své změny
-:nonumber:
- Pokud se veličina $f(t)$ mění v čase rychlostí $r(t)$, platí $$f(t)=\int r(t)\,\mathrm dt,$$ přičemž pravá strana je dána jednoznačně až na aditivní konstantu. To koresponduje s pozorováním, že rychlost změn k jednoznačné identifikaci časového průběhu měnící se veličiny nestačí. Je potřeba mít zadán ještě výchozí stav.
-```
-
-
-**Příklad.** V úvodu přednášky je popsáno, že křivka,
-která je přirozená pro nosné lano zavěšeného mostu, splňuje rovnici
-$$y'=\frac{\mu g}{T}x.$$ Pouze za této podmínky bude lano namáháno ve
-směru své nejvyšší pevnosti, tj. v podélném směru, ve směru své
-osy. Integrací získáme $$y=\int \frac{\mu g}{T}x\,\mathrm dx=\frac{\mu
-g}{2T }x^2+C.$$ Lano tedy bude v každém bodě namáháno ve směru své osy
-pokud má tvar paraboly. Prohnutí paraboly (koeficient u $x^2$) je dáno
-hmotností mostu a tahem napínajícím lano.
-
-## Určitý integrál (Newtonův)
-
-https://youtu.be/t3oJxxPZxkY
-
-Představíme si mírnou modifikaci neurčitého integrálu. Rychlost změny
-nebudeme používat k hledání předpisu funkce, ale budeme hledat změnu
-funkce na zadaném intervalu.
-
-```{prf:definition} Newtonův určitý integrál
-:nonumber:
- Buď $f$ funkce a $F$ její
-primitivní funkce na intervalu $I$. Buď $[a,b]\subset I$ podinterval v
-$I$. *Určitým integrálem funkce $f$ na intervalu $[a,b]$* rozumíme
-veličinu označenou a definovanou vztahem $$\int_a^b f(x)\mathrm
-dx:=F(b)-F(a).$$
-```
-
-
-**Označení.** Výraz $F(b)-F(a)$, tj. změnu funkce $F(x)$ na intervalu
-$[a,b]$, označujeme také $[F(x)]_a^b$. Tento zápis se často používá
-jako mezivýpočet při výpočtu určitého integrálu.
-$$\int_0^1 x^2 \,\mathrm dx=\left[\frac 13 x^3\right]_0^1=\frac 13 (1)^3 -\frac 13 (0)^3=\frac 13$$
-
-```{prf:theorem} Linearita určitého integrálu
-:nonumber:
- Určitý integrál zachovává
-součet a násobení konstantou. Tedy pro libovolné funkce $f$, $g$ a
-libovolnou konstantu $c$ platí $$
-\begin{aligned}
-  \int_a^b f+g\,\mathrm dx&=\int_a^b f\,\mathrm dx + \int_a^b g\,\mathrm dx,\\
-  \int_a^b cf\,\mathrm dx&=c\int_a^b f\,\mathrm dx.
-\end{aligned}
-$$
-```
-
-
-Snadným důsledkem definice určitého integrálu je následující věta.
-
-```{prf:theorem} Záměna mezí a rovnost mezí v určitém integrálu
-:nonumber:
- Platí $$
-\begin{aligned}
-  \int _a^a f(x)\,\mathrm dx&=0,\\
-  \int _a^b f(x)\,\mathrm dx&=-  \int _b^a f(x)\,\mathrm dx.
-\end{aligned}
-$$
-```
-
-
-### Změna funkce z rychlosti změny (časová změna teploty)
+**Změna funkce z rychlosti změny (časová změna teploty)**
 
 *Uvažujme těleso, jehož teplota klesá známou rychlostí. Derivace teploty podle času je 
 $\frac{\mathrm dT}{\mathrm dt}=-0.1 e^{-0.01 t} \,{}^\circ \mathrm
@@ -308,7 +422,7 @@ C/\mathrm{min}.$ Chceme určit pokles teploty za první hodinu a pokles teploty 
 
 Neurčitý integrál
 $$\int - 0.1 e^{-0.01t} \,\mathrm dt=10 e^{-0.01t}+C$$
-jsme vypočítali v podkapitole s neurčitým integrálem. Potřebovali jsme
+jsme vypočítali výše. Potřebovali jsme
 ještě znát počáteční hodnotu teploty a našli jsme teplotu jako funkci
 času.
 
@@ -325,38 +439,15 @@ Za druhou hodinu bude změna teploty
 
 [Online výpočet (Sage).](https://sagecell.sagemath.org/?z=eJwrSyzSUC9R1-TlStMo0VSwVdA10DNU0FJIrSjQADINDLVKgHIFRZl5JQoaQCI1vSixJFUDpFhHo0THQMfMQFMTnwozAx1DI5AaANtfHHM=&lang=sage&interacts=eJyLjgUAARUAuQ==)
 
-Integrování určitým integrálem si také můžete procvičit v následujících cvičeních.
-
-`ww2:problems/integraly_vypocet/urcity_int_01.pg`
-
-`ww2:problems/integraly_vypocet/urcity_int_02.pg`
-
-`ww2:problems/integraly_vypocet/urcity_int_04.pg`
 
 \fi
 
-```{prf:remark} Změna veličiny vypočtená pomocí rychlosti
-:nonumber:
- Pokud se veličina $f(t)$ mění v časovém intervalu od $t=a$ do $t=b$ rychlostí $r(t)$, je změna veličiny $f$ za tento časový interval rovna $$\Delta f=f(b)-f(a)=\int_a^b r(t)\,\mathrm dt.$$
-```
+````
 
-
-\iffalse
-
-Slovní úlohy kde se hledaná veličina mění nekonstantní rychlostí jsou v následujících dvou cvičeních (první je s volbou z nabízených odpovědí).
-
-`ww2:problems/integraly_pouziti/strom.pg`
-
-`ww2:problems/integraly_pouziti/cisterna.pg`
-
-`ww2:problems/integraly_pouziti/urcity_int_termohrnek.pg`
-
-\fi
-
-
-````{prf:algorithm} Změna funkce z rychlosti změny (prostorová změna teploty)
+````{prf:algorithm} Tok tepla válcovou izolací a proudění podzemní vody
 :class: dropdown
 
+**Změna funkce z rychlosti změny (prostorová změna teploty)**
 
 \iffalse
 
@@ -393,16 +484,17 @@ později.
 Stejný princip funguje pro libovolné ustálené proudění radiálním směrem při konstantní materiálové charakteristice. Stejný přístup je možné použít pro proudění podzemní vody popsané Darcyho zákonem (namísto Fourierova zákona) pro zvodeň namísto izolace (zvodeň je prostor kde se nachází a teče podzemní voda, tj. něco jako podzemní rybník nebo řeka zasypaná pískem nasáklým vodou) a piezometrickou výšku $h$ namísto teploty (piezometrická výška udává, jak vysoko vystoupá voda ve zkušebním vrtu). Pokud máme zvodeň s napjatou hladinou (voda je pod tlakem sevřena mezi dvěma nepropustnými vrstvami), je vodivost konstantní. Rovnice popisující tuto situaci má tvar $$h-h_0=\frac{Q}{2\pi T}\ln \frac r{r_0}$$ a nazývá se [Thiemova rovnice](https://en.wikipedia.org/wiki/Aquifer_test#Steady-state_Thiem_solution).
 
 Pokud sledujeme prostup tepla izolací, jejíž teplotní vodivost se mění s teplotou, není veličina $k$ konstantní a proto výše uvedený postup není možné realizovat a odvozený vzorec pro takový případ neplatí. Stejná situace nastává u podzemní vody a proudění s volnou hladinou (není horní nepropustná vrstva zvodně). Takové úlohy vedou na jinou problematiku, kterou se naučíme řešit v kapitole s diferenciálními rovnicemi.
-
-````
-
 ```{prf:remark} Změna veličiny vypočtená pomocí (jednodimenzionálního) gradientu
 :nonumber:
  Pokud se veličina $f$ mění podél přímky v závislosti na veličině $x$ na intervalu od $x=a$ do $x=b$ rychlostí $r(x)$ (tj. $r(x)=\frac{\mathrm df(x)}{\mathrm dx}$), je změna veličiny $f$ na intervalu $[a,b]$ rovna $$\Delta f=f(b)-f(a)=\int_a^b r(x)\,\mathrm dx.$$
 ```
 
+````
 
-### Další motivace
+````{prf:algorithm} Kdy selhávají středoškolské vzorce
+:class: dropdown
+
+**Další motivace**
 
 Ze středoškolské fyziky dobře známe vzorce pro dráhu, práci a tlakovou
 sílu. Ovšem jenom v extrémně pěkných případech.
@@ -458,64 +550,12 @@ Obsah pod konstantní funkcí.
   v následujícím k definici druhého typu určitého integrálu
   (Riemannova).
 
-## Určitý integrál (Riemannův)
+````
 
-https://youtu.be/iKG-4g864Q4
-
-manimp:UrcityIntegral|Určitý integrál dokáže nahradit součin v případě, že koeficient násobící měnící se veličinu není konstantní.
-
-<div class='obtekat'>
-
-```{figure} 1.png
-Obsah pod konstantní funkcí.
-```
-
-```{figure} 2.png
-Obsah pod funkcí po částech konstantní.
-```
-
-```{figure} 3.png
-Obsah pod obecnou funkcí je $\int_a^b f(x)\,\mathrm dx$.
-```
-
-</div>
-
-**Úloha 1.** Snadným důsledkem vzorce pro obsah obdélníka je obsah
-obrazce mezi grafem konstantní funkce a osou $x$. $$S=f\Delta x$$
-
-**Úloha 2.** Obsah pod funkcí složené ze dvou konstantních funkcí
-napojených na sebe se vypočte jako součet obsahů dvou
-obdélníků. $$S=f_1\Delta x_1+f_2\Delta x_2$$ Toto se dá snadno
-zobecnit na libovolný počet intervalů a pro libovolnou po částech
-konstantní funkci.
-
-Prostředky matematické analýzy je možné "zjemňovat dělení do
-nekonečna", přesněji, můžeme použít limitní přechod podobný limitnímu
-přechodu, který v definici derivace převedl podíl (průměrnou
-rychlost) na derivaci (okamžitou rychlost). Díky tomu není nutné se
-omezovat na po částech konstantní funkce, ale postup bude fungovat i
-pro velmi obecné funkce. Výsledným produktem je Riemannův
-integrál.
-
-Riemannův integrál je velmi názorný, ale poměrně obtížně se
-počítá, pokud postupujeme přímo podle definice. Pokud však je funkce v
-určitém smyslu pěkná (má primitivní funkci na intervalu, který uvnitř
-obsahuje interval $[a,b]$) jsou Riemannův a Newtonův integrál
-stejné. Proto mezi nimi nerozlišujeme, používáme jeden pojem **určitý
-integrál** a počítáme jej pomocí definice Newtonova integrálu. Obsah
-obrazce pod křivkou $f(x)$ je roven $$S=\int_a^b f(x)\,\mathrm dx.$$
-
-V teorii Riemannova integrálu má vzorec
-$$\int_a^b f(x)\mathrm dx=\left[F(x)\right]_a^b=F(b)-F(a)$$
-postavení věty nazývané **Newtonova–Leibnizova věta** a je to věta
-udávající, jak vypočteme určitý integrál pomocí neurčitého. Zajímavé
-je, že v některých případech je vhodné postupovat naopak a určit
-neurčitý integrál pomocí integrálu určitého, což si ukážeme v
-následující přednášce.
-
-````{prf:algorithm} Nasčítání příspěvků k celkové dráze
+````{prf:algorithm} Dráha pohybu proměnnou rychlostí
 :class: dropdown
 
+**Nasčítání příspěvků k celkové dráze**
 
 \iffalse
 
@@ -545,8 +585,10 @@ Při pohybu proměnnou rychlostí je dráha integrálem rychlosti. Zdroj: pixaba
 
 ````
 
-````{prf:algorithm} Nasčítání příspěvků k celkové síle na přehradu
+````{prf:algorithm} Celková síla vody na přehradu
 :class: dropdown
+
+**Nasčítání příspěvků k celkové síle na přehradu**
 
 \iffalse
 
@@ -599,8 +641,10 @@ označíme $H$.
 
 ````
 
-````{prf:algorithm} Nasčítání příspěvků k celkovému toku potrubím
+````{prf:algorithm} Celkový tok potrubím
 :class: dropdown
+
+**Nasčítání příspěvků k celkovému toku potrubím**
 
 \iffalse
 
@@ -647,8 +691,10 @@ trubice. Proto je $\frac {v_{max}}2$ nazývána střední profilová rychlost pr
 
 ````
 
-````{prf:algorithm} Nasčítání příspěvků k celkovému momentu setrvačnosti tyče
+````{prf:algorithm} Moment setrvačnosti tyče
 :class: dropdown
+
+**Nasčítání příspěvků k celkovému momentu setrvačnosti tyče**
 
 \iffalse
 
@@ -718,20 +764,27 @@ integrálem, ale závisí na poloze tyče vzhledem k ose otáčení.
 
 ## Shrnutí, hlavní myšlenky
 
-\iffalse
+* Neurčitý integrál hledá veličinu ze zadané rychlosti její změny. Výsledek je dán až na konstantu, kterou určí výchozí stav.
+* Určitý integrál rychlosti je celková změna veličiny. Výchozí stav k němu nepotřebujeme.
+* Určitý integrál je také limitou součtu mnoha malých příspěvků. Nahrazuje součin tam, kde jeden z činitelů není konstantní.
+* Ohybový moment je součet účinků síla krát rameno. Určuje zakřivení police a dvojí integrací z něj dostaneme průhyb.
+* Integrační konstanty u police určují okrajové podmínky. Vyjadřují, jak je police uložená.
 
-<div class='obtekat'>
+**Ke zkoušce** si odneste integrál mocniny a exponenciály, určení konstanty z výchozího stavu, výpočet změny určitým integrálem a význam všech tří kroků výpočtu průhybu. Odvození průhybu nemusíte umět zpaměti, máte mu ale rozumět.
 
-```{figure} ../message.jpg
-A jaká je hlavní message? Zdroj: pixabay.com
+### Vzorové otázky
+
+1. Proč potřebujeme k výpočtu teploty počáteční hodnotu, ale k výpočtu její změny ne?
+1. Lak vytéká z trysky rychlostí $r(t)$ v mililitrech za sekundu. Co znamená $\int_0^{30}r(t)\,\mathrm dt$ a jakou má jednotku?
+1. Vypočtěte $\int_0^2(3x^2+1)\,\mathrm dx$.
+1. Kolik okrajových podmínek potřebuje rovnice $EIy^{(4)}=q$? Které to jsou u volně položené a které u vetknuté police?
+1. Kde je u volně položené police největší ohybový moment a kde nulový? Co z toho plyne pro umístění spoje desky z kusů?
+
+```{admonition} Odpovědi
+:class: dropdown
+1. Rychlost říká jen to, jak se teplota mění. Změnu z ní vypočítáme, ale odkud změna začala, je samostatná informace. Při výpočtu změny se integrační konstanta odečte.
+1. Objem laku, který vyteče za prvních 30 sekund. Jednotkou je mililitr, protože násobíme mililitry za sekundu sekundami.
+1. $\left[x^3+x\right]_0^2=8+2=10$.
+1. Čtyři. U volně položené $y=y''=0$ na obou koncích, u vetknuté $y=y'=0$ na obou koncích.
+1. Největší je uprostřed, nulový na podpěrách. Spoj je vhodné umístit co nejblíže k podpěře, kde je namáhán nejméně ohybem.
 ```
-
-</div>
-
-\fi
-
-* Někdy máme zadánu rychlost, s jakou se mění veličina a potřebujeme znát funkční předpis pro tuto veličinu, tj. hodnotu v libovolném čase.  To je úloha inverzní k derivaci a řeší ji neurčitý integrál.
-* Při zadané rychlosti změny není možné bez zadání výchozího stavu určit hodnotu veličiny, která se mění. Je možné vypočítat jenom změnu této veličiny za určitý časový úsek (Newtonův určitý integrál) anebo je řešení dáno až na počáteční stav vyjádřený integrační konstantou v neurčitém integrálu.
-* Někdy potřebujeme veličinu, která nás zajímá, najít posčítáním nekonečně mnoha příspěvků. Toto je v situaci, kdy se "za běhu" mění parametry úlohy, například se během pohybu mění rychlost pohybu. V tomto případě používáme Riemannův určitý integrál, který je definovaný jinak než Newtonův, ale v prakticky zajímavých úlohách se počítá stejně.
-* Další aplikací procesu opačného k derivování je úloha, kdy jsou vlastnosti křivky popsány pomocí derivace a hledáme rovnici pro tuto křivku. Příkladem jsou úlohy ve stavitelství a studiu materiálu (ohybová čára nosníku).
-

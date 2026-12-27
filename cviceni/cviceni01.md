@@ -1,10 +1,9 @@
-# Výpočet derivací
+# Výpočet derivací a rychlost změny
 
->  * Derivaci budeme chápat jako zobrazení, které funkci přiřadí jinou funkci. Proč je tak nesmírně užitečná, zjistíme v následujících týdnech.
->  * Naučíte se derivovat jednoduché funkce (mocninné funkce, další základní elementární funkce a složené funkce). Nejsou nutné žádné předchozí znalosti, budete potřebovat pouze vzorce pro derivování a spoustu cviku.
->  * Naučíte se interpretovat derivaci jako rychlost růstu v různých kontextech, kdy veličina závisí na čase, případně na jiné veličině.
->  * Naučíte se ze známého vzorce mezi dvěma veličinami odvodit vzorec dávající do souvislosti rychlosti změn těchto veličin.
->  * [Zde jsou numerické výpočty](https://gist.github.com/robert-marik/9807f45acd8e4c522472749d73bb5b46) k některým příkladům v jazyce Python.
+> * Naučíme se derivovat jednoduché funkce pomocí vzorců. Potřebujeme jen tabulku a cvik.
+> * Budeme derivaci číst jako rychlost změny a určovat její jednotku.
+> * Ze vztahu mezi veličinami odvodíme vztah mezi rychlostmi jejich změn.
+> * [Zde jsou numerické výpočty](https://gist.github.com/robert-marik/9807f45acd8e4c522472749d73bb5b46) k některým příkladům v jazyce Python.
 
 ## Základní vzorce.
 
@@ -71,7 +70,95 @@ Určete derivace následujících funkcí, kde $a,b,\mu\in\mathbb{R}$.
 
 ```
 
-## Růst ryby
+## Chladnutí výlisku
+
+Výlisek po vyjmutí z lisu chladne podle funkce $$T=20+100e^{-0{,}05t},$$ kde $T$ je teplota ve stupních Celsia a $t$ čas v minutách.
+
+1. Vypočtěte derivaci a určete její jednotku.
+1. Jak rychle výlisek chladne na začátku a jak rychle po dvaceti minutách?
+1. Ověřte, že rychlost chladnutí je úměrná rozdílu teploty výlisku a teploty okolí.
+
+```{prf:example} Řešení
+:class: dropdown
+:nonumber:
+
+1. $\frac{\mathrm dT}{\mathrm dt}=100\cdot(-0{,}05)e^{-0{,}05t}=-5e^{-0{,}05t}$ ve stupních Celsia za minutu.
+1. Pro $t=0$ je derivace $-5$, výlisek chladne rychlostí $5\,^\circ\mathrm C$ za minutu. Pro $t=20$ je derivace $-5e^{-1}\approx -1{,}84$, výlisek chladne rychlostí asi $1{,}8\,^\circ\mathrm C$ za minutu.
+1. Ze zadání je $T-20=100e^{-0{,}05t}$. Proto $\frac{\mathrm dT}{\mathrm dt}=-0{,}05\cdot 100e^{-0{,}05t}=-0{,}05(T-20)$.
+
+```
+
+## Deformace sloupku regálu
+
+Body svislého sloupku délky $3\,\mathrm m$ se po zatížení posunou o $$u(x)=0{,}3x-0{,}05x^2,$$ kde $x$ je vzdálenost od uchyceného konce v metrech a $u$ je posunutí v milimetrech.
+
+1. Najděte deformaci $\varepsilon=\frac{\mathrm du}{\mathrm dx}$ jako bezrozměrné číslo.
+1. Kde je deformace největší a kde nulová? Kde je největší posunutí?
+1. Jaké je napětí v místě největší deformace, je-li $E=10\,000\,\mathrm{MPa}$?
+
+```{prf:example} Řešení
+:class: dropdown
+:nonumber:
+
+1. $\varepsilon=0{,}3-0{,}1x$ v milimetrech na metr. Bezrozměrně $\varepsilon=(0{,}3-0{,}1x)\cdot 10^{-3}$.
+1. Deformace klesá, největší je u uchycení, $\varepsilon(0)=0{,}3\cdot 10^{-3}$. Na volném konci je $\varepsilon(3)=0$. Posunutí je největší na volném konci, $u(3)=0{,}9-0{,}45=0{,}45\,\mathrm{mm}$.
+1. $\sigma=E\varepsilon=10\,000\cdot 0{,}0003=3\,\mathrm{MPa}$.
+
+```
+
+## Mezní náklady na židli
+
+Náklady na výrobu $x$ židlí v korunách jsou $$C(x)=20\,000+800x-0{,}5x^2,\qquad 0\leq x\leq 300.$$
+
+1. Určete derivaci pro $x=100$, její jednotku a význam.
+1. Porovnejte ji s přesnou cenou sto první židle.
+1. Jaké jsou průměrné náklady na jednu židli při výrobě sta kusů? Proč se liší od mezních?
+
+```{prf:example} Řešení
+:class: dropdown
+:nonumber:
+
+1. $C'(x)=800-x$, takže $C'(100)=700$ korun na židli. Při stokusové výrobě zvýší další židle náklady přibližně o $700$ korun.
+1. $C(101)-C(100)=95\,699{,}5-95\,000=699{,}5$ koruny. Derivace dává téměř stejný výsledek jednodušším výpočtem.
+1. $\frac{C(100)}{100}=\frac{95\,000}{100}=950$ korun. Průměr zahrnuje i pevné náklady $20\,000$ korun, které se s další židlí nemění.
+
+```
+
+## Skvrna od mořidla
+
+Rozlité mořidlo vytváří kruhovou skvrnu. V okamžiku, kdy je poloměr $5\,\mathrm{cm}$, roste poloměr rychlostí $0{,}2\,\mathrm{cm}$ za minutu. Jak rychle roste plocha skvrny?
+
+```{prf:example} Řešení
+:class: dropdown
+:nonumber:
+
+Plocha je $S=\pi r^2$ a poloměr se mění s časem. Podle řetězového pravidla
+$$\frac{\mathrm dS}{\mathrm dt}=\frac{\mathrm dS}{\mathrm dr}\frac{\mathrm dr}{\mathrm dt}=2\pi r\frac{\mathrm dr}{\mathrm dt}=2\pi\cdot 5\cdot 0{,}2\approx 6{,}3\,\mathrm{cm}^2/\mathrm{min}.$$
+
+```
+
+## Zápis děje pomocí derivace: sušení
+
+Vlhkost dílce $u$ v procentech klesá rychlostí úměrnou rozdílu mezi okamžitou vlhkostí a rovnovážnou vlhkostí $8\,\%$. Při vlhkosti $30\,\%$ klesá rychlostí $2{,}2\,\%$ za den.
+
+1. Zapište děj pomocí derivace.
+1. Určete konstantu úměrnosti.
+1. Jak rychle dílec schne při vlhkosti $12\,\%$?
+
+```{prf:example} Řešení
+:class: dropdown
+:nonumber:
+
+1. Rychlost růstu vlhkosti je $\frac{\mathrm du}{\mathrm dt}$. Protože vlhkost klesá, je $\frac{\mathrm du}{\mathrm dt}=-k(u-8)$, kde $k>0$.
+1. $2{,}2=k(30-8)$, odkud $k=0{,}1\,\mathrm{den}^{-1}$.
+1. $0{,}1\cdot(12-8)=0{,}4\,\%$ za den. Dosušování je mnohem pomalejší než začátek sušení.
+
+```
+
+## Další úlohy
+
+````{prf:algorithm} Růst ryby
+:class: dropdown
 
 \iffalse 
 
@@ -106,7 +193,10 @@ Zadaná funkce vyjadřující závislost délky na čase je polynom. Použitím 
 
 ```
 
-## Bazální metabolismus
+````
+
+````{prf:algorithm} Bazální metabolismus
+:class: dropdown
 
 \iffalse
 
@@ -131,7 +221,10 @@ _Zpracováno podle Monteith, Unsworth: Principles of Environmental Physics. Tady
 Pro výpočet si stačí uvědomit, že funkce je konstantním násobkem mocninné funkce a umíme ji tedy zderivovat podle pravidla pro derivaci konstantního násobku a pravidla pro derivaci mocninné funkce. Derivace je $$\frac {\mathrm dM}{\mathrm dW}=\frac {\mathrm d}{\mathrm dW}(AW^n)=nAW^{n-1}$$ podle pravidla pro derivaci konstantního násobku a pro derivaci mocniny. Jednotka derivace je stejná, jako bychom místo derivování dělili, tj. watt na kilogram, $$\left[\frac {\mathrm dM}{\mathrm dW}\right]=\frac{\mathrm W}{\mathrm {kg}}.$$ Derivace udává rychlost, s jakou se projeví změna hmotnosti na bazálním metabolismu. Je to nárůst bazálního metabolismu způsobený nárůstem hmotnosti a přepočtený na jednotkovou změnu hmotnosti. Přibližně také změna bazálního metabolismu ve wattech při změně hmotnosti o kilogram u velkých živočichů nebo v miliwattech při změně hmotnosti o gram u drobných živočichů. Například u malých ptáčků nemá smysl uvažovat nárůst hmotnosti o kilogram a pro interpretaci raději přejdeme k jednotkám tisíckrát menším.
 ```
 
-## Mezní náklady (marginal cost)
+````
+
+````{prf:algorithm} Mezní náklady na výrobu letadel
+:class: dropdown
 
 \iffalse 
 
@@ -167,7 +260,10 @@ $$C'(x)=\frac{2}{\sqrt{4x+4}}.$$ Ve druhém případě máme zlomek s konstantn�
 
 ```
 
-## Vzdálenost k horizontu
+````
+
+````{prf:algorithm} Vzdálenost k horizontu
+:class: dropdown
 
 \iffalse 
 
@@ -193,7 +289,10 @@ $$\frac{\mathrm dH}{\mathrm dh}(5)=0.7983 \times \frac {1000\, \mathrm{m}}{\math
 
 ```
 
-## Rychlost s jakou roste obsah kruhu
+````
+
+````{prf:algorithm} Požár: rychlost, s jakou roste obsah kruhu
+:class: dropdown
 
 \iffalse 
 
@@ -231,7 +330,10 @@ $$\frac{\mathrm dS}{\mathrm dt} = 2\pi \times 50 \times 1.5 \approx 471 \,\mathr
 
 ```
 
-## Sůl nad zlato
+````
+
+````{prf:algorithm} Sůl nad zlato
+:class: dropdown
 
 \iffalse 
 
@@ -260,8 +362,11 @@ Hromada roste do výšky rychlostí 5.3 centimetru za minutu.
 <a href="https://sagecell.sagemath.org/?z=eJx9kk2P0zAQhu-R8h9Gu4dNUFRaAUff9sANxKEHqoLceLp2k9iV7RjFvx7HH0u3AnLKfD3zzowtcVQ3T_aphbvvEb5qNaGUFGwHPTV1xcl5lr0VSjYP_KGTVL8Ysmtj8n4xA4ULHRSEpKFHuCCTCNcEwbra31Tv76q_nC44_bdaKydFj2Tf2JaQ3fuP8A4aHoz2x4ci-FvKgQm9ABWRFFwQpuZb9iTWcea6Mlz9albgX4b_rk6aejFFDTAoabUaZ_CUUbmA80pjH0Nrm7qqq0f4rJhUdolepgz1KEX4gSy9roqTHHicYrv5tO2YOJ-jiC65trtjVlbS24R_Ri0cDeNlHlwVGzGPwnKQRFzOCMSCyuGM2i8azaquoJznI7KwrwFyqgD-pkEqIEaNDl9x3SG240n98R_0DrJ9mhmCQS_p1IFHGCxq5Aqm2ayLDpfCEQerHLWwgq6aunA6YzWVc7DcjWJfSHMXOUt4MbnPlIdOVhDF-E9mSTIP2-NGc9O8bmaNlQ2HhbNVSThaGTFdHIGn44ZFLD0flbEkVm7MfDL3l_rzdpy3lKf3WOomUeRlR_sb5Qknag==&lang=sage&interacts=eJyLjgUAARUAuQ==">Sage výpočet</a> (v tomto jednoduchém případě spíše jako ukázka zápisu, než jako nástroj pro urychlení výpočtu)
 
 ```
-	
-## Rychlost s jakou roste obsah kruhu II
+
+````
+
+````{prf:algorithm} Růst města: rychlost, s jakou roste obsah kruhu
+:class: dropdown
 
 \iffalse 
 
@@ -307,4 +412,223 @@ a výsledek je stejný jako v předchozím postupu.
 
 ```
 
+````
 
+````{prf:algorithm} Chladnutí místnosti: sestavení modelu
+:class: dropdown
+
+\iffalse
+
+```{figure} room.jpg
+pixabay.com
+```
+
+\fi
+
+Newtonův zákon ochlazování je možné použít pro tělesa, u nichž teplota je ve všech místech stejná a efekty spojené s vedením tepla jsou zanedbatelné. Takové objekty charakterizujeme nízkým Biotovým číslem (naučíte se v navazujících předmětech jako Fyzikální vlastnosti dřeva). Předpokládejme, že nevytápěná místnost tyto podmínky splňuje.
+
+Teplota v místnosti, kde se přestalo topit při teplotě
+$T=23^\circ\mathrm{C}$, se mění tepelnou výměnou s okolím. Rychlost,
+s jakou teplota místnosti v zimě klesá, je úměrná rozdílu teplot
+v místnosti a venku. Vyjádřete toto pozorování kvantitativně pomocí
+derivací. Sestavíte tím matematický model popisující pokles teploty
+v této místnosti.
+
+_V tomto příkladu se učíme, že tam, kde se pracuje s rychlostmi změn, hraje při kvantitativním popisu roli derivace. Ze střední školy známe tvary fyzikálních zákonů a vztahů v omezené platnosti, kdy se rychlost nemění (jako například  rovnoměrný pohyb) nebo mění jenom velmi speciálním způsobem (jako například  rovnoměrně zrychlený pohyb). Pomocí derivací tato omezení středoškolské fyziky padají._
+
+```{prf:example} Řešení
+:class: dropdown
+:nonumber:
+
+Je-li $T$ teplota a $t$ čas, je veličina $\frac{\mathrm dT}{\mathrm dt}$ rychlost, s jakou roste teplota a veličina $-\frac{\mathrm dT}{\mathrm dt}$ rychlost, s jakou teplota klesá. Podle předpokladů platí
+$$
+  -\frac{\mathrm dT}{\mathrm dt}=k(T-T_{\text{venku}})
+$$
+a model má tvar
+$$
+  \frac{\mathrm dT}{\mathrm dt}=-k(T-T_{\text{venku}}),\quad T(0)=23^\circ\mathrm{C}
+$$
+kde $k$ je konstanta úměrnosti a $T_{\text{venku}}$ teplota venku.
+
+*Poznámka:* K dispozici je [počítačová simulace](https://gist.github.com/robert-marik/b7a8a893ffbdd248081314e30b73a2b7) pro vizualizaci řešení. 
+
+```
+
+````
+
+````{prf:algorithm} Logistická rovnice: využívání přírodních zdrojů
+:class: dropdown
+
+\iffalse
+
+```{figure} lov.jpg
+pixabay.com
+```
+
+\fi 
+
+Při modelování růstu populace o velikosti $x(t)$ často pracujeme s populací žijící v prostředí s omezenou úživností (nosnou kapacitou). Často používáme model $$\frac{\mathrm d x}{\mathrm dt}=rx\left(1-\frac xK\right),$$
+kde $r$ a $K$ jsou parametry modelu (reálné konstanty).  Nakreslete
+graf funkce $f(x)=rx\left(1-\frac xK\right)$ a ověřte, že pro velká
+$x$ je $f(x)$ záporné a velikost populace proto klesá. Pokud populaci
+lovíme konstantní rychlostí, sníží se pravá strana o konstantu, kterou
+označíme $h$. Ukažte, že pro intenzivní lov bude pravá strana rovnice
+pořád záporná a intenzivní lov tak způsobí vyhubení populace. Dá se
+najít kritická hodnota lovu oddělující vyhynutí populace a její
+trvalé přežívání?
+
+_Toto je asi nejdůležitější rovnice pro modelování biologických jevů. Používá se při modelování vývoje obnovitelných zdrojů a bývá modifikována pro konkrétní případy podle toho, jak populace interaguje s okolím._
+
+```{prf:example} Řešení
+:class: dropdown
+:nonumber:
+
+Funkce $f(x)=rx\left(1-\frac xK\right)$ je kvadratická funkce s nulovými body $x=0$ a $x=K$, vrcholem uprostřed mezi nulovými body (tj. pro $x=\frac K2$) a parabola je otočená vrcholem nahoru. Proto je napravo od $x=K$ záporná. To odpovídá tomu, že populace s velikostí přesahující nosnou kapacitu v dlouhodobém horizontu vymírá.
+
+Funkce $f_h(x)=rx\left(1-\frac xK\right)-h$ vznikne posunutím funkce $f(x)=rx\left(1-\frac xK\right)$ o $h$ dolů. Pokud posuneme hodně, dostane se celá parabola pod osu $x$ a funkce bude pořád záporná. Kritická hodnota je v situaci, kdy mizí možnost, že $f_h(x)$ má body, kde je kladná a populace se může rozvíjet. To nastane,  pokud se vrchol paraboly dostane na osu $x$, tj. $h$ je rovno funkční hodnotě funkce $f(x)$ v bodě $x=\frac K2.$
+
+```
+
+````
+
+````{prf:algorithm} Populace jelenů
+:class: dropdown
+
+\iffalse
+
+```{figure} deer.jpg
+pixabay.com, autor Free-Photos
+```
+
+\fi
+
+Populace jelenů v národním parku přibývá rychlostí 10\% za
+rok. Správa parku každý rok odebere 50 jedinců. Napište
+matematický model pro velikost populace jelenů v tomto parku.
+
+```{prf:example} Řešení
+:class: dropdown
+:nonumber:
+
+Je-li $x$ velikost populace jelenů, platí
+$$
+  \frac{\mathrm dx}{\mathrm dt}=0.10 x-50, 
+$$
+kde $t$ je čas v letech.
+
+```
+
+````
+
+````{prf:algorithm} Hrubý model chřipkové epidemie
+:class: dropdown
+
+Rychlost, s jakou roste počet nemocných chřipkou, je úměrná současně
+počtu nemocných a počtu zdravých jedinců. Sestavte model takového
+šíření chřipky.
+
+_Toto je současně model popisující šíření informace v populaci, stačí si místo chřipky představit nějakou informaci předávanou mezi lidmi (sociální difuze)._
+
+```{prf:example} Řešení
+:class: dropdown
+:nonumber:
+
+Je-li $M$ velikost populace a $y$ počet nemocných, je v populaci $M-y$ zdravých a model má tvar
+$$\frac{\mathrm dy}{\mathrm dt}=ky(M-y).$$
+
+```
+
+````
+
+````{prf:algorithm} Ropná skvrna
+:class: dropdown
+
+\iffalse
+
+```{figure} olej.jpg
+pixabay.com
+```
+
+\fi
+
+Kruhová ropná skvrna na hladině se rozšiřuje
+tak, že její poloměr jako funkce času roste rychlostí, která je
+nepřímo úměrná druhé mocnině poloměru. Vyjádřete proces kvantitativně
+pomocí derivací.
+
+```{prf:example} Řešení
+:class: dropdown
+:nonumber:
+
+Je-li $r$ poloměr, je $r^2$ druhá mocnina a protože se jedná o nepřímou úměrnost, platí
+$$\frac{\mathrm dr}{\mathrm dt}=\frac{k}{r^2}.$$
+
+Konstanta úměrnosti $k$ vyjadřuje číselně rychlost růstu skvrny o jednotkovém poloměru. 
+
+```
+
+````
+
+````{prf:algorithm} Model učení
+:class: dropdown
+
+Rychlost učení (tj. časová změna objemu
+osvojené látky nebo procento z maximální manuální zručnosti) je úměrná
+objemu dosud nenaučené látky. Vyjádřete proces kvantitativně pomocí
+derivací.
+
+```{prf:example} Řešení
+:class: dropdown
+:nonumber:
+
+Je-li $L$ objem naučené látky a $L_{\max}$ maximální objem látky, kterou je možné se naučit, je objem dosud nenaučené látky $L_{\max}-L$ a model má tvar
+$$\frac{\mathrm dL}{\mathrm dt}=k (L_{\max}-L).$$
+
+```
+
+````
+
+````{prf:algorithm} Derivace podle různých proměnných
+:class: dropdown
+
+<div class="shorten" data-text="Volitelně další derivace.">
+
+Určete derivace následujících funkcí jedné proměnné. Ostatní veličiny jsou parametry. Pokud v zadaném vzorci odhalíte vztah mezi veličinami známý ze středoškolské geometrie, pokuste se najít odpovídající interpretaci derivace.
+
+1.  $V(r)=\frac 43\pi r^3$ 
+1.  $S(r)=4\pi r^2$ 
+1.  $A(r)=\pi r^2$
+1.  $V(h)=\frac 13 \pi r^2h$
+1.  $S(a)=6a^2$
+1.  $U(v)=\frac 12 mv^2$
+1.  $V(r)=\frac {a}{r^2}$  
+1.  $f(y)=ae^{by}$
+1.  $S(r)= 2\pi r^2 + 2\pi r h$
+1.  $S(h)= 2\pi r^2 + 2\pi r h$
+1.  $S(a)= \frac 12(a+c)v$
+1.  $L(r)= 2\pi r$
+
+_V tomto příkladě se učíme mimo jiné derivovat i podle jiné proměnné než podle $x$. To je nezbytné pro aplikace. Abychom nebyli fixováni na proměnnou $x$, je vhodné se učit vzorce pro derivování vyjadřovat slovně a bez jména konkrétní proměnné._
+
+```{prf:example} Řešení
+:class: dropdown
+:nonumber:
+
+1.  $\frac{\mathrm dV}{\mathrm dr}=4\pi r^2$, rychlost změny objemu koule při změnách poloměru, tj. změna objemu koule vztažená k jednotkové změně poloměru
+1.  $\frac{\mathrm dS}{\mathrm dr}=8\pi r$, rychlost změny povrchu koule při změnách poloměru, tj. změna povrchu koule vztažená k jednotkové změně poloměru
+1.  $\frac{\mathrm dA}{\mathrm dr}=2\pi r$, rychlost změny obsahu kruhu při změnách poloměru, tj. změna obsahu kruhu vztažená k jednotkové změně poloměru
+1.  $\frac{\mathrm dV}{\mathrm dh}=\frac 13\pi r^2$, rychlost změny objemu kužele při změnách výšky, tj. změna objemu kužele vztažená k jednotkové změně výšky při zachovaném poloměru podstavy
+1.  $\frac{\mathrm dS}{\mathrm da}=12a$, změna povrchu krychle vyvolaná jednotkovou změnou délky hrany krychle
+1.  $\frac{\mathrm dU}{\mathrm dv}=mv$ 
+1.  $\frac{\mathrm dV}{\mathrm dr}=-2\frac{a}{r^3}$
+1.  $\frac{\mathrm df}{\mathrm dy}=abe^{by}$
+1.  $\frac{\mathrm dS}{\mathrm dr}=4\pi r+2\pi h$, 
+1.  $\frac{\mathrm dS}{\mathrm dh}=2\pi r$, 
+1.  $\frac{\mathrm dS}{\mathrm da}=\frac 12v$,
+1.  $\frac{\mathrm dL}{\mathrm dr}=2\pi$, 
+
+```
+
+</div>
+
+````

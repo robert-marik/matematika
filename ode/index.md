@@ -1,12 +1,269 @@
-# Diferenciální rovnice 
+# Diferenciální rovnice
+
+```{admonition} O čem je tato přednáška
+**Otázka z praxe.** Dílec s vlhkostí $30\,\%$ schne v sušárně, kde se vlhkost dřeva ustálí na $10\,\%$. Po pěti dnech má $20\,\%$. Kdy bude mít $12\,\%$ a bude možné ho opracovat?
+
+Po této přednášce budete umět
+
+* zapsat slovní popis děje jako diferenciální rovnici,
+* vyřešit jednoduchou rovnici separací proměnných,
+* poznat bez řešení, kde se děj ustálí a zda je rovnováha stabilní,
+* spočítat přibližné řešení Eulerovou metodou, na které stojí simulační programy.
+```
 
 https://youtu.be/gU6ClJwLFs0
 
-> V této přednášce se seznámíme s diferenciálními rovnicemi. To není nic jiného, než správný název pro to, čemu jsme dříve říkali matematické modely formulované pomocí derivace. Viděli jsme, že tyto modely jsou v některých případech přirozeným matematickým aparátem pro popis reálně probíhajících dějů v přírodě. V přednášce se seznámíme se základním názvoslovím spojeným s touto problematikou, seznámíme se s metodami identifikace některých kvalitativních vlastností a u rovnic se separovanými proměnnými se naučíme hledat i analytické řešení. Protože se často setkáváme s modely nezávislými na čase, budeme se problematice těchto modelů věnovat podrobněji. Tyto modely mají tu vlastnost, že se ohraničená řešení po čase ustálí okolo stabilní hodnoty. Naučíme se hledat hodnoty odpovídající ustáleným řešením a z nich vybrat ty stabilní, k nimž systém může konvergovat, nebo nestabilní, které oddělují oblasti, ze kterých systém dospívá k jednotlivým stabilním stavům.
+## Od slovního popisu k rovnici
 
+https://youtu.be/GSjgp7FGvVw
 
-````{prf:algorithm} Motivace, přehled úspěchů
+Nabízí se rychlá odpověď. Za pět dní ubylo $10\,\%$, zbývá $8\,\%$, budou to tedy ještě čtyři dny. Tato odpověď je špatně. Předpokládá totiž stálou rychlost schnutí, a dřevo ke konci schne pomaleji než na začátku.
+
+Lepší předpoklad zní: *rychlost schnutí je úměrná tomu, o kolik je dílec vlhčí než rovnovážný stav*. Označíme
+
+* $u(t)$ vlhkost dílce v procentech po $t$ dnech,
+* $10\,\%$ rovnovážnou vlhkost, která odpovídá vzduchu v sušárně,
+* $k$ kladnou konstantu úměrnosti s jednotkou $\text{den}^{-1}$.
+
+Rychlost změny je derivace. Vlhkost klesá, a proto píšeme znaménko minus,
+
+$$\frac{\mathrm du}{\mathrm dt}=-k(u-10),\qquad u(0)=30.$$ (ode-suseni)
+
+Neznámou v této rovnici není číslo, ale celá funkce $u(t)$. Známe pravidlo, podle kterého se funkce mění, a hledáme její průběh.
+
+```{prf:definition} Diferenciální rovnice
+:nonumber:
+ *Obyčejnou diferenciální rovnicí prvního řádu rozřešenou vzhledem
+k derivaci* (stručněji též diferenciální rovnicí, DR) s neznámou $y$
+rozumíme rovnici tvaru 
+
+$$ \frac{\mathrm{d}y}{\mathrm{d}x}=\varphi(x,y)$$ (r1)
+
+kde $\varphi$ je funkce dvou proměnných.
+```
+
+V rovnici {eq}`ode-suseni` je nezávislou proměnnou čas a hledanou funkcí vlhkost. Samotná rovnice k předpovědi nestačí. Stejným pravidlem se řídí dílec, který měl na začátku $30\,\%$, i dílec s $50\,\%$. Musíme znát také výchozí stav.
+
+```{prf:definition} Počáteční podmínka, Cauchyova úloha
+:nonumber:
+ Nechť $x_0$, $y_0$ jsou reálná čísla. Úloha najít
+řešení rovnice {eq}`r1` 
+$$  \frac{\mathrm{d}y}{\mathrm{d}x}=\varphi(x,y), $$ které splňuje zadanou *počáteční podmínku*
+
+$$  y(x_0)=y_0 $$ (r2)
+
+se nazývá *počáteční* (též *Cauchyova*) *úloha*. 
+
+Řešení Cauchyovy úlohy nazýváme též *partikulárním řešením
+rovnice*. Graf libovolného partikulárního řešení se nazývá *integrální
+křivka*.
+```
+
+Rovnice má nekonečně mnoho řešení. Zpravidla se dají zapsat jedním vzorcem s konstantou $C$, kterému říkáme *obecné řešení*. Počáteční podmínka určí hodnotu $C$ a vybere jediné, *partikulární* řešení.
+
+### Stejná rovnice, jiný děj
+
+https://youtu.be/UaSCLmV_g4o
+
+|Děj|Slovní popis|Rovnice|
+|:---|:---|:---|
+|chladnutí výlisku na teplotu haly $T_0$|rychlost je úměrná rozdílu teplot|$\frac{\mathrm dT}{\mathrm dt}=-k(T-T_0)$|
+|formaldehyd z nového nábytku v nevětrané místnosti|rychlost je úměrná tomu, co chybí do rovnovážné koncentrace $c_r$|$\frac{\mathrm dc}{\mathrm dt}=k(c_r-c)$|
+|rozpad radioaktivní látky|rychlost je úměrná zbývajícímu množství|$\frac{\mathrm dy}{\mathrm dt}=-\lambda y$|
+
+První rovnici známe z přednášky o rychlosti změny. Ve druhé veličina roste, protože $c<c_r$. Po vytknutí minus jedničky má ale stejný tvar jako rovnice schnutí. Kdo umí vyřešit jednu z nich, umí vyřešit všechny.
+
+Zákon úměrnosti dodává fyzika, chemie nebo měření. Matematika z něj vyvodí důsledky, které porovnáme se skutečností.
+
+## Směrové pole: řešení nakreslené bez výpočtu
+
+https://youtu.be/OgzYhnGj34I
+
+manimp:Slope_field|Směrové pole diferenciální rovnice dává představu o chování řešení této rovnice.
+
+Rovnice přiřazuje každému bodu roviny číslo, a to směrnici řešení, které tímto bodem prochází. V každém bodě tedy můžeme nakreslit krátkou úsečku se správným sklonem. Vznikne *směrové pole*. Graf řešení je křivka, která se těchto úseček v každém bodě dotýká. Počáteční podmínka říká, ze kterého bodu vyjdeme.
+
+```{figure} suseni_pole.png
+Směrové pole rovnice schnutí a řešení pro různé počáteční vlhkosti. Tučná křivka vychází z hodnoty 30 %.
+```
+
+Z obrázku čteme bez počítání:
+
+* Daleko od rovnováhy jsou úsečky strmé, blízko ní téměř vodorovné. Schnutí se proto ke konci zpomaluje.
+* Vlhkost $10\,\%$ se nemění.
+* Dílec sušší než $10\,\%$ vlhkost přijímá.
+* Všechny křivky míří ke stejné hodnotě.
+* Křivky se neprotínají. Z jednoho výchozího stavu vede jediný průběh.
+
+## Řešení separací proměnných
+
+https://youtu.be/NNQADiRyTEA
+
+```{prf:definition} ODE se separovanými proměnnými
+:nonumber:
+ Diferenciální rovnice tvaru
+
+$$    \frac{\mathrm dy}{\mathrm dx}=f(x)g(y) $$ (ODE-S)
+
+kde $f$ a $g$ jsou funkce spojité na (nějakých) otevřených intervalech
+se nazývá *obyčejná diferenciální rovnice se separovanými proměnnými.*
+```
+
+Pravá strana je tedy součinem dvou částí. V jedné je jen $x$, ve druhé jen $y$. Tak je tomu i u schnutí, kde je $f(t)=-k$ a $g(u)=u-10$.
+
+**Příklad:** Rovnice $$y'+xy +xy^2=0$$ je rovnicí se separovanými
+  proměnnými, protože je možno ji zapsat ve tvaru $$y'=-xy(y+1).$$
+  Rovnice $$y'=x^2-y^2$$ není rovnice se separovatelnými proměnnými.
+
+**Postup řešení**
+
+1.  Má-li algebraická rovnice $g(y)=0$ řešení $k_1$, $k_2$, …, $k_n$,
+    jsou konstantní funkce $y\equiv k_1$, $y\equiv k_2$, …,
+    $y\equiv k_n$ řešeními rovnice.
+
+2.  Pracujme na intervalech, kde $g(y)\neq 0$ a odseparujeme proměnné.
+    $$          \frac{\mathrm{d}y}{g(y)}=f(x)\mathrm{d}x$$
+
+3.  Získanou rovnost integrujeme. Tím získáme obecné řešení v implicitním tvaru.
+    $$           \int \frac{\mathrm{d}y}{g(y)}=\int f(x)\mathrm{d}x+C$$
+
+4.  Pokud je zadána počáteční podmínka, je možné ji na tomto místě
+    dosadit do obecného řešení a určit hodnotu konstanty $C$. Tuto
+    hodnotu poté dosadíme zpět do obecného řešení a obdržíme řešení
+    *partikulární*.
+
+5.  Pokud je to možné, převedeme řešení (obecné nebo partikulární) do
+    explicitního tvaru (vyjádříme odsud $y$).
+
+Při tomto postupu pracujeme s $\mathrm dy$ a $\mathrm dx$ jako se samostatnými činiteli. Každá proměnná skončí na své straně a obě strany integrujeme.
+
+**Příklad.** Vyřešte počáteční úlohu $y'=2xy$, $y(0)=3$.
+
+**Řešení.** Konstantní řešení $y=0$ nesplňuje počáteční podmínku. Pro $y\neq 0$ proměnné oddělíme a integrujeme,
+$$\frac{\mathrm dy}{y}=2x\,\mathrm dx,\qquad \ln|y|=x^2+C.$$
+Dosadíme $x=0$ a $y=3$. Vychází $C=\ln 3$. Řešení je v okolí počáteční podmínky kladné a absolutní hodnotu můžeme vynechat,
+$$\ln y=x^2+\ln 3,\qquad y=e^{x^2+\ln 3}=3e^{x^2}.$$
+Zkouška: $y'=3e^{x^2}\cdot 2x=2xy$ a $y(0)=3$. Obecné řešení je $y=Ce^{x^2}$.
+
+### Jak dlouho schne dílec
+
+**Příklad.** Vyřešte rovnici {eq}`ode-suseni`, z údaje $u(5)=20$ určete $k$ a zjistěte, kdy vlhkost klesne na $12\,\%$.
+
+**Řešení.** Oddělíme proměnné a integrujeme,
+$$\frac{\mathrm du}{u-10}=-k\,\mathrm dt,\qquad \ln|u-10|=-kt+C.$$
+Pro $t=0$ je $u=30$, a proto $C=\ln 20$. Vlhkost je stále nad $10\,\%$ a absolutní hodnota není potřeba. Odlogaritmováním dostaneme
+$$u-10=e^{-kt+\ln 20}=20e^{-kt},\qquad u(t)=10+20e^{-kt}.$$
+
+Po pěti dnech je $20=10+20e^{-5k}$, tedy $e^{-5k}=\frac12$ a
+$$k=\frac{\ln 2}{5}\approx 0{,}139\,\text{den}^{-1}.$$
+
+Zbývá najít čas, pro který je $u=12$,
+$$12=10+20e^{-kt},\qquad e^{-kt}=\frac1{10},\qquad t=\frac{\ln 10}{k}\approx 16{,}6\,\text{dne}.$$
+
+Od pátého dne tedy budeme čekat ještě skoro dvanáct dní, ne čtyři.
+
+Výsledek si můžeme zkontrolovat i zpaměti. Nad rovnováhou bylo na začátku $20\,\%$ a po pěti dnech $10\,\%$. Za každých dalších pět dní se tento rozdíl znovu zmenší na polovinu.
+
+|Čas (dny)|0|5|10|15|20|
+|:---|---:|---:|---:|---:|---:|
+|Rozdíl od rovnováhy (%)|20|10|5|2,5|1,25|
+|Vlhkost (%)|30|20|15|12,5|11,25|
+
+Hodnoty $10\,\%$ model nikdy přesně nedosáhne. V praxi proto sušení končí, když je rozdíl dost malý.
+
+```{admonition} Otázka
+:class: tip
+Kolikrát déle potrvá sušení, budeme-li chtít místo $12\,\%$ dosáhnout $11\,\%$?
+```
+
+```{admonition} Odpověď
 :class: dropdown
+Rozdíl od rovnováhy má klesnout z $2\,\%$ na $1\,\%$, tedy na polovinu. To trvá dalších pět dní, celkem asi $21{,}6$ dne. Doba se prodlouží přibližně $1{,}3$krát. Na poslední procento potřebujeme pět dní, zatímco na začátku jedno procento ubylo asi za devět hodin.
+```
+
+Model popisuje dílec jediným číslem, průměrnou vlhkostí. Ve skutečnosti povrch schne dřív než střed, a proto dílec při rychlém sušení praská. Rozložení vlhkosti uvnitř popíšeme později rovnicí, ve které je vedle času i poloha.
+
+## Rovnovážný stav a stabilita
+
+https://youtu.be/SVDLZMIfW8Y
+
+manim:Stabilita|Siu5ZgEA59s|Stabilitu autonomní diferenciální rovnice můžeme posoudit ze znaménka pravé strany. S minimem informací dokážeme poznat, jak se bude řešení chovat z hlediska konvergence ke stacionárnímu stavu.
+
+Často nepotřebujeme celý průběh, ale jen konečný stav. Ten poznáme přímo z rovnice, pokud pravá strana závisí jen na hledané funkci,
+$$\frac{\mathrm dy}{\mathrm dx}=f(y).$$
+Taková rovnice se nazývá *autonomní*. Pravidlo změny se v ní s časem nemění.
+
+* Kde je $f(y)=0$, tam se nic nemění. Řešení rovnice $f(y)=0$ se nazývají *stacionární body* a odpovídají jim konstantní řešení, rovnovážné stavy.
+* Kde je $f(y)>0$, tam řešení roste.
+* Kde je $f(y)<0$, tam řešení klesá.
+
+Rovnováha je *stabilní*, pokud se k ní systém po malém vychýlení vrací. Je *nestabilní*, pokud se po vychýlení vzdaluje. Rozdíl znáte z běžného života. Kulička na dně misky je ve stabilní rovnováze, kulička na vrcholu kopule v nestabilní. V praxi pozorujeme jen stabilní stavy, protože malé výchylky nastávají neustále.
+
+```{prf:theorem} Stabilita konstantních řešení
+:nonumber:
+ Jestliže platí $f(y_0)=0$, je
+  konstantní funkce $y(x)=y_0$ konstantním řešením rovnice
+  $$\frac{\mathrm dy}{\mathrm dx}=f(y).$$ Toto řešení je stabilní
+  pokud $\frac{\mathrm df}{\mathrm dy}(y_0)<0$ a nestabilní pokud $\frac{\mathrm df}{\mathrm dy}(y_0)>0$.
+```
+
+Je-li derivace záporná, pravá strana klesá. Pod rovnováhou je tedy kladná a tlačí řešení nahoru, nad rovnováhou je záporná a tlačí ho dolů.
+
+**Příklad (sušení).** Pro $f(u)=-k(u-10)$ je jediný stacionární bod $u=10$ a platí $f'(u)=-k<0$. Rovnováha je stabilní. Ať má dílec na začátku jakoukoli vlhkost, skončí u $10\,\%$. Konstanta $k$ ovlivní, jak rychle, ale nezmění, kde.
+
+**Příklad (dva rovnovážné stavy).** Rovnice $\frac{\mathrm dy}{\mathrm dt}=y(4-y)$ má stacionární body $y=0$ a $y=4$. Derivace pravé strany je $4-2y$. V bodě $0$ má hodnotu $4$ a tento stav je nestabilní. V bodě $4$ má hodnotu $-4$ a tento stav je stabilní. Každé řešení, které začne v kladné hodnotě, se blíží ke čtyřem.
+
+```{admonition} Otázka
+:class: tip
+Hotový nábytek s vlhkostí dřeva $8\,\%$ přijde do místnosti, kde je rovnovážná vlhkost $12\,\%$. Co se bude dít a jak se změní rovnice?
+```
+
+```{admonition} Odpověď
+:class: dropdown
+Rovnice bude $\frac{\mathrm du}{\mathrm dt}=-k(u-12)$ s podmínkou $u(0)=8$. Pravá strana je na začátku kladná, dřevo vlhkost přijímá a bobtná. Vlhkost poroste, zpočátku nejrychleji, a ustálí se na $12\,\%$. Proto se dřevo suší na vlhkost odpovídající místu, kde bude výrobek sloužit.
+```
+
+## Eulerova metoda: rovnice v počítači
+
+Mnoho rovnic vzorcem vyřešit nejde. Stačí, aby se vzduch v sušárně řídil složitějším programem. Počítač potom postupuje po malých krocích a v každém kroku použije lineární aproximaci,
+$$u(t+\Delta t)\approx u(t)+u'(t)\,\Delta t.$$
+Derivaci přitom nemusíme hledat, protože ji udává sama rovnice.
+
+```{prf:remark} Eulerova metoda
+:nonumber:
+Přibližné řešení počáteční úlohy $\frac{\mathrm dy}{\mathrm dx}=\varphi(x,y)$, $y(x_0)=y_0$ s krokem $h$ počítáme opakováním vzorců
+$$x_{n+1}=x_n+h,\qquad y_{n+1}=y_n+h\,\varphi(x_n,y_n).$$
+```
+
+Slovy: nová hodnota je stará hodnota plus rychlost krát krok. V obrázku směrového pole jdeme kousek po úsečce, na jejím konci se podíváme na nový směr a pokračujeme.
+
+**Příklad.** Vypočtěte vlhkost dílce po pěti dnech Eulerovou metodou s krokem jeden den. Použijte $k=0{,}1386\,\text{den}^{-1}$.
+
+**Řešení.** Krok výpočtu je $u_{n+1}=u_n-0{,}1386\,(u_n-10)$. Začínáme hodnotou $u_0=30$, takže
+$$u_1=30-0{,}1386\cdot 20\approx 27{,}23,\qquad u_2=27{,}23-0{,}1386\cdot 17{,}23\approx 24{,}84.$$
+
+|Den|0|1|2|3|4|5|
+|:---|---:|---:|---:|---:|---:|---:|
+|Eulerova metoda (%)|30|27,23|24,84|22,78|21,01|19,48|
+|Přesné řešení (%)|30|27,41|25,16|23,20|21,49|20,00|
+
+Po pěti dnech dostáváme přibližně $19{,}5\,\%$ místo správných $20\,\%$. Kdybychom celých pět dní přeskočili jediným krokem, vyjde
+$$30-5\cdot 0{,}1386\cdot 20\approx 16{,}1\,\%.$$
+
+```{figure} suseni_euler.png
+Eulerova metoda pro sušení dílce. S menším krokem se lomená čára přibližuje přesnému řešení.
+```
+
+Metoda v každém kroku počítá s rychlostí z jeho začátku. Skutečné schnutí během kroku zpomalí, a proto vychází vlhkost příliš nízká. Kratší krok chybu zmenší, výpočet je ale delší. Příliš dlouhý krok dá nesmysl. S krokem $15$ dní by vyšla záporná vlhkost.
+
+Simulační programy používají přesnější varianty, princip je však stejný. Kdo výsledkům simulace věří, měl by se ptát, zda se změní při zmenšení kroku.
+
+## Pro zájemce a další obory
+
+````{prf:algorithm} Kde všude diferenciální rovnice uspěly
+:class: dropdown
+
+**Motivace, přehled úspěchů**
 
 Diferenciální rovnice jsou jakýmsi zlatým grálem modelování. V historii byly matematické modely založené na těchto rovnicích přímou motivací k rozvoji diferenciálního počtu (aby bylo možno tyto rovnice formulovat) a integrálního počtu (aby bylo možno tyto rovnice řešit). Od té doby dosáhla trojice derivace+integrál+diferenciální rovnice na obrovskou řadu úspěchů napříč mnoha obory.
 
@@ -46,34 +303,8 @@ Někdy je nutné znát řešení rovnice, někdy stačí znát rovnici řídíc�
 
 ````
 
-## Obyčejná diferenciální rovnice prvního řádu
-
-https://youtu.be/GSjgp7FGvVw
-
-Obyčejná diferenciální rovnice je rovnice, kde vystupuje neznámá
-funkce a její derivace. Setkáváme se s ní například všude tam, kde
-rychlost růstu nebo poklesu veličiny souvisí s její
-velikostí. Například rychlost s jakou se mění teplota horkého tělesa
-je funkcí teploty samotné. Rychlost tepelné výměny mezi dvěma tělesy
-je totiž úměrná rozdílu jejich teplot (Newtonův zákon). Takto se
-přirozeně diferenciální rovnice objevují v modelech nejrůznějších dějů a
-jevů. Podstatu děje, který modelujeme, musí dodat fyzika, biologie
-nebo jiná aplikovaná věda. To v matematice obsaženo není. Matematika
-poté poslouží k analýze, jaké jsou pozorovatelné důsledky a tím se
-ověří, jestli příslušná aplikovaná věda správně vystihuje podstatu
-modelovaného děje.
-
-```{prf:definition} Diferenciální rovnice
-:nonumber:
- *Obyčejnou diferenciální rovnicí prvního řádu rozřešenou vzhledem
-k derivaci* (stručněji též diferenciální rovnicí, DR) s neznámou $y$
-rozumíme rovnici tvaru 
-
-$$ \frac{\mathrm{d}y}{\mathrm{d}x}=\varphi(x,y)$$ (r1)
-
-kde $\varphi$ je funkce dvou proměnných.
-```
-
+````{prf:algorithm} Další formy zápisu, existence a jednoznačnost řešení
+:class: dropdown
 
 (anglicky ordinary differential equation, ODE)
 
@@ -82,41 +313,11 @@ kde $\varphi$ je funkce dvou proměnných.
   $${\mathrm{d}y}=\varphi(x,y)\mathrm{d}x,$$
   $${\mathrm{d}y}-\varphi(x,y)\mathrm{d}x=0.$$
 
-**Příklad.**  Najděte všechny funkce splňující $y'=2xy$. (Naučíme se řešit později.)
-
-Diferenciální rovnice bývá v aplikacích matematickým modelem
-kvantifikujícím scénář vývoje systému. Řešením jsou všechny možnosti,
-jak se tento systém může vyvíjet. K jednoznačnému předpovězení
-budoucího stavu je ovšem nutno znát také stav počáteční, který ze
-všech teoreticky možných průběhů vybere průběh odpovídající modelované
-situaci. Tento stav vyjadřuje počáteční podmínka, uvedená v
-následující definici.
-
-```{prf:definition} Počáteční podmínka, Cauchyova úloha
-:nonumber:
- Nechť $x_0$, $y_0$ jsou reálná čísla. Úloha najít
-řešení rovnice {eq}`r1` 
-$$  \frac{\mathrm{d}y}{\mathrm{d}x}=\varphi(x,y), $$ které splňuje zadanou *počáteční podmínku*
-
-$$  y(x_0)=y_0 $$ (r2)
-
-se nazývá *počáteční* (též *Cauchyova*) *úloha*. 
-
-Řešení Cauchyovy úlohy nazýváme též *partikulárním řešením
-rovnice*. Graf libovolného partikulárního řešení se nazývá *integrální
-křivka*.
-```
-
-
-(anglicky initial condition, IC, initial value problem, IVP)
-
 **Příklad (praktická interpretace řešení počáteční úlohy).**
 
 * Pokud diferenciální rovnice udává rychlost ochlazování horkého nápoje a počáteční podmínka teplotu na počátku, je řešením počáteční úlohy funkce, do které dosadíme čas a přímo dostáváme teplotu nápoje v daném čase.
 * Pokud diferenciální rovnice udává rychlost růstu populace živočišného druhu v čase a počáteční podmínka velikost populace na počátku sledování, je řešením počáteční úlohy funkce, do které dosadíme čas a přímo dostáváme velikost populace v daném čase.
 * Pokud diferenciální rovnice udává rychlost nárůstu hladiny podzemní vody ve směru od čerpané studny a počáteční podmínka udává výšku hladiny ve studni, je řešením počáteční úlohy funkce udávající výšku hladiny podzemní vody jako funkci vzdálenosti od studny.
-
-**Příklad.** Najděte všechny funkce splňující $y'=2xy$ a $y(0)=3$. (Naučíme se řešit později.)
 
 ```{prf:theorem} Existence a jednoznačnost řešení Cauchyovy úlohy
 :nonumber:
@@ -137,18 +338,10 @@ má řešení $y=e^x$, což nahlédneme
 
 **Příklad.** Řešení počáteční úlohy $$y'=y, \quad y(x_0)=y_0$$ najdeme tak, že využijeme řešení {eq}`rovnice4` a zařídíme, aby byla splněna počáteční podmínka. Tj. řešením počáteční úlohy je $$y=  (y_0 e^{-x_0}) e^x.$$ Vidíme, že toto řešení existuje pro každou počáteční podmínku a proto vzorec {eq}`rovnice4` popisuje dokonce **všechna** řešení rovnice {eq}`rovnice3`.
 
-### Obecné a partikulární řešení
+````
 
-Řešení diferenciální rovnice je nekonečně mnoho. Zpravidla je dokážeme
-zapsat pomocí jediného vzorce, který obsahuje nějakou (alespoň do
-jisté míry libovolnou) konstantu $C$. Takový vzorec se nazývá **obecné
-řešení rovnice**. Pokud není zadána počáteční podmínka a mluvíme o
-**partikulárním řešení**, máme tím na mysli jednu libovolnou funkci
-splňující diferenciální rovnici.
-
-**Příklad:** Obecným řešením diferenciální rovnice $$y'=2xy$$ je $$y=Ce^{x^2}, \quad C\in\mathbb{R}.$$ Žádná jiná řešení neexistují,
-všechna řešení se dají zapsat v tomto tvaru pro nějakou vhodnou
-konstantu $C$.  Partikulárním řešením je například $y=5e^{x^2}$. Řešením počáteční úlohy $$y'=2xy, \quad y(0)=3$$ je $$y=3e^{x^2}.$$
+````{prf:algorithm} Softwarové řešiče
+:class: dropdown
 
 \iffalse
 
@@ -160,11 +353,87 @@ konstantu $C$.  Partikulárním řešením je například $y=5e^{x^2}$. Řešen�
 
 \fi
 
-## Modely využívající diferenciální rovnice
+````
 
-https://youtu.be/UaSCLmV_g4o
+````{prf:algorithm} Jednoznačnost u separovaných proměnných a růst vodní kapky
+:class: dropdown
 
-### Tepelná výměna
+```{prf:remark} Zápis partikulárního řešení pomocí určitého integrálu
+:nonumber:
+ V případě počáteční podmínky $y(x_0) = y_0$ je možné spojit třetí a čtvrtý krok a použít určitý integrál
+$$
+\int_{y_0}^y \frac{\mathrm{d}t}{g(t)}=\int_{x_0}^x f(t)\mathrm{d}t.
+$$
+```
+
+
+Počáteční úloha má jediné řešení, pokud má pravá strana ohraničenou parciální derivaci podle $y$, jak je zmíněno v úvodu přednášky. Nicméně pro diferenciální rovnici se separovanými proměnnými je možné vyslovit následující mnohem jednodušší postačující podmínku pro jednoznačnost řešení.
+
+```{prf:theorem} Existence a jednoznačnost řešení Cauchyovy úlohy pro rovnici se separovanými proměnnými
+:nonumber:
+ Je-li $g(y_0)\neq 0$, má počáteční úloha $$\frac{\mathrm dy}{\mathrm dx}=f(x)g(y),\qquad y(x_0)=y_0$$ právě jedno řešení definované v nějakém okolí počáteční podmínky.
+```
+
+**Diferenciální rovnice růstu vodní kapky**
+
+Příklad ukazuje, že i u modelů přírodních procesů může být více než jedno řešení. A že to není v rozporu s tím, jak chápeme fyziku a její kauzalitu.
+
+
+<div class='obtekat'>
+
+\iffalse
+
+```{figure} london.jpg
+Londýnská mlha. Dnes už to není jako za časů Sherlocka Holmese. Poslední velká mlha (Pea soup fog) byla v roce 1952. Zdroj: Wikipedia.
+```
+
+\fi
+
+</div>
+
+
+Modelujme růst kulové kapky. Ta roste tak, že na povrchu kondenzují
+vodní páry. Kapka proto roste tak, že její objem se zvětšuje rychlostí
+úměrnou povrchu. Povrch je zase úměrný druhé mocnině poloměru a
+poloměr je úměrný třetí odmocnině objemu. Platí tedy (po sloučení všech konstant úměrnosti do jedné)
+$$\frac{\mathrm dV}{\mathrm dt}=kV^{2/3}.$$  
+Tato rovnice má konstantní řešení $V=0$. Nekonstantní řešení dostaneme
+po úpravě
+$$V^{-2/3}\mathrm dV=k\mathrm dt$$
+a po integraci
+$$\int V^{-2/3}\mathrm dV=k\int \mathrm dt,$$
+což dává
+$$3V^{1/3}=kt+C$$
+a
+$$V=\left(\frac 13 kt+ \frac 13 C\right)^3,$$
+tj.
+$$V=\left(k_0t+ c\right)^3,$$
+kde $k_0=\frac 13 k$ a $c=\frac 13 C$ jsou konstanta spojená s rychlostí
+kondenzace a integrační konstanta.
+
+Všimněte si, že počáteční úloha s počáteční podmínkou $V(0)=0$ má
+konstantní nulové řešení $$V(t)=0$$ a nenulové řešení
+$$V(t)=(k_0t)^3.$$ Máme zde tedy nejednoznačnost v řešení počáteční
+úlohy. Tato nejednoznačnost není v rozporu s větou o existenci a
+jednoznačnosti řešení, protože pravá strana je nulová (podmínka pro
+separovatelnou rovnici není splněna) a nemá ohraničenou derivaci podle
+$V$ (podmínka pro obecnou rovnici také není splněna). A nejednoznačnost má v tomto případě dokonce fyzikální význam. Plynné
+skupenství může existovat i pod bodem kondenzace. Takovému jevu se
+říká přechlazená pára. Aby došlo ke kondenzaci, musí být k dispozici
+kondenzační jádra, například nečistoty ve vzduchu. Proto ve
+znečištěném ovzduší dochází častěji ke kondenzaci a tvorbě mlhy. Své
+by o tom mohli vyprávět obyvatelé Londýna, kteří se proslulých mlh
+zbavili poté, co se omezilo topení uhlím. My dnes spíše známe
+přechlazenou tekutinu ve formě hřejících polštářků, kde se po lupnutí
+plíškem spustí přeměna skupenství na pevné spojená s intenzivním
+uvolněním tepla.
+
+````
+
+````{prf:algorithm} Tepelná výměna podrobněji
+:class: dropdown
+
+**Tepelná výměna**
 
 \iffalse
 
@@ -199,7 +468,12 @@ Tepelná výměna probíhá intenzivněji při velkém rozdílu teplot, https://
   \frac{\mathrm d\tau}{\mathrm dt}=-k\tau,$$
   tedy na rovnici, kdy rychlost změny je úměrná funkční hodnotě.
 
-### Datování pomocí uhlíku
+````
+
+````{prf:algorithm} Datování pomocí uhlíku
+:class: dropdown
+
+**Datování pomocí uhlíku**
 
 \iffalse
 
@@ -237,7 +511,12 @@ Rovnice konstantního růstu nebo úbytku je základem datování pomocí uhlík
   radioaktivního uhlíku pod měřitelnou úroveň. Proto se
   v tomto případě používají látky s delším poločasem rozpadu.
 
-### Vývoj populace a její ekologický lov
+````
+
+````{prf:algorithm} Vývoj populace a její ekologický lov
+:class: dropdown
+
+**Vývoj populace a její ekologický lov**
 
 \iffalse
 
@@ -272,7 +551,28 @@ Při intenzivním lovu může dojít ke zničení populace https://pixabay.com
   $$\frac{\mathrm dy}{\mathrm dt}=ry\left(1-\frac yK\right)-hy,$$
   kde $h$ je konstanta.
 
-### Model ostrovní biogeografie
+manim:Logistic|NyLkjOTYzVQ|U logistické rovnice s lovem dochází v závislosti na velikosti lovu buď ke snížení nebo k zániku stabilního stacionárního stavu.
+
+**Příklad.** Logistická diferenciální rovnice s konstantním lovem
+  $h$, tj. rovnice
+  $$\frac{\mathrm dy}{\mathrm dt}=ry\left(1-\frac yK\right)-h,$$
+  má pro malé $h$ dva stacionární body. Funkce $ry\left(1-\frac
+  yK\right)$ je parabola otočená vrcholem
+  nahoru a s nulovými body $y=0$ a $y=K$. V prvním stacionárním bodě
+  je funkce rostoucí a tento stacionární bod je nestabilní. Ve druhém
+  stacionárním bodě je funkce klesající a tento stacionární bod je
+  stabilní. Jak se zvyšuje faktor $h$, graf paraboly se posouvá směrem
+  dolů a oba stacionární body se posouvají směrem k sobě a k  vrcholu. Jejich stabilita zůstává neporušena. To znamená, že sice
+  pořád existuje stabilní stav, ale se zvyšující se intenzitou lovu se
+  tento stacionární stav dostává stále blíže ke stavu nestabilnímu a
+  rovnováha je tedy poněkud křehká. 
+
+````
+
+````{prf:algorithm} Model ostrovní biogeografie
+:class: dropdown
+
+**Model ostrovní biogeografie**
 
 \iffalse
 
@@ -295,7 +595,12 @@ Matematické modely je možné použít i pro studium ekosystémů. Následujíc
   
 Model má potom tvar $$\frac{\mathrm dN}{\mathrm dt}=\frac{k_1}{N}-k_2 N.$$ Analýza tohoto modelu dokáže objasnit, jak probíhá kolonizace a jaká je druhová pestrost v izolovaných biotopech. Umožňuje posoudit, jak se tato druhová pestrost mění s velikostí ostrova, jeho izolovaností (vzdáleností od pevniny) a má vliv například na posuzování míry ochrany chráněných lokalit v závislosti na jejich velikosti.
 
-### Model aktivace kambia
+````
+
+````{prf:algorithm} Model aktivace kambia
+:class: dropdown
+
+**Model aktivace kambia**
 
 Kambium je pletivo, které se nachází mezi dřevem a lýkem u dřevin. Jeho aktivace
 vede k přírůstku tloušťky kmene. Aktivace kambia byla modelována pomocí
@@ -326,22 +631,30 @@ druhy. Studují se podobnými metodami jako jedna diferenciální rovnice, ale j
 složitější. Zejména posouzení stability rovnovážných stavů není tak přímočaré
 jako u jedné rovnice.
 
-\iffalse
+````
 
-
-````{prf:algorithm} Rovnice samočištění jezer
+````{prf:algorithm} Čištění jezer, odbourávání léků a krev při operaci
 :class: dropdown
 
+**Rovnice samočištění jezer**
 
 <div class='obtekat'>
+
+\iffalse
 
 ```{figure} voda.jpg
 Jezero, ve kterém se přirozeně obměňuje znečištěná voda za čistou,  se dokáže samo zotavit ze znečištění.  Rychlost vyplavování nečistot je úměrná míře znečištění.  https://pixabay.com
 ```
 
+\fi
+
+\iffalse
+
 ```{figure} chirurg.jpg
 Při operaci ztrácí pacient krvinky rychlostí úměrnou koncentraci krvinek. Pokud je tato koncentrace malá, pacient ztratí krvinek málo. Zdroj: https://pixabay.com
 ```
+
+\fi
 
 </div>
 
@@ -378,7 +691,7 @@ Při operaci ztrácí pacient krvinky rychlostí úměrnou koncentraci krvinek. 
   stejnou diferenciální rovnicí.
 
 
-### Akutní normovolemická hemodiluce
+**Akutní normovolemická hemodiluce**
 
 
 * Při chirurgické operaci dochází ke krvácení. Pacient ztrácí krev a s
@@ -412,21 +725,30 @@ Při operaci ztrácí pacient krvinky rychlostí úměrnou koncentraci krvinek. 
   z ní vyplývající. Současně je tato metoda výrazně finančně levnější
   a její přínos je tak i ekonomický. (Podle https://zdravi.euro.cz/)
 
-
 ````
 
-````{prf:algorithm} RC obvod
+````{prf:algorithm} Elektrický obvod a měření vlhkosti dřeva
 :class: dropdown
 
+**RC obvod**
+
 <div class='obtekat'>
+
+\iffalse
 
 ```{figure} RC_circuit.png
 RC obvod. Pro vysoké frekvence platí $V_c\approx \frac{1}{RC}\int_0^t V_{in}\,\mathrm dt.$  Zdroj: Wikipedia
 ```
 
+\fi
+
+\iffalse
+
 ```{figure} RC_circuit_drevostavba.jpg
 Senzor pro sledování vlhkosti dřeva vyvinutý na ÚNOD LDF MENDELU a zabudovaný do dřevostavby.   Zdroj: R. Slávik et al., A Nondestructive Indirect Approach to Long-Term Wood Moisture Monitoring Based on Electrical Methods (2019)
 ```
+
+\fi
 
 </div>
 
@@ -442,14 +764,20 @@ Ve skutečnosti žádná elektronická součástka nemá ideální vlastnosti a 
 
 ````
 
-````{prf:algorithm} Lovci meteoritů z ČSSR a ČR
+````{prf:algorithm} Dráhy meteoritů
 :class: dropdown
 
+**Lovci meteoritů z ČSSR a ČR**
+
 <div class='obtekat'>
+
+\iffalse
 
 ```{figure} benesov.jpeg
 Tři dosud nalezené meteority Benešov. foto: Pavel Spurný, převzato z https://dvojka.rozhlas.cz/
 ```
+
+\fi
 
 </div>
 
@@ -466,93 +794,36 @@ Jedná se o diferenciální rovnice, kde zrychlení (derivace rychlosti) a časo
 
 ````
 
-\fi
+````{prf:algorithm} Teplotní bilance Země: rozdíl dvou funkcí na pravé straně
+:class: dropdown
 
-\iffalse
+```{prf:remark} Autonomní rovnice s rozdílem na pravé straně
+:nonumber:
+ Rovnice $$\frac{\mathrm dy}{\mathrm dx}=g(y)-h(y)$$ má stacionární bod $y_0$, jestliže $$g(y_0)=h(y_0).$$ Často jsou funkce $g$ a $h$ zadány graficky a stacionární bod je v průsečíku grafů funkcí $g$ a $h$. Ze vzájemné polohy těchto grafů také vidíme, zda je stacionární bod stabilní (funkce $g$ je napravo od bodu $y_0$ pod funkcí $h$ a nalevo nad ní) nebo nestabilní (naopak).
+```
 
-`ww2:problems/diferencialni_rovnice/chata.pg`
-
-\fi
-
-## Geometrická interpretace a transformace jednotek
-
-https://youtu.be/OgzYhnGj34I
-
-### Geometrická interpretace ODE
-
-manimp:Slope_field|Směrové pole diferenciální rovnice dává představu o chování řešení této rovnice.
-
-Protože derivace funkce v bodě udává směrnici tečny ke grafu funkce
-v tomto bodě, lze rovnici {eq}`r1` $$\frac{\mathrm dy}{\mathrm dx}=\varphi(x,y)$$ chápat jako předpis, který
-každému bodu v rovině přiřadí směrnici tečny k integrální křivce,
-která tímto bodem prochází.  Sestrojíme-li v dostatečném počtu
-(například i náhodně zvolených) bodů $[x,y]$ v rovině vektory
-$(1,\varphi(x,y))$, obdržíme **směrové pole diferenciální rovnice** —
-systém lineárních elementů, které jsou tečné k integrálním křivkám.
-
-Počáteční podmínka $y(x_0)=y_0$ geometricky vyjadřuje skutečnost, že graf
-příslušného řešení prochází v rovině bodem $[x_0,y_0]$. Má-li tato
-počáteční úloha jediné řešení, neprochází bodem $[x_0,y_0]$ žádná další
-křivka. Má-li každá počáteční úloha jediné řešení (což bude pro nás
-velice častý případ), znamená to, že integrální křivky se *nikde
-neprotínají*.
-
-<!--
-## Numerické řešení IVP
 
 <div class='obtekat'>
 
-```{figure} euler.png
-Eulerova metoda s velmi dlouhým krokem (modrou barvou) zaostává za přesným řešením (šedou  barvou). Pro lepší výsledek můžeme zmenšit krok nebo vylepšit metodu.
+\iffalse
+
+```{figure} img_earth_balance_2.png
+Funkce z pravé strany rovnice pro teplotní bilanci Země
 ```
 
-```{figure} rk.png
-Metoda Runge Kutta s velmi dlouhým krokem (modrou barvou, jde jasně  vidět aproximace lomenou čarou). Přesné řešení je nakresleno šedou  barvou.
-```
+\fi
 
 </div>
 
-Řešení počáteční úlohy lze numericky aproximovat poměrně snadno:
-začneme v bodě zadaném počáteční podmínkou a v okolí tohoto bodu
-nahradíme integrální křivku její tečnou. Tím se dostaneme do dalšího
-bodu, odkud opět integrální křivku aproximujeme tečnou.  Směrnici
-tečny zjistíme z diferenciální rovnice, buď přímo z derivace (Eulerova
-metoda).
+**Příklad.** Teplotní bilanci Země je možno vyjádřit [rovnicí](http://user.mendelu.cz/marik/wiki/doku.php?id=ode)
+$$\frac{\mathrm dT}{\mathrm dt}=R_{\text{in}}(T)-R_{\text{out}}(T),$$ kde $R_{\text{in}}$ a $R_{\text{out}}$ jsou funkce dané na obrázku. Vidíme tři průsečíky, tj. tři stacionární body. Uvažujme stacionární bod nejvíce napravo. Malá výchylka nahoru k větší teplotě nás posune do oblasti, kde převažuje vyzařování energie, $R_{\text{out}}$ je větší než $R_{\text{in}}$, pravá strana je záporná a teplota klesá zpět do stacionárního stavu. Podobně, malá výchylka směrem dolů způsobí nárůst a opět návrat do stacionárního stavu. Stacionární stav zcela vpravo je tedy stabilní. Podobně ukážeme, že stacionární stav odpovídající průsečíku zcela vlevo je také stabilní. Naopak, stacionární stav uprostřed je nestabilní, libovolná výchylka z tohoto stavu způsobí přechod systému do některého ze stabilních stavů.
 
-Vyjdeme-li z počáteční úlohy $$\frac{\mathrm dy}{\mathrm dx}=\varphi(x,y), \quad y(x_0)=y_0,$$
-má lineární aproximace řešení v bodě $[x_0,y_0]$ tvar $$y=y_0+\varphi(x_0,y_0)(x-x_0).$$
-Funkční hodnotu v bodě $x=x_1$ označíme $y_1$ a tento bod bude dalším  body lomené čáry, tj. $$y_1=y_0+\varphi(x_0,y_0)(x_1-x_0).$$
-Hodnota $x_1-x_0$ je krok Eulerovy metody označovaný $h$. Tento postup opkaujeme s počáteční podmínkou $y(x_1)=y_1$.
-Iterační formule Eulerovy metody má potom následující tvar. $$\begin{aligned}x_{n+1}&=x_n+h, \ y_{n+1}&=y_n+\varphi(x_n,y_n)h.\end{aligned}$$
+````
 
-Stačí tedy mít zvolen *krok* numerické
-metody (délku intervalu, na kterém aproximaci tečnou použijeme) a
-výstupem metody bude aproximace integrální křivky pomocí lomené čáry.
+````{prf:algorithm} Transformace rovnice a bezrozměrné veličiny
+:class: dropdown
 
-**Vylepšení**
-
-* Pro přesnější aproximaci je možné zjemnit krok $h$ (buď všude, nebo
-  jenom tam, kde "je to potřeba").
-* Pro přesnější aproximaci je možné použít místo $\varphi(x_n,y_n)$
-  lepší směrnici, která dokáže zohlednit, jestli se růst zrychluje
-  nebo zpomaluje (metoda Runge Kutta druhého nebo čtvrtého řádu, ...).
-* Modely obsahující diferenciální rovnice obsahují zpravidla sadu
-  parametrů charakterizujících fyzikální vlastnosti studovaných
-  objektů. Pro numerické řešení musíme těmto parametrům dát konkrétní
-  hodnoty a přicházíme tak o cennou informaci, jak řešení závisí na
-  těchto parametrech. Vhodnou úpravou rovnice dokážeme počet parametrů
-  eliminovat. Jednoduchým a často dostatečným způsobem je volba
-  jednotek, obecnější metodou je transformace diferenciální rovnice
-  uvedená v následujícím textu.
-
-**Online řešiče ODE (numericky):**
-
-* [dfield](http://math.rice.edu/~dfield/dfpp.html)
-* [Sage](https://sagecell.sagemath.org/?z=eJyFj0EOgyAURPecgp3Q_hqh3f47sG-MMYopKRUjaOH29fcA7WYyk8y8ZCaRoUgsJ5EvRTJWXm4GXl595sgb4JoxN0SF9waaWrUUNIXDMqNxtDH43Xbr8yamLwoKHB2kEbi9XzGDncduCW5OkZbXFsKWli1hFX1YbDc568dKMqN-4vRf3OJDqoAPwYcVq9USlAmjzkbLOj7CW9AvJAH6iSTyA5etU1M=&lang=sage&interacts=eJyLjgUAARUAuQ==)
-
--->
-
-### Transformace diferenciální rovnice
+**Transformace diferenciální rovnice**
 
 \iffalse
 
@@ -630,7 +901,7 @@ manimp:ODE_transformace|Vhodnou transformací je možno zredukovat počet parame
 
 ```{prf:remark} Nondimenzionalizace, rozměrová analýza
 :nonumber:
-Proces eliminace parametrů z modelu popsaného diferenciální rovnicí se nazývá nondimenzionalizace nebo rozměrová analýza modelu, protože eliminaci parametrů je vhodné provádět tak, aby výsledné nové veličiny vycházely bez fyzikálních jednotek. K tomu se provádí rozbor jednotek jednotlivých veličin. V jednoduchých případech však stačí primitivní postup popsaný v odstavcích výše a ukázaný na příkladu. V tomto příkladě veličina $x$ nemá fyzikální jednotku, protože je součinem konstanty $k$ (s jednotkou $\mathrm s^{-1}$) a času $t$ (s jednotkou $\mathrm s$). Je možné ji považovat za *bezrozměrný čas*. Veličina $y$ také nemá fyzikální jednotku, protože je podílem dvou teplot a je možné ji považovat za *bezrozměrnou teplotu*. 
+Proces eliminace parametrů z modelu popsaného diferenciální rovnicí se nazývá nondimenzionalizace nebo rozměrová analýza modelu, protože eliminaci parametrů je vhodné provádět tak, aby výsledné nové veličiny vycházely bez fyzikálních jednotek. K tomu se provádí rozbor jednotek jednotlivých veličin. V jednoduchých případech však stačí primitivní postup popsaný v odstavcích výše a ukázaný na příkladu. veličina $x$ nemá fyzikální jednotku, protože je součinem konstanty $k$ (s jednotkou $\mathrm s^{-1}$) a času $t$ (s jednotkou $\mathrm s$). Je možné ji považovat za *bezrozměrný čas*. Veličina $y$ také nemá fyzikální jednotku, protože je podílem dvou teplot a je možné ji považovat za *bezrozměrnou teplotu*. 
 
 V úloze s ochlazováním tělesa bylo zavedení nových veličin přirozené. I u méně zřejmých úloh zkušenosti ukazují, že je vhodné volit transformaci tak, aby vznikly veličiny bezrozměrné, které nemají fyzikální jednotku. Například v
 *Horáček, Fyzikální a mechanické vlastnosti dřeva I* je zavedena [bezrozměrná vlhkost, bezrozměrný čas a bezrozměrná vzdálenost](https://is.mendelu.cz/eknihovna/opory/zobraz_cast.pl?cast=9180;lang=cz) na straně 61 pro rovnici popisující difuzi a [charakteristická délka, Biotovo číslo (bezrozměrná tepelná vodivost) a bezrozměrná teplota, bezrozměrný čas a bezrozměrná vzdálenost](https://is.mendelu.cz/eknihovna/opory/zobraz_cast.pl?cast=9182;lang=cz) pro rovnici popisující vedení tepla na stranách 88 a 89.
@@ -650,373 +921,33 @@ $$\frac{\mathrm d\frac xK}{\mathrm d(rt)}=\frac xK\left(1-\frac xK\right)-\frac{
 a po zavedení bezrozměrné velikosti populace $X=\frac xK$, bezrozměrného času $T=rt$ a bezrozměrné intenzity lovu $H=\frac{h}{rK}$ má model tvar
 $$\frac{\mathrm dX}{\mathrm dT}=X\left(1-X\right)-H.$$ Jinými slovy, chování modelu například z hlediska konvergence řešení k nenulové hodnotě závisí na parametru $\frac{h}{rK}.$ Pokud se sníží nosná kapacita prostředí o dvacet procent, je nutné pro udržení stejného chování rovnice snížit lov nebo zvýšit koeficient $r$ tak, aby poměr $\frac{h}{rK}$ zůstal zachován. 
 
-<!--
-
-\iffalse 
-
-## Malá odbočka - zaokrouhlovací chyby v numerických výpočtech
-
-<div class='obtekat'>
-
-```{figure} patriot.jpg
-Součást protiraketového systému Patriot. Raketu Scud vystřelenou 25.2.1991 systém nesestřelil vinou zaokrouhlovací chyby. Zdroj: U.S. Army.
-```
-
-</div>
-
-Uvedli jsme, že počáteční úlohu umíme vyřešit numericky. Ukázali jsme
-si základní algoritmus (Eulerův) a řekli, že existují algoritmy
-pokročilejší. Na tomto místě upozorníme na záludnosti skryté v
-numerických výpočtech. Je iluzorní se domnívat, že zjemněním kroku při
-numerickém řešení diferenciální rovnice vždy dostaneme přesnější
-řešení. Toto platí jenom dokud se nedostaneme ke kritické hodnotě
-kroku, kdy další snižování vede k tomu, že zpřesnění díky kratšímu
-kroku se přebije akumulovanou chybou z velkého množství výpočtů nutně
-zatížených zaokrouhlováním a dalším zjemňováním přesnost ztrácíme.
-
-Zajímavá léčka je v samé podstatě výpočtů na počítači a to v
-reprezentaci desetinných čísel ve dvojkové soustavě. Například číslo
-0.1 je ve dvojkové soustavě periodické! Proto desetinásobným sečtením
-tohoto čísla ve dvojkové soustavě nedostaneme (překvapivě) jedničku! Je to podobné, jako
-bychom v námi běžně používané dvojkové soustavě třikrát sečetli jednu třetinu v desetinném tvaru
-reprezentovaném konečným počtem desetinných míst, tj. například
-třikrát sečetli číslo $0.33333333$. Nedostaneme přesně jedničku. 
-
-Tento efekt měl i tragický důsledek. Software protiraketového
-systému Patriot počítal čas postupným přičítáním desetiny
-sekundy. Protože systém byl vytvořen a testován na mobilním zařízení,
-které se často restartovalo a běželo krátkou dobu, ničemu to
-nevadilo. Nasazení v systému Patriot však byla chyba. Při ostrém
-nasazení systém běžel dlouho, zaokrouhlovací chyba se kumulovala
-například 100 hodin. I když za tu dobu chyba dosáhla pouze zlomku
-sekundy, raketa letící vysokou rychlostí již byla jinde, než systém
-Patriot propočítal.  Dne 25.2.1991 systém Patriot během operace
-Pouštní bouře na osvobození Kuvajtu od irácké okupace nesestřelil
-útočící raketu Scud a ta zabila 28 vojáků osvobozující armády a okolo
-100 osob zranila.
-
-S chybami plynoucími ze zaokrouhlování se setkáme i při výpočtech mimo modelování diferenciálních rovnic. Viz například [Floating-point arithmetic may give
-inaccurate results in
-Excel](https://support.microsoft.com/en-us/help/78113/floating-point-arithmetic-may-give-inaccurate-results-in-excel).
-
-\fi
-
--->
-
-## ODE tvaru $\frac{\mathrm dy}{\mathrm dx}=f(y)$, autonomní ODE
-
-https://youtu.be/SVDLZMIfW8Y
-
-manim:Stabilita|Siu5ZgEA59s|Stabilitu autonomní diferenciální rovnice můžeme posoudit ze znaménka pravé strany. S minimem informací dokážeme poznat, jak se bude řešení chovat z hlediska konvergence ke stacionárnímu stavu.
-
-Rovnice 
-
-$$\frac{\mathrm dy}{\mathrm dx}=f(y)$$ (autonomni)
-
-se nazývá *autonomní*, nebo též nezávislá na čase. Je speciálním
-případem rovnice se separovanými proměnnými, která je uvedena
-níže a naučíme se ji řešit analytickou cestou. Proto se nyní
-nebudeme zaměřovat na hledání obecného řešení, ale pokusíme se popsat
-chování řešení, aniž bychom tato řešení znali. Pokusíme se s co
-nejmenší námahou říct, jak se budou řešení chovat.
-
-* Je-li $f(y_0)=0$, je konstantní funkce $y(x)=y_0$ řešením rovnice
-  {eq}`autonomni`. Protože derivace konstantní funkce je nula, vidíme, že řešením
-  rovnice $$f(y)=0$$ obdržíme všechna konstantní řešení rovnice {eq}`autonomni`. Tato konstantní řešení se nazývají *stacionární body*.
-* Stacionární body a jim odpovídající konstantní řešení představují
-  rovnovážný stav. Často nás zajímá, jestli při vychýlení z tohoto
-  rovnovážného stavu má systém tendenci se vrátit do původního stavu,
-  nebo se od původního stavu dále odchylovat.  
-* Pokud se při malém
-  vychýlení z rovnovážného stavu systém do tohoto stavu vrací, mluvíme
-  o *stabilním stacionárním bodu*.
-* Pokud se systém po malé výchylce do
-  tohoto rovnovážného stavu nevrací, ale vyvíjí se k dalšímu
-  stacionárnímu bodu nebo neohraničeně, mluvíme o *nestabilním
-  stacionárním bodu.*
-
-Následující věta umožní odlišit stabilní a nestabilní stacionární
-body. Protože v přírodě dochází k drobným perturbacím neustále, udává
-vlastně, které stacionární stavy jsou realizovatelné a můžeme je v
-přírodě pozorovat a které jsou prakticky nerealizovatelné.
-
-<!--
-* Rovnici $$\frac{\mathrm dy}{\mathrm d x}=ky,$$ kde $k$ je konstanta,
-  je možno přetransformovat na rovnici $\frac{\mathrm dy}{\mathrm
-  d(kx)}=y$, kterou jsme studovali na jednom z úvodních slidů.  Proto
-  není težké se přesvědčit, že obecným řešením této
-  rovnice je funkce $$y=Ce^{kx}. \tag{♣♣}$$
-  Jediné konstantní řešení této rovnice je $y=0$.  
-    * Pro $k>0$ jsou funkce (♣♣)
-    jsou neohraničené (kladné rostoucí nebo záporné klesající, podle
-    znaménka konstanty $C$) na intervalu $[0,\infty)$. Jakákoliv
-    odchylka od rovnovážného stavu neohraničeně naroste, konstantní
-    řešení $y=0$ se proto klasifikuje jako nestabilní.
-    * Pro $k<0$ se funkce (♣♣) na intervalu $[0,\infty)$
-    blíží k nule. Ať je počáteční podmínka libovolná, všechna řešení se
-    v čase blíží k nule. Jakákoliv
-    odchylka od rovnovážného stavu neohraničeně časem vymizí. Nulové
-    řešení je stabilní.
-
-Vyzbrojeni předchozími speciálními případy budeme sledovat řešení
-rovnice $$\frac{\mathrm dy}{\mathrm dx}=f(y)$$ v okolí bodu $y_0$
-splňujícího $f(y_0)=0.$
-To můžeme chápat tak, že modelovaný systém je ve stacionárním stavu s
-konstantním řešením $y(x)=y_0$ a nějakými vnějšími vlivy došlo k
-drobnému vychýlení z tohoto stavu.
-Lineární aproximace (viz úvodní přednášky derivacích)
-$$f(y)\approx f'(y_0)(y-y_0)$$ nám umožní rovnici aproximovat rovnicí
-$$\frac{\mathrm dy}{\mathrm dx}=f'(y_0)(y-y_0)$$
-neboli
-$$\frac{\mathrm d(y-y_0)}{\mathrm dx}=f'(y_0)(y-y_0)$$
-a po substituci $Y=y-y_0$, $k=f'(y_0)$ dostáváme rovnici
-$$\frac{\mathrm dY}{\mathrm dx}=kY,$$
-což je rovnice typu (♣). Stabilitu takové rovnice máme prozkoumánu a
-proto můžeme udělat následující závěr.
-
--->
-
-```{prf:theorem} Stabilita konstantních řešení
-:nonumber:
- Jestliže platí $f(y_0)=0$, je
-  konstantní funkce $y(x)=y_0$ konstantním řešením rovnice
-  $$\frac{\mathrm dy}{\mathrm dx}=f(y).$$ Toto řešení je stabilní
-  pokud $\frac{\mathrm df}{\mathrm dy}(y_0)<0$ a nestabilní pokud $\frac{\mathrm df}{\mathrm dy}(y_0)>0$.
-```
-
-
-Pro grafickou interpretaci je vhodné připomenout, že funkce s kladnou
-derivací jsou rostoucí a funkce se zápornou derivací klesající. Pokud
-má tedy pravá strana derivaci různou od nuly, poznáme stabilitu z monotonie pravé strany.
-
-manim:Logistic|NyLkjOTYzVQ|U logistické rovnice s lovem dochází v závislosti na velikosti lovu buď ke snížení nebo k zániku stabilního stacionárního stavu.
-
-**Příklad.** Logistická diferenciální rovnice s konstantním lovem
-  $h$, tj. rovnice
-  $$\frac{\mathrm dy}{\mathrm dt}=ry\left(1-\frac yK\right)-h,$$
-  má pro malé $h$ dva stacionární body. Funkce $ry\left(1-\frac
-  yK\right)$ je parabola otočená vrcholem
-  nahoru a s nulovými body $y=0$ a $y=K$. V prvním stacionárním bodě
-  je funkce rostoucí a tento stacionární bod je nestabilní. Ve druhém
-  stacionárním bodě je funkce klesající a tento stacionární bod je
-  stabilní. Jak se zvyšuje faktor $h$, graf paraboly se posouvá směrem
-  dolů a oba stacionární body se posouvají směrem k sobě a k  vrcholu. Jejich stabilita zůstává neporušena. To znamená, že sice
-  pořád existuje stabilní stav, ale se zvyšující se intenzitou lovu se
-  tento stacionární stav dostává stále blíže ke stavu nestabilnímu a
-  rovnováha je tedy poněkud křehká. 
-
-```{prf:remark} Autonomní rovnice s rozdílem na pravé straně
-:nonumber:
- Rovnice $$\frac{\mathrm dy}{\mathrm dx}=g(y)-h(y)$$ má stacionární bod $y_0$, jestliže $$g(y_0)=h(y_0).$$ Často jsou funkce $g$ a $h$ zadány graficky a stacionární bod je v průsečíku grafů funkcí $g$ a $h$. Ze vzájemné polohy těchto grafů také vidíme, zda je stacionární bod stabilní (funkce $g$ je napravo od bodu $y_0$ pod funkcí $h$ a nalevo nad ní) nebo nestabilní (naopak).
-```
-
-
-<div class='obtekat'>
-
-```{figure} img_earth_balance_2.png
-Funkce z pravé strany rovnice pro teplotní bilanci Země
-```
-
-</div>
-
-**Příklad.** Teplotní bilanci Země je možno vyjádřit [rovnicí](http://user.mendelu.cz/marik/wiki/doku.php?id=ode)
-$$\frac{\mathrm dT}{\mathrm dt}=R_{\text{in}}(T)-R_{\text{out}}(T),$$ kde $R_{\text{in}}$ a $R_{\text{out}}$ jsou funkce dané na obrázku. Vidíme tři průsečíky, tj. tři stacionární body. Uvažujme stacionární bod nejvíce napravo. Malá výchylka nahoru k větší teplotě nás posune do oblasti, kde převažuje vyzařování energie, $R_{\text{out}}$ je větší než $R_{\text{in}}$, pravá strana je záporná a teplota klesá zpět do stacionárního stavu. Podobně, malá výchylka směrem dolů způsobí nárůst a opět návrat do stacionárního stavu. Stacionární stav zcela vpravo je tedy stabilní. Podobně ukážeme, že stacionární stav odpovídající průsečíku zcela vlevo je také stabilní. Naopak, stacionární stav uprostřed je nestabilní, libovolná výchylka z tohoto stavu způsobí přechod systému do některého ze stabilních stavů.
-
-\iffalse
-
-`ww2:problems/diferencialni_rovnice/stabilita_autonomni.pg`
-
-`ww2:problems/diferencialni_rovnice/model.pg`
-
-`ww2:problems/diferencialni_rovnice/05.pg`
-
-`ww2:problems/diferencialni_rovnice/06.pg`
-
-\fi
-
-<!--
-
-##  Příklad - časový rozestup mezi trolejbusy
-
-\iffalse
-
-<div class='obtekat'>
-
-```{figure} trolejbus.jpg
-Trolejbus jezdící okolo LDF. Dříve se běžně dlouho čekalo a poté jelo několik trolejbusů za sebou. s IDS JMK a koordinací dopravy k tomuto nedochází, ale občas trolejbus čeká na odjezd podle jízního řádu. Autor: Dezidor, CC BY 3.0.
-```
-
-</div>
-
-\fi
-
-Uvažujme dva trolejbusy jedoucí za sebou po stejné trati. Označme
-$x(t)$ jejich časový odstup. Pokud první trolejbus zastaví na určité
-zastávce v čase $t$, druhý trolejbus na tuto zastávku dorazí v čase
-$x(t)$. Naším úkolem je zjistit, jak se $x(t)$ mění s rostoucím $t$.
-
-Předpokládejme, že
-
-* první vůz jede konstantní rychlostí (není dopravní špička)
-* pokud žádní pasažéři nečekají na druhý vůz, druhý vůz se
-  pohybuje rychleji než první vůz a oba vozy se "sjedou", tj. $x(t)$
-  klesá, pokud na druhý vůz nečekají žádní pasažéři
-* rychlost druhého vozu klesá s rostoucím počtem pasažérů, kteří
-  čekají na zastávce 
-* počet pasažérů kteří čekají na zastávce roste s rostoucím
-  intervalem mezi oběma vozy.
-
-Uvažujme, že všechny závislosti popsané výše jsou lineární (přímá
-úměrnost).
-
-Situaci je možno modelovat diferenciální rovnicí
-$$ 
-  \frac{\mathrm dx}{\mathrm  dt}=\beta x-\alpha,
-$$
-kde $\alpha$ a $\beta$ jsou kladné reálné konstanty. Tato rovnice má konstantní řešení $x=\frac \alpha\beta$. Toto řešení je nestabilní, protože 
-$$\frac{\mathrm d}{\mathrm dx}(\beta x-\alpha)=\beta>0.$$ Žádné jiné
-konstantní řešení neexistuje a proto všechna řešení klesají na nulu
-nebo neohraničeně rostou.
-
-Vzhledem k nestabilitě stacionárního řešení nemůžeme nechat řidiče
-veřejné dopravy jezdit "jak jim to vyjde". Situace by směřovala k
-tomu, že cestující budou nejprve dlouho čekat na trolejbus a nakonec
-přijede několik trolejbusů těsně za sebou. (Podle knihy P.  Blanchard,
-R. L. Devaney, G.  R. Hall: Differential equations, Cengage Learning
-(2006), 828 pp.)
-
--->
-
-## ODE tvaru $\frac{\mathrm dy}{\mathrm dx}=f(x)g(y)$ (rovnice se separovanými proměnnými)
-
-https://youtu.be/NNQADiRyTEA
-
-```{prf:definition} ODE se separovanými proměnnými
-:nonumber:
- Diferenciální rovnice tvaru
-
-$$    \frac{\mathrm dy}{\mathrm dx}=f(x)g(y) $$ (ODE-S)
-
-kde $f$ a $g$ jsou funkce spojité na (nějakých) otevřených intervalech
-se nazývá *obyčejná diferenciální rovnice se separovanými proměnnými.*
-```
-
-
-**Příklad:** Rovnice $$y'+xy +xy^2=0$$ je rovnicí se separovanými
-  proměnnými, protože je možno ji zapsat ve tvaru $$y'=-xy(y+1).$$
-  Rovnice $$y'=x^2-y^2$$ není rovnice se separovatelnými proměnnými.
-
-### Řešení ODE se separovanými proměnnými
-
-1.  Má-li algebraická rovnice $g(y)=0$ řešení $k_1$, $k_2$, …, $k_n$,
-    jsou konstantní funkce $y\equiv k_1$, $y\equiv k_2$, …,
-    $y\equiv k_n$ řešeními rovnice.
-
-2.  Pracujme na intervalech, kde $g(y)\neq 0$ a odseparujeme proměnné.
-    $$          \frac{\mathrm{d}y}{g(y)}=f(x)\mathrm{d}x$$
-
-3.  Získanou rovnost integrujeme. Tím získáme obecné řešení v implicitním tvaru.
-    $$           \int \frac{\mathrm{d}y}{g(y)}=\int f(x)\mathrm{d}x+C$$
-
-4.  Pokud je zadána počáteční podmínka, je možné ji na tomto místě
-    dosadit do obecného řešení a určit hodnotu konstanty $C$. Tuto
-    hodnotu poté dosadíme zpět do obecného řešení a obdržíme řešení
-    *partikulární*.
-
-5.  Pokud je to možné, převedeme řešení (obecné nebo partikulární) do
-    explicitního tvaru (vyjádříme odsud $y$).
-
-Poslední krok (převod do explicitního tvaru) je volitelný, zpravidla
-záleží na tom, co dalšího hodláme s řešením dělat. Pro většinu výpočtů
-je však explicitní tvar vhodnější než tvar implicitní a proto se o něj
-vždy snažíme.
-
-```{prf:remark} Zápis partikulárního řešení pomocí určitého integrálu
-:nonumber:
- V případě počáteční podmínky $y(x_0) = y_0$ je možné spojit třetí a čtvrtý krok a použít určitý integrál
-$$
-\int_{y_0}^y \frac{\mathrm{d}t}{g(t)}=\int_{x_0}^x f(t)\mathrm{d}t.
-$$
-```
-
-
-Počáteční úloha má jediné řešení, pokud má pravá strana ohraničenou parciální derivaci podle $y$, jak je zmíněno v úvodu přednášky. Nicméně pro diferenciální rovnici se separovanými proměnnými je možné vyslovit následující mnohem jednodušší postačující podmínku pro jednoznačnost řešení.
-
-```{prf:theorem} Existence a jednoznačnost řešení Cauchyovy úlohy pro rovnici se separovanými proměnnými
-:nonumber:
- Je-li $g(y_0)\neq 0$, má počáteční úloha $$\frac{\mathrm dy}{\mathrm dx}=f(x)g(y),\qquad y(x_0)=y_0$$ právě jedno řešení definované v nějakém okolí počáteční podmínky.
-```
-
-\iffalse
-
-````{prf:algorithm} Diferenciální rovnice růstu vodní kapky
-:class: dropdown
-
-Příklad ukazuje, že i u modelů přírodních procesů může být více než jedno řešení. A že to není v rozporu s tím, jak chápeme fyziku a její kauzalitu.
-
-
-<div class='obtekat'>
-
-```{figure} london.jpg
-Londýnská mlha. Dnes už to není jako za časů Sherlocka Holmese. Poslední velká mlha (Pea soup fog) byla v roce 1952. Zdroj: Wikipedia.
-```
-
-</div>
-
-
-Modelujme růst kulové kapky. Ta roste tak, že na povrchu kondenzují
-vodní páry. Kapka proto roste tak, že její objem se zvětšuje rychlostí
-úměrnou povrchu. Povrch je zase úměrný druhé mocnině poloměru a
-poloměr je úměrný třetí odmocnině objemu. Platí tedy (po sloučení všech konstant úměrnosti do jedné)
-$$\frac{\mathrm dV}{\mathrm dt}=kV^{2/3}.$$  
-Tato rovnice má konstantní řešení $V=0$. Nekonstantní řešení dostaneme
-po úpravě
-$$V^{-2/3}\mathrm dV=k\mathrm dt$$
-a po integraci
-$$\int V^{-2/3}\mathrm dV=k\int \mathrm dt,$$
-což dává
-$$3V^{1/3}=kt+C$$
-a
-$$V=\left(\frac 13 kt+ \frac 13 C\right)^3,$$
-tj.
-$$V=\left(k_0t+ c\right)^3,$$
-kde $k_0=\frac 13 k$ a $c=\frac 13 C$ jsou konstanta spojená s rychlostí
-kondenzace a integrační konstanta.
-
-Všimněte si, že počáteční úloha s počáteční podmínkou $V(0)=0$ má
-konstantní nulové řešení $$V(t)=0$$ a nenulové řešení
-$$V(t)=(k_0t)^3.$$ Máme zde tedy nejednoznačnost v řešení počáteční
-úlohy. Tato nejednoznačnost není v rozporu s větou o existenci a
-jednoznačnosti řešení, protože pravá strana je nulová (podmínka pro
-separovatelnou rovnici není splněna) a nemá ohraničenou derivaci podle
-$V$ (podmínka pro obecnou rovnici také není splněna). A nejednoznačnost má v tomto případě dokonce fyzikální význam. Plynné
-skupenství může existovat i pod bodem kondenzace. Takovému jevu se
-říká přechlazená pára. Aby došlo ke kondenzaci, musí být k dispozici
-kondenzační jádra, například nečistoty ve vzduchu. Proto ve
-znečištěném ovzduší dochází častěji ke kondenzaci a tvorbě mlhy. Své
-by o tom mohli vyprávět obyvatelé Londýna, kteří se proslulých mlh
-zbavili poté, co se omezilo topení uhlím. My dnes spíše známe
-přechlazenou tekutinu ve formě hřejících polštářků, kde se po lupnutí
-plíškem spustí přeměna skupenství na pevné spojená s intenzivním
-uvolněním tepla.
-
 ````
 
-````{prf:algorithm} Diferenciální rovnice vyšších řádů
+````{prf:algorithm} Rovnice vyšších řádů a metoda konečných diferencí
 :class: dropdown
+
+**Diferenciální rovnice vyšších řádů**
 
 https://youtu.be/ahkeA6fopaQ
 
 
 <div class='obtekat'>
 
+\iffalse
+
 ```{figure} satelit.jpg
 Téměř veškerá klasická mechanika a dynamika pohybů se redukuje na studium diferenciálních rovnic druhého řádu. Ve vesmíru i na Zemi. Zdroj: pixabay.com.
 ```
 
+\fi
+
+\iffalse
+
 ```{figure} nosnik.jpg
 Příhradový nosník. Vzpěry jsou namáhány v ose. Teorii vybudoval v 18. století L. Euler, ale začala se dále rozvíjet a využívat až po sérii pádů příhradových železničních mostů v 19. století. Zdroj: www.ceskestavby.cz.
 ```
+
+\fi
 
 </div>
 
@@ -1062,11 +993,10 @@ $$\frac{\alpha}{\sqrt{(1+x^2)^3}}= \alpha (1+x^2)^{-3/2}\approx \alpha ,$$
 dostáváme $$\frac 1R \approx \frac{\mathrm d^2y}{\mathrm dx^2},$$ což veškeré výpočty značně zjednodušuje.
 
 
+**Diferenciální rovnice metodou konečných diferencí**
 
-## Diferenciální rovnice metodou konečných diferencí
 
-
-Z přednášek o derivaci máme aproximace derivací
+Derivace aproximujeme vztahy, které odvodíme v kapitole o numerických postupech,
 $$ \frac{\mathrm d f}{\mathrm dx}=f'(x)\approx  \frac{f(x+h)-f(x-h)}{2h}  $$
 a 
 $$ \frac{\mathrm d^2f}{\mathrm dx^2}=f''(x)\approx  \frac{f(x-h)-2f(x)+f(x+h)}{h^2}.  $$
@@ -1097,26 +1027,32 @@ algebra, kterému se začneme věnovat na příští přednášce.
 Pro analogickou úlohu se vzpěrnou tlakovou pevností dřeva viz
 též A. Požgaj, Štruktúra a vlastnosti dreva str. 359.
 
-
 ````
-
-\fi
 
 ## Shrnutí, hlavní myšlenky
 
-\iffalse
+* Pokud rychlost změny veličiny souvisí s její velikostí, je modelem diferenciální rovnice. Řešením je funkce.
+* K předpovědi potřebujeme také počáteční podmínku.
+* Rovnice „rychlost je úměrná rozdílu od rovnováhy“ popisuje sušení, chladnutí i uvolňování látek. Rozdíl se vždy za stejnou dobu zmenší na polovinu.
+* Rovnici se separovanými proměnnými řešíme oddělením proměnných a integrací.
+* Rovnovážný stav najdeme tam, kde je pravá strana nulová. Stabilní je, pokud v něm pravá strana klesá.
+* Eulerova metoda skládá řešení z malých lineárních kroků. Kratší krok znamená menší chybu.
 
-<div class='obtekat'>
+**Ke zkoušce** si odneste sestavení rovnice ze slovního popisu, řešení jednoduché rovnice separací, nalezení rovnovážného stavu a jeho stability a jeden či dva kroky Eulerovy metody.
 
-```{figure} ../message.jpg
-A jaká je hlavní message? Zdroj: pixabay.com
+### Vzorové otázky
+
+1. Teplota výlisku klesá rychlostí úměrnou rozdílu od teploty haly $20\,{}^\circ\mathrm C$. Zapište rovnici i počáteční podmínku pro výlisek o teplotě $100\,{}^\circ\mathrm C$.
+1. Proč schnutí ke konci zpomaluje, přestože se podmínky v sušárně nemění?
+1. Během sušení zvýšíme vlhkost vzduchu a rovnovážná vlhkost dřeva stoupne z $10$ na $14\,\%$. Co se stane s dílcem, který má právě $20\,\%$, a co s dílcem, který má $12\,\%$?
+1. Vyřešte počáteční úlohu $y'=-2y$, $y(0)=5$.
+1. Pro úlohu $y'=-2y$, $y(0)=5$ proveďte dva kroky Eulerovy metody s krokem $0{,}1$. Bude výsledek větší, nebo menší než přesná hodnota?
+
+```{admonition} Odpovědi
+:class: dropdown
+1. $\frac{\mathrm dT}{\mathrm dt}=-k(T-20)$, $T(0)=100$, kde $k>0$.
+1. Rychlost je úměrná rozdílu od rovnovážné vlhkosti a ten se během schnutí zmenšuje.
+1. Oba se začnou blížit ke $14\,\%$. První bude dál schnout, ale pomaleji, protože rozdíl klesl z $10$ na $6\,\%$. Druhý začne vlhkost přijímat.
+1. $\frac{\mathrm dy}{y}=-2\,\mathrm dx$, $\ln y=-2x+\ln 5$, tedy $y=5e^{-2x}$.
+1. $y_1=5+0{,}1\cdot(-10)=4$ a $y_2=4+0{,}1\cdot(-8)=3{,}2$. Přesně je $y(0{,}2)=5e^{-0{,}4}\approx 3{,}35$. Výsledek je menší, protože pokles se během kroku zpomaluje a metoda s tím nepočítá.
 ```
-
-</div>
-
-\fi
-
-* Aplikované vědy (fyzika, biologie, nauka o materiálu, hydrologie) přirozeně formulují své zákony a poznatky mimo jiné i kvantitativně a pomocí pojmů vyjadřujících rychlosti změn. Při přepisu těchto zákonitostí do matematických modelů používáme derivaci jako rychlost růstu (případně záporně vzatou derivaci, jako rychlost poklesu). 
-* Pokud známým způsobem souvisí změna veličiny popisující stav systému s velikostí této veličiny, je příslušným matematickým modelem diferenciální rovnice. S tímto jsme se setkali již mnohokrát ve cvičení během semestru.
-* Naučili jsme se základní diferenciální rovnice řešit analyticky, řekli jsme si, že se dají řešit numericky (v praxi využijeme předpřipravené procedury a proto se touto problematikou nemusíme zabývat do hloubky) a naučili jsme se i rovnice transformovat do jiných proměnných, které mohou být pro studium problému přínosnější, než původní veličiny.
-

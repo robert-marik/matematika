@@ -1,333 +1,360 @@
-# Využití derivací v matematických modelech
+# Lineární aproximace, tolerance a řešení rovnic
 
->   * Procvičíme si interpretaci derivace jako rychlosti změny.
->   * Naučíme se sestavovat matematické modely situací, ve kterých se veličina mění nekonstantní rychlostí.
->   * Prerekvizitou je schopnost chápat derivaci jako rychlost změny a umět
->     matematicky vyjádřit úměrnost mezi veličinami.
+> * Odhadneme vliv malých změn a tolerancí pomocí derivace.
+> * Procvičíme derivaci součinu a podílu a parciální derivace.
+> * Vypočteme derivaci z naměřených dat a vyřešíme rovnici Newtonovou metodou.
 
-## Tepelná výměna podle Newtonova zákona
+## Tenčí police
 
-\iffalse
+Průhyb police závisí na tloušťce podle vzorce $w=\frac{30\,720}{h^3}$, kde $w$ a $h$ jsou v milimetrech. Deska má místo $18\,\mathrm{mm}$ jen $17{,}5\,\mathrm{mm}$.
 
-```{figure} room.jpg
+1. Odhadněte změnu průhybu pomocí derivace.
+1. Porovnejte odhad s přesným výpočtem.
+1. O kolik procent se průhyb přibližně změní podle pravidla o násobení procent exponentem?
+
+```{prf:example} Řešení
+:class: dropdown
+:nonumber:
+
+1. $w'=-\frac{3\cdot 30\,720}{h^4}$, takže $w'(18)\approx -0{,}878$ milimetru na milimetr. Změna tloušťky je $-0{,}5\,\mathrm{mm}$, změna průhybu přibližně $-0{,}878\cdot(-0{,}5)\approx 0{,}44\,\mathrm{mm}$.
+1. $w(17{,}5)-w(18)=5{,}73-5{,}27\approx 0{,}46\,\mathrm{mm}$. Odhad se liší o několik setin milimetru.
+1. Tloušťka klesla o $2{,}8\,\%$, průhyb tedy vzroste asi o $3\cdot 2{,}8=8{,}3\,\%$.
+
+```
+
+## Úhlopříčka rámu
+
+Pravoúhlost rámu se kontroluje měřením úhlopříčky $d=\sqrt{a^2+b^2}$. Rám má rozměry $a=600\,\mathrm{mm}$ a $b=800\,\mathrm{mm}$.
+
+1. Najděte obě parciální derivace a vyčíslete je.
+1. O kolik se úhlopříčka změní, když je kratší strana o $2\,\mathrm{mm}$ delší?
+1. Která strana ovlivňuje úhlopříčku více?
+
+```{prf:example} Řešení
+:class: dropdown
+:nonumber:
+
+1. $\frac{\partial d}{\partial a}=\frac{a}{\sqrt{a^2+b^2}}=\frac{600}{1000}=0{,}6$ a podobně $\frac{\partial d}{\partial b}=\frac b{\sqrt{a^2+b^2}}=0{,}8$.
+1. Přibližně o $0{,}6\cdot 2=1{,}2\,\mathrm{mm}$.
+1. Delší strana, má větší parciální derivaci.
+
+```
+
+## Tolerance objemu desky
+
+Deska má rozměry $a=800\pm 1$, $b=250\pm 1$ a $h=18\pm 0{,}2$ milimetru. Odhadněte největší možnou chybu objemu $V=abh$. Která tolerance je rozhodující?
+
+```{prf:example} Řešení
+:class: dropdown
+:nonumber:
+
+Sečteme vlivy jednotlivých rozměrů,
+$$\Delta V\approx bh\,\Delta a+ah\,\Delta b+ab\,\Delta h=4500+14\,400+40\,000=58\,900\,\mathrm{mm}^3.$$
+Objem je $3\,600\,000\,\mathrm{mm}^3$, relativní chyba je asi $1{,}6\,\%$. Rozhoduje tloušťka, i když má nejmenší toleranci.
+
+```
+
+## Ohýbání lamely
+
+Lamela tloušťky $t$ ohnutá na poloměr $R$ má na povrchu deformaci $\varepsilon=\frac t{2R}$. Materiál snese deformaci $0{,}5\,\%$. Jakou nejsilnější lamelu můžeme ohnout na poloměr $600\,\mathrm{mm}$?
+
+```{prf:example} Řešení
+:class: dropdown
+:nonumber:
+
+$t=2R\varepsilon=2\cdot 600\cdot 0{,}005=6\,\mathrm{mm}$.
+
+```
+
+## Newtonova metoda
+
+Potřebná tloušťka police v milimetrech splňuje rovnici $$h^3-30h-6000=0.$$ Začněte odhadem $h_0=18$ a proveďte dva kroky Newtonovy metody.
+
+```{prf:example} Řešení
+:class: dropdown
+:nonumber:
+
+Pro $f(h)=h^3-30h-6000$ je $f'(h)=3h^2-30$.
+$$h_1=18-\frac{f(18)}{f'(18)}=18-\frac{-708}{942}\approx 18{,}752$$
+$$h_2=18{,}752-\frac{f(18{,}752)}{f'(18{,}752)}\approx 18{,}721$$
+Další krok už třetí desetinné místo nezmění.
+
+```
+
+## Výpočet derivace součinu a podílu
+
+Určete derivace následujících funkcí, kde $a,b,\mu\in\mathbb{R}$.
+
+1. $f(x)=x\ln x$
+1. $f(x)=x\sqrt{x^2+1}$
+1. $f(x)=\frac {x}{ax+b}$
+1. $f(t)=\frac{t}{t^2+6}$
+1. $f(x)=\frac{ax^2}{x^2+1}$
+1. $f(x)=\frac {2x^3}{x^2+1}$
+1. $f(x)=\frac {ax}{(x-1)^2}$
+
+```{prf:example} Řešení
+:class: dropdown
+:nonumber:
+
+1. $f'(x)=1\cdot \ln x+x\frac 1x=1+\ln x$
+1. $f'(x)=\sqrt{x^2+1}+x\frac{x}{\sqrt{x^2+1}}$
+1. $f'(x)=\frac{1\cdot (ax+b)-x\cdot a}{(ax+b)^2}=\frac b{(ax+b)^2}$
+1. $f'(t)=\frac{(t^2+6)-t2t}{(t^2+6)^2}=\frac{6-t^2}{(t^2+6)^2}$
+1. $f'(x)=\frac {2ax(x^2+1)-ax^22x}{(x^2+1)^2}=\frac {2ax}{(x^2+1)^2}$
+1. $f'(x)=\frac {6x^2(x^2+1)-2x^32x}{(x^2+1)^2}$
+1. $f'(x)=\frac{a(x-1)^2-ax2(x-1)}{(x-1)^4}= \frac{a(x-1)-ax2}{(x-1)^3}=\cdots$
+
+```
+
+## Základní lineární aproximace
+
+Najděte lineární aproximace funkcí $\sin x$, $\cos x$ a ${(1+x)^n}$ v okolí nuly. Tím dokážete platnost následujících přibližných vzorců platných pro $x$ blízko nuly.
+$$
+\begin{aligned}
+\sin x&\approx  x\\
+\cos x&\approx  1\\
+(1+x)^n&\approx  1+nx
+\end{aligned}
+$$
+
+_První dvě aproximace využijeme později pro odvození tvaru matice malých rotací, což je důležité při studiu deformace materiálů. Poslední můžeme využít například pro to, abychom z relativistického vzorce pro  celkovou energii extrahovali část závislou na rychlosti, tj. kinetickou energii (na přednášce)._
+
+```{prf:example} Řešení
+:class: dropdown
+:nonumber:
+
+$f(x)\approx f(x_0)+f'(x_0)(x-x_0)$
+
+1. $f(x)=\sin x$, $x_0=0$, $f(0)=\sin 0=0$, $f'(x)=(\sin(x))'=\cos x$, $f'(0)=\cos (0)=1$
+  $$\sin(x)\approx 0+1\cdot (x-0)=x$$
+1. $f(x)=\cos x$, $x_0=0$, $f(0)=\cos 0=1$, $f'(x)=(\cos(x))'=-\sin x$, $f'(0)=-\sin (0)=0$
+  $$\cos(x)\approx 1+0\cdot (x-0)=1$$
+1. $f(x)=(1+x)^n$, $x_0=0$, $f(0)=(1+0)^n=1$, $f'(x)=((1+x)^n)'=n(1+x)^{n-1}$, $f'(0)=n(1+0)^{n-1}=n$
+  $$(1+x)^n\approx 1+n\cdot (x-0)=1+nx$$
+
+```
+
+## Lineární aproximace
+
+Veličina $y$ je funkce proměnné $x$. Najděte její lineární aproximaci v okolí zadaného bodu.
+
+1. $y=xe^x$ v okolí bodu $x=0$
+1. $y=rx\left(1-\frac xK\right)$ v okolí bodu $x=0$
+1. $y=rx\left(1-\frac xK\right)$ v okolí bodu $x=K$
+1. $y=\sqrt x$ v okolí bodu $x=1$
+1. $y=\frac 1{\sqrt x}$ v okolí bodu $x=1$
+
+_Ve druhém a třetím příkladě aproximujeme funkci modelující růst
+populace v prostředí s nosnou kapacitou $K$. Aproximace v okolí bodu
+$x=0$ odpovídá velmi malé populaci. Proto se konstanta úměrnosti ze
+získané lineární aproximace nazývá *invazní parametr*._
+
+```{prf:example} Řešení
+:class: dropdown
+:nonumber:
+
+1. $f(x)=xe^x$, $x_0=0$, $f(0)=0e^0=0$, $f'(x)=(xe^x)'=e^x+x e^x$, $f'(0)=e^0+0e^0=e^0=1$
+  $$xe^x\approx 0+1\cdot (x-0)=x$$
+1. $f(x)=rx
+\left(1-\frac xK\right)$,
+$x_0=0$, $f(0)=r0
+\left(1-\frac 0K\right)=0$,
+$f'(x)= \left(rx-r\frac 1K x^2\right)' = r-\frac{2r}K x$, $f'(0)=r-\frac{2r}{K} \cdot 0=r$
+  $$rx\left(1-\frac xK\right)\approx 0+r(x-0)=rx$$
+1. $f(x)=rx\left(1-\frac xK\right)$, $x_0=K$, $f(K)=rK\left(1-\frac KK\right)=rK(1-1)=0$, $f'(x)=\left(rx-r\frac 1K x^2\right)'=r-\frac{2r}K x$, $f'(K)=r-\frac{2r}{K} \cdot K=r-2r=-r$
+  $$rx\left(1-\frac xK\right)\approx 0-r(x-K)=-r(x-K)=r(K-x)$$
+  Poslední aproximaci je možno přepsat do tvaru
+  $$rx\left(1-\frac xK\right)\approx  rK\left(1-\frac xK\right)$$
+1. $f(x)=\sqrt x$, $x_0=1$, $f(1)=\sqrt 1=1$, $f'(x)=\left(x^{\frac 12}\right)'=\frac 12 x^{-\frac 12}$, $f'(1)=\frac 12$
+  $$\sqrt x \approx 1+\frac 12 (x-1)$$
+1. $f(x)=\frac 1{\sqrt x}$, $x_0=1$, $f(1)=\frac 1{\sqrt 1}=1$, $f'(x)=\left(x^{-\frac 12}\right)'=-\frac 12 x^{-\frac 32}$, $f'(1)=-\frac 12$
+  $$\frac 1{\sqrt x} \approx 1-\frac 12 (x-1)$$
+
+```
+
+## Numerické derivování a závislost tepelné vodivosti mědi na teplotě
+
+\iffalse 
+
+```{figure} medene_nadobi.jpg
 pixabay.com
 ```
 
 \fi
 
-Newtonův zákon ochlazování je možné použít pro tělesa, u nichž teplota je ve všech místech stejná a efekty spojené s vedením tepla jsou zanedbatelné. Takové objekty charakterizujeme nízkým Biotovým číslem (naučíte se v navazujících předmětech jako Fyzikální vlastnosti dřeva). Předpokládejme, že nevytápěná místnost tyto podmínky splňuje.
+Tabulka udává závislost koeficientu tepelné vodivosti mědi na teplotě, $\lambda=\lambda(T)$. Odhadněte pomocí centrální diference $$f'(x)\approx\frac{f(x+h)-f(x-h)}{2h}$$ derivaci funkce $\lambda$ pro $T=400K$ (cca $127^\circ \mathrm C$). Určete i fyzikální jednotku derivace $\frac{\mathrm d\lambda}{\mathrm dT}$ a slovní interpretaci vypočtené hodnoty.
 
-Teplota v místnosti, kde se přestalo topit při teplotě
-$T=23^\circ\mathrm{C}$, se mění tepelnou výměnou s okolím. Rychlost,
-s jakou teplota místnosti v zimě klesá, je úměrná rozdílu teplot
-v místnosti a venku. Vyjádřete toto pozorování kvantitativně pomocí
-derivací. Sestavíte tím matematický model popisující pokles teploty
-v této místnosti.
+_Poznámka: Teplota v kelvinech (termodynamická teplota) je teplota ve stupních Celsia posunutá tak, aby teplota $-273{,}15^\circ\mathrm C$ odpovídala $0\,\mathrm K$. Dílky a tedy i změny teploty jsou na obou stupnicích identické._
 
-_V tomto příkladu se učíme, že tam, kde se pracuje s rychlostmi změn, hraje při kvantitativním popisu roli derivace. Ze střední školy známe tvary fyzikálních zákonů a vztahů v omezené platnosti, kdy se rychlost nemění (jako například  rovnoměrný pohyb) nebo mění jenom velmi speciálním způsobem (jako například  rovnoměrně zrychlený pohyb). Pomocí derivací tato omezení středoškolské fyziky padají._
+|  $T/\mathrm K$ | $\lambda\Bigm/ \mathrm {W}/(\mathrm{m}\,\mathrm{K})$ |
+|---------|----------|
+|  200 | 413 |
+|  400 | 393 |
+|  600 | 379 |
+|  800 | 366 |
 
-```{prf:example} Řešení
-:class: dropdown
-:nonumber:
-
-Je-li $T$ teplota a $t$ čas, je veličina $\frac{\mathrm dT}{\mathrm dt}$ rychlost, s jakou roste teplota a veličina $-\frac{\mathrm dT}{\mathrm dt}$ rychlost, s jakou teplota klesá. Podle předpokladů platí
-$$
-  -\frac{\mathrm dT}{\mathrm dt}=k(T-T_{\text{venku}})
-$$
-a model má tvar
-$$
-  \frac{\mathrm dT}{\mathrm dt}=-k(T-T_{\text{venku}}),\quad T(0)=23^\circ\mathrm{C}
-$$
-kde $k$ je konstanta úměrnosti a $T_{\text{venku}}$ teplota venku.
-
-*Poznámka:* K dispozici je [počítačová simulace](https://gist.github.com/robert-marik/b7a8a893ffbdd248081314e30b73a2b7) pro vizualizaci řešení. 
-
-```
-
-## Veličiny z rovnice vedení tepla
-
-V případech, kdy je nutno uvažovat vedení tepla (vysoké Biotovo číslo), postupujeme podle rovnice vedení tepla, kterou jsme na přednášce odvodili pro jednorozměrný případ ve tvaru
-$$\varrho c \frac{\partial T}{\partial t}=\frac{\partial}{\partial x}\Bigl(\lambda\frac{\partial T}{\partial x}\Bigr).$$  Typickým případem vedení tepla v jedné dimenzi je vedení tepla ve stěně. 
-
-Uvažujme jednorozměrnou úlohu s vedením tepla. Osa $x$ směřuje doprava, teplota v bodě $x$ a čase $t$ je $T(x,t)$ ve stupních Celsia. Tok tepla v čase $t$ a v bodě $x$ je $q(x,t)$ v joulech za sekundu. Kladný tok je ve směru osy $x$.
-Podle Fourierova zákona je $$q=-\lambda \frac{\partial T}{\partial x}.$$
-
-Budeme uvažovat jednorozměrný objekt, tyč nebo stěnu. Počáteční teplota je $0\,^{\circ}\mathrm{C}$, pravý konec udržujeme na této teplotě, levý konec ohříváme na $20\,^{\circ}\mathrm{C}$ a udržujeme na této teplotě. Ve zbytku tyče (stěny) se postupně nastolí rovnováha vlivem vedení tepla.
-
-Vyjádřete následující veličiny a určete jejich znaménko.
-
-1.  Rychlost, s jakou v daném místě a čase roste teplota jako funkce času.
-1.  Rychlost, s jakou v daném místě a čase roste teplota jako funkce polohy, tj. jak rychle  roste teplota směrem doprava.
-1.  Rychlost, s jakou klesá teplota jako funkce polohy, tj. směrem doprava.
-1.  Rychlost, se kterou roste (směrem doprava) tok tepla jako funkce polohy.
-1.  Rychlost, se kterou klesá (směrem doprava) tok tepla jako funkce polohy.
-
-_Tato úloha je jednoduchá a vlastně není na počítání, ale jenom na ujasnění si toho, co derivace vyjadřují a kdy jsou kladné a kdy záporné. To je nutné znát při zadávání modelů do numerických simulací. Výpočet za člověka udělají počítače, ale slovní interpretaci ani kontrolu, že je model relevantní a nemá popletená znaménka, za člověka nikdo neudělá. Používáme postup všeobecně přijímaný ve fyzikálních modelech. To však někdy nekoresponduje s výpočetními nástroji. Například ANSYS, nejpoužívanější program na výpočet modelů typu rovnice vedení tepla, používá pro zadání okrajových podmínek nikoliv tok ven z tělesa, ale tok dovnitř tělesa. Tedy pro fyzika a výpočtáře mají tyto podmínky opačné znaménko. Proto je potřeba vědět, co se počítá, jak se systém chová, jak se to projeví na jeho vlastnostech a potom zkontrolovat, jestli to tak vychází i ve výpočetním modelu, jestli nepočítáme něco nesmyslného._
+Table: Zdroj: Cengel, Mass and heat transfer.
 
 ```{prf:example} Řešení
 :class: dropdown
 :nonumber:
 
-Shrneme si, co je možné očekávat během průběhu děje. U studené tyče ohřejeme levý konec a teplotu udržujeme, pravý konec udržujeme na nízké teplotě. Tyč se postupně ohřeje a pořád, během dosahování rovnováhy i po nastolení rovnováhy, bude blíž k teplému konci teplota vyšší. Směrem doprava tedy teplota bude klesat a tím směrem také poteče teplo. Po dosažení rovnováhy bude toto teplo stejné, jako energie, kterou musíme na ohřívaném konci dodávat a na ochlazovaném konci odebírat. Než však nastane rovnováha, musí se všechny části tyče prohřát na cílovou teplotu. To znamená, že při předávání tepla směrem k chladnějšímu konci musí část tepla zůstat v daném místě jako vnitřní energie a projeví se zvýšením teploty. Do dosažení rovnovážného stavu tyč vede teplo, ale každá část tyče předává dál jenom část tepla, protože další část použije na zvýšení své teploty. Proto platí, že čím více jsme napravo, tím méně tam teče tepla. 
+Teploty jsou v ekvidistantních krocích po $200$ kelvinech. Vezmeme od výchozí hodnoty $400$ kelvinů nejbližší nižší ($200\,\mathrm K$) a nejbližší vyšší ($600\,\mathrm K$) teplotu, najdeme v tabulce odpovídající koeficienty tepelné vodivosti, rozdílem určíme změnu v tomto koeficientu a podílem přepočteme změnu na jeden kelvin.
+$$\frac{\mathrm d\lambda}{\mathrm dT}(400) \approx \frac{(379 -413) \mathrm {W}/(\mathrm m\,\mathrm K)}{2\cdot 200\mathrm K}=-0.085\,\mathrm W \,\mathrm m^{-1}\,\mathrm K^{-2}$$
+Při teplotě $T=400 K$ hodnota koeficientu tepelné vodivosti s rostoucí teplotou klesá. S každým stupněm Celsia (s každým kelvinem) nad danou teplotu klesne koeficient tepelné vodivosti o $0.085\,\mathrm W \,\mathrm m^{-1}\,\mathrm K^{-1}$.
 
-1. Rychlost, s jakou v daném místě a čase roste teplota jako funkce času, je $\frac {\partial T}{\partial t}$ a tato derivace je v každém bodě kladná, protože tyč se ohřívá. Po čase se asi ustálí rovnováha a derivace bude nulová, teplota se přestane měnit. Měříme ve stupních Celsia za sekundu.
-  $\left[\frac {\partial T}{\partial t}\right]={}^\circ\mathrm{C}\,\mathrm{s}^{-1}$
-1. Rychlost, s jakou v daném místě a čase roste teplota jako funkce polohy, tj. jak rychle roste teplota směrem doprava, je $\frac {\partial T}{\partial x}$ a tato derivace je záporná, protože vlevo je horký konec a teplota směrem doprava klesá. Měříme ve stupních Celsia na metr.
-    $\left[\frac {\partial T}{\partial x}\right]={}^\circ\mathrm{C}\,\mathrm{m}^{-1}$
-1. Rychlost, s jakou klesá teplota jako funkce polohy, tj. směrem doprava, je $-\frac {\partial T}{\partial x}$ a tato veličina je kladná, protože vlevo je horký konec a teplota směrem doprava opravdu klesá. Měříme ve stupních Celsia na metr.
-        $\left[-\frac {\partial T}{\partial x}\right]={}^\circ\mathrm{C}\,\mathrm{m}^{-1}$
-1. Rychlost, se kterou roste (směrem doprava) tok tepla jako funkce polohy, je $\frac {\partial q}{\partial x}$. Teplo teče doprava a přitom se spotřebovává, protože se ohřívá tyč. Proto tok klesá a parciální derivace je záporná.
-  Měříme v joulech za sekundu na metr.
-          $\left[\frac {\partial q}{\partial x}\right]=\mathrm{J}\,\mathrm{s}^{-1}\,\mathrm{m}^{-1}$
-1. Rychlost, se kterou klesá (směrem doprava) tok tepla jako funkce polohy, je $-\frac {\partial q}{\partial x}$ a tato veličina je kladná, což plyne z předchozího bodu a z toho, že jsme změnili znaménko. Tato veličina udává, kolik tepla za jednotku času ubude v toku na metrovém úseku tyče. Ze zákona zachování energie se toto teplo nemůže "ztratit", ale použije se na zvýšení teploty, což je právě obsahem rovnice vedení tepla. Měříme v joulech za sekundu na metr.
-            $\left[-\frac {\partial q}{\partial x}\right]=\mathrm{J}\,\mathrm{s}^{-1}\,\mathrm{m}^{-1}$ 
+Pokusíme se trošku slovně ilustrovat, co nám vlastně vyšlo. Při teplotě $400\,\mathrm K$ a teplotním gradientu jeden stupeň Celsia na metr délky prochází mědí tepelný výkon $393$ wattů na metr čtvereční, tj. za sekundu se plochou metru čtverečního přenese $393$ joulů. S každým stupněm Celsia navíc tato hodnota malinko poklesne: o $0.085$ joulu. Odsud je patrné, že při změně teploty řádově o desítky stupňů se koeficient změní o malé jednotky procent a v těchto situacích nebude závislost na teplotě významná. 
 
 ```
 
-## Okrajové podmínky pro rovnici vedení tepla (volitelný obsah)
+## Další úlohy
 
-  K modelu stěny pomocí rovnice vedení tepla je ještě nutné přidat podmínky související s počátečním stavem (počáteční podmínky) a s chováním na okrajích (okrajové podmínky).
-
-  Nechť stěna je na intervalu $x\in[0,L]$, $x=0$ je vnitřní okraj a $x=L$ je vnější okraj. Výraz $-k\frac{\partial T}{\partial x}$ udává tok tepla ve směru osy $x$. Tok ve směru osy $x$ má kladné znaménko. Naformulujte okrajové podmínky v následujících scénářích.
-
-1.  Zvenku dokonale izolovaná stěna. Na hranici $x=L$ nedochází k toku tepla.
-1.  Vnitřní část stěny je udržovaná na konstantní teplotě $T=23^\circ \mathrm C$.
-1.  Stěna je zvenku osvětlená a zahřívaná Sluncem. Na vnější hranici je konstantní tok tepla směrem do stěny.
-1.  Stěna je zvenku ochlazována prouděním vzduchu. Tok tepla mezi stěnou a okolím je úměrný rozdílu teplot stěny a okolí.
-1.  Stěna je zevnitř ohřívána prouděním vzduchu od radiátorů. Tok tepla mezi stěnou a okolím je úměrný rozdílu teplot stěny a okolí.
-
-_Zpracováno podle Cengel: Mass and heat transfer._
-
-```{prf:example} Řešení
+````{prf:algorithm} Iterační metoda
 :class: dropdown
-:nonumber:
 
-Je-li podmínka na teplotu, figuruje v matematické formulaci $T$ vypočtená v bodě $x=0$ nebo $x=L$ podle toho, jedná-li se o vnitřní nebo vnější část stěny. 
-$T$ je funkce polohy, tj. $T=T(x).$ Je-li podmínka na tok, figuruje v matematické formulaci tok ve tvaru $-k\frac{\partial T}{\partial x}$, opět vypočtená v jednom z krajních bodů.
+\iffalse 
 
-1.  Nulový tok pro $x=L$ znamená $-k\frac{\partial T}{\partial x}(L)=0$, což je ekvivalentní $\frac{\partial T}{\partial x}(L)=0.$
-1.  Teplota 23 stupňů pro $x=0$ znamená $T(0)=23$
-1.  $-k\frac{\partial T}{\partial x}(L)=-Q$, kde $Q$ je teplo za jednotku času dodané ze Slunce. Jedná se o výkon Slunce dopadající na stěnu vynásobený koeficientem absorpce, protože část tepelného výkonu se odráží. Záporné znaménko je proto, že teplo teče do stěny, tj. proti směru osy $x$.
-1.  $-k\frac{\partial T}{\partial x}(L)=h(T(L)-T_{\text{okolí}})$, kde $h$ je koeficient přestupu tepla.
-1.  $-k\frac{\partial T}{\partial x}(0)=h(T_{\text{místnost}}-T(0))$, kde $h$ je koeficient přestupu tepla.
-
-Všimněte si, že poslední dvě podmínky se liší znaménkem u $T$. To proto, že v jednom případě je kladný směr toku tepla do materiálu a jednou z materiálu. Pokud chceme mít popis jednotný, nebo nezávislý na zvolené souřadné soustavě, formulujeme podmínky pro tok tepla ven z materiálu. Tento tok získáme tak, že tok tepla vynásobíme skalárně s jednotkovým vektorem směřujícím ven z materiálu kolmo na jeho povrch. V tomto případě by pro tok ze stěny do místnosti bylo $k\frac{\partial T}{\partial x}(0)=h(T(0)-T_{\text{místnost}})$. Tento tok by byl záporný, protože ve skutečnosti teplo uniká z místnosti stěnou ven.
-
-```
-
-## Model růstu úměrného vzdálenosti od cílové hodnoty
-\iffalse
-
-```{figure} pstruh.jpg
-Model popsaný v této úloze se často používá například při studiu růstu ryb. Obrázek: pixabay.com, PublicDomainImages
-```
-
-\fi
-
-Mnoho
-živočichů roste tak, že mohou dorůstat jisté maximální délky a
-rychlost jejich růstu je úměrná délce, která jim do této maximální
-délky chybí (tj. kolik ještě musí do této maximální délky
-dorůst). Sestavte matematický model popisující takovýto růst
-(von Bertalanffy growth model).
-
-_Jakmile vidíme, že v zadání figuruje rychlost změny veličiny,
-  která nás zajímá, je jasné, že kvantitativní model bude obsahovat
-  derivaci. Zatím se učíme model zapsat, později ho budeme umět i vyřešit._
-
-```{prf:example} Řešení
-:class: dropdown
-:nonumber:
-
-Je-li $L$ délka a $L_{\max}$ maximální délka, potom do maximální délky chybí  $L_{\max}-L$ a model má tvar $$\frac{\mathrm dL}{\mathrm dt}=k (L_{\max}-L).$$
-
-
-```
-
-## Kontaminace a čištění
-
-\iffalse
-
-```{figure} kontaminace.jpg
+```{figure} sun_house.jpg
 pixabay.com
 ```
 
 \fi
 
-Znečišťující látky se v kontaminované oblasti rozkládají tak, že za den se samovolně rozloží 
-$8\%$ aktuálního znečištění. Kromě toho pracovníci odstraňují látky rychlostí $30$
-galonů denně. Vyjádřete tento proces kvantitativně pomocí vhodného
-modelu.
-
-_Tento příklad opět zmiňuje rychlost změny, tj. derivaci. Tentokrát se na změně podílejí dva procesy a jejich účinek se sčítá. Příklad navíc připomíná, jak se pracuje se změnou vyjádřenou procenty. Toto je používané například při úročení spojitým úrokem. Pokud pokles změníme na růst, tj. pokud změníme
-  znaménka u derivace, máme okamžitě model růstu financí na účtu, na kterém se pravidelně připisuje úrok a k tomu se přidává fixní úložka._
+Úlohy s tepelnou bilancí (např. osluněná stěna) často vedou na rovnice obsahující čtvrtou mocninu  a první mocninu neznámé veličiny. Toto je dáno tím, že vyzařování tepla souvisí podle Stefanova-Boltzmannova zákona se čtvrtou mocninou teploty  a přenos tepla prouděním nebo vedením souvisí s první mocninou teploty.
+Koeficient u první mocniny bývá větší než u čtvrté mocniny, protože konstanta ze Stefanova-Boltzmannova zákona je velmi malá. Typickým představitelem by mohla být rovnice $$x^4-8x+6=0.$$
+Napište iterační vzorec pro řešení této rovnice Newtonovou metodou a proveďte několik iterací s počáteční aproximací $x_0=1$. Poté porovnejte s postupem, kdy v rovnici osamostatníte $x$ z lineární části a z takové rovnice sestavíte iterační vzorec.
 
 ```{prf:example} Řešení
 :class: dropdown
 :nonumber:
 
-Je-li $y$ znečištění v galonech a $t$ čas ve dnech, má model tvar
-$$\frac{\mathrm dy}{\mathrm dt}=-0.08y-30.$$
+Newtonova metoda: Využitím funkčního předpisu $f(x)=x^4-8x+6$ a derivace $f'(x)=4x^3-8$ dostáváme iterační vzorec $$x_{n+1}=x_n-\frac{x_n^4-8x_n+6}{4x_n^3-8},$$
+který konverguje velmi rychle.
+
+|Iterace|Hodnota|
+|:----|:----|
+$x_0$|$1.000000000000000$
+$x_1$|$0.750000000000000$
+$x_2$|$0.800123762376238$
+$x_3$|$0.801613150991155$
+$x_4$|$0.801614587354561$
+$x_5$|$0.801614587355901$
+$x_6$|$0.801614587355901$
+
+[Python.](https://sagecell.sagemath.org/?z=eJyrsDXk5UrLL1LIVMjMUyhKzEtP1TA00LTi5VIAggrbCl2NCi0tE10LrQptM019DRMtINdY10IToqCgKDOvREGjQhMAkuMRdw==&lang=python&interacts=eJyLjgUAARUAuQ==)
+
+Ad hoc iterace: Rovnici převedeme na tvar
+$$x=\frac{x^4+6}{8}$$
+a zkusíme iterace
+$$x_{n+1}=\frac{x_n^4+6}{8}.$$
+Konvergenci pozorujeme, ale je pomalá.
+
+|Iterace|Hodnota|
+|:----|:----|
+$x_0$|$1.000000000000000$
+$x_1$|$0.875000000000000$
+$x_2$|$0.823272705078125$
+$x_3$|$0.807422868167514$
+$x_4$|$0.803126865733812$
+$x_5$|$0.802005182967586$
+$x_6$|$0.801715260030858$
+
+[Python.](https://sagecell.sagemath.org/?z=eJyrsDXk5UrLL1LIVMjMUyhKzEtP1TA00LTi5VIAggpbjQotLRNtM019DQtNiFhBUWZeiYJGhSYAu6IOQQ==&lang=python&interacts=eJyLjgUAARUAuQ==)
 
 ```
 
-## Logistická rovnice: model využívání přírodních zdrojů
+````
 
-\iffalse
-
-```{figure} lov.jpg
-pixabay.com
-```
-
-\fi 
-
-Při modelování růstu populace o velikosti $x(t)$ často pracujeme s populací žijící v prostředí s omezenou úživností (nosnou kapacitou). Často používáme model $$\frac{\mathrm d x}{\mathrm dt}=rx\left(1-\frac xK\right),$$
-kde $r$ a $K$ jsou parametry modelu (reálné konstanty).  Nakreslete
-graf funkce $f(x)=rx\left(1-\frac xK\right)$ a ověřte, že pro velká
-$x$ je $f(x)$ záporné a velikost populace proto klesá. Pokud populaci
-lovíme konstantní rychlostí, sníží se pravá strana o konstantu, kterou
-označíme $h$. Ukažte, že pro intenzivní lov bude pravá strana rovnice
-pořád záporná a intenzivní lov tak způsobí vyhubení populace. Dá se
-najít kritická hodnota lovu oddělující vyhynutí populace a její
-trvalé přežívání?
-
-_Toto je asi nejdůležitější rovnice pro modelování biologických jevů. Používá se při modelování vývoje obnovitelných zdrojů a bývá modifikována pro konkrétní případy podle toho, jak populace interaguje s okolím._
-
-```{prf:example} Řešení
+````{prf:algorithm} Kinetika chemických reakcí pro malé koncentrace
 :class: dropdown
-:nonumber:
 
-Funkce $f(x)=rx\left(1-\frac xK\right)$ je kvadratická funkce s nulovými body $x=0$ a $x=K$, vrcholem uprostřed mezi nulovými body (tj. pro $x=\frac K2$) a parabola je otočená vrcholem nahoru. Proto je napravo od $x=K$ záporná. To odpovídá tomu, že populace s velikostí přesahující nosnou kapacitu v dlouhodobém horizontu vymírá.
-
-Funkce $f_h(x)=rx\left(1-\frac xK\right)-h$ vznikne posunutím funkce $f(x)=rx\left(1-\frac xK\right)$ o $h$ dolů. Pokud posuneme hodně, dostane se celá parabola pod osu $x$ a funkce bude pořád záporná. Kritická hodnota je v situaci, kdy mizí možnost, že $f_h(x)$ má body, kde je kladná a populace se může rozvíjet. To nastane,  pokud se vrchol paraboly dostane na osu $x$, tj. $h$ je rovno funkční hodnotě funkce $f(x)$ v bodě $x=\frac K2.$
-
-```
-
-## Populace jelenů
-
-\iffalse
-
-```{figure} deer.jpg
-pixabay.com, autor Free-Photos
-```
-
-\fi
-
-Populace jelenů v národním parku přibývá rychlostí 10\% za
-rok. Správa parku každý rok odebere 50 jedinců. Napište
-matematický model pro velikost populace jelenů v tomto parku.
-
-```{prf:example} Řešení
-:class: dropdown
-:nonumber:
-
-Je-li $x$ velikost populace jelenů, platí
+Rychlost mnoha chemických reakcí je dána vzorcem
 $$
-  \frac{\mathrm dx}{\mathrm dt}=0.10 x-50, 
+  f(x)=\frac {ax}{b+x},
 $$
-kde $t$ je čas v letech.
-
-```
-
-## Hrubý model chřipkové epidemie
-
-Rychlost, s jakou roste počet nemocných chřipkou, je úměrná současně
-počtu nemocných a počtu zdravých jedinců. Sestavte model takového
-šíření chřipky.
-
-_Toto je současně model popisující šíření informace v populaci, stačí si místo chřipky představit nějakou informaci předávanou mezi lidmi (sociální difuze)._
+kde $x$ je koncentrace substrátu a $a$, $b$ jsou parametry (konstanty). Tento vzorec se nazývá kinetika  Michaelise a Mentenové. Ukažte, že platí
+$$
+  \frac{\mathrm df}{\mathrm dx}=\frac{ab}{(b+x)^2}.
+$$
+Použijte tento výpočet k lineární aproximaci funkce 
+$$
+  f(x)=\frac {ax}{b+x},
+$$
+pro malá $x$.
 
 ```{prf:example} Řešení
 :class: dropdown
 :nonumber:
 
-Je-li $M$ velikost populace a $y$ počet nemocných, je v populaci $M-y$ zdravých a model má tvar
-$$\frac{\mathrm dy}{\mathrm dt}=ky(M-y).$$
+Přímým dosazením dostáváme $f(0)=\frac {a0}{b+0}=0$, $f'(0)=\frac{ab}{(b+0)^2}=\frac {ab}{b^2}=\frac ab$ a odsud
+$$\frac {ax}{b+x}\approx 0+\frac ab (x-0)=\frac ab x.$$
 
 ```
 
-## Ropná skvrna
+````
 
-\iffalse
+````{prf:algorithm} Lineární aproximace kvalifikovaným odhadem
+:class: dropdown
 
-```{figure} olej.jpg
-pixabay.com
-```
+<div class="shorten" data-text="Často zběhlejší počtáři lineární aproximaci prostě poznají hned ze zápisu funkce. Jedna z technik je popsána v tomto příkladě.">
 
-\fi
+Pokud je v součinu výraz, který je blízký nule, ovlivní tento výraz výsledný součin více, než zbylé součinitele. Postavíme toto pozorování na solidnější základy.
 
-Kruhová ropná skvrna na hladině se rozšiřuje
-tak, že její poloměr jako funkce času roste rychlostí, která je
-nepřímo úměrná druhé mocnině poloměru. Vyjádřete proces kvantitativně
-pomocí derivací.
+Ukažte, že pokud platí $f(x)=g(x)h(x)$ a $g(x_0)=0\neq h(x_0)$, má lineární aproximace funkce $g$ tvar
+$$g(x)\approx g'(x_0)(x-x_0)$$ a lineární aproximace funkce $f$ tvar
+$$f(x)\approx \Bigl[g'(x_0) (x-x_0)\Bigr]h(x_0),$$
+kde v hranaté závorce je lineární aproximace funkce $g$ a tato aproximace je vynásobena hodnotou funkce $h$ v bodě $x_0$.
+
+Situace je jednoduchá zejména v případě, kdy funkce $g$ je lineární a
+je sama svojí lineární aproximací. Ukažte, že s uvedenou výbavou je možno
+napsat lineární aproximaci funkce $y=xe^x$ v okolí bodu $x=0$
+a $y=rx\left(1-\frac xK\right)$ v okolí bodů $x=0$ a $x=K$ (jeden z předchozích příkladů)
+  přímo a bez výpočtu. Ukažte, že výpočet není nutný a výsledek se dá kvalifikovaně odhadnout i v
+předchozím příkladě s kinetikou Michaelise a Mentenové. Pro tyto účely použijte triviální identitu
+$$
+  \frac {ax}{b+x}=x\cdot\frac {a}{b+x}.
+$$
 
 ```{prf:example} Řešení
 :class: dropdown
 :nonumber:
 
-Je-li $r$ poloměr, je $r^2$ druhá mocnina a protože se jedná o nepřímou úměrnost, platí
-$$\frac{\mathrm dr}{\mathrm dt}=\frac{k}{r^2}.$$
+Obecný vzorec je
+$$f(x)\approx f(x_0)+f'(x_0)(x-x_0).$$
 
-Konstanta úměrnosti $k$ vyjadřuje číselně rychlost růstu skvrny o jednotkovém poloměru. 
+Vztah $$g(x)\approx g'(x_0)(x-x_0)$$ z něj plyne okamžitě použitím funkce $g$ a podmínky $g(x_0)=0$.
 
-```
+Pro funkci $f(x)=g(x)h(x)$ v našem případě máme
+$$
+\begin{aligned}
+f(x_0)&=g(x_0)h(x_0)=0\cdot  h(x_0)=0\\
+f'(x_0)&=g'(x_0)h(x_0)+g(x_0)h'(x_0)=g'(x_0)h(x_0)+0\cdot h'(x_0)=g'(x_0)h(x_0)\\
+\end{aligned}
+$$
+a přímým dosazením
+$$f(x)\approx 0+g'(x_0)h(x_0)(x-x_0)=\Bigl[g'(x_0)(x-x_0)\Bigr]h(x_0)$$
 
-## Model učení
-
-Rychlost učení (tj. časová změna objemu
-osvojené látky nebo procento z maximální manuální zručnosti) je úměrná
-objemu dosud nenaučené látky. Vyjádřete proces kvantitativně pomocí
-derivací.
-
-```{prf:example} Řešení
-:class: dropdown
-:nonumber:
-
-Je-li $L$ objem naučené látky a $L_{\max}$ maximální objem látky, kterou je možné se naučit, je objem dosud nenaučené látky $L_{\max}-L$ a model má tvar
-$$\frac{\mathrm dL}{\mathrm dt}=k (L_{\max}-L).$$
-
-```
-
-## Výpočet derivace (volitelný obsah)
-
-<div class="shorten" data-text="Volitelně další derivace.">
-
-Určete derivace následujících funkcí jedné proměnné. Ostatní veličiny jsou parametry. Pokud v zadaném vzorci odhalíte vztah mezi veličinami známý ze středoškolské geometrie, pokuste se najít odpovídající interpretaci derivace.
-
-1.  $V(r)=\frac 43\pi r^3$ 
-1.  $S(r)=4\pi r^2$ 
-1.  $A(r)=\pi r^2$
-1.  $V(h)=\frac 13 \pi r^2h$
-1.  $S(a)=6a^2$
-1.  $U(v)=\frac 12 mv^2$
-1.  $V(r)=\frac {a}{r^2}$  
-1.  $f(y)=ae^{by}$
-1.  $S(r)= 2\pi r^2 + 2\pi r h$
-1.  $S(h)= 2\pi r^2 + 2\pi r h$
-1.  $S(a)= \frac 12(a+c)v$
-1.  $L(r)= 2\pi r$
-
-_V tomto příkladě se učíme mimo jiné derivovat i podle jiné proměnné než podle $x$. To je nezbytné pro aplikace. Abychom nebyli fixováni na proměnnou $x$, je vhodné se učit vzorce pro derivování vyjadřovat slovně a bez jména konkrétní proměnné._
-
-```{prf:example} Řešení
-:class: dropdown
-:nonumber:
-
-1.  $\frac{\mathrm dV}{\mathrm dr}=4\pi r^2$, rychlost změny objemu koule při změnách poloměru, tj. změna objemu koule vztažená k jednotkové změně poloměru
-1.  $\frac{\mathrm dS}{\mathrm dr}=8\pi r$, rychlost změny povrchu koule při změnách poloměru, tj. změna povrchu koule vztažená k jednotkové změně poloměru
-1.  $\frac{\mathrm dA}{\mathrm dr}=2\pi r$, rychlost změny obsahu kruhu při změnách poloměru, tj. změna obsahu kruhu vztažená k jednotkové změně poloměru
-1.  $\frac{\mathrm dV}{\mathrm dh}=\frac 13\pi r^2$, rychlost změny objemu kužele při změnách výšky, tj. změna objemu kužele vztažená k jednotkové změně výšky při zachovaném poloměru podstavy
-1.  $\frac{\mathrm dS}{\mathrm da}=12a$, změna povrchu krychle vyvolaná jednotkovou změnou délky hrany krychle
-1.  $\frac{\mathrm dU}{\mathrm dv}=mv$ 
-1.  $\frac{\mathrm dV}{\mathrm dr}=-2\frac{a}{r^3}$
-1.  $\frac{\mathrm df}{\mathrm dy}=abe^{by}$
-1.  $\frac{\mathrm dS}{\mathrm dr}=4\pi r+2\pi h$, 
-1.  $\frac{\mathrm dS}{\mathrm dh}=2\pi r$, 
-1.  $\frac{\mathrm dS}{\mathrm da}=\frac 12v$,
-1.  $\frac{\mathrm dL}{\mathrm dr}=2\pi$, 
+1. Funkce $f(x)=xe^x$ má v $x=0$ první součinitel nulový a druhý součinitel nenulový a platí $e^0=1$. V okolí $x=0$ je první součinitel
+  lineární.  Proto v okolí
+  $x=0$ platí
+  $$xe^x\approx xe^0=x\cdot 1=x.$$
+1.  Funkce $f(x)=rx\left(1-\frac xK\right)$ má v $x=0$ první
+součinitel $rx$ nulový a  
+druhý součinitel $\left(1-\frac xK\right)$ nenulový a platí
+$\left(1-\frac 0K\right)=1$. V okolí $x=0$ je první součinitel lineární a v okolí $x=0$ platí
+  $$rx\left(1-\frac xK\right)\approx rx\left(1-\frac 0K\right)=rx.$$
+1. Funkce $f(x)=rx\left(1-\frac xK\right)$ má v bodě $x=K$ první součinitel $rx$ nenulový a roven $rK$ a
+   druhý součinitel $\left(1-\frac xK\right)$ nulový. Druhý součinitel je lineární. Proto v okolí
+  $x=K$ platí
+  $$rx\left(1-\frac xK\right)\approx rK\left(1-\frac xK\right)=r(K-x).$$
+1. Funkce $f(x)=x\frac {a}{b+x}$ má v bodě $x=0$ první součinitel $x$ nulový  a
+   druhý součinitel $\frac {a}{b+x}$ nenulový a roven $\frac ab$. První součinitel je lineární. Proto v okolí
+  $x=0$ platí
+  $$x\frac a{b+x}\approx x\frac ab.$$
 
 ```
 
 </div>
 
-
+````

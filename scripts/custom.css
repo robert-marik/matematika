@@ -101,6 +101,7 @@ figcaption {font-size: 60%;}
 .cviceni figure {max-width:50%; float:right;}
 
 .toggle-hidden figure {display:none;}
+.admonition.toggle-hidden > .admonition-title ~ *:not(button) {display:none;}
 
 .table img {max-width:200px;}
 

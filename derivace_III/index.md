@@ -1,241 +1,191 @@
-# Derivace a další užitečné nástroje
+# Optimalizace a rozměrová analýza
 
-https://youtu.be/va5-0hR4tdQ
+```{admonition} O čem je tato přednáška
+**Otázka z praxe.** Z daného archu chceme složit co největší krabici a na box daného objemu chceme spotřebovat co nejméně desky. Jak najít nejlepší rozměry? A co prozradí zmenšený model o skutečném výrobku?
 
-## Parita funkce
+Po této přednášce budete umět
 
-https://youtu.be/5vRoVfXUbvE
-
-V následující definici se budeme zajímat o to, jestli existuje nějaký
-vztah mezi funkční hodnotou v bodě $x$ z definičního oboru a v bodě
-opačném.
-
-```{prf:definition} Parita funkce
-:nonumber:
-   Nechť je pro funkci $f$ a libovolný bod $x$ definičního oboru definována kromě $f(x)$ i hodnota $f(-x)$.
-
-* Řekneme, že funkce $f$ je *sudá*
-pokud platí $f(-x)=f(x)$.
-* Řekneme, že funkce $f$ je *lichá*
-pokud platí $f(-x)=-f(x)$.
-* Řekneme, že funkce $f$ má *paritu*, je-li
-sudá nebo lichá.
+* převést slovní zadání na funkci jedné proměnné a najít její maximum nebo minimum,
+* posoudit, jestli je nalezené řešení opravdu optimem,
+* odhadnout, jak se vlastnosti výrobku změní při zvětšení nebo zmenšení.
 ```
-
-
-\iffalse
-
-<div class='obtekat'>
-
-```{figure} teplotni_modifikace.jpg
-Tepelná modifikace dřeva ve VCJR Útěchov. Úloha je symetrická, teplo prostupuje do dřeva stejným způsobem shora jako zespoda. Díky tomu je složitost úlohy poloviční. Zdroj: J. Dömény.
-```
-
-</div>
-
-\fi
-
-Graf sudé funkce je osově souměrný podle osy $y$.  Graf liché funkce
-je středově souměrný podle bodu $[0,0]$.
-
-U sudé funkce stačí mít algoritmus nebo tabulky pro kladné argumenty. Například kosinus je sudá funkce a platí $$\cos(-x)=\cos(x).$$ Analogicky pro funkci sinus jako pro lichou funkci platí $$\sin(-x)=-\sin (x).$$
-
-```{prf:remark} Využití sudosti v materiálovém inženýrství
-:nonumber:
- Funkční hodnoty sudé funkce jsou rozloženy symetricky podle osy $y$. Pokud víme, že úloha bude mít osově symetrické řešení, můžeme tuto znalost použít a hledat řešení mezi sudými funkcemi. Například při řešení prostupu tepla deskou, kdy stejný fyzikální proces probíhá na obou stranách desky, je přirozené modelovat jenom polovinu desky a uprostřed nastavit podmínku, která umožní sudé prodloužení do druhé poloviny. Většinou to bývá nulovost derivace. Proto se například při nestacionární difuzi používá v definici bezrozměrného času, který charakterizuje fyzikální proces, polovina tloušťky materiálu. Viz P. Horáček, Fyzikální a mechanické vlastnosti dřeva I nebo odpovídající [e-opora](https://is.mendelu.cz/eknihovna/opory/zobraz_cast.pl?cast=9180).
-```
-
-
-Sudé a liché funkce jsou, díky svým vlastnostem, v jistém smyslu
-pěkné. V matematice se často snažíme zapsat nějaký objekt pomocí
-podobných pěkných objektů. Uvidíme to později například při popisu
-deformace. Jako ukázku přístupu si můžeme už teď ukázat následující
-snadnou větu. Věta je teď asi málo užitečná, ale naučíme se na ní
-trik, kterým později rozdělíme složitější objekt (matici) na součet
-dvou jiných a šikovnějších objektů (součet symetrické a antisymetrické
-matice).
-
-```{prf:theorem} O rozkladu funkce na součet sudé a liché funkce
-:nonumber:
- Platí $$f(x)=\frac{f(x)+f(-x)}2 + \frac{f(x)-f(-x)}2.$$
-Každou funkci definovanou na $(-\infty,\infty)$ je možné takto rozložit na součet sudé a liché funkce.
-```
-
-
-**Příklad.** Pro funkci $f(x)=e^x$ dostáváme
-$$e^x=\frac{e^x+e^{-x}}2+\frac{e^x-e^{-x}}2.$$ Dvě funkce na pravé
-straně mají význam v aplikacích a nazývají se hyperbolický kosinus,
-$\cosh x$, a hyperbolický sinus, $\sinh x$.
-
-**Příklad.** Je-li funkce $f(x)$ polynom, potom rozkladem na sudou a lichou část dostaneme polynomy, které jsou tvořeny členy původního polynomu tak, že sudá část obsahuje právě členy se sudým exponentem a lichá část právě členy s lichým exponentem.
-
-### Využití parity při technických výpočtech
-
-<div class='obtekat'>
-
-```{figure} nosnik_3bodovy.png
-Tříbodový ohyb nosníku. Sleduje se veličina symetricky rozložená vzhledem ke středu (napětí ve směru nosníku).
-```
-
-```{figure} nosnik_ctvrtina.png
-Tříbodový ohyb nosníku s využitím symetrie. Počítá se jenom čtvrtina tělesa.
-```
-
-```{figure} beam_smyk.png
-Tříbodový ohyb nosníku. Sledovaná veličina (smykové napětí v rovině boční stěny) je symetrická, ale vlevo i vpravo se liší znaménkem.
-```
-
-</div>
-
-Model tříbodového namáhání nosníku vykazuje dvě roviny symetrie: uprostřed (levá půlka je zrcadlem pravé) a uprostřed podélně podle svislé osy. Stačí tedy modelovat jenom čtvrtinu nosníku. To je výhoda. Protože dřevo je anizotropní materiál s nelineárními materiálovými vlastnostmi, trvá řešení modelu i na nejrychlejších počítačích dlouho a využití symetrie dokáže značně zkrátit čas výpočtu. Na obrázku nahoře je tříbodové namáhání nosníku modelované i s podporami použitými pro deformaci. Dole je zjednodušená situace, kdy nás zajímá jenom část mezi levou dolní a prostřední horní čelistí zkušebního stroje. Protože se jedná jenom o výřez, končí pravá strana poněkud nepřirozeně. Po zrcadlovém doplnění chybějící části nosníku se však obě poloviny spojí a výsledek bude odpovídat modelování celého nosníku. 
-
-Na dvou obrázcích je barevně napětí ve vodorovném směru. Pokud bychom na přední stranu nakreslili vodorovné čárečky, souvisí toto napětí se silou, která se snaží tyto čárečky natáhnout (kladná hodnota, červená barva) nebo stlačit (záporná hodnota, modrá barva). Z popisu je jasné, že situace je symetrická. Z obrázku například vyčteme, která část je podél nosníku namáhána tahem a která tlakem a jak velká jsou tato tahová a tlaková napětí. Co je však důležité, pravá polovina je zrcadlovou kopií levé poloviny a proto není nutné zde výpočty opakovat. Výsledná funkce bude sudou funkcí proměnné $x$, pokud počátek soustavy umístíme do středu nosníku a osu $x$ orientujeme ve směru nosníku. 
-
-Třetí obrázek znázorňuje smykové napětí v rovině $xz$, tj. v rovině boční stěny. Pokud bychom si na boční stěně nakreslili čtverečky, sledujeme tímto sílu, snažící se tyto čtverečky deformovat. Situace je opět symetrická, jako v zrcadle. Ale v tomto případě platí, že co se zkosí doprava se v zrcadle zkosí doleva a naopak. Proto se sledovaná veličina liší v levé a pravé půlce znaménkem. Bude popsána funkcí, která je lichou funkcí proměnné $x$. Stačí vypočítat levou půlku a podle ní doplnit půlku pravou.
-
-Pro zajímavost: u dřeva jako nelineárního anizotropního materiálu je nutné před výpočtem rozhodnout, na kolik elementů se během výpočtu těleso rozdělí a při výpočtu postupně zvyšovat zatížení, sledovat poměry v každém kousku tělesa a rozhodovat, kdy se dostaneme mimo platnost Hookova zákona pro deformaci a přepneme v daném místě na nelineární chování. Proto výpočet trvá cca 20 minut nebo 40 minut (podle velikosti elementů, na které se těleso rozdělí). Oproti tomu výpočet například s ocelí trvá řádově vteřiny, protože úloha je lineární, izotropní, dá se vypočítat hned konečný stav a je možné během výpočtu zmenšovat velikost elementů jenom v místech, kde to je nutné. U dřeva výpočet jedné čtvrtiny modelu výrazně pomůže, závislost doby výpočtu na složitosti dokonce není lineární. Výpočet čtvrtinového modelu trvá výrazně kratší dobu než je čtvrtina doby pro výpočet celého modelu.
 
 ## Lokální extrémy
 
 https://youtu.be/E1XxOQDtto0
 
-### Motivace: Jak najít minimum potenciálu?
-
-\iffalse
-
-<div class='obtekat'>
-
-```{figure} taylor.png
-Znalost minima potenciální energie je často zásadní pro nalezení stabilní konfigurace systému. Od molekul po soustavy těles. Musíme mít univerzální postup, jak tato minima hledat.
-```
-
-</div>
-
-\fi
-
-V příkladě s aproximací potenciálu pomocí Taylorova polynomu se nám
-povedlo potenciál aproximovat pomocí kvadratické funkce v okolí
-vrcholu paraboly. To je častá úloha, protože systémy s potenciální
-energií se často nacházejí ve stavu blízkém minimu této
-energie. Otázka je, jak toto minimum najít. Budeme řešit poněkud
-obecnější úlohu, jak hledat nejenom minimální hodnotu, ale i maximální
-hodnotu. Zaměříme se na minima a maxima, která jsou lokální (s funkcí pracujeme
-pouze na určitém intervalu, třeba i krátkém). 
-
-### Lokální extrémy spojitých funkcí
-
-Následující definice si všímají bodů které mají tu vlastnost, že v okolí není možné najít body buď s vyšší funkční hodnotou (potom se jedná o lokální maximum, nikde v okolí mi funkce neukáže více) nebo s nižší funkční hodnotou (analogicky, lokální minimum).
+Úloha *najdi nejlepší návrh* znamená najít místo, kde je sledovaná veličina největší nebo nejmenší.
 
 ```{prf:definition} Lokální extrémy
 :nonumber:
-Nechť $f\colon \mathbb R\to\mathbb R$.
-
-* Řekneme, že $f$ má v bodě $x_0$ *lokální maximum*, pokud platí $$f(x)\leq f(x_0)$$ pro všechna $x$ z nějakého okolí bodu $x_0$.
-* Řekneme, že $f$ má v bodě $x_0$ *lokální minimum*, pokud platí $$f(x)\geq f(x_0)$$ pro všechna $x$ z nějakého okolí bodu $x_0$.
-* Řekneme, že $f$ má v bodě $x_0$ *lokální extrém*, pokud v tomto bodě má buď lokální maximum nebo lokální minimum.
+* Řekneme, že funkce $f$ má v bodě $x_0$ *lokální maximum*, pokud platí $$f(x)\leq f(x_0)$$ pro všechna $x$ z nějakého okolí bodu $x_0$.
+* Řekneme, že funkce $f$ má v bodě $x_0$ *lokální minimum*, pokud platí $$f(x)\geq f(x_0)$$ pro všechna $x$ z nějakého okolí bodu $x_0$.
+* Lokální maximum a lokální minimum společně nazýváme *lokální extrémy*.
 ```
 
+Kde je derivace kladná, tam funkce roste a posunutím doprava hodnotu ještě zvětšíme. Kde je záporná, tam ji zvětšíme posunutím doleva. V takových bodech maximum být nemůže a ze stejného důvodu ani minimum.
 
-Přímo z definice lokálních extrémů a rostoucí a klesající funkce plyne, že funkce nemůže mít lokální extrém v bodě, kde je rostoucí nebo kde je klesající. Tuto skutečnost vyjadřuje pomocí derivací následující věta.
-
-```{prf:theorem} Fermatova věta o lokálním extrému, nutná podmínka pro lokální extrém
+```{prf:theorem} Fermatova věta, nutná podmínka pro lokální extrém
 :nonumber:
-Má-li funkce $f$ v bodě $x_0$ lokální extrém, potom je derivace funkce $f$ v bodě $x_0$ nulová, nebo neexistuje. 
+Má-li funkce $f$ v bodě $x_0$ lokální extrém, potom je derivace funkce $f$ v bodě $x_0$ nulová, nebo neexistuje.
 ```
 
-Předchozí věta představuje *nutnou podmínku* pro lokální extrém. V bodě kde není splněna (tj. pokud je derivace v tomto bodě kladná nebo záporná) extrém nemůže nastat. Tím je eliminováno obrovské množství bodů z definičního oboru funkce. V prakticky využitelných případech nám po této eliminaci často zůstane jenom jediný bod, podobně jako v následující úloze. 
+Věta neříká, že v bodě s nulovou derivací extrém je. Funkce $x^3$ má v nule nulovou derivaci, a přesto všude roste. O druhu extrému rozhodne změna znaménka derivace.
 
-### Příklad: Nosník maximální tuhosti
+https://youtu.be/W7Kf-waoHQE
 
-\iffalse
+```{prf:theorem} Postačující podmínka pro lokální extrém
+:nonumber:
+Buď $f$ funkce spojitá v bodě $x_0$.
+
+* Mění-li se v bodě $x_0$ znaménko derivace z kladného na záporné, má funkce v bodě $x_0$ lokální maximum.
+* Mění-li se znaménko derivace ze záporného na kladné, má funkce v bodě $x_0$ lokální minimum.
+```
+
+Na intervalu, kde je derivace spojitá a není nikde nulová, se její znaménko nemění. Stačí proto dosadit jeden libovolný bod nalevo a jeden napravo od kandidáta.
+
+**Příklad.** Najděte lokální extrémy funkce $f(x)=x^3-12x$.
+
+**Řešení.** Derivace $f'(x)=3x^2-12=3(x-2)(x+2)$ je nulová pro $x=-2$ a $x=2$.
+
+|Interval|Zvolený bod|Derivace|Funkce|
+|:---|---:|:---|:---|
+|$(-\infty,-2)$|$-3$|$f'(-3)=15>0$|roste|
+|$(-2,2)$|$0$|$f'(0)=-12<0$|klesá|
+|$(2,\infty)$|$3$|$f'(3)=15>0$|roste|
+
+V bodě $-2$ je lokální maximum, v bodě $2$ lokální minimum.
+
+## Od zadání k optimu
+
+Většinu práce nedá derivování, ale překlad slovního zadání. Osvědčil se tento postup.
+
+1. **Co optimalizujeme?** Pojmenujeme veličinu, která má být největší nebo nejmenší, a zapíšeme ji vzorcem.
+1. **Co můžeme měnit?** Určíme proměnné návrhu.
+1. **Co je dáno?** Omezení, například objem nebo rozměr archu, použijeme k vyloučení proměnných, dokud nezbude jediná.
+1. **Jaké hodnoty mají smysl?** Určíme interval, na kterém proměnnou uvažujeme.
+1. **Derivujeme** a najdeme body s nulovou derivací.
+1. **Posoudíme výsledek.** Zkontrolujeme změnu znaménka, krajní body a to, jestli výsledek odpovídá zdravému rozumu.
+
+### Krabice z archu
+
+**Příklad.** Ze čtvercového archu lepenky o straně $60\,\mathrm{cm}$ vystřihneme v rozích stejné čtverce a okraje ohneme nahoru. Jak velké čtverce máme vystřihnout, aby měla otevřená krabice co největší objem?
+
+**Řešení.** Optimalizujeme objem a měníme stranu $x$ vystřiženého čtverce v centimetrech. Dno má stranu $60-2x$ a výška krabice je $x$, takže
+$$V(x)=x(60-2x)^2.$$
+Smysl mají hodnoty mezi $0$ a $30$. Derivujeme jako součin, druhý činitel je složená funkce.
+$$\frac{\mathrm dV}{\mathrm dx}=(60-2x)^2+x\cdot 2(60-2x)\cdot(-2)=(60-2x)(60-6x)$$
+Derivace je nulová pro $x=30$ a $x=10$. Pro $x=30$ nezbude žádné dno a objem je nulový. Zůstává $x=10$. Vlevo od něj je například $V'(5)=50\cdot 30>0$, vpravo $V'(20)=20\cdot(-60)<0$, jde tedy o maximum.
+
+Nejlepší krabice má dno $40\times 40\,\mathrm{cm}$, výšku $10\,\mathrm{cm}$ a objem $16\,000\,\mathrm{cm}^3$, tedy $16$ litrů.
+
+```{figure} krabice.png
+Objem krabice v závislosti na velikosti výřezu. V maximu je tečna vodorovná.
+```
+
+### Nejmenší spotřeba materiálu
+
+**Příklad.** Otevřený box se čtvercovým dnem má mít objem $32$ litrů. Jaké rozměry zvolit, aby se na dno a čtyři stěny spotřebovalo co nejméně desky? Tloušťku desky zanedbejte.
+
+**Řešení.** Počítáme v decimetrech, protože litr je krychlový decimetr. Stranu dna označíme $a$ a výšku $v$. Spotřeba je
+$$S=a^2+4av.$$
+Proměnné jsou dvě, ale máme omezení $a^2v=32$, tedy $v=\frac{32}{a^2}$. Po dosazení zůstane jediná proměnná.
+$$S(a)=a^2+\frac{128}{a},\qquad \frac{\mathrm dS}{\mathrm da}=2a-\frac{128}{a^2}$$
+Derivace je nulová pro $a^3=64$, tedy $a=4$. Pro menší $a$ je záporná a pro větší kladná, jde tedy o minimum. Box má dno $40\times 40\,\mathrm{cm}$, výšku $20\,\mathrm{cm}$ a spotřebu $48\,\mathrm{dm}^2$.
+
+**Jak moc na optimu záleží?** Zvolíme-li dno o $10\,\%$ větší, $a=4{,}4$, vyjde spotřeba $48{,}5\,\mathrm{dm}^2$, jen o necelé procento víc. V okolí optima je derivace blízká nule, a funkce se proto skoro nemění. Pro návrháře je to dobrá zpráva. Od optima se může mírně odchýlit kvůli vzhledu, ergonomii nebo formátu desky a téměř nic ho to nestojí.
+
+### Nosník maximální tuhosti
 
 <div class='obtekat'>
 
-```{figure} vyrezavani_tramu.jpg
-Ukázka zpracování kulatiny na trám ve VCJR v Útěchově. Zdroj: J. Dömény.
-```
-
-```{figure} hewing.jpg
-Ukázka zpracování kulatiny na trám sekerou. Zdroj: https://www.bladeforums.com
-```
-
 ```{figure} nosnik.png
-K problému vyřezání co nejtužšího nosníku. Budeme předpokládat krásný kmen, dokonalý válec bez vad, které by nás limitovaly při plánování, jak má výsledný trám vypadat.
+K problému vyřezání co nejtužšího nosníku z kulatiny.
 ```
 
 </div>
 
-\fi
+**Příklad.** Z kulatiny o průměru $d$ chceme vyříznout nosník obdélníkového průřezu, který se při zatížení co nejméně prohýbá. Jaký má mít poměr stran?
 
-**Příklad.** Z kulatiny o průměru $d$ chceme získat nosník
-obdélníkového průřezu, který se při zatížení co nejméně prohýbá. Z
-fyzikálních úvah víme, že musí být maximální součin $wh^3$, kde $w$
-je šířka a $h$ výška nosníku.
+**Řešení.** Z minulé přednášky víme, že tuhost je úměrná součinu $bh^3$, kde $b$ je šířka a $h$ výška průřezu. Úlohu zjednodušíme dvěma triky.
 
-*Trik 1: Budeme měřit jednotky v násobcích průměru.* Proto je
-$d=1$. Můžeme tedy bez újmy na obecnosti předpokládat, že kulatina má
-jednotkový průměr.
+*Trik 1: vhodná jednotka.* Délky budeme měřit v násobcích průměru, takže $d=1$. Z Pythagorovy věty je $b^2+h^2=1$, tedy $b=\sqrt{1-h^2}$.
 
-Z Pythagorovy věty (nakreslete si průřez, tj. obdélník vepsaný do
-kružnice) plyne $w=\sqrt{1-h^2}$ a snažíme se tedy řešit úlohu
-$$wh^3=h^3 \sqrt{1-h^2}\to \mathrm{MAX},$$
-která má fyzikální smysl na intervalu $(0,1)$.
+*Trik 2: druhá mocnina.* Kladná veličina je největší tam, kde je největší její druhá mocnina. Místo výrazu $h^3\sqrt{1-h^2}$ proto budeme maximalizovat
+$$f(h)=(bh^3)^2=(1-h^2)h^6=h^6-h^8.$$
 
-*Trik 2: Protože uvažujeme jenom 
-kladné délky, je funkce kladná a bude maximální tam, kde bude
-maximální její druhá mocnina.* Je tedy možné studovat ekvivalentní
-úlohu
-$$(wh^3)^2=h^6(1-h^2)=h^6-h^8\to \mathrm{MAX}$$
-na intervalu $(0,1)$. Výhoda je zřejmá: místo součinu dvou
-funkcí, z nichž jedna je navíc složená, studujeme dvoučlenný
-polynom. Pro funkci $$f(h)=h^6-h^8$$ dostáváme
-$$ \frac{\mathrm df}{\mathrm dh}=6h^5-8h^7=2h^5(3-4h^2).$$
-Tato derivace je nulová pro 
-$$h^2=\frac 34$$
-tj. $$h=\frac{\sqrt 3}2.$$ Pro tuto výšku bude mít nosník maximální
-hodnotu tuhosti. Šířka nosníku bude
-$$w=\sqrt{1-h^2}=\sqrt{1-\frac 34}=\sqrt{\frac 14}=\frac 12.$$
-Poměr výšky a šířky u nosníku maximální tuhosti tedy bude $\sqrt{3}:1$
-a šířka bude rovna polovině průměru.
+Derivace
+$$\frac{\mathrm df}{\mathrm dh}=6h^5-8h^7=2h^5(3-4h^2)$$
+je pro kladné $h$ nulová, je-li $h^2=\frac 34$. Znaménko se zde mění z kladného na záporné, jde tedy o maximum. Vychází
+$$h=\frac{\sqrt 3}2,\qquad b=\sqrt{1-\frac 34}=\frac 12.$$
+Nejtužší nosník má poměr výšky a šířky $\sqrt 3:1$, přibližně $1{,}73:1$.
 
-\iffalse
+**Pozor na to, co optimalizujeme.** Nejvíc dřeva využije průřez čtvercový. Pevnost v ohybu je úměrná $bh^2$ a nejpevnější nosník má poměr stran $\sqrt 2:1$. Pro každé kritérium vychází jiný tvar. Výpočet neodpoví na otázku, které kritérium je správné. To musí rozhodnout návrhář.
 
-* [Online výpočet.](https://gist.github.com/robert-marik/17c21c17330d7e30b0ffc4ec74eae0e0) 
+### Když je optimum na kraji
 
-\fi
+Nulová derivace není jediná možnost. Chceme-li co nejlehčí polici, hmotnost s tloušťkou stále roste a nikde nemá nulovou derivaci. Nejlehčí je tedy nejtenčí deska, která ještě splní podmínku na průhyb. V praxi se to stává často. Optimum leží na hranici dané normou, pevností nebo tím, co se vyrábí. Proto vždy kontrolujeme i krajní hodnoty intervalu.
 
-## Postačující podmínka pro lokální extrém
-
-https://youtu.be/W7Kf-waoHQE
-
-Pokud řešíme úlohu s praktickým zadáním, je z povahy úlohy často
-zřejmé, že lokální extrém požadovaného typu existuje a často to bývá
-jediný bod, kde je derivace nulová. V takovém případě pro identifikaci
-lokálního extrému stačí nutná podmínka. Pokud bodů vyhovujících nutné
-podmínce máme více, nebo pokud je situace méně zřetelná, můžeme
-existenci lokálního extrému posoudit pomocí následující věty. Ta
-představuje *dostatečnou (postačující) podmínku* pro lokální
-extrém. Stačí aby tato podmínka byla splněna a můžeme s jistotou
-usoudit, že v bodě je extrém a jaký.
-
-```{prf:theorem} Postačující podmínka pro lokální extrémy
-:nonumber:
- Je-li $f$ spojitá v bodě $x_0$ a mění-li se v bodě $x_0$ funkce $f$ z rostoucí na klesající, má funkce $f$ v bodě $x_0$ lokální maximum. Analogicky, lokální minimum nastává při změně z klesající na rostoucí.
+```{admonition} Otázka
+:class: tip
+Výrobce chce minimalizovat cenu boxu. Dno je z dvakrát dražšího materiálu než stěny. Bude optimální box vyšší, nebo nižší než v našem příkladu?
 ```
 
+```{admonition} Odpověď
+:class: dropdown
+Vyšší a užší, protože se vyplatí šetřit na dně. Cena je úměrná výrazu $2a^2+\frac{128}{a}$. Derivace $4a-\frac{128}{a^2}$ je nulová pro $a^3=32$, tedy $a\approx 3{,}17\,\mathrm{dm}$ a $v\approx 3{,}17\,\mathrm{dm}$. Box vyjde krychlový.
+```
 
-Podle této věty jsou intervaly monotonie zásadní informací pro
-nalezení lokálních extrémů. Vzhledem k souvislosti monotonie s
-derivací je tedy nutné se věnovat nalezení intervalů, kde má funkce
-kladnou derivaci a intervalů, kde má funkce zápornou derivaci.
+## Rozměrová analýza a zmenšené modely
 
-### Bolzanova věta
+https://youtu.be/C4_3IbbLpiI
+
+Některé vlastnosti výrobku lze odhadnout jen z jednotek, bez podrobného výpočtu.
+
+### Podobnost
+
+Zvětšíme-li všechny rozměry tělesa $k$-krát, zvětší se všechny jeho plochy $k^2$-krát a objemy $k^3$-krát. Platí to pro krychli i pro křeslo.
+
+**Příklad.** Model židle v měřítku $1:5$ ze stejného materiálu váží $40\,\mathrm g$. Skutečná židle bude vážit $5^3\cdot 40\,\mathrm g=5\,\mathrm{kg}$. Na její povrch bude potřeba $5^2=25$krát víc laku.
+
+Odtud plyne důležité varování. Hmotnost roste s třetí mocninou rozměru, ale průřez nohou, které ji nesou, jen s druhou. Napětí od vlastní tíhy je proto u skutečného výrobku pětkrát větší než u modelu. Co drží jako model, nemusí držet ve skutečnosti.
+
+### Bezrozměrné veličiny
+
+Fyzikální zákon nemůže záviset na tom, jestli měříme v milimetrech, nebo v palcích. Musí proto jít zapsat pomocí veličin, které žádnou jednotku nemají.
+
+```{prf:theorem} Buckinghamova věta, Pi-teorém
+:nonumber:
+Vztah mezi $n$ veličinami, jejichž jednotky lze sestavit z $m$ nezávislých jednotek, je možno zapsat jako vztah mezi $n-m$ bezrozměrnými veličinami.
+```
+
+**Příklad (průhyb police).** Průhyb $w$ (m) závisí na rozpětí $L$ (m), tloušťce $h$ (m), zatížení na jednotku plochy $p$ (Pa) a modulu pružnosti $E$ (Pa). Šířka roli nehraje, protože dvě stejné police vedle sebe se prohnou stejně jako jedna. Máme $n=5$ veličin a $m=2$ nezávislé jednotky, metr a pascal. Stačí tedy tři bezrozměrné veličiny, například
+$$\frac wL,\qquad \frac hL,\qquad \frac pE,$$
+a mezi nimi musí platit vztah $$\frac wL=F\left(\frac hL,\frac pE\right).$$
+Místo závislosti na čtyřech veličinách stačí zkoumat závislost na dvou. To výrazně sníží počet potřebných pokusů.
+
+Vzorec pro průhyb police, který známe z minulé přednášky, tomu opravdu odpovídá. Pro $q=pb$ vyjde
+$$\frac wL=\frac{5}{32}\cdot\frac pE\left(\frac Lh\right)^3.$$
+
+**Co z toho plyne pro model.** Zmenšíme-li polici ve všech rozměrech pětkrát a použijeme stejný materiál i stejné zatížení na jednotku plochy, zůstanou $\frac hL$ i $\frac pE$ stejné. Stejný je tedy i poměr $\frac wL$. Průhyb naměřený na modelu stačí vynásobit pěti.
+
+Je-li však zatížením vlastní tíha desky, je $p=\rho gh$ a při zvětšení roste. Dvakrát větší police se vlastní tíhou prohne v poměru k rozpětí dvakrát víc, v milimetrech čtyřikrát víc.
+
+
+## Pro zájemce a další obory
+
+````{prf:algorithm} Bolzanova věta a znaménko funkce
+:class: dropdown
 
 <div class='obtekat'>
+
+\iffalse
 
 ```{figure} bolzano.png
 Bolzanova věta je jedna z těch, které člověka nepřekvapí. Pokud se má funkce spojitě přehoupnout z jedné strany osy na druhou, musí tuto osu někde protnout.
 ```
+
+\fi
 
 </div>
 
@@ -281,13 +231,12 @@ nemění. Přirozeně nenastává ani tam, kde funkce není definována.
 
 **Příklad.** Najděte lokální extrém funkce $y=\frac{x^3}{x+2}$. Derivace je $y'=\frac{2(x+3)x^2}{(x+2)^2}$.
 
+````
 
 ````{prf:algorithm} Příklad: kritická tloušťka izolace trubky
 :class: dropdown
 
-```{rubric} Příklad: kritická tloušťka izolace trubky
-:heading-level: 3
-```
+**Příklad: kritická tloušťka izolace trubky**
 
 \iffalse
 
@@ -365,7 +314,8 @@ proudu. Proto by izolace neměla překročit kritický poloměr.
 
 ````
 
-## Odbočka: triky pro práci s funkcemi 1
+````{prf:algorithm} Triky pro práci s funkcemi
+:class: dropdown
 
 1. Vhodnou volbou jednotek dokážeme eliminovat některé
 parametry. Přesněji, vhodnou volbou jednotek dokážeme některým
@@ -395,18 +345,144 @@ Viděli jsme v příkladě s
 tepelnými ztrátami tepelně izolovaných trubek. Zde jsme využili toho,
 že zúžení funkce $\frac 1x$ na kladná čísla je klesající.
 
-<!--
+````
 
-Dva útvary jsou podobné, jestli jeden vznikne z druhého zvětšením všech délek na jejich $k$-násobek. Pro $k$-krát zvětšený útvar platí, že všechny jeho rozměry jsou $k$-krát větší, všechny jeho plochy jsou $k^2$-krát větší a všechny jeho objemy jsou $k^3$-krát větší. Podobné útvary jsou vždy definovány jedním parametrem, například u kruhu a koule stačí zadat poloměr. U krychle stačí zadat délku jedné strany nebo délku stěnové uhlopříčky nebo délku tělesové uhlopříčky. U válce, který má stejnou výšku jako průměr podstavy stačí zadat výšku nebo poloměr podstavy. U kužele s vrcholovým úhlem $45^\circ$ stačí zadat výšku nebo poloměr podstavy a je tím dán celý kužel. U takových těles platí pro jakýkoliv povrch (povrch koule, povrch kužele, povrch pláště kužele, povrch válce, povrch válcové plochy, ...)
-$$S=k_1r^2$$ a pro jakýkoliv objem
-$$V=k_2r^3,$$ kde $k_1$ a $k_2$ jsou konstanty a $r$ vhodný délkový parametr.  Tyto konstanty mají dokonce pěknou interpretaci - odpovídají obsahu nebo objemu pro $r=1$ a ve většině případů je známe, protože například pro kouli nebo kužel máme přesný vzorec založený na poloměru.
-Díky tomuto je dokonce možné snadno najít vztahy mezi objemem a povrchem $$V=k_3 S^{3/2}$$ a $$S=k_4 V^{2/3}.$$ Tyto vztahy je snadné si pamatovat, stačí se řídit tím, že mocnina musí být taková, aby vycházely správné jednotky. Metodami středoškolské matematiky dokonce dokážeme dokonce konstanty $k_1$ až $k_4$ najít pro jednotlivá tělesa jako je koule apod. Často nás však přesná hodnota konstanty nezajímá a jde nám jenom o charakter funkční závislosti, o přímou úměrnost mezi vhodnými mocninami. Vztahy stejného typu platí například i pro kužel s konstantním úhlem u vrcholu. To je možné využít při skladování sypkého materiálu (písek nasypaný na hromadu zaujme tvar kužele, úhel u vrcholu je daný vlastnostmi písku) nebo vyprazdňování nádrže ve tvaru trychtýře. Podobnost nacházíme i v živé přírodě, výrazná je například u ryb, kdy velká ryba je často tvarově blízká zvětšené malé rybě (viz S. Vogel, Comparative biomechanics, kap. 3). Formálně je podobné úvahy možno zobecnit pomocí [Buckinghamova Pi-teorému](http://geo.mff.cuni.cz/seismosoft/Pi-teorem.pdf).
+````{prf:algorithm} Symetrie a parita funkce
+:class: dropdown
 
--->
+https://youtu.be/5vRoVfXUbvE
 
-## Buckinghamův $\Pi$-teorém
+V následující definici se budeme zajímat o to, jestli existuje nějaký
+vztah mezi funkční hodnotou v bodě $x$ z definičního oboru a v bodě
+opačném.
 
-https://youtu.be/C4_3IbbLpiI
+```{prf:definition} Parita funkce
+:nonumber:
+   Nechť je pro funkci $f$ a libovolný bod $x$ definičního oboru definována kromě $f(x)$ i hodnota $f(-x)$.
+
+* Řekneme, že funkce $f$ je *sudá*
+pokud platí $f(-x)=f(x)$.
+* Řekneme, že funkce $f$ je *lichá*
+pokud platí $f(-x)=-f(x)$.
+* Řekneme, že funkce $f$ má *paritu*, je-li
+sudá nebo lichá.
+```
+
+
+\iffalse
+
+<div class='obtekat'>
+
+```{figure} teplotni_modifikace.jpg
+Tepelná modifikace dřeva ve VCJR Útěchov. Úloha je symetrická, teplo prostupuje do dřeva stejným způsobem shora jako zespoda. Díky tomu je složitost úlohy poloviční. Zdroj: J. Dömény.
+```
+
+</div>
+
+\fi
+
+Graf sudé funkce je osově souměrný podle osy $y$.  Graf liché funkce
+je středově souměrný podle bodu $[0,0]$.
+
+U sudé funkce stačí mít algoritmus nebo tabulky pro kladné argumenty. Například kosinus je sudá funkce a platí $$\cos(-x)=\cos(x).$$ Analogicky pro funkci sinus jako pro lichou funkci platí $$\sin(-x)=-\sin (x).$$
+
+```{prf:remark} Využití sudosti v materiálovém inženýrství
+:nonumber:
+ Funkční hodnoty sudé funkce jsou rozloženy symetricky podle osy $y$. Pokud víme, že úloha bude mít osově symetrické řešení, můžeme tuto znalost použít a hledat řešení mezi sudými funkcemi. Například při řešení prostupu tepla deskou, kdy stejný fyzikální proces probíhá na obou stranách desky, je přirozené modelovat jenom polovinu desky a uprostřed nastavit podmínku, která umožní sudé prodloužení do druhé poloviny. Většinou to bývá nulovost derivace. Proto se například při nestacionární difuzi používá v definici bezrozměrného času, který charakterizuje fyzikální proces, polovina tloušťky materiálu. Viz P. Horáček, Fyzikální a mechanické vlastnosti dřeva I nebo odpovídající [e-opora](https://is.mendelu.cz/eknihovna/opory/zobraz_cast.pl?cast=9180).
+```
+
+
+Sudé a liché funkce jsou, díky svým vlastnostem, v jistém smyslu
+pěkné. V matematice se často snažíme zapsat nějaký objekt pomocí
+podobných pěkných objektů. Uvidíme to později například při popisu
+deformace. Jako ukázku přístupu si můžeme už teď ukázat následující
+snadnou větu. Věta je teď asi málo užitečná, ale naučíme se na ní
+trik, kterým později rozdělíme složitější objekt (matici) na součet
+dvou jiných a šikovnějších objektů (součet symetrické a antisymetrické
+matice).
+
+```{prf:theorem} O rozkladu funkce na součet sudé a liché funkce
+:nonumber:
+ Platí $$f(x)=\frac{f(x)+f(-x)}2 + \frac{f(x)-f(-x)}2.$$
+Každou funkci definovanou na $(-\infty,\infty)$ je možné takto rozložit na součet sudé a liché funkce.
+```
+
+
+**Příklad.** Pro funkci $f(x)=e^x$ dostáváme
+$$e^x=\frac{e^x+e^{-x}}2+\frac{e^x-e^{-x}}2.$$ Dvě funkce na pravé
+straně mají význam v aplikacích a nazývají se hyperbolický kosinus,
+$\cosh x$, a hyperbolický sinus, $\sinh x$.
+
+**Příklad.** Je-li funkce $f(x)$ polynom, potom rozkladem na sudou a lichou část dostaneme polynomy, které jsou tvořeny členy původního polynomu tak, že sudá část obsahuje právě členy se sudým exponentem a lichá část právě členy s lichým exponentem.
+
+**Využití parity při technických výpočtech**
+
+<div class='obtekat'>
+
+\iffalse
+
+```{figure} nosnik_3bodovy.png
+Tříbodový ohyb nosníku. Sleduje se veličina symetricky rozložená vzhledem ke středu (napětí ve směru nosníku).
+```
+
+\fi
+
+\iffalse
+
+```{figure} nosnik_ctvrtina.png
+Tříbodový ohyb nosníku s využitím symetrie. Počítá se jenom čtvrtina tělesa.
+```
+
+\fi
+
+\iffalse
+
+```{figure} beam_smyk.png
+Tříbodový ohyb nosníku. Sledovaná veličina (smykové napětí v rovině boční stěny) je symetrická, ale vlevo i vpravo se liší znaménkem.
+```
+
+\fi
+
+</div>
+
+Model tříbodového namáhání nosníku vykazuje dvě roviny symetrie: uprostřed (levá půlka je zrcadlem pravé) a uprostřed podélně podle svislé osy. Stačí tedy modelovat jenom čtvrtinu nosníku. To je výhoda. Protože dřevo je anizotropní materiál s nelineárními materiálovými vlastnostmi, trvá řešení modelu i na nejrychlejších počítačích dlouho a využití symetrie dokáže značně zkrátit čas výpočtu. Na obrázku nahoře je tříbodové namáhání nosníku modelované i s podporami použitými pro deformaci. Dole je zjednodušená situace, kdy nás zajímá jenom část mezi levou dolní a prostřední horní čelistí zkušebního stroje. Protože se jedná jenom o výřez, končí pravá strana poněkud nepřirozeně. Po zrcadlovém doplnění chybějící části nosníku se však obě poloviny spojí a výsledek bude odpovídat modelování celého nosníku. 
+
+Na dvou obrázcích je barevně napětí ve vodorovném směru. Pokud bychom na přední stranu nakreslili vodorovné čárečky, souvisí toto napětí se silou, která se snaží tyto čárečky natáhnout (kladná hodnota, červená barva) nebo stlačit (záporná hodnota, modrá barva). Z popisu je jasné, že situace je symetrická. Z obrázku například vyčteme, která část je podél nosníku namáhána tahem a která tlakem a jak velká jsou tato tahová a tlaková napětí. Co je však důležité, pravá polovina je zrcadlovou kopií levé poloviny a proto není nutné zde výpočty opakovat. Výsledná funkce bude sudou funkcí proměnné $x$, pokud počátek soustavy umístíme do středu nosníku a osu $x$ orientujeme ve směru nosníku. 
+
+Třetí obrázek znázorňuje smykové napětí v rovině $xz$, tj. v rovině boční stěny. Pokud bychom si na boční stěně nakreslili čtverečky, sledujeme tímto sílu, snažící se tyto čtverečky deformovat. Situace je opět symetrická, jako v zrcadle. Ale v tomto případě platí, že co se zkosí doprava se v zrcadle zkosí doleva a naopak. Proto se sledovaná veličina liší v levé a pravé půlce znaménkem. Bude popsána funkcí, která je lichou funkcí proměnné $x$. Stačí vypočítat levou půlku a podle ní doplnit půlku pravou.
+
+Pro zajímavost: u dřeva jako nelineárního anizotropního materiálu je nutné před výpočtem rozhodnout, na kolik elementů se během výpočtu těleso rozdělí a při výpočtu postupně zvyšovat zatížení, sledovat poměry v každém kousku tělesa a rozhodovat, kdy se dostaneme mimo platnost Hookova zákona pro deformaci a přepneme v daném místě na nelineární chování. Proto výpočet trvá cca 20 minut nebo 40 minut (podle velikosti elementů, na které se těleso rozdělí). Oproti tomu výpočet například s ocelí trvá řádově vteřiny, protože úloha je lineární, izotropní, dá se vypočítat hned konečný stav a je možné během výpočtu zmenšovat velikost elementů jenom v místech, kde to je nutné. U dřeva výpočet jedné čtvrtiny modelu výrazně pomůže, závislost doby výpočtu na složitosti dokonce není lineární. Výpočet čtvrtinového modelu trvá výrazně kratší dobu než je čtvrtina doby pro výpočet celého modelu.
+
+````
+
+````{prf:algorithm} Motivace: minimum potenciální energie
+:class: dropdown
+
+\iffalse
+
+<div class='obtekat'>
+
+```{figure} taylor.png
+Znalost minima potenciální energie je často zásadní pro nalezení stabilní konfigurace systému. Od molekul po soustavy těles. Musíme mít univerzální postup, jak tato minima hledat.
+```
+
+</div>
+
+\fi
+
+V příkladě s aproximací potenciálu pomocí Taylorova polynomu se nám
+povedlo potenciál aproximovat pomocí kvadratické funkce v okolí
+vrcholu paraboly. To je častá úloha, protože systémy s potenciální
+energií se často nacházejí ve stavu blízkém minimu této
+energie. Otázka je, jak toto minimum najít. Budeme řešit poněkud
+obecnější úlohu, jak hledat nejenom minimální hodnotu, ale i maximální
+hodnotu. Zaměříme se na minima a maxima, která jsou lokální (s funkcí pracujeme
+pouze na určitém intervalu, třeba i krátkém). 
+
+````
+
+````{prf:algorithm} Rozměrová analýza: další příklady
+:class: dropdown
 
 \iffalse
 
@@ -528,119 +604,31 @@ vzroste tuhost $3^3$-krát, tj. 27-krát v porovnání s jediným
 nosníkem. Tři spojené nosníky mají tedy devítinásobnou tuhost v
 porovnání se třemi na sobě volně položenými.
 
-## Vektorové funkce, gradient
-
-https://youtu.be/trdMQ6WOGlk
-
-Výstupem vektorové funkce je vektor. Vstupem je buď reálné číslo (funkce jedné proměnné), nebo vektor. V prvním případě se jedná o parametrickou křivku v [rovině](https://sagecell.sagemath.org/?z=eJxTVghILErMTS0pykzOrlSoSkxJzEtUyC7KLMtO5OXi5SqxLUss0lAvUdfk5SqAq4wvyMkv0YhOzi_WKNHUUSjOzAPSsToKGgY6BZmamgDCkhs_&lang=sage&interacts=eJyLjgUAARUAuQ==) nebo v [prostoru](https://sagecell.sagemath.org/?z=eJxTVghILErMTS0pykzOrlSoSkxJzEtUyC7KLMtO5OXi5SqxLUss0lAvUdfk5SqAq4wvyMkvMU7RiC7RSs4v1ijR1FEo0SrOzAOxSmJ1FDQMdMy0CjI1NQHngx4S&lang=sage&interacts=eJyLjgUAARUAuQ==), ve druhém případě bývá zpravidla na vstupu stejný počet veličin jako na výstupu a jedná se o vektorové pole (každému bodu v rovině je přiřazen [rovinný vektor](https://sagecell.sagemath.org/?z=eJyr0KnUqbItSyzSUK9QqFSoUtfk5SrIyS-JL0tNLskvik_LTM1J0dDQrdSp0NRR0KjQ0TXUMQSxKqGsxOICoMr4osSSzHxbQ00A7BcYPA==&lang=sage&interacts=eJyLjgUAARUAuQ==) nebo každému bodu v prostoru je přiřazen prostorový vektor). Vektory zapisujeme pomocí jejich komponent následovně.
-$$\vec F=(P,Q,R)=P\vec i+Q\vec j+R\vec k = P\vec e_1+Q\vec e_2+R\vec e_3$$
-
-### Gradient
-
-Pokud nerovnoměrnost v prostorovém rozložení skalární veličiny iniciuje nějaký děj, je nutné znát směr, ve kterém tato veličina roste nebo klesá. To jsme viděli například u rovnice vedení tepla, kde nerovnoměrnost v prostorovém rozložení teploty dává vznik toku tepla. V jednorozměrném případě byla situace jednoduchá a stačí se řídit znaménkem derivace. Ve dvourozměrném nebo trojrozměrném případě je bohužel situace složitější ale i zde máme nástroj pro detekci směrů ve kterých veličina roste nebo klesá a také intenzity tohoto růstu nebo poklesu.
-
-```{prf:definition} Gradient
-:nonumber:
- Buď $f(x,y)$ funkce dvou proměnných, která má
-parciální derivace. *Gradientem* funkce $f$ rozumíme
-vektor
-$$\nabla f:=\left(\frac{\partial f}{\partial
-    x},\frac{\partial f}{\partial y}\right).$$
-```
-
-
-**Poznámka.** Formálně též často píšeme
-$$\left(\frac{\partial}{\partial x},\frac\partial{\partial y}\right)f,$$
-kde
-$\nabla=\left(\frac{\partial}{\partial x},\frac\partial{\partial
-    y}\right)$ je operátor, se kterým pracujeme jako s
-vektorem. Nazývá se *nabla* nebo *Hamiltonův operátor*. 
-
-```{prf:remark} Fyzikální význam gradientu
-:nonumber:
- Gradient skalární veličiny $f$ je vektorová veličina, která vyjadřuje směr a intenzitu maximálního růstu veličiny $f$. Přesněji, výsledkem gradientu je vektor ve směru maximálního růstu veličiny $f$. Délka tohoto vektoru je nárůst veličiny $f$ na intervalu jednotkové délky. Pro rovnoměrně rozloženou veličinu  v prostoru (konstantní) je gradient nulový. Proto je možné gradient chápat jako míru nerovnoměrného rozložení veličiny v prostoru. Řada fyzikálních dějů probíhá tak, že tato nerovnoměrnost vyvolá proudění, které se snaží tuto nerovnoměrnost vyrovnat, například vedení tepla nebo difuze. V praxi nás proto většinou zajímá směr maximálního poklesu, tj. $-\nabla f$.
-```
-
-````{prf:algorithm} Lineární aproximace rovinné transformace
-:class: dropdown
-
-```{rubric} Lineární aproximace rovinné transformace
-:heading-level: 3
-```
-
-Následující pasáže jsou motivací pro tematický celek, kterému se
-začneme věnovat na další přednášce.
-
-<div class='obtekat'>
-
-```{figure} deformace.png
-Působením síly se element materiálu může posunout, rotovat, deformovat. Tuto změnu potřebujeme zachytit. Zdroj: https://physics.stackexchange.com/questions/311716/geometric-derivation-of-the-infinitesimal-strain-tensor/311744
-```
-
-</div>
-
-Rozšiřují lineární aproximaci na případ, kdy chceme
-popsat transformaci roviny. Protože v tomto případě pracujeme se dvěma
-souřadnicemi, je nutno uvažovat dvě funkce (pro každou souřadnici
-jednu funkci) a každá funkce závisí na dvou proměnných (na obou
-souřadnicích). Popis, který si představíme, využijeme při popisu
-mechanického namáhání při odvození veličin, na nichž je založen obecný
-Hookův zákon dávající do souvislosti deformaci materiálu a působení
-vnější síly.
-
-Lineární aproximaci funkce jedné proměnné můžeme zapsat ve tvaru
-$$f(x+\Delta x)\approx f+\frac{\mathrm df}{\mathrm dx}\Delta x,$$
-kde na pravé straně pro stručnost nevypisujeme závislost na
-$x$. Podobně můžeme zapsat lineární aproximaci pro funkci dvou
-proměnných $x_{1}$ a $x_{2}$ ve tvaru
-$$
-f(x_{1}+\Delta x_{1}, x_{2})\approx f +\frac{\partial f}{\partial x_{1}}\Delta x_{1},\qquad
-f(x_{1}, x_{2}+\Delta x_{2})\approx f +\frac{\partial f}{\partial x_{2}}\Delta x_{2}.
-$$
-
-Uvažujme nyní mechanické namáhání, kdy se těleso posunuje, rotuje a
-deformuje vlivem působení vnější síly a bod $(x_{1}, x_{2})$ se
-posune o $(u_{1}(x_{1},x_{2}),u_{2}(x_{1},x_{2})).$
-Pomocí lineárních
-aproximací
-$$
-\begin{aligned}
-  u_{1}(x_{1}+\Delta x_{1}, x_{2}+\Delta x_{2})&\approx u_{1}+\frac{\partial u_{1}}{\partial x_{1}}\Delta x_{1}+\frac{\partial u_{1}}{\partial x_{2}}\Delta x_{2}\\
-  u_{2}(x_{1}+\Delta x_{1}, x_{2}+\Delta x_{2})&\approx u_{2}+\frac{\partial u_{2}}{\partial x_{1}}\Delta x_{1}+\frac{\partial u_{2}}{\partial x_{2}}\Delta x_{2}
-  \end{aligned}
-$$
-dostáváme aproximace této transformace. Při
-transformaci ve $3D$ je situace podobná, jenom jsou zde další členy
-od třetích souřadnic. Aby se situace nestala nepřehlednou, je klasický
-způsob zápisu neudržitelný. Nástroj pro přehlednou formulaci lineární
-aproximace dostaneme k dispozici později po probrání maticového počtu
-a maticového násobení. Poté budeme díky lineární aproximaci schopni
-zformulovat souvislost mezi deformací a působením vnější síly.
-
-Za výše uvedenou lineární aproximaci však platíme jistou daň. Lineární
-zobrazení mimo jiné transformuje přímky na přímky, rovnoběžky na
-rovnoběžky, střed úsečky na střed úsečky. Deformaci, která tyto
-podmínky nesplňuje, tím pádem nemůžeme podchytit. Lineární aproximace
-je přesná jenom pro relativně malé deformace. Proto se také výsledný
-produkt, ke kterému se v průběhu semestru dopracujeme, nazývá tenzor
-malých deformací.
-
 ````
 
 ## Shrnutí, hlavní myšlenky
 
-\iffalse
+* Extrém může nastat jen tam, kde je derivace nulová nebo neexistuje, případně na kraji intervalu.
+* O druhu extrému rozhoduje změna znaménka derivace.
+* Klíčem k úloze je určit, co optimalizujeme, co můžeme měnit a co je dáno. Omezení slouží k vyloučení proměnných.
+* V okolí optima se výsledek mění jen málo. Malá odchylka od optima je levná.
+* Při zvětšení $k$-krát rostou plochy $k^2$-krát a objemy $k^3$-krát. Bezrozměrné veličiny umožňují přenést výsledek z modelu na skutečný výrobek.
 
-<div class='obtekat'>
+**Ke zkoušce** si odneste postup řešení optimalizační úlohy, výpočet v rozsahu krabice nebo boxu a pravidla pro změnu měřítka. Buckinghamovu větu stačí umět vysvětlit na příkladu police.
 
-```{figure} ../message.jpg
-A jaká je hlavní message? Zdroj: pixabay.com
+### Vzorové otázky
+
+1. Najděte lokální extrém funkce $f(x)=x^2-6x+1$ a určete jeho druh.
+1. Obdélníkový panel má mít obvod $4\,\mathrm m$ a co největší obsah. Co je proměnná, co omezení a co se optimalizuje? Jaké rozměry vyjdou?
+1. Může mít funkce maximum v bodě, kde derivace není nulová? Uveďte příklad.
+1. Model skříňky v měřítku $1:10$ váží $30\,\mathrm g$. Kolik bude vážit skutečná skříňka ze stejného materiálu?
+1. Optimální výška výrobku vyšla $71{,}3\,\mathrm{cm}$. Z ergonomických důvodů chcete $73\,\mathrm{cm}$. Proč to pravděpodobně příliš nezvýší spotřebu materiálu?
+
+```{admonition} Odpovědi
+:class: dropdown
+1. $f'(x)=2x-6$ je nulová pro $x=3$. Znaménko se mění ze záporného na kladné, jde o minimum s hodnotou $f(3)=-8$.
+1. Proměnná je jedna strana $a$, omezení je $2a+2b=4$, tedy $b=2-a$. Optimalizuje se obsah $S=a(2-a)$. Derivace $2-2a$ je nulová pro $a=1$, panel je čtverec $1\times 1\,\mathrm m$.
+1. Ano, na kraji intervalu. Funkce $f(x)=x$ na intervalu $[0,1]$ má maximum v bodě $1$, i když má všude derivaci jedna.
+1. $10^3\cdot 30\,\mathrm g=30\,\mathrm{kg}$.
+1. V okolí optima je derivace blízká nule, a spotřeba se proto při malé odchylce mění jen nepatrně.
 ```
-
-</div>
-
-\fi
-
-* Derivace dokáže detekovat růst a klesání funkce a díky tomu dokážeme také detekovat body, kde se růst zastaví a změní na klesání nebo naopak. Tyto body nás přirozeně zajímají, protože v těchto bodech je studovaná veličina maximální nebo minimální a to má dopad při minimalizaci nákladů, maximalizaci pevnosti či zisku a jiných úlohách z praktického života.
-* Silným nástrojem dokáží být i jednodušší postupy, jako například rozměrová analýza reprezentovaná Buckinghamovým $\Pi$ teorémem.
-

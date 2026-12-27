@@ -1,15 +1,21 @@
-# Inverzní matice, determinanty
+# Determinant, inverze a vlastní směry
 
-> **Motivace**.
->
-> * Chování libovolného systému nezávisí na souřadné soustavě, ve které tento systém popisujeme. Opravdu, dřevo neví, jak jsme si zvolili osy  soustavy souřadnic. Ani, zda používáme pravoúhlou soustavu či jinou. Už vůbec dřevo nepozná, zda úlohu řešíme v pravotočivé či levotočivé soustavě souřadnic. Vhodná volba souřadné soustavy přirozeně neovlivní chování systému. Může ale značně usnadnit výpočty. Proto například při studiu obdélníkového objektu volíme osy ve směru hran. Proto například při studiu dřeva volíme souřadné osy v anatomických směrech dřeva. Tyto dva požadavky jsou částečně proti sobě v případě, že studujeme obdélníkový materiál s hranami jdoucími jiným směrem, než jsou anatomické směry dřeva. Naučíme se s tímto problémem vypořádat. Naučíme se používat matice k přechodu mezi souřadnými soustavami. Naučíme se transformovat fyzikální vlastnosti popsané maticemi z jedné soustavy do druhé. 
-> * Ukázali jsme si, že soustavu lineárních rovnic je možné zapsat pomocí maticového násobení ve tvaru $AX=B$. Pokud by veličiny v této rovnici byly reálná čísla, řešitelnost je značně ovlivněna nulovostí či nenulovostí veličiny $A$. Ukážeme si zobecnění této vlastnosti i pro matice a soustavy rovnic. K tomu si představíme nový pojem - determinant matice.
+```{admonition} O čem je tato přednáška
+**Otázka z praxe.** Nařízneme-li desku podél vláken nebo přesně napříč, chová se předvídatelně. Při šikmém řezu se podnět a odezva rozejdou do různých směrů. Které směry se při zobrazení zachovají a jak je najít, když je na materiálu nevidíme?
 
-## Inverzní matice
+Po této přednášce budete umět
+
+* rozhodnout, zda lze transformaci vrátit zpět, a vypočítat inverzní matici $2\times 2$,
+* vypočítat determinant a vysvětlit, co říká o změně obsahu,
+* najít vlastní čísla a vlastní směry matice $2\times 2$ a vysvětlit jejich význam.
+```
+
+## Inverze: vrácení transformace
+
+Minule jsme matici chápali jako zobrazení. Vektor na vstupu změní na jiný vektor, například ho otočí nebo natáhne. Lze takovou změnu vrátit?
 
 https://youtu.be/udDtFU4pxkY
 
-<!-- YTB odf4e4fJHAU -->
 
 U reálných čísel máme doplňkové operace ke sčítání a násobení. Jsou to
 odečítání a dělení. Odečítání matic můžeme implementovat jako sčítání
@@ -35,6 +41,271 @@ nazýváme matici $A^{-1}$ *inverzní maticí k matici $A$*.
 matice. K některým čtvercovým maticím inverzní matice existuje, k některým ne. Později uvidíme, že existuje jednoduchá charakterizace
 matic, ke kterým inverzní matice existuje, pomocí determinantu matice.
 
+**Příklad (natažení).** Matice $A=\begin{pmatrix}2&0\\0&\frac 12\end{pmatrix}$ zdvojnásobí vodorovné rozměry a svislé zmenší na polovinu. Zpět se dostaneme opačným postupem, tedy maticí $A^{-1}=\begin{pmatrix}\frac 12&0\\0&2\end{pmatrix}$. Součin obou matic je opravdu jednotková matice.
+
+**Příklad (průmět).** Matice $B=\begin{pmatrix}1&0\\0&0\end{pmatrix}$ promítne každý bod výkresu na vodorovnou osu. Body $(3,1)$ a $(3,7)$ skončí ve stejném místě $(3,0)$. Z výsledku už nepoznáme, odkud bod přišel, a inverzní matice proto neexistuje.
+
+### Inverzní matice k rotaci
+
+Matice rotace $$R_\theta=\begin{pmatrix}  \cos\theta & -\sin \theta\\  \sin\theta & \cos\theta\end{pmatrix}$$ otáčí rovinu o úhel $\theta$ proti směru hodinových ručiček. Vrátit otočení znamená otočit o stejný úhel zpět. Protože $\cos(-\theta)=\cos\theta$ a $\sin(-\theta)=-\sin\theta$, platí
+$$(R_\theta)^{-1}=R_{-\theta} =\begin{pmatrix}   \cos\theta & \sin \theta\\   -\sin\theta & \cos\theta \end{pmatrix}.$$
+
+## Determinant: kolikrát se změní obsah
+
+https://youtu.be/XMyzmN3cq-Q
+
+Sloupce matice $\begin{pmatrix}a&b\\c&d\end{pmatrix}$ jsou obrazy jednotkových vektorů $(1,0)$ a $(0,1)$. Jednotkový čtverec se tedy zobrazí na rovnoběžník se stranami $(a,c)$ a $(b,d)$. Obsah tohoto rovnoběžníku je až na znaménko roven číslu, které se nazývá *determinant* matice a značí se $\det A$ nebo $|A|$.
+
+### Determinant matice $2\times 2$ (křížové pravidlo)
+
+$$
+    \begin{vmatrix}
+      a &b\\ c& d
+    \end{vmatrix} =ad-bc
+$$
+
+Tento determinant je roven nule právě tehdy, když je jeden řádek
+matice násobkem druhého a to bude právě tehdy když je jeden sloupec
+matice násobkem druhého.
+
+* Absolutní hodnota determinantu udává, kolikrát se zobrazením zvětší nebo zmenší obsah libovolného obrazce.
+* Záporné znaménko znamená, že se obrazec navíc překlopil jako v zrcadle.
+* Nulový determinant znamená, že se celá rovina zploštila do přímky nebo do bodu.
+
+**Příklad.** Matice $A=\begin{pmatrix}5&2\\2&2\end{pmatrix}$ má determinant $5\cdot 2-2\cdot 2=6$. Každý obrazec zobrazí na obrazec se šestinásobným obsahem.
+
+**Příklad.** Rotace má determinant $\cos^2\theta+\sin^2\theta=1$. Otočením se obsah nemění.
+
+### Kdy inverze existuje
+
+Je-li determinant nulový, rovina se zploštila a původní polohu bodů nelze zjistit. Je-li nenulový, inverzní matice existuje a v rozměru $2\times 2$ pro ni máme vzorec.
+
+$$\begin{pmatrix}a&b\\c&d\end{pmatrix}^{-1}=\frac{1}{ad-bc}\begin{pmatrix}d&-b\\-c&a\end{pmatrix}$$
+
+Prvky na hlavní diagonále se prohodí, zbylé dva změní znaménko a vše se vydělí determinantem.
+
+**Příklad.** Pro matici $A$ z předchozího příkladu je
+$$A^{-1}=\frac 16\begin{pmatrix}2&-2\\-2&5\end{pmatrix},\qquad A^{-1}A=\frac 16\begin{pmatrix}2&-2\\-2&5\end{pmatrix}\begin{pmatrix}5&2\\2&2\end{pmatrix}=\frac 16\begin{pmatrix}6&0\\0&6\end{pmatrix}=I.$$
+
+```{prf:definition} Regulární a  singulární matice
+:nonumber:
+   Buď $A$ čtvercová matice. Je-li $\det A=0$, říkáme, že matice $A$ je *singulární*, v opačném případě říkáme, že je *regulární*.
+```
+
+### Determinant matice $3\times 3$ (Sarrusovo pravidlo)
+
+V prostoru udává determinant změnu objemu.
+
+$$    \begin{vmatrix}      a&b&c\\      i&j&k\\      x&y&z    \end{vmatrix} =ajz+bkx+ciy-(cjx+biz+aky)$$
+
+*Mnemotechnická pomůcka:* opsat první dva řádky pod determinant,
+vynásobit hlavní diagonálu a dvě diagonály pod tím, potom vynásobit
+vedlejší diagonálu a dvě diagonály pod tím. Příspěvky od hlavní
+diagonály a dvou šikmých řad pod ní se sčítají, příspěvky od vedlejší
+diagonály a dvou šikmých řad pod ní se odečítají.
+
+```{admonition} Otázka
+:class: tip
+Grafický program zvětší obdélníkový panel ve vodorovném směru dvakrát, svisle třikrát a potom ho otočí o $20^\circ$. Kolikrát se zvětší obsah panelu? Musíme znát výslednou matici?
+```
+
+```{admonition} Odpověď
+:class: dropdown
+Obsah se zvětší šestkrát. Matici znát nemusíme. Natažení má determinant $2\cdot 3=6$ a otočení obsah nemění.
+```
+
+## Transponovaná, symetrická a ortogonální matice
+
+https://youtu.be/Toqwz-Oxg-4
+
+```{prf:definition} Transponovaná matice
+:nonumber:
+  Buď $A=(a_{ij})\in\mathbb R^{m\times n}$ matice. Matice, která vznikne
+  záměnou řádků matice $A$ za sloupce se nazývá *matice     transponovaná k matici $A$*. Matici
+  transponovanou označujeme symbolem $A^T$. Platí tedy
+  $A^T\in\mathbb R^{n\times m}$ a
+  $$     A^T=(a_{ji}), $$
+  kde $a_{ij}$  jsou prvky matice $A$.
+```
+
+**Příklad.** Pro $A=\begin{pmatrix}1&2\\3&4\end{pmatrix}$ je $A^T=\begin{pmatrix}1&3\\2&4\end{pmatrix}$.
+
+Dva druhy matic budeme potřebovat nejčastěji.
+
+* **Symetrická matice** se transponováním nemění, $A^T=A$. Prvky souměrně položené podle hlavní diagonály jsou stejné. Symetrické jsou matice, které popisují vedení tepla, vlhkosti nebo napětí v materiálu.
+* **Ortogonální matice** má za inverzní matici matici transponovanou, $A^T=A^{-1}$. Její sloupce jsou navzájem kolmé vektory jednotkové délky. Typickým příkladem je matice rotace.
+
+Pro rotaci to vidíme přímo z předchozích výpočtů, platí $(R_\theta)^{-1}=(R_\theta)^T$. Je to velmi pohodlné, protože místo počítání inverzní matice stačí zaměnit řádky a sloupce.
+
+## Vlastní čísla a vlastní vektory
+
+https://youtu.be/-vYq_TzC6jo
+
+U zobrazování vektorů pomocí maticového násobení nás velice zajímá, které směry se zachovávají, tj. kdy bude obrazem vektoru jeho násobek.
+
+```{prf:definition} Vlastní vektor a vlastní hodnota matice
+:nonumber:
+ Řekneme, že nenulový vektor $\vec u$ je *vlastním vektorem* matice $A$ příslušným *vlastní hodnotě* $\lambda$, jestliže platí $$A \vec u=\lambda \vec u.$$
+```
+
+
+Vlastní čísla se nazývají též vlastní hodnoty matice. Každý nenulový
+násobek vlastního vektoru je vlastní vektor příslušný téže
+vlastní hodnotě.
+
+Vlastní číslo říká, kolikrát se vektor ve vlastním směru prodlouží. Záporné vlastní číslo znamená, že se vektor zároveň otočí do opačného smyslu.
+
+```{figure} vlastni_smery.png
+Jednotková kružnice a její obraz při zobrazení maticí $\begin{pmatrix}5&2\\2&2\end{pmatrix}$. Červený a modrý vektor zachovávají směr, červený se prodlouží šestkrát a modrý se nezmění. Šedý vektor směr mění.
+```
+
+```{prf:remark} Vlastní vektory a materiálové inženýrství
+:nonumber:
+ Vlastní vektory jsou nesmírně důležité, protože definují směry, podél nichž se zobrazení chová "pěkně". Tímto zobrazením může být třeba to, jak se působení vnější síly na těleso projeví na deformaci tohoto tělesa nebo jak se gradient teploty nebo vlhkosti projeví na proudění tepla či vody ve dřevě, půdě nebo jiném materiálu. Často se v aplikacích maticové zobrazení objevuje v *konstitutivních vztazích*, vztazích mezi podnětem a materiálovou odezvou. Vlastní směry jsou tedy směry, ve kterých má odezva stejný směr jako podnět.  
+
+Pro pravidelně rostlé dřevo je snadné tyto směry určit, jsou to anatomické směry dřeva. Pro zkroucené dřevo nebo při studiu proudění vody, vzduchu či ropy v půdě to již tak snadné není a je nutné tyto směry vypočítat. To se naučíme níže.
+```
+
+\iffalse
+
+<div class='obtekat'>
+
+```{figure} ../matice/drevo.png
+Dřevo není izotropní materiál a nemá stejné vlastnosti v každém směru. Existují ale tři výrazné směry, vzhledem k nimž se dají mechanické a fyzikální vlastnosti popsat snadněji, než vzhledem ke směrům ostatním. Matematicky se jedná o vlastní vektory příslušných maticových fyzikálních veličin. Zdroj: http://woodpoint.sk
+```
+
+</div>
+
+manim:Eigenvectors|vfzT25D6Zz8|Vlastní směry z hlediska materiálového inženýrství pro ortotropní materiály.
+
+\fi
+
+**Příklad (ověření vlastního vektoru).** Vektor stačí vynásobit maticí a podívat se, zda vyšel jeho násobek.
+$$\begin{pmatrix} 5 & 2\\ 2 & 2 \end{pmatrix} \begin{pmatrix}   2\\1 \end{pmatrix} = \begin{pmatrix}   12\\6 \end{pmatrix}=6\begin{pmatrix}   2\\1 \end{pmatrix},\qquad \begin{pmatrix} 5 & 2\\ 2 & 2 \end{pmatrix} \begin{pmatrix}   1\\0 \end{pmatrix} = \begin{pmatrix}   5\\2 \end{pmatrix}$$
+Vektor $(2,1)$ je vlastní a přísluší vlastnímu číslu $6$. Vektor $(1,0)$ vlastní není, protože $(5,2)$ není jeho násobkem.
+
+**Příklad.** Matice rotace nemá žádnou vlastní hodnotu (pokud tedy
+  uvažujeme vlastní hodnoty v množině reálných čísel), protože pootočením se
+  změní směr všech vektorů. Vlastní hodnoty existují pouze pro otočení o násobky $180^\circ$.
+
+**Příklad.** Matice $\begin{pmatrix} 3 & 0\\ 0 & 3 \end{pmatrix}$ (trojnásobek jednotkové matice) zobrazuje každý vektor na trojnásobek a všechny vektory jsou vlastními vektory této matice. Příslušná vlastní hodnota je $3$.
+
+**Příklad.** Matice $\begin{pmatrix} 3 & 0\\ 0 & 0 \end{pmatrix}$ má vlastní vektor $(1,0)$ příslušný vlastní hodnotě $3$ a
+vlastní vektor $(0,1)$ příslušný vlastní hodnotě $0$. Protože vlastními vektory jsou i nenulové násobky, je vlastním vektorem každý nenulový vektor, který má nulovou druhou komponentu (vlastní hodnota je $3$) nebo první komponentu (vlastní hodnota je $0$).
+
+**Příklad.** Platí $\begin{pmatrix} 3 & -2\\ -1 & 4 \end{pmatrix} \begin{pmatrix}   2\\1 \end{pmatrix} = \begin{pmatrix}   4\\2 \end{pmatrix}$
+a matice $\begin{pmatrix} 3 & -2\\ -1 & 4 \end{pmatrix}$ má vlastní vektor $(2,1)$ příslušný vlastní hodnotě $2$, protože vektor $(4,2)$ je dvojnásobkem vektoru $(2,1)$. Vlastním vektorem je i každý nenulový násobek vektoru $(2,1)$.
+
+## Jak vlastní směry najít
+
+Rovnici $A\vec u=\lambda\vec u$ převedeme na jednu stranu. Protože $\lambda\vec u=\lambda I\vec u$, dostaneme
+$$(A-\lambda I)\vec u=\vec 0.$$
+Hledáme tedy nenulový vektor, který matice $A-\lambda I$ zobrazí na nulu. Kdyby měla inverzní matici, zobrazoval by se na nulu jenom nulový vektor. Inverzní matice proto existovat nesmí a determinant musí být nulový.
+
+```{prf:definition} Charakteristická rovnice, charakteristický polynom
+:nonumber:
+ Rovnice
+$$\det (A-\lambda I)=0$$ s neznámou $\lambda$ se nazývá
+*charakteristická rovnice* matice $A$. Výraz na levé straně této rovnice je polynom proměnné $\lambda$ a nazývá se *charakteristický polynom* matice $A$.
+```
+
+
+```{prf:corollary} Vlastní čísla
+:nonumber:
+ Vlastní čísla matice $A$ jsou právě řešení charakteristické rovnice. Vlastní vektor $\vec u$ příslušný vlastnímu číslu $\lambda$ je nenulové řešení homogenní soustavy rovnic $$(A-\lambda I)\vec u=0.$$
+```
+
+Pro matici $2\times 2$ je charakteristická rovnice kvadratická. Postup má dva kroky.
+
+1. Z rovnice $\det (A-\lambda I)=0$ vypočítáme vlastní čísla.
+1. Pro každé vlastní číslo najdeme nenulové řešení soustavy $(A-\lambda I)\vec u=\vec 0$.
+
+### Soustava s nulami na pravé straně
+
+Ve druhém kroku vyjde soustava dvou rovnic o dvou neznámých s nulovými pravými stranami. Protože má matice soustavy nulový determinant, je jedna rovnice násobkem druhé a neříká nic nového. **Stačí tedy vzít jednu nenulovou rovnici** tvaru
+$$ax+by=0$$
+a jednu neznámou zvolit. Řešením je například vektor $(b,-a)$, protože $ab-ba=0$. Prohodíme koeficienty a u jednoho změníme znaménko. Všechna ostatní řešení jsou jeho násobky.
+
+Pokud při výpočtu druhá rovnice násobkem první nevyjde, je chyba ve vlastním čísle.
+
+### Vyřešený příklad
+
+**Příklad.** Najděte vlastní čísla a vlastní vektory matice $A=\begin{pmatrix}5&2\\2&2\end{pmatrix}$.
+
+**Řešení.** Od prvků na hlavní diagonále odečteme $\lambda$ a determinant položíme roven nule.
+$$\begin{vmatrix}5-\lambda&2\\2&2-\lambda\end{vmatrix}=(5-\lambda)(2-\lambda)-4=\lambda^2-7\lambda+6=(\lambda-6)(\lambda-1)=0$$
+Vlastní čísla jsou $\lambda_1=6$ a $\lambda_2=1$.
+
+*Pro $\lambda_1=6$* řešíme soustavu
+$$\begin{pmatrix}-1&2\\2&-4\end{pmatrix}\begin{pmatrix}x\\y\end{pmatrix}=\begin{pmatrix}0\\0\end{pmatrix}.$$
+Druhá rovnice je $(-2)$násobkem první, takže stačí první rovnice $-x+2y=0$. Volbou $y=1$ dostaneme $x=2$ a vlastní vektor je $\vec u_1=(2,1)$.
+
+*Pro $\lambda_2=1$* řešíme soustavu
+$$\begin{pmatrix}4&2\\2&1\end{pmatrix}\begin{pmatrix}x\\y\end{pmatrix}=\begin{pmatrix}0\\0\end{pmatrix}.$$
+Stačí druhá rovnice $2x+y=0$. Volbou $x=-1$ dostaneme $y=2$ a vlastní vektor je $\vec u_2=(-1,2)$.
+
+**Kontrola.** Součet vlastních čísel se vždy rovná součtu prvků na hlavní diagonále a jejich součin determinantu. Zde $6+1=5+2$ a $6\cdot 1=6$.
+
+```{admonition} Otázka
+:class: tip
+Proč nemá rotace o $30^\circ$ žádný vlastní směr? Co na to řekne charakteristická rovnice?
+```
+
+```{admonition} Odpověď
+:class: dropdown
+Každý vektor se otočí o $30^\circ$, takže žádný nezachová směr. Charakteristická rovnice je $(\cos 30^\circ-\lambda)^2+\sin^2 30^\circ=0$. Součet dvou druhých mocnin, z nichž jedna je kladná, nemůže být nula, a rovnice proto nemá reálné řešení.
+```
+
+## Symetrické matice mají kolmé vlastní směry
+
+Vektory $(2,1)$ a $(-1,2)$ z vyřešeného příkladu jsou na sebe kolmé, protože jejich skalární součin je $2\cdot(-1)+1\cdot 2=0$. Není to náhoda.
+
+```{prf:theorem} Vlastní čísla symetrické matice
+:nonumber:
+
+Symetrická čtvercová matice $A$  řádu $n$ má $n$ reálných vlastních čísel (počítáno i s případnou násobností).
+```
+
+```{prf:theorem} Diagonalizace symetrické matice
+:nonumber:
+
+Nechť má symetrická čtvercová matice $A$ řádu $n$ celkem $n$ reálných různých vlastních čísel $\lambda_i$. Označme odpovídající vlastní vektory jednotkové délky $\vec v_i$.
+
+* Matice $P$ sestavená tak, že sloupce této matice jsou tvořeny vektory $\vec v_i$ je ortogonální.
+* Matice $D$ definovaná vztahem $$D=P^TAP$$ je diagonální.
+* Diagonální prvky matice $D$ jsou právě vlastní čísla $\lambda_i$ a jsou ve stejném pořadí jako odpovídající vlastní vektory v matici $P$.
+```
+
+Druhá věta říká, že když osy natočíme do vlastních směrů, zůstanou z matice jen čísla na diagonále. Místo složitého zobrazení máme dvě obyčejná natažení ve dvou kolmých směrech.
+
+**Příklad.** Vlastní vektory z vyřešeného příkladu mají délku $\sqrt{2^2+1^2}=\sqrt 5$. Vydělíme je touto délkou a zapíšeme do sloupců.
+$$P=\frac 1{\sqrt 5}\begin{pmatrix}2&-1\\1&2\end{pmatrix}$$
+Vynásobením dostaneme
+$$P^TAP=\frac 15\begin{pmatrix}2&1\\-1&2\end{pmatrix}\begin{pmatrix}5&2\\2&2\end{pmatrix}\begin{pmatrix}2&-1\\1&2\end{pmatrix}=\frac 15\begin{pmatrix}2&1\\-1&2\end{pmatrix}\begin{pmatrix}12&-1\\6&2\end{pmatrix}=\begin{pmatrix}6&0\\0&1\end{pmatrix}.$$
+Matice $P$ je zároveň maticí rotace. První sloupec je $(\cos\theta,\sin\theta)$, tedy $\operatorname{tg}\theta=\frac 12$ a osy je potřeba natočit asi o $27^\circ$.
+
+**K čemu je to dobré.** Materiál má často vlastnosti, které jsou jednoduché jen v určitých osách. U rostlého dřeva jsou to podélný, radiální a tangenciální směr. Dokud je vidíme, není co počítat. Pokud známe jen matici naměřenou v osách výrobku, najdou nám tyto směry vlastní vektory. Příště to využijeme u dílce, jehož vlákna nejdou podél hrany.
+
+## Pro zájemce a další obory
+
+````{prf:algorithm} Příklad: diagonalizace s neceločíselnými vlastními čísly
+:class: dropdown
+
+Hledejme osy, ve kterých je diagonální matice $$A=\begin{pmatrix}20&30\\30&-10\end{pmatrix}.$$ V mechanice tak může vypadat matice popisující napětí. Vlastní čísla potom udávají největší a nejmenší normálové napětí a vlastní vektory směry, ve kterých působí.
+
+Charakteristická rovnice je
+$$(20-\lambda)(-10-\lambda)-30^2=\lambda^2-10\lambda-1100=0$$
+a její kořeny jsou $\lambda_{1,2}=5\pm\sqrt{1125}$, tedy $\lambda_1\approx 38{,}54$ a $\lambda_2\approx -28{,}54$.
+
+Pro $\lambda_1$ má první rovnice soustavy tvar $-18{,}54x+30y=0$ a vyhovuje jí vektor $(30;\,18{,}54)$. Druhá rovnice je splněna automaticky, případný malý rozdíl způsobí zaokrouhlení. Po vydělení délkou dostaneme $(0{,}851;\,0{,}526)$. Druhý vlastní vektor je kolmý, $(-0{,}526;\,0{,}851)$. Platí tedy
+$$P=\begin{pmatrix}0{,}851&-0{,}526\\0{,}526&0{,}851\end{pmatrix},\qquad P^TAP\approx\begin{pmatrix}38{,}54&0\\0&-28{,}54\end{pmatrix}.$$
+V prvním sloupci matice $P$ je kosinus a sinus úhlu pootočení, osy jsou natočeny asi o $32^\circ$.
+
+````
+
+````{prf:algorithm} Inverze součinu a Rubikova kostka
+:class: dropdown
+
 ```{prf:theorem} Inverze maticového součinu
 :nonumber:
 
@@ -56,349 +327,10 @@ Klasickým permutačním hlavolamem je Rubikova kostka. Na něm si můžeme vyzk
 
 \fi
 
-### Inverzní matice k matici popisující rotaci v rovině
-
-Pro matici rotace $$R_\theta=\begin{pmatrix}  \cos\theta & -\sin \theta\\  \sin\theta & \cos\theta\end{pmatrix}$$ z minulé přednášky platí
-\dm $$(R_\theta)^{-1}=R_{-\theta} =  \begin{pmatrix}   \cos(-\theta) & -\sin (-\theta)\\   \sin(-\theta) & \cos(-\theta) \end{pmatrix} =\begin{pmatrix}   \cos\theta & \sin \theta\\   -\sin\theta & \cos\theta \end{pmatrix}$$
-což je přirozené pokud si uvědomíme, že inverzní operací k pootočení
-roviny o úhel $\theta$ je pootočení roviny o úhel opačný.
-
-Odsud mimo jiné vidíme, že platí
-\dm$$(R_\theta)^{-1}=\begin{pmatrix}   \cos\theta & -\sin \theta\\   \sin\theta & \cos\theta \end{pmatrix}^{-1}=\begin{pmatrix}   \cos\theta & \sin \theta\\   -\sin\theta & \cos\theta \end{pmatrix} =\begin{pmatrix}   \cos\theta & -\sin \theta\\   \sin\theta & \cos\theta \end{pmatrix}^T=(R_\theta)^T,$$
-tj. že inverzní a transponovaná matice jsou v případě matice rotace stejné. To je velká náhoda, ale přesto matice s touto vlastností hrají tak důležitou roli, že si vysloužily vlastní název představený v následujícím odstavci. 
-
-### Ortogonální matice
-
-```{prf:definition} Ortogonální matice
-:nonumber:
- *Ortogonální matice* je matice, jejíž transponovaná matice je současně maticí inverzní.
-```
-
-
-Řádky ortogonální matice jsou tvořeny navzájem kolmými vektory
-jednotkové délky. Má-li například symetrická čtvercová matice $A$ řádu
-$n$ celkem $n$ navzájem kolmých jednotkových vlastních vektorů (u symetrické matice je lze vždy takto zvolit),
-potom matice vytvořená tak, že sloupce nebo řádky matice jsou tyto
-vektory, je ortogonální.
-
-## Matice přechodu 
-
-https://youtu.be/uOmV6DGMPbw
-
-<!-- YTB AdbMMzTfR00 -->
-
-\iffalse
-
-manimp:MatrixMultiplication|Pomocí maticového násobení můžeme snadno přecházet od jedné soustavy souřadnic k jiné. (Poslední část prezentace).
-
-<div class='obtekat'>
-
-```{figure} souradnice.png
-Matice rotace a maticové násobení umožňuje vyjádření souřadnic v různých vzájemně pootočených souřadných soustavách.
-```
-
-</div>
-
-\fi
-
-Ukážeme si, že pomocí matic je možné přepočítávat souřadnice mezi jednotlivými souřadnými soustavami. Praktické využití je studium ortotropních materiálů v situacích, kdy pro matematický popis jsou výhodné směry os, ale roviny symetrie neodpovídají souřadným rovinám. Například dřevěný kvádr je vhodné studovat tak, že hrany kvádru jsou rovnoběžné se souřadnými osami. Materiálové vlastnosti jsou známy v anatomických směrech dřeva. Pokud tyto směry nejsou rovnoběžné s osami (kvádr je nařezaný našikmo), je potřeba mezi souřadnými soustavami přecházet. To se dá elegantně udělat pomocí maticového násobení a inverzní matice. 
-
-Předpokládejme, že v rovině jsou dány dvě kartézské soustavy souřadnic $\mathcal B$ a $\mathcal B'$, které jsou vzájemně pootočené o úhel $\theta$. V těchto soustavách budou souřadnice $(x,y)^T$ a $(x',y')^T$. Je-li soustava $\mathcal B'$ otočená oproti soustavě $\mathcal B$ o úhel $\theta$ proti směru hodinových ručiček, má (viz obrázek) jednotkový vektor ve směru osy $x'$ v bázi $\mathcal B$ souřadnice $(\cos(\theta),\sin(\theta))^T$ a jednotkový vektor ve směru osy $y'$ má v bázi $\mathcal B$ souřadnice $(-\sin(\theta),\cos(\theta))^T$. Proto je vztah mezi souřadnicemi dán maticovým součinem $$\begin{pmatrix}x\\y\end{pmatrix}_{\mathcal B}=\begin{pmatrix}  \cos\theta & -\sin \theta\\  \sin\theta & \cos\theta\end{pmatrix}\begin{pmatrix}x'\\y'\end{pmatrix}_{\mathcal B'}.$$
-Matice $$R=\begin{pmatrix}  \cos\theta & -\sin \theta\\  \sin\theta & \cos\theta\end{pmatrix}$$ je matice, kterou jsme poznali jako matici rotace. Je to matice, která svým působením pootočí vektor který ji násobí zprava o úhel $\theta$ proti směru hodinových ručiček.
-Ve výše uvedeném kontextu se tato matice nazývá maticí přechodu mezi oběma uvažovanými souřadnými systémy. Matice přechodu umožňuje najít souřadnice
-vektoru v jedné souřadné soustavě pomocí souřadnic vektoru v souřadné soustavě vzniklé pootočením díky vztahu $$\begin{pmatrix}x\\y\end{pmatrix}_{\mathcal B}=R\begin{pmatrix}x'\\y'\end{pmatrix}_{\mathcal B'}.$$
-Tato matice má inverzní matici a proto evidentně můžeme mezi souřadnicemi přecházet i v opačném směru vztahem $$R^{-1}\begin{pmatrix}x\\y\end{pmatrix}_{\mathcal B} = \begin{pmatrix}x'\\y'\end{pmatrix}_{\mathcal B'}.$$
-
-V inženýrských problémech je častou aplikací lineární algebry
-transformace úlohy do vhodných souřadnic, ve kterých je popis
-jednodušší. Zpravidla se jedná o prosté otočení. Toto se používá při
-studiu dřeva, které má anatomicky význačné směry, při studiu
-vrstvených materiálů, při studiu chování vodorovně uložených
-geologických vrstev. Nemusí však vždy jít jenom o materiál s
-charakteristickými směry. Transformace mezi souřadnicemi se používá
-například v letectví, kdy je jedna souřadná soustava spojena s trupem
-a další dvě jsou pootočené ve směru křídel šípovitě připojených k
-trupu.
-
-Matici transformace popisující otočení souřadnic budeme zkráceně označovat $R$, pokud budeme potřebovat zdůraznit velikost úhlu, použijeme $R(\theta)$ a pokud budeme potřebovat matici rozepsat ve složkách, budeme zkracovat výrazy $\cos\theta$ a $\sin\theta$ na $C$ a $S$ a psát
-$$R= \begin{pmatrix}  C & -S \\ S & C\end{pmatrix}.$$
-Potom například platí
-$$R^{-1}=\begin{pmatrix}  C & S \\ -S & C\end{pmatrix}.$$
-
-## Zobrazení v různých soustavách souřadnic
-
-Ukážeme si důležité využití matice přechodu. Předpokládejme, že máme
-zobrazení $f\colon X\to Y$, které je možno charakterizovat maticemi.  Na
-vstupu i výstupu je tedy vektor.
-Může se jednat třeba o zobrazení, které působícím silám přiřadí
-deformaci tělesa, což uvidíme v Hookově zákoně později. Může
-se jednat také o zobrazení, které vektoru charakterizujícímu změnu tlaku v
-podzemní vodě nebo změnu koncentrace vody ve dřevě přiřadí směr proudění. (Směr podnětu a výsledného proudění si nemusí odpovídat,
-protože voda je poháněna rozdílem tlaků ve směru největšího poklesu
-tlaku nebo rozdílem koncentrací ve směru největšího poklesu koncentrace, ale současně si v anizotropním prostředí hledá cestu nejmenšího
-odporu).
-
-Nechť je naše zobrazení vyjádřeno v nějaké souřadné soustavě $\mathcal
-B$ maticí $A$, tj. $$Y=AX,$$ kde $X$ a $Y$ jsou souřadnice vzoru a
-obrazu v souřadné soustavě $\mathcal B$. Budeme chtít toto zobrazení
-vyjádřit v jiné soustavě. Například v soustavě $\mathcal B'$ takové,
-že platí $X=PX'$ a $Y=PY'$, kde čárkovaná písmena jsou souřadnice v
-čárkované souřadné soustavě $\mathcal B'$. Dosazením získáme $$PY'=APX'$$ a po
-vynásobení inverzní maticí $$P^{-1}(PY')=P^{-1}(APX'),$$ tj.
-$$Y'=(P^{-1}AP)X'.$$ V pootočených souřadnicích $\mathcal B'$ je tedy zobrazení charakterizováno
-maticí $P^{-1}AP$. Pro vhodně zvolenou matici $P$ může být matice v
-nové bázi podstatně jednodušší než matice v bázi původní.
-
-<!-- 
-V následujícím příkladě si ukážeme, že vhodně zvolenou maticí $P$
-můžeme dosáhnout toho, že $P^{-1}AP$ je diagonální matice. Na dalším
-slidu již rovnou zvolíme vhodnou bázi a matice, která bude sice
-impozantních rozměrů $6\times 6$, bude plná nul a proto relativně pěkná. 
-
-**Příklad.**
-Pro matice $A= \begin{pmatrix}
-  1 & 0 \\ 1 &2
-\end{pmatrix}$
-a $P= \begin{pmatrix}
-  0& -1 \\ 1 &1
-\end{pmatrix}$
-platí (po chvilce počítání)
-$$  P^{-1}AP= \begin{pmatrix}
-  2& 0 \\ 0 & 1
-\end{pmatrix}.
-$$
-Odsud vidíme, že v souřadnicích ke kterým bychom přešli pomocí matice
-$P$ je vyjádření zobrazení matice $A$ mnohem jednodušší, protože matice
-$P^{-1}AP$ je diagonální.
-
--->
-
-Častým úkolem je zapsat vztahy mezi veličinami tak, aby byly co
-nejjednodušší a proto jeden z častých úkolů v lineární algebře bývá
-takovou šikovnou bázi nalézt. Nastíníme nejoptimističtější variantu
-postupu, případné detaily a řešení zádrhelů je možné najít v odborné
-literatuře. Zpravidla vyjadřujeme zobrazení v bázi tvořené
-ortonormálními vlastními vektory matice $A$. Sloupce matice $P$ jsou
-vlastní vektory matice $A$. Pokud je matice $A$ symetrická, je matice
-$P$ navíc ortogonální, její inverze je tedy matice
-transponovaná. Tomuto procesu se říká diagonalizace matice, protože
-$P^{-1}AP$ vychází diagonální a v diagonále vychází právě vlastní
-čísla matice.
-
-Stejným způsobem se transformují i fyzikální veličiny popisované maticemi, nazývané tenzory.
-
-\iffalse
-
-* [Ukázka Sage](https://sagecell.sagemath.org/?z=eJytkU1v2zAMhu8G_B8INEWkRM3ioOlNB5-GHQb4sJuRFYqtzmoV0ZNlr_Gw_z469ryP9lJgBkzT4ks9fMFUnlTw5pnl-V7sDiLfUTxwuAI6N4WOo-y3InnXfPWB7bm42f1Kh5b5eBbQFZvglWtqbDTjMN8HtddFhWULJUJjnrBzGo6q1xBHVxAUHWA7FSihioFGg1NtYU4aKqtLFaDGvtSPJo7iqKnwG7AqnCzzy0Uqr5uFgEU2fJfXzKqgn1nKxZhknB6apVelcqbr0Z8ly7diSy6SKSYUt5u9SDZ3Qzb-U43_y8o-f79JfqQTagSwbGNcp_1gmq_SVTbyJu8dOOwudi-jv5n_P1YRR3j0qj_LPFt1ugjomeHwgB4MGAeXmQ5x9OHje1mjcYGNcgEFWvRy6XW5FLSgXsvbLV_XaM9f0L2uUraulCQzfG2N06-J-Iiidz3iLgPMgFl7tK3-WzxyJ_mDsVZ-8q3-A_qid1gfo2bSNDVZv_e0FpQJ_wkl8e8J&lang=sage&interacts=eJyLjgUAARUAuQ==)
-* [Ukázka Python](https://sagecell.sagemath.org/?z=eJyNUk2umzAQ3iNxhxFvAwhogpTuWHADFlU30WvlBCs4gMe1DS25Qw_SQ3TVHqxjQvJI36vUjTU_33zfNyM_gegVagutFA2OXIIcejUBg56pDm0nDr63QJaOAanutZ7ZBZapyUWurzrre08gmbGMKAUozY1EYwXxKkKzo6uOvObHloNESwUCCbDCtAM0WFPN96TKDLefqSEtKitQmpCojsJQWOwSMINy1Kb4oAceOc0SztyZEkR4wYNmF1LyvbIgLipr8S3c73dJ_pzsc3qf56FqNeT4SX-AGsGIFkfJ4UAs4ICWUQGHpUEBdQQYWoENR9FzaDpeM0s7Xmp-Jt3qQXf7zm30RdtwFyVpvsqcnXVzjSSTmdVMGoWGhxGQk_kiYVAWQVJG97SitJoX-ri2Lt46CdSCnVCyzl2HLqDHdoJe9EgrsHHVH-BsaFGlWUsMBJJDR__kRfRTmG6juIxn9Ti-ZeTD98YL6unhBJtkQ7tul3dL7ybbJdvsvYuuOfUeN_a92fVUlPFMeGfOoYDqVrti8hsodyj6iJn7lGFMHpjWbArnZpQEKQYJdOzAuyKosee_v_M2iN4cuTL_NTMX4TrZDv-YvDqhSUzT1ahFUpO_fsJ_Cb-en6VvLD8afGWj4ycu63DJTlrcY9Pg1zD6A0mFUhA=&lang=python&interacts=eJyLjgUAARUAuQ==)
-
-\fi
-
-## Praktická aplikace: transformace tenzoru
-
-https://youtu.be/7Oi3ruVNUzI
-
-\iffalse
-
-<div class='obtekat'>
-
-```{figure} pozgaj.jpg
-Úloha na transformaci tenzoru napětí do anatomických směrů dřeva. Znázorněná krychlička je jenom reprezentující element většího tělesa. Zdroj: A. Požgaj a kol., Štruktúra a vlastnosti drevá. 
-```
-
-```{figure} kytara_leta.png
-Stejná úloha jako výše (leta ve dřevě jdou pod úhlem 30 stupňů a transformujeme do tohoto směru) méně inženýrským přístupem.
-```
-
-```{figure} spoj_drevo_sikmy.jpg
-U šikmého lepeného spoje se používá transformace do roviny spoje k posouzení únosnosti tohoto spoje. Lepidlo má definovanou pevnost spoje při normálovém a smykovém namáhání a transformace nám prozradí, jak se předpokládané namáhání projeví v těchto směrech a zda lepidlo spoj udrží.
-```
-
-</div>
-
-\fi
-
-V knize A. Požgaj a kol., Štruktúra a vlastnosti drevá, je následující
-úloha (str. 322, vydání 1997, ISBN 80-07-00960-4). Dřevo v konfiguraci podle obrázku je namáháno pouze tahovou
-silou svisle, tedy tenzor napětí má jenom jednu nenulovou
-složku. Naším cílem je pootočit souřadnou soustavu tak, aby byl tenzor
-napětí vyjádřen v anatomických směrech dřeva. Úloha je v knize vyřešena pomocí směrových kosinů. Ukážeme si alternativní způsob, který je výhodný v tom, že využívá pouze základní aparát lineární algebry. Původní souřadnice
-$(x_1,x_2)$ označíme $(x,y)$, osa $x$ směřuje vodorovně vpravo (v obrázku $x_2$) a osa $y$ nahoru (v obrázku $x_1$). Tenzor napětí je $A=\begin{pmatrix}  0 & 0\\0& 10\end{pmatrix}$ (tah pouze ve směru osy $y$). Souřadnice je nutno pootočit o $30$ stupňů po směru hodinových ručiček, tj. v záporném směru. Nový tenzor napětí (viz [Sage](https://sagecell.sagemath.org/?z=eJx9ULtuwzAM3A34HwhkiCzIrVwXQRcPSZYODVB4NTIorhArsSVDD6PJH_U7-mOVH6mRoQUX8ng83HEBb0JypqUAVh_5QTMCrVJWldxDClIKxrpWOo-Cabh28JqHQcc0WtqKW7aMwiDPGma1-ERFUSqDBjwisRFy6vekmAcyc_Z7f72brymhnkpJQoeNq3idxSl9TF4obkUYtFpIC0gilD8Yd5hksrgnRhHe4Xt8hCOv1NcC3tX1yE59wEaVYoijuktZwVl5e47ASUh2hmunai6_v0CZSxho9pG1orcQBuv7oGlKsV-PiVZj7_3309PzvIJf4pBq84_I7WxSWf0psp1FktvXxqdJtMZbvIl-AGVpkmc=&lang=sage&interacts=eJyLjgUAARUAuQ==) nebo [Python](https://sagecell.sagemath.org/?z=eJxVjj0OwyAMhXck7sBoIoioulXKEbKwogyooQpScRA_Unv7koih8fQ--z3bPsQ9FYY1xC-zmWGkhJK6ufeEcUx29RYzyLviR391L6ahbK5Y_qCEtUqu1IQtNwZbkv-AMU0_99xtQjbMHjsuwlxYXMzLcp6Zp_91SqiWUuKm-jgmjwU0yONNPsyDhlPxHzCvP64=&lang=python&interacts=eJyLjgUAARUAuQ==)) je $$R(30^\circ)AR(-30^\circ)=\begin{pmatrix}   2.5 & -4.3\\-4.3&  7.5\end{pmatrix}.$$ V nových souřadnicích je směr $y'$ podélný a proto $\sigma_{RR}=2.5$
-a $\sigma_{LL}=7.5$. Mimodiagonální složka udává komponentu $\sigma_{RL}=-4.3$, smykové napětí. Tento výsledek je stejný, jako výsledek získaný jiným postupem v knize, pomocí směrových kosinů. Použili jsme však jenom základní nástroje lineární algebry.
-
-Výše uvedený výpočet se používá, když chceme najít deformaci vyvolanou působícím napětím. Protože konstanty udávající materiálovou odezvu máme změřeny v anatomických směrech dřeva, je nutno nejprve zjistit, jaké namáhání je v těchto směrech, pomocí materiálových konstant zjistíme, jaká je deformace v těchto směrech a poté zpětnou transformací přepočítáme tuto deformaci do původních souřadnic.
-
-Stejný výpočet používáme, pokud se snažíme transformovat působící napětí při posouzení, jaké smykové a jaké normálové napětí působí na šikmý lepený spoj. Pokud je spoj pod úhlem $30$ stupňů a v ose $y$ působí tahové napětí $10\,\mathrm{MPa}$, potom  normálové napětí namáhající tento spoj je $7.5\,\mathrm{MPa}$ a smykové napětí $4.3\,\mathrm{MPa}$.
-
-
-````{prf:algorithm} Obecné vzorce pro transformaci tenzoru
-:class: dropdown
-
-\iffalse
-
-<div class='obtekat'>
-
-```{figure} jatawood.jpg
-Schopnost transformovat tenzory napětí nebo deformace  je důležitá u studia vrstvených materiálů. Ty umožní anizotropii potlačit (překližka) nebo zvýraznit (lyže, luk). Někdy vrstvíme jen tak, pro krásu. Na obrázku Jatawood, pro výrobu rukojetí nožů. Zdroj: jatagan.eu
-```
-
-</div>
-
-\fi
-
-Úloha na transformaci tenzoru, kterou jsme řešili v minulém odstavci je
-v aplikacích velmi důležitá. Proto existuje řada grafických nebo
-inženýrských metod na řešení tohoto úkolu. Tyto metody jsou důvtipné a názorné, například metoda Mohrovy kružnice, oproti lineární algebře však mají zásadní nevýhodu: uživatel se musí stále učit něco nového a dostává návod "jak", nikoliv "proč". Použitím aparátu lineární algebry, stejně jako dokážeme v pootočených souřadnicích vyjádřit libovolné zobrazení, dokážeme vyjádřit v pootočených souřadnicích i libovolný tenzor. Vzorce jsou stejné a navíc při otočení v rovině je matice rotace ortogonální, tj. inverzní matice je maticí transponovanou. Pro symetrický tenzor $A=\begin{pmatrix}  a_{11} & a_{12} \\ a_{12} & a_{22}\end{pmatrix}$
-dostáváme v souřadnicích otočených o úhel $\theta$ proti směru hodinových ručiček
-$$\begin{pmatrix}  a'_{11} & a'_{12} \\ a'_{12} & a'_{22}\end{pmatrix} = \begin{pmatrix}  C&S\\-S&C\end{pmatrix}\begin{pmatrix}  a_{11} & a_{12} \\ a_{12} & a_{22}\end{pmatrix}\begin{pmatrix}  C&-S\\S&C\end{pmatrix},$$
-kde [po výpočtu](https://sagecell.sagemath.org/?z=eJyFUMGKgzAQvQv-Q_DSKImsHhc8FI8LPZi9qbukRWlAJxJTWfv1O7Fsa2WXDZkkvMl7M_MmaejOnhsriUwSjJTINCVHB-RE7ELf870i66U16ouWZc64qFkpWF7XmNs_Mkhnjo9ZPBmqLD98bzAKLKHBu5Ewttr0epIwE9vAVZvXCvivK0DuIaO0iK3jDXpsaBhG-6gI41H1Q6fa-bO9dB0N7yUOj2dQwZvuBw0N2HlTJFgxypca9xpIatybH8nzJBXcZ5EnUAQ9UKfmz1F4QHChwsJaefmRMoGRRiLKnan4dhj_AThezAWiHLNoqFO6N7LobWYGa3QniYKpMVfQo_2_vecmfe-mG4-X40hFxkUY3Qptff8GTrag5g==&lang=sage&interacts=eJyLjgUAARUAuQ==)
-$$\begin{aligned}a'_{11}&=C^2a_{11}  + S^2a_{22} + 2CSa_{12},\\a'_{22}&=S^2a_{11}  + C^2a_{22} - 2CSa_{12},\\a'_{12}&=-CSa_{11} + CSa_{22} + (C^2 - S^2)a_{12}.\end{aligned}$$
-Tento vztah je lineární vzhledem ke všem komponentám a je možné jej zapsat pomocí maticového násobení
-$$\begin{pmatrix}  a'_{11}\\a'_{22}\\a'_{12}\end{pmatrix}=\begin{pmatrix}  C^2 & S^2 & 2CS\\  S^2 & C^2 & -2CS\\  -CS  & CS & C^2-S^2\end{pmatrix}\begin{pmatrix}  a_{11}\\a_{22}\\a_{12}\end{pmatrix}.$$
-Tento vztah je uveden i v literatuře A. Požgaj a kol., Štruktúra a vlastnosti
-drevá, a v e-opoře [Fyzikální a mechanické vlastnosti
-dřeva](https://is.mendelu.cz/eknihovna/opory/zobraz_cast.pl?cast=9178). Zde
-je také uvedena jedna z aplikací, transformace tenzoru deformací
-naměřených při bobtnání dřeva. V této úloze je nutno tenzor deformací transformovat do anatomických směrů dřeva. To je
-možné udělat po změření sklonu vláken a pootočení tenzoru o příslušný
-úhel.
-
-<!-- Získáme diagonální tenzor, který má v diagonále deformace v
-anatomických osách dřeva. Jednodušší alternativou je určení vlastních hodnot
-tenzoru deformace pomocí charakteristického polynomu, což je v tomto
-případě polynom kvadratický. Která vlastní hodnota patří ke kterému
-směru určíme ze znalosti uspořádání koeficientů bobtnání dřeva v
-jednotlivých směrech podle velikosti. Při použití vlastních hodnot je
-výhodou, že používáme standardní nástroje lineární algebry a metoda je
-použitelná bez znalosti úhlu, který svírají vlákna dřeva s osami
-soustavy, ve které určujeme tenzor deformace. -->
-
-Inverzní operací je pootočení o úhel $-\theta$ a proto je snadné najít inverzní transformaci: vzhledem k sudosti funkce $\cos$ a lichosti funkce $\sin$ stačí změnit znaménko u členů s $S$, tj. 
-$$\begin{pmatrix}  a_{11}\\a_{22}\\a_{12}\end{pmatrix}=\begin{pmatrix}  C^2 & S^2 & -2CS\\  S^2 & C^2 & 2CS\\  CS  & -CS & C^2-S^2\end{pmatrix}\begin{pmatrix}  a'_{11}\\a'_{22}\\a'_{12}\end{pmatrix}.$$
-
-**Poznámka.** Pokud vypočteme derivaci členů $a'_{11}$ a $a'_{22}$ podle $\theta$, dostaneme použitím
-$$\frac{\mathrm d}{\mathrm d\theta}C^2=\frac{\mathrm d}{\mathrm d\theta}\cos^2\theta=2\cos\theta(-\sin\theta)=-2CS,$$
-a analogicky
-$\frac{\mathrm d}{\mathrm d\theta}S^2=2SC$, $\frac{\mathrm d}{\mathrm d\theta}CS=-S^2+C^2$ derivace 
-$$
-\begin{aligned}
-  \frac{\mathrm d a'_{11}}{\mathrm d\theta}&=   -2CSa_{11}+2SCa_{22}+2(C^2-S^2)a_{12}=2a'_{12},\\
-  \frac{\mathrm d a'_{22}}{\mathrm d\theta}&=   2SCa_{11}-2CSa_{22}+2(S^2-C^2)a_{12}=-2a'_{12}.\\
-\end{aligned}
-$$
-To znamená, že lokální extrémy diagonálních prvků nastávají v
-okamžiku, kdy jsou prvky mimo diagonálu nulové. Toto pozorování
-perfektně ladí s výsledky, které známe v lineární algebře i bez hledání
-lokálních extrémů a bez derivací. Náznak tohoto konceptu si představíme na dalších
-stránkách. Budeme potřebovat vlastní
-vektory matice.
-
-**Pozor.** V případě tenzoru deformace se někdy namísto
-mimodiagonální komponenty bere její dvojnásobek, protože ten má
-názorný význam jako úhel smyku. Proto se někdy v literatuře uvádí
-transformační vzorec pro deformace v upraveném tvaru, kdy u složek se
-součinem $CS$ ve třetím sloupci není koeficient $2$ a u odpovídajících
-složek ve třetím řádku tento koeficient naopak figuruje. Je proto
-potřeba dávat pozor na to, s jakými komponentami je tenzor malých
-deformací uvažován.
-
 ````
 
-## Role vlastních vektorů při transformaci matic
-
-https://youtu.be/yqjaeqQu0bE
-
-<div class='obtekat'>
-
-```{figure} eigenvectors.png
-Eigenvectors (red) do not change direction when a linear transformation (e.g. scaling) is applied to them. Other vectors (yellow) do. Zdroj: http://www.visiondummy.com. 
-```
-
-</div>
-
-Budeme zkoumat, kdy platí $$P^{-1}AP=D$$ pro čtvercové matice $P$, $A$
-a diagonální čtvercovou matici $D$. Vynásobením maticí $P$ zleva
-dostaneme
-$$AP=PD.$$
-Ve cvičení jsme násobili čtvercovou matici s maticí diagonální a není
-těžké vidět obecný princip, že matice $PD$ má za sloupce násobky
-sloupců matice $P$ s odpovídajícím číslem z hlavní diagonály matice
-$D$. Například pro první sloupec matice $P$ a první číslo v hlavní
-diagonále matice $D$, které označíme $\vec p_1$ a $\lambda_1$, dostáváme
-$$A\vec p_1=\lambda_1 \vec p_1,$$
-tj. (viz předchozí přednášky) $p_1$ je vlastní vektor matice $A$
-příslušný vlastní hodnotě $\lambda_1$. Podobný princip platí pro
-všechny sloupce. Je otázkou, jestli vlastních hodnot a vlastních
-vektorů je tolik, kolik pro diagonalizaci "potřebujeme". Částečně
-pozitivní odpověď na tuto otázku udávají věty níže.
-
-## Transformace symetrické matice na diagonální tvar
-
-```{prf:theorem} Vlastní čísla symetrické matice
-:nonumber:
-
-Symetrická čtvercová matice $A$  řádu $n$ má $n$ reálných vlastních čísel (počítáno i s případnou násobností).
-```
-
-
-```{prf:theorem} Diagonalizace symetrické matice
-:nonumber:
-
-Nechť má symetrická čtvercová matice $A$ řádu $n$ celkem $n$ reálných různých vlastních čísel $\lambda_i$. Označme odpovídající vlastní vektory jednotkové délky $\vec v_i$.
-
-* Matice $P$ sestavená tak, že sloupce této matice jsou tvořeny vektory $\vec v_i$ je ortogonální.
-* Matice $D$ definovaná vztahem $$D=P^TAP$$ je diagonální.
-* Diagonální prvky matice $D$ jsou právě vlastní čísla $\lambda_i$ a jsou ve stejném pořadí jako odpovídající vlastní vektory v matici $P$.
-```
-
-
-```{prf:remark} Diagonální tvar materiálových vlastností dřeva
-:nonumber:
- Typickým ortotropním materiálem je dřevo. Pokud transformujeme tenzor difuzní matice pro dřevo na diagonální tvar, jsou diagonální prvky v poměru přibližně $D_L:D_R:D_T=35:3:2$ (P. Horáček, Fyzikální a mechanické vlastnosti dřeva, 2008 , str. 65). Ortotropní charakter má však nejenom transport tekutin, ale i sesychání a bobtnání. V tomto případě však naopak v podélném směru dřevo bobtná nejméně a tenzor popisující bobtnání má po transformaci na diagonální tvar v diagonále prvky v poměru přibližně $\alpha_T:\alpha_R:\alpha_L=20:10:1$ (P. Horáček, Fyzikální a mechanické vlastnosti dřeva, 2008 , str. 38).
-```
-
-
-\iffalse 
-
-<div class='obtekat'>
-
-```{figure} rubik.svg
-Pokud je tenzor spojený s materiálovou charakteristikou v diagonálním tvaru, redukuje se složitost problému. Podobná redukce složitosti je i při jiných příležitostech, například při skládání Rubikovy kostky pomocí metody [Human Thistlethwaite Algorithm](https://www.speedsolving.com/wiki/index.php/Human_Thistlethwaite_Algorithm). V této metodě se úloha nejprve redukuje na jednodušší úlohu, kdy každá barva je buď ve svojí straně nebo protilehlé. Tak je možné složit kostku buď bez nepříjemného učení se umělých algoritmů (člověk), nebo do 20 tahů (stroj a nejlepší lidé).
-```
-
-</div>
-
-\fi
-
-Matice transformace $P$ z předchozí věty je ortogonální (její
-transponovaná matice je současně její inverzní matice) a její
-determinant (veličina, se kterou se seznámíme vzápětí) je roven $1$
-nebo $-1$. Pokud je determinant kladný,
-reprezentuje matice pootočení soustavy souřadnic. Pokud je determinant
-záporný, jedná se o pootočení spojené se zrcadlením jedné osy. Protože
-tento případ většinou z fyzikálních důvodů nepreferujeme, sestavujeme
-matici transformace tak, aby měla determinant kladný. V případě
-záporného determinantu stačí prohodit dva vektory (sloupce matice
-transformace) mezi sebou, nebo jeden vynásobit faktorem $-1$.
-
-Pro kontrolu je zajímavé vědět, že determinant matice se pootočením
-nemění a je tedy stejný pro původní i transformovanou matici. Totéž
-platí pro součet prvků v hlavní diagonále (v lineární algebře se
-nazývá stopa matice), pro charakteristický polynom a pro vlastní
-hodnoty. Tenzor, jak jej uvažujeme v tomto textu, je matice, která má
-navíc fyzikální význam a vzhledem ke své povaze pro ni platí speciální
-transformační pravidla. Nicméně je to mimo jiné i matice a proto vše
-výše uvedené platí i pro tenzory.
-
-Transformace tenzorů je užitečná a důležitá činnost. Bohužel však vzorce s touto transformací spojené nejsou natolik zapamatovatelné, aby bylo obvyklé s nimi pracovat. Možnosti jsou v zásadě tři.
-
-* Mít vzorce v psané podobě po ruce a pouze do nich dosazovat.
-* Mít k dispozici jednoduše zapamatovatelný postup, jak s transformacemi pracovat. Takový postup existuje, nazývá se [Mohrova kružnice](https://cs.wikipedia.org/wiki/Mohrova_kru%C5%BEnice) a po zapracování se jedná o efektivní grafickou metodu pro transformaci tenzorů. Zpravidla je v literatuře popsána pro tenzor napětí, funguje však obecně.
-* Pracovat pouze s elementárními prostředky lineární algebry. Na rozdíl od předchozích bodů máme přehled o tom, co a proč děláme (oproti vzorcům) a nemusíme se učit další metodu (oproti Mohrově kružnici).
-
-## Determinant matice
-
-https://youtu.be/XMyzmN3cq-Q
+````{prf:algorithm} Obecná definice determinantu
+:class: dropdown
 
 ```{prf:definition} Determinant
 :nonumber:
@@ -428,35 +360,12 @@ $A=(a_{ij})$ píšeme zkráceně $|a_{ij}|$ místo $|(a_{ij})|$. K záměně
 s absolutní hodnotou může dojít jedině v případě, že matice $A$ je
 řádu jedna. V praxi se však obvykle s maticemi řádu jedna nepracuje.
 
-```{prf:definition} Regulární a  singulární matice
-:nonumber:
-   Buď $A$ čtvercová matice. Je-li $\det A=0$, říkáme, že matice $A$ je *singulární*, v opačném případě říkáme, že je *regulární*.
-```
+````
 
+````{prf:algorithm} Determinant matice ve schodovitém tvaru
+:class: dropdown
 
-## Determinant matice $2\times 2$ (křížové pravidlo)
-
-$$
-    \begin{vmatrix}
-      a &b\\ c& d
-    \end{vmatrix} =ad-bc
-$$
-
-Tento determinant je roven nule právě tehdy, když je jeden řádek
-matice násobkem druhého a to bude právě tehdy když je jeden sloupec
-matice násobkem druhého.
-
-## Determinant matice $3\times 3$ (Sarrusovo pravidlo)
-
-$$    \begin{vmatrix}      a&b&c\\      i&j&k\\      x&y&z    \end{vmatrix} =ajz+bkx+ciy-(cjx+biz+aky)$$
-
-*Mnemotechnická pomůcka:* opsat první dva řádky pod determinant,
-vynásobit hlavní diagonálu a dvě diagonály pod tím, potom vynásobit
-vedlejší diagonálu a dvě diagonály pod tím. Příspěvky od hlavní
-diagonály a dvou šikmých řad pod ní se sčítají, příspěvky od vedlejší
-diagonály a dvou šikmých řad pod ní se odečítají.
-
-## Determinant matice ve schodovitém tvaru
+**Determinant matice ve schodovitém tvaru**
 
 ```{prf:definition} Schodovitý tvar
 :nonumber:
@@ -486,7 +395,12 @@ prvky jenom v hlavní diagonále a tedy jsou ve schodovitém tvaru.
 **Příklad.** Platí
 $$\begin{vmatrix}  4& 7 &0\\  0 & -2 & 1\\  0& 0& 5\end{vmatrix}=4\cdot (-2)\cdot 5=-40.$$
 
-## Souvislost některých pojmů
+````
+
+````{prf:algorithm} Souvislost determinantu, inverzní matice a soustav rovnic
+:class: dropdown
+
+**Souvislost některých pojmů**
 
 Pojmy lineární algebry spolu krásně souvisí. 
 
@@ -501,166 +415,42 @@ Buď $A$ čtvercová matice řádu $n$. Následující výroky jsou ekvivalentn�
 1. Každý vektor z $\mathbb R^n$ lze vyjádřit jako lineární      kombinaci vektorů tvořených řádky (sloupci) matice      $A$, a to jednoznačně, až na pořadí.
 ```
 
-Například je-li $\vec q$ vlastním vektorem matice $A$ příslušným vlastní hodnotě $\lambda$, platí
-$$A\vec q=\lambda \vec q.$$
-Odsud
-$$\begin{aligned}A\vec q-\lambda \vec q&=0\\ A\vec q-(\lambda I )\vec q &=0\\ (A-\lambda I )\vec q &=0\end{aligned}.$$ 
-Pokud chápeme poslední rovnost jako soustavu rovnic s koeficienty
-$(A-\lambda I)$, nulovou pravou stranou a nenulovým řešením $\vec q$
-(tj. bod 4 předchozí věty neplatí), musí být determinant matice
-$A-\lambda I$ nulový (tj. bod 2 předchozí věty neplatí). Tím je
-motivována následující definice a dokázána následující věta.
+````
 
-```{prf:definition} Charakteristická rovnice, charakteristický polynom
-:nonumber:
- Rovnice
-$$\det (A-\lambda I)=0$$ s neznámou $\lambda$ se nazývá
-*charakteristická rovnice* matice $A$. Výraz na levé straně této rovnice je polynom proměnné $\lambda$ a nazývá se *charakteristický polynom* matice $A$.
-```
-
-
-```{prf:corollary} Vlastní čísla
-:nonumber:
- Vlastní čísla matice $A$ jsou právě řešení charakteristické rovnice. Vlastní vektor $\vec u$ příslušný vlastnímu číslu $\lambda$ je nenulové řešení homogenní soustavy rovnic $$(A-\lambda I)\vec u=0.$$
-```
-
-
-<!--
-
-## Transformace matice na diagonální tvar
-
-Ukážeme si postup na jednoduchém příkladě. Pro srovnání je možno postup založený na dosazování do vzorců  shlédnout na [https://www.youtube.com/watch?v=xdxVpC856ms](https://www.youtube.com/watch?v=xdxVpC856ms). V průběhu počítání vyřešíme soustavu dvou rovnic o dvou neznámých. To je úloha známá ze střední školy. Jak opostupovat v komplikovanějších případech, kdy je rovnic více, si ukážeme v další přednášce. V té se budeme zabívat libovolně velkými soustavami rovnic.
-
-**Příklad.**
-Odvodíme diagonální tvar tenzoru napětí
-$$A= \begin{pmatrix}
-  20 & 30 \\ 30 & -10
-\end{pmatrix}.
-$$
-Tím najdeme maximální hodnotu normálového napětí a směr, ve kterém působí.
-Charakteristický polynom této matice je
-\dm$$\det(A-\lambda I)= \begin{vmatrix}   20-\lambda & 30 \\ 30 & -10-\lambda \end{vmatrix}= (20-\lambda)(-10-\lambda)-30^2=\lambda^2-10\lambda-1100 $$
-s kořeny $\lambda_1\approx 38.54$ a $\lambda_2\approx -28.54$. To
-budou prvky v hlavní diagonále po transformaci tenzoru.
-
-Pokud budeme chtít vědět, jak jsou nové osy orientovány vůči osám původním, musíme najít i vlastní vektory. Vlastní vektor příslušný hodnotě
-$\lambda_1$ je řešením soustavy s maticí soustavy
-$$
-A-\lambda_1 I\approx
-\begin{pmatrix}
-  -18.54 & 30 \\
-  30  & -48.54
-\end{pmatrix}
-$$
-a nulami vpravo.
-Přibližným řešením je vektor $\vec u_1= \begin{pmatrix}
-  30 \\ 18.54
-\end{pmatrix}$. (Toto plyne z první rovnice, druhá rovnice musí být splněna automaticky, protože jsme použili vlastní hodnotu a soustava musí mít nenulové řešení. Nicméně výpočet je zatížen zaokrouhlovací chybou.) Po vydělení normou vektoru dostáváme
-$\begin{pmatrix}
-  0.851 \\ 0.526
-\end{pmatrix}$.
-Druhý vlastní vektor je kolmý, tj. $\begin{pmatrix}
-  -0.526 \\ 0.851 
-\end{pmatrix}$.
-Po transformaci maticí $P= \begin{pmatrix}
-  0.851 & -0.526 \\ 0.526 & 0.851
-\end{pmatrix}$ [dostáváme (na dvě desetiná místa)](https://sagecell.sagemath.org/?z=eJxtkF1rgzAUhu8F_0OgN4n4kVg2ykCG7A94tV6IjEyzmlkTSeLR_vtZXUthg8DJ4bzvcz52qHVusC9JMk1TfNGjGz9FXOs-mbir21fI5mZ-H94OT8-99b0867kzcsZlmdJwT6uw3NMwYrSqCEI7tFRlLXzvmOWxkCehQNROG_th5Kl1mPgesEzhY8mq66ObazCgJIIzt-4aRbdYViWwBFistOnxIlyVAnSDFEffolHadRr0iBpx7sbFkK5o-ohuzNhe_qLTLII0gfTO_hd9Jxf3tYGFkFYkdoYrO2grNvOafi0sXi9tblewrZ5wQX4_CnMrFY6KbUISsANNBkludYSLRywJ8qBA5Ac7KIR8&lang=sage&interacts=eJyLjgUAARUAuQ==)
-$$P^{T}\begin{pmatrix}
-  20 & 30 \\ 30 & -10
-\end{pmatrix}
-P=\begin{pmatrix}
-  38.54 & 0 \\ 0 & -28.54
-\end{pmatrix}.
-$$
-To vlastně ani nemusíme počítat, věta v úvodu tohoto slidu zaručuje,
-že výsledná matice bude diagonální a bude obsahovat vlastní hodnoty.
-Z matice $P$ vidíme sinus a kosinus úhlu pootočení a odsud určíme
-snadno, o kolik se souřadná soustava otáčí a v jakém směru.
-
--->
-
-
-````{prf:algorithm} Hookův zákon, matice tuhosti a poddajnosti
+````{prf:algorithm} Role vlastních vektorů při transformaci matic
 :class: dropdown
 
-V minulé přednášce jsme odvodili tvar tenzoru malých deformací pro popis deformace tělesa ve tvaru
-$$\begin{pmatrix}
-        \frac{\partial u_{1}}{\partial x_{1}} & \frac 12\left(\frac{\partial u_{1}}{\partial x_{2}}+\frac{\partial u_{2}}{\partial x_{1}}\right)\\
-        \frac 12\left(\frac{\partial u_{1}}{\partial x_{2}}+\frac{\partial u_{2}}{\partial x_{1}}\right)& \frac{\partial u_{2}}{\partial x_{2}}
-      \end{pmatrix}$$
+**Role vlastních vektorů při transformaci matic**
 
+https://youtu.be/yqjaeqQu0bE
 
 <div class='obtekat'>
 
-```{figure} napeti.png
-Složky tenzoru napětí charakterizují sílu způsobující deformaci. Zdroj: Wikipedie.
+\iffalse
+
+```{figure} eigenvectors.png
+Eigenvectors (red) do not change direction when a linear transformation (e.g. scaling) is applied to them. Other vectors (yellow) do. Zdroj: http://www.visiondummy.com. 
 ```
 
-```{figure} wood.jpg
-Ortotropie dřeva. Zdroj: researchgate.net, Mathew Legg.
-```
+\fi
 
 </div>
 
-Toto můžeme zapsat symbolicky 
-
-$$\varepsilon_{ij}=\frac 12\left(\frac{\partial u_{i}}{\partial x_{j}}+\frac{\partial u_{j}}{\partial x_{i}}\right).$$ (im*)
-
-Pro deformaci v prostoru máme nikoliv dvě, ale tři souřadnice a tenzor deformací je tedy $3\times 3$ symetrická matice, tj. matice, která má šest nezávislých komponent. (Zbylé tři komponenty dostaneme ze symetrie.) Tyto komponenty dostaneme postupnou volbou indexů ve vzorci {eq}`im*` a můžeme je sestavit do sloupcového vektoru $$(\varepsilon_{11},\varepsilon_{22},\varepsilon_{33},\varepsilon_{23},\varepsilon_{13},\varepsilon_{12})^T$$ Podobně, působící sílu můžeme rozdělit podle působení v jednotlivých směrech a tím dostaneme tenzor napětí, šest veličin charakterizujících napětí. (Zbylé tři jsou dány podmínkou, že se deformované těleso neotáčí.)
-Pro další úvahy složky tenzoru napětí uspořádáme do sloupcového vektoru
-$$(\sigma_{11},\sigma_{22},\sigma_{33},\sigma_{23},\sigma_{13},\sigma_{12})^T.$$
-
-Následující poučka je fyzikálně ověřený fakt, že vztah mezi složkami
-tenzoru napětí a tenzoru deformace je lineární. To nás nepřekvapí,
-protože z přednášek o derivacích na začátku semestru víme, že
-**jakákoliv** funkční závislost se dá linearizovat. Podstatné zde však
-je, že interval, na kterém má linearizace smysl, není příliš malý,
-tj. že tato linearizace platí pro prakticky významné případy.
-
-> **Hookův zákon deformace (volná slovní formulace).** Do určité hranice zatížení je libovolná složka tenzoru deformace úměrná libovolné složce tenzoru napětí.
-
-K tomu si přidejme, že příspěvky k deformaci, způsobené různými složkami tenzoru napětí, se přirozeně sčítají. Matematicky vyjádřeno proto platí
-$$ \begin{pmatrix}\varepsilon_{11}\\\varepsilon_{22}\\\varepsilon_{33}\\\varepsilon_{23}\\\varepsilon_{13}\\\varepsilon_{12}\end{pmatrix}    =    S\begin{pmatrix}\sigma_{11}\\\sigma_{22}\\\sigma_{33}\\\sigma_{23}\\\sigma_{13}\\\sigma_{12}\end{pmatrix},$$ kde $S$ je čtvercová $6\times 6$ matice.
-
-
-Fyzikální úvahy ukazují, že matice $S$ je určitě symetrická a obsahuje celkem ne 36, ale jenom 21 nezávislých
-veličin. Nazývá se *matice poddajnosti*. V obecném případě tedy musíme
-pro popis deformace mít celkem 21 materiálových konstant. Tento počet
-se však výrazně redukuje, pokud je materiál například izotropní nebo
-ortotropní. Například ortotropní materiál jakým je dřevo, můžeme
-umístit do soustavy souřadnic tak, aby byl invariantní vůči symetrii
-podle jednotlivých průměten. Poté je [možné
-odvodit](https://en.wikipedia.org/wiki/Orthotropic_material#Stiffness_and_compliance_matrices_in_orthotropic_elasticity),
-že nejobecnější možný tvar matice $S$ je
-$$ S=    \begin{pmatrix}
-  S_{11} & S_{12} & S_{13} & 0 & 0 & 0 \\
-S_{12} & S_{22} & S_{23} & 0 & 0 & 0  \\
-S_{13} & S_{23} & S_{33} & 0 & 0 & 0 \\
-0 & 0 & 0  & S_{44} & 0 & 0 \\
-0 & 0 & 0  & 0 & S_{55} & 0\\
-0 & 0 & 0  & 0 & 0 & S_{66} \end{pmatrix},$$
-tj. tvar, obsahující jenom devět materiálových konstant. Odsud vidíme,
-že v takovém materiálu se smykové napětí projeví jenom na jedné
-komponentě tenzoru deformace, protože poslední tři sloupce, které
-udávají složky jednotlivých deformací způsobených napětími
-$\sigma_{23}$, $\sigma_{13}$ a $\sigma_{12}$ mají jenom jednu
-nenulovou složku.
-
-Pokud bychom použili k popisu obecnou soustavu souřadnic, nebylo by
-možné se na symetrii odvolávat. Matice $S$ by obsahovala všechny prvky
-a bylo by nutné hledat bázi, v níž je její vyjádření nejjednodušší. U
-dřeva je však snadné rozpoznat význačné směry. Když soustavu souřadnic
-zvolíme tak, aby byla v souladu s těmito význačnými směry, docílíme
-toho, že obdržíme matici $S$ již přímo ve tvaru s co nejvíce nulami.
-
-Někdy je vhodné umět určit napětí pomocí deformací. K tomu stačí
-Hookův zákon vynásobit maticí $S^{-1}$ a obdržíme
-$$ \begin{pmatrix}\sigma_{11}\\\sigma_{22}\\\sigma_{33}\\\sigma_{23}\\\sigma_{13}\\\sigma_{12}\end{pmatrix}= S^{-1} \begin{pmatrix}\varepsilon_{11}\\\varepsilon_{22}\\\varepsilon_{33}\\\varepsilon_{23}\\\varepsilon_{13}\\\varepsilon_{12}\end{pmatrix}. $$
-Matice $S^{-1}$ se nazývá *matice tuhosti* a označuje $C$. 
-
-Souvislostí vlastních vektorů matice tuhosti a matice poddajnosti
-(nebo obecněji souvislostí vlastních vektorů matice a matice inverzní)
-se budeme zabývat níže.
+Budeme zkoumat, kdy platí $$P^{-1}AP=D$$ pro čtvercové matice $P$, $A$
+a diagonální čtvercovou matici $D$. Vynásobením maticí $P$ zleva
+dostaneme
+$$AP=PD.$$
+Násobíme-li čtvercovou matici zprava maticí diagonální, není
+těžké vidět obecný princip, že matice $PD$ má za sloupce násobky
+sloupců matice $P$ s odpovídajícím číslem z hlavní diagonály matice
+$D$. Například pro první sloupec matice $P$ a první číslo v hlavní
+diagonále matice $D$, které označíme $\vec p_1$ a $\lambda_1$, dostáváme
+$$A\vec p_1=\lambda_1 \vec p_1,$$
+tj. $p_1$ je vlastní vektor matice $A$
+příslušný vlastní hodnotě $\lambda_1$. Podobný princip platí pro
+všechny sloupce. Je otázkou, jestli vlastních hodnot a vlastních
+vektorů je tolik, kolik pro diagonalizaci "potřebujeme". Částečně
+pozitivní odpověď na tuto otázku udávají věty o symetrických maticích v hlavní části přednášky.
 
 ````
 
@@ -683,23 +473,97 @@ vlastním číslem $\frac 1\lambda.$
 
 ````
 
-## Shrnutí, hlavní myšlenky
+````{prf:algorithm} Transponovaná matice: další příklady, symetrická a antisymetrická část
+:class: dropdown
 
-\iffalse
+**Příklad.** Matice transponovaná k matici $A= \begin{pmatrix}
+  1& -2& 3\\
+  0& 1 &3\\
+  2& 1 &9
+\end{pmatrix}$ je $A^T=\begin{pmatrix}  1& 0 &2 \\  -2& 1& 1\\  3 &3 &9 \end{pmatrix}.$
 
-<div class='obtekat'>
+**Příklad.** Skalární součin sloupcových vektorů (chápaných jako matice) $u= \begin{pmatrix}   1\\-2\\ a \end{pmatrix}$
+a $v= \begin{pmatrix}   2\\-4\\ 1 \end{pmatrix}$
+je možno zapsat jako maticový součin $$u^T v= \begin{pmatrix}   1& -2 & a \end{pmatrix} \begin{pmatrix}   2\\-4\\ 1 \end{pmatrix} =(a+10).$$
 
-```{figure} ../message.jpg
-A jaká je hlavní message? Zdroj: pixabay.com
+**Příklad.** Matice, která se nemění transponováním,
+tj. $a_{ij}=a_{ji}$ se nazývá **symetrická**. Matice, která splňuje
+$a_{ij}=-a_{ji}$ se nazývá **antisymetrická**. Pro libovolnou čtvercovou
+matici $A$ platí
+$$A=\frac{A+A^T}2+\frac{A-A^T}2.$$ První matice v tomto součtu je symetrická a druhá antisymetrická. Takto je možné rozložit matici na součet symetrické a antisymetrické matice. Například matice
+$$A=\begin{pmatrix}  -4 & 7 \\ -1 & 2\end{pmatrix}$$
+má tento rozklad ve tvaru 
+$$A=\begin{pmatrix}  -4 & 3 \\ 3 & 2\end{pmatrix}+\begin{pmatrix}  0 & 4 \\ -4 & 0\end{pmatrix}.$$
+Tento trik použijeme pro odvození tvaru tenzoru malých deformací, ze zobrazení takto totiž dokážeme odfiltrovat část související s pootočením a část, která s pootočením nesouvisí. Ta druhá nás zajímá, protože popisuje deformaci.
+
+```{prf:theorem} Souvislost transponování matice a maticového součinu
+:nonumber:
+ Pro matice $A$ a $B$, pro které je definován součin $AB$, platí $$(AB)^T=B^T A^T.$$
 ```
 
-</div>
+````
 
-\fi
+````{prf:algorithm} Vlastní vektory v dalších oborech: Markovovy řetězce, PageRank, populace
+:class: dropdown
 
-* Přestože maticový součin nemá všechny vlastnosti na které jsme zvyklí u součinu čísel, jedna vlastnost zůstává: existence "převrácené hodnoty". V případě matic je zobecnění převrácené hodnoty reprezentováno inverzní maticí.
-* Pomocí matic je možné transformovat souřadnice bodů, vektorů a tenzorů z jedné soustavy souřadnic do jiné. Inverzní matice poté představuje zpětnou transformaci. 
-* Při transformaci tenzorů se snažíme o to, aby po transformaci byl tenzor co nejjednodušší. Pokud použijeme souřadnou soustavu s osami ve vlastních směrech (jsou kolmé a tedy je tato volba smysluplná), je tento tenzor diagonální s vlastními čísly v diagonále.
-* Pro identifikaci vlastních vektorů matice $A$ je nutné řešit soustavu rovnic $$(A-\lambda I)v=0,$$ ve které figuruje jistým způsobem i vlastní číslo $\lambda$. Toto umožňuje definovat podmínku na vlastní čísla: uvažovaná soustava musí mít nenulové řešení. 
-* Existence nenulového řešení rovnice z předchozího bodu úzce souvisí s pojmem determinantu matice. Přesněji, aby soustava z předchozího bodu měla nenulové řešení, musí mít matice $A-\lambda I$ nulový determinant. 
+**Příklad.** Stacionární stav Markovova řetězce je vlastním vektorem
+matice, která tento řetězec reprezentuje. Příslušná vlastní hodnota je
+$1$. To plyne hned z rovnosti $$M\vec q=\vec q.$$ Kromě toho mohou
+existovat i další vlastní hodnoty, z praktického hlediska méně
+zajímavé.
 
+**Příklad.** Vlastní hodnoty a vektory jsou jedním z hlavních
+  stavebních kamenů
+  [algoritmu](https://cs.wikipedia.org/wiki/PageRank), kterým Google
+  provádí hodnocení důležitosti webových stránek. Vlastní vektory se
+  počítají iteračně, odpovídá to vlastně modelu, kdy Markovův řetězec
+  začneme v libovolném výchozím stavu a postupným iterováním se
+  dostaneme do stacionárního stavu reprezentovaného vlastním vektorem.
+
+**Příklad.** Leslieho matice má jednu kladnou vlastní
+hodnotu. Příslušný vlastní vektor definuje rozložení četnosti
+zastoupení jednotlivých věkových kategorií u populace ve stacionárním
+stavu. (Toto není tvrzení patrné na první pohled, ale dá se dokázat.)
+
+**Příklad.** Pro Markovův řetězec s maticí a sloupcovými vektory $\vec q$ dostaneme transponováním vztahu
+$$\vec q_{k+1}=A\vec q_k$$
+vztah
+$$\vec q^T_{k+1}=\vec q^T_k A^T$$
+s řádkovými vektory a maticí, která má součet čísel v každém řádku roven 1. Takto jsou Markovovy řetězce také často zaváděny, například na [Wikipedii](https://cs.wikipedia.org/wiki/Markov%C5%AFv_%C5%99et%C4%9Bzec#Popis_Markovova_%C5%99et%C4%9Bzce).
+
+````
+
+````{prf:algorithm} Animace: transformace a vlastní směry
+:class: dropdown
+
+manimp:PumpkinTransform|Popis transformace je jednodušší, pokud jsou osy současně i vlastními směry této transformace.
+
+````
+
+## Shrnutí, hlavní myšlenky
+
+* Inverzní matice vrací transformaci zpět. Existuje právě tehdy, když je determinant nenulový.
+* Determinant udává, kolikrát se změní obsah (v prostoru objem). Nulový determinant znamená zploštění.
+* Inverzní maticí k rotaci je matice transponovaná.
+* Vlastní vektor při zobrazení nemění směr, jen se vynásobí vlastním číslem.
+* Vlastní čísla najdeme z rovnice $\det(A-\lambda I)=0$, vlastní vektory ze soustavy $(A-\lambda I)\vec u=\vec 0$.
+* Symetrická matice má navzájem kolmé vlastní směry. V osách natočených do těchto směrů je diagonální.
+
+**Ke zkoušce** si odneste determinant a inverzi matice $2\times 2$, ověření vlastního vektoru, výpočet vlastních čísel a směrů matice $2\times 2$ a jejich význam. Determinant $3\times 3$ a diagonalizaci stačí umět vysvětlit.
+
+### Vzorové otázky
+
+1. Vypočtěte determinant matice $\begin{pmatrix}4&1\\2&3\end{pmatrix}$. Kolikrát se zobrazením změní obsah obrazce? Existuje inverzní matice?
+1. Ověřte, že vektor $(1,1)$ je vlastním vektorem matice $\begin{pmatrix}4&1\\2&3\end{pmatrix}$, a určete vlastní číslo.
+1. Co znamená nulový determinant pro obrazec v rovině a co pro možnost vrátit zobrazení zpět?
+1. Najděte vlastní čísla a vlastní směry matice $\begin{pmatrix}2&1\\1&2\end{pmatrix}$. Jaký úhel svírají?
+1. Proč rotace o $30^\circ$ nemá reálný vlastní směr? Pro které úhly otočení vlastní směry existují?
+
+```{admonition} Odpovědi
+:class: dropdown
+1. Determinant je $4\cdot 3-1\cdot 2=10$. Obsah se zvětší desetkrát. Inverzní matice existuje, protože determinant není nulový.
+1. Obraz je $(4+1,2+3)=(5,5)$, což je pětinásobek vektoru $(1,1)$. Vlastní číslo je $5$.
+1. Obrazec se zploští do úsečky nebo do bodu a má nulový obsah. Zobrazení nelze vrátit, inverzní matice neexistuje.
+1. Rovnice $(2-\lambda)^2-1=0$ má řešení $\lambda=3$ a $\lambda=1$. Pro $\lambda=3$ je $-x+y=0$, směr $(1,1)$. Pro $\lambda=1$ je $x+y=0$, směr $(1,-1)$. Směry jsou kolmé, matice je symetrická.
+1. Otočením o $30^\circ$ změní směr každý vektor. Vlastní směry existují jen pro násobky $180^\circ$, kdy se vektor zobrazí na sebe nebo na vektor opačný.
+```
