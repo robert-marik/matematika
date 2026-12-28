@@ -155,6 +155,7 @@ jednotkovou maticí, pokud potřebujeme zachovat její maticový charakter.
 
 ````
 
+(pr-vektorove-pole-darcyho-zakon)=
 ````{prf:algorithm} Darcyho zákon (proudění podzemní vody)
 :class: dropdown
 
@@ -277,6 +278,7 @@ $\vec j=-k\nabla u$, kde $k$ je konstanta a vektory toku a gradientu mají opač
 
 ````
 
+(pr-vektorove-pole-stena-ze-dreva-a-izolace)=
 ## Ustálený tok stěnou
 
 Začneme nejjednodušší situací. Povrchy stěny mají dlouho stálé teploty a uvnitř se už nic nemění. Tomu říkáme *ustálený* neboli *stacionární* stav. Teplo se ve stěně nehromadí, a proto každou vrstvou protéká stejný tok.
@@ -668,6 +670,7 @@ V této rovnici není zahrnut případ, kdy se veličina přenáší ještě i�
 
 ````
 
+(pr-vektorove-pole-rovnice-melke-vody)=
 ````{prf:algorithm} Rovnice mělké vody
 :class: dropdown
 
@@ -855,6 +858,7 @@ V literatuře věnované problematice dřeva se rovnice vedení tepla ve dřev�
 
 ````
 
+(pr-vektorove-pole-voda-v-poreznim-materialu)=
 ````{prf:algorithm} Voda v porézním materiálu
 :class: dropdown
 
@@ -888,6 +892,7 @@ V literatuře věnované problematice dřeva se rovnice difuze použitá na mod
 
 ````
 
+(pr-vektorove-pole-rovnice-podzemni-vody)=
 ````{prf:algorithm} Rovnice podzemní vody
 :class: dropdown
 
@@ -940,6 +945,7 @@ $$ {S_S\frac{\partial h}{\partial t}=  \sigma + \nabla\cdot \bigl(kh\nabla h\big
 
 ````
 
+(pr-vektorove-pole-proc-silny-dilec-schne-tak-dlouho)=
 ### Proč silný dílec schne tak dlouho
 
 V přednášce o diferenciálních rovnicích jsme vlhkost dílce popsali jediným číslem. Difuzní rovnice sleduje vlhkost v každém místě a prozradí i vliv tloušťky. Stačí k tomu rozměrová analýza.
@@ -1060,6 +1066,7 @@ $$\rho c\frac{\partial T}{\partial t}=D_x\frac{\partial^2 T}{\partial x^2}+D_y\f
 
 ````
 
+(pr-vektorove-pole-sireni-epidemie)=
 ````{prf:algorithm} Difuzní rovnice a šíření epidemie
 :class: dropdown
 
@@ -1144,6 +1151,7 @@ Tato rovnice je jednodušší než "plná rovnice" {eq}`N` a proto ji dokážeme
 
 **Ke zkoušce** si odneste hlavně difuzní rovnici. Z jejího tvaru se určuje, zda je děj stacionární, zda jsou přítomny zdroje a zda je materiál homogenní, lineární a izotropní. Jindy je naopak zadaný děj a materiál a rovnici je třeba napsat v kartézských souřadnicích. Dále se zkouší rovnice kontinuity a význam jejích členů, definice a význam divergence a to, kdy musí být součinitel v materiálovém zákonu matice. Široká škála příkladů má ukázat široký záběr obecné formulace. Na zkoušku se naučte obecnou rovnici a její speciální případy si přečtěte jenom informativně. Do paměti si uložte rovnice popisující modelování tepla a vlhkosti ve dřevě, budou se vám hodit ve studiu.
 
+(pisemky-vektorove-pole)=
 ### Otázky z písemek
 
 1. Model transportního děje má tvar $$0=\frac{\partial}{\partial x}\left(D\frac{\partial u}{\partial x}\right)+\frac{\partial}{\partial y}\left(D\frac{\partial u}{\partial y}\right)+\sigma.$$ Pro jaký materiál a děj je tato rovnice vhodná? Je děj stacionární nebo nestacionární? Je materiál homogenní nebo nehomogenní? Mají materiálové vlastnosti lineární nebo nelineární charakter? Jsou v materiálu přítomny zdroje nebo ne? Je materiál izotropní nebo anizotropní?

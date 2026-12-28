@@ -4,6 +4,7 @@
 > * Spočítáme tok tepla vrstvenou stěnou.
 > * Naučíme se přečíst difuzní rovnici, zjednodušit ji podle situace a doplnit podmínky na okraji.
 
+(pr-cv11-parcialni-derivace)=
 ## Výpočet parciálních derivací
 
 Jedná se o výpočet jednoduchých derivací, ale tentokrát funkce dvou proměnných.  Není to nic nového: proměnnou, přes kterou se nederivuje, považujte za parametr (konstantu). A rovnice s parametrem derivovat umíme.
@@ -24,6 +25,7 @@ Jedná se o výpočet jednoduchých derivací, ale tentokrát funkce dvou promě
 
 ```
 
+(pr-cv11-dvere-mraziciho-boxu)=
 ## Dveře mrazicího boxu
 
 Dveře mají z obou stran krycí desku tloušťky $3\,\mathrm{mm}$ s vodivostí $0{,}15\,\mathrm W/(\mathrm m\,\mathrm K)$ a mezi nimi $50\,\mathrm{mm}$ izolace s vodivostí $0{,}025\,\mathrm W/(\mathrm m\,\mathrm K)$. Vnější povrch má $20\,^\circ\mathrm C$, vnitřní $-18\,^\circ\mathrm C$. Děj je ustálený.
@@ -44,6 +46,7 @@ Dveře mají z obou stran krycí desku tloušťky $3\,\mathrm{mm}$ s vodivostí 
 
 ```
 
+(pr-cv11-tok-vody-rourou-s-piskem)=
 ````{prf:algorithm} Tok vody rourou s pískem
 :class: dropdown
 
@@ -62,6 +65,7 @@ $$|Q|=\pi\left(\frac d2\right)^2K\frac hL=0{,}48\,\mathrm m^3/\mathrm{den}.$$
 ```
 ````
 
+(pr-cv11-vlhkost-uvnitr-schnouci-desky)=
 ## Vlhkost uvnitř schnoucí desky
 
 V desce tloušťky $20\,\mathrm{mm}$ je v určitém okamžiku koncentrace vody $$c(x)=80-0{,}4(x-10)^2,$$ kde $x$ je vzdálenost od levého povrchu v milimetrech a $c$ je v kilogramech na metr krychlový. Difuzní koeficient $D$ je konstantní.
@@ -82,6 +86,7 @@ V desce tloušťky $20\,\mathrm{mm}$ je v určitém okamžiku koncentrace vody $
 
 ```
 
+(pr-cv11-veliciny-z-rovnice-vedeni-tepla)=
 ````{prf:algorithm} Veličiny z rovnice vedení tepla
 :class: dropdown
 
@@ -125,6 +130,7 @@ Shrneme si, co je možné očekávat během průběhu děje. U studené tyče oh
 
 ````
 
+(pr-cv11-odvozeni-rovnice-vedeni-tepla)=
 ````{prf:algorithm} Odvození rovnice vedení tepla v 1D
 :class: dropdown
 
@@ -154,6 +160,7 @@ V rovnovážném stavu je derivace podle času nulová. Pro homogenní tyč je $
 ```
 ````
 
+(pr-cv11-kapkova-zavlaha)=
 ````{prf:algorithm} Divergence v 1D a snížení průtoku při kapkové závlaze
 :class: dropdown
 
@@ -170,6 +177,7 @@ $$\sigma=-\frac{1\,\mathrm l/\mathrm{min}}{15\,\mathrm m}=-0{,}067\,\mathrm l\,\
 ```
 ````
 
+(pr-cv11-rovnice-vedeni-tepla-v-rovine)=
 ## Rovnice vedení tepla ve dvourozměrném materiálu
 
 Teplota ve dvourozměrné desce pro $0\leq x\leq 10$ a $0\leq y\leq 10$ zachycené v určitém okamžiku termokamerou je popsána rovnicí
@@ -214,6 +222,7 @@ Příklad je co do matematického aparátu triviální (derivace polynomu a nás
 * Když máme tok, můžeme vypočítat divergenci a v každém bodě budeme mít informaci, zda tok v daném bodě slábne či zesiluje a jak intenzivně. 
 * Pokud máme dodatečnou informaci, můžeme říci, na úkor čeho je zeslabování nebo zesilování toku realizováno. Pokud například nejsou zdroje a tok slábne, znamená to, že z toku se teplo "odpojuje a zůstává v materiálu" a to znamená, že v daném místě roste teplota.
 
+(pr-cv11-difuzni-rovnice-v-rovine)=
 ## Difuzní rovnice ve 2D
 
 \iffalse 
@@ -262,6 +271,7 @@ $$0 =\sigma + D \frac{\partial^2 u}{\partial x^2} + D \frac{\partial^2 u}{\parti
 
 ```
 
+(pr-cv11-stacionarni-vedeni-tepla-linearni-material)=
 ````{prf:algorithm} Stacionární vedení tepla, lineární materiál
 :class: dropdown
 
@@ -289,6 +299,7 @@ a dále $$T=C_1x+C_2.$$ Teplota se mění lineárně. Dvě konstanty se určí p
 
 ````
 
+(pr-cv11-stacionarni-vedeni-tepla-nelinearni-material)=
 ````{prf:algorithm} Stacionární vedení tepla, nelineární materiál
 :class: dropdown
 
@@ -323,6 +334,7 @@ krajích stěny.
 
 ````
 
+(pr-cv11-zebro-chladice)=
 ````{prf:algorithm} Stacionární vedení tepla v žebru chladiče
 :class: dropdown
 
@@ -361,6 +373,7 @@ Ke stejnému závěru je možné dojít i přesnou analýzou ve 3D, viz Cengel, 
 
 ````
 
+(pr-cv11-pokles-hladiny-podzemni-vody)=
 ````{prf:algorithm} Pokles hladiny podzemní vody při ustáleném rovinném proudění
 :class: dropdown
 
@@ -382,6 +395,7 @@ Stavovou veličinou pro popis podzemní vody je *piezometrická hladina* $h$ mě
 ```
 ````
 
+(pr-cv11-studna-s-volnou-hladinou)=
 ````{prf:algorithm} Studna s volnou hladinou
 :class: dropdown
 
@@ -414,6 +428,7 @@ Tento vztah umožňuje například navrhnout průměr studny, odhadnout vydatnos
 ```
 ````
 
+(pr-cv11-rovnice-podzemni-vody-v-ruznych-podminkach)=
 ````{prf:algorithm} Rovnice podzemní vody
 :class: dropdown
 
@@ -455,6 +470,7 @@ Zapište pomocí vhodných veličin, operátorů a rovnic následující vztahy,
 ```
 ````
 
+(pr-cv11-rovinne-proudeni-podzemni-vody)=
 ````{prf:algorithm} Rovinné proudění podzemní vody podruhé
 :class: dropdown
 
@@ -474,6 +490,7 @@ Prozkoumáme podruhé rovinné proudění, kterému jsme se věnovali v úloze o
 ```
 ````
 
+(pr-cv11-okrajove-podminky-pro-vedeni-tepla)=
 ## Okrajové podmínky pro rovnici vedení tepla
 
   K modelu stěny pomocí rovnice vedení tepla je ještě nutné přidat podmínky související s počátečním stavem (počáteční podmínky) a s chováním na okrajích (okrajové podmínky).

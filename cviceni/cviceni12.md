@@ -4,6 +4,7 @@
 > * Z posunutí určíme složky tenzoru deformace a hlavní deformace.
 > * Najdeme hlavní napětí a přepočítáme napětí do směru vláken.
 
+(pr-cv12-noha-stolu)=
 ## Noha stolu
 
 Stůl stojí na čtyřech nohách průřezu $40\times40\,\mathrm{mm}$ a délky $720\,\mathrm{mm}$ z buku s modulem pružnosti $E=12\,000\,\mathrm{MPa}$. Celkové zatížení včetně desky je $1600\,\mathrm N$ a rozdělí se rovnoměrně.
@@ -22,6 +23,7 @@ Stůl stojí na čtyřech nohách průřezu $40\times40\,\mathrm{mm}$ a délky $
 
 ```
 
+(pr-cv12-posunuti-deformace-a-otoceni)=
 ## Posunutí, deformace a otočení
 
 Pro následující posunutí určete Jacobiho matici, tenzor malých deformací a zkos $\gamma_{xy}$. Rozhodněte, zda se materiál namáhá.
@@ -42,6 +44,7 @@ Pro následující posunutí určete Jacobiho matici, tenzor malých deformací 
 
 ```
 
+(pr-cv12-hlavni-napeti-v-lepenem-spoji)=
 ## Hlavní napětí v lepeném spoji
 
 Simulace udává v jednom bodě spoje napětí $\sigma_x=8\,\mathrm{MPa}$, $\sigma_y=0\,\mathrm{MPa}$ a $\tau_{xy}=3\,\mathrm{MPa}$.
@@ -60,6 +63,7 @@ Simulace udává v jednom bodě spoje napětí $\sigma_x=8\,\mathrm{MPa}$, $\sig
 
 ```
 
+(pr-cv12-deformace-dreva-v-osach-vlaken)=
 ## Deformace dřeva v osách vláken
 
 Smrkový dílec má v osách podél vláken a napříč vlákny konstanty $E_L=10\,000\,\mathrm{MPa}$, $E_R=800\,\mathrm{MPa}$, $G_{LR}=600\,\mathrm{MPa}$, $\nu_{LR}=0{,}4$. Působí v něm napětí $\sigma_L=10\,\mathrm{MPa}$, $\sigma_R=1\,\mathrm{MPa}$, $\tau_{LR}=1{,}2\,\mathrm{MPa}$. Určete $\varepsilon_L$, $\varepsilon_R$ a $\gamma_{LR}$ a výsledky porovnejte.
@@ -78,6 +82,7 @@ Napětí napříč vlákny je desetkrát menší než podél vláken, a přesto 
 
 ```
 
+(pr-cv12-lat-se-sklonenymi-vlakny)=
 ## Lať se skloněnými vlákny
 
 Lať je tažena napětím $\sigma_x$ ve směru své délky. Vlákna jsou od osy odkloněná o $30^\circ$. Pevnost podél vláken je $70\,\mathrm{MPa}$, napříč vlákny $3\,\mathrm{MPa}$ a ve smyku podél vláken $7\,\mathrm{MPa}$. Hodnoty jsou orientační.
@@ -97,6 +102,7 @@ Lať je tažena napětím $\sigma_x$ ve směru své délky. Vlákna jsou od osy 
 
 ```
 
+(pr-cv12-dlouha-police-pevnost-nebo-tuhost)=
 ## Dlouhá police: pevnost, nebo tuhost?
 
 Police má šířku $250\,\mathrm{mm}$, tloušťku $18\,\mathrm{mm}$, modul pružnosti $2500\,\mathrm{MPa}$ a zatížení $0{,}3\,\mathrm N/\mathrm{mm}$. Rozpětí je tentokrát $1200\,\mathrm{mm}$.
@@ -115,6 +121,7 @@ Police má šířku $250\,\mathrm{mm}$, tloušťku $18\,\mathrm{mm}$, modul pru�
 
 ```
 
+(pr-cv12-operadlo-zidle)=
 ## Opěradlo židle
 
 Opěradlo drží dvě zadní nohy. Člověk se opře silou $300\,\mathrm N$ ve výšce $400\,\mathrm{mm}$ nad sedákem. Každá noha má v místě sedáku průřez $25\times40\,\mathrm{mm}$, delší rozměr je ve směru síly.

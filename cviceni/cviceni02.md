@@ -4,6 +4,7 @@
 > * Procvičíme derivaci součinu a podílu a parciální derivace.
 > * Vypočteme derivaci z naměřených dat a vyřešíme rovnici Newtonovou metodou.
 
+(pr-cv02-tenci-police)=
 ## Tenčí police
 
 Průhyb police závisí na tloušťce podle vzorce $w=\frac{30\,720}{h^3}$, kde $w$ a $h$ jsou v milimetrech. Deska má místo $18\,\mathrm{mm}$ jen $17{,}5\,\mathrm{mm}$.
@@ -22,6 +23,7 @@ Průhyb police závisí na tloušťce podle vzorce $w=\frac{30\,720}{h^3}$, kde 
 
 ```
 
+(pr-cv02-uhlopricka-ramu)=
 ## Úhlopříčka rámu
 
 Pravoúhlost rámu se kontroluje měřením úhlopříčky $d=\sqrt{a^2+b^2}$. Rám má rozměry $a=600\,\mathrm{mm}$ a $b=800\,\mathrm{mm}$.
@@ -40,6 +42,7 @@ Pravoúhlost rámu se kontroluje měřením úhlopříčky $d=\sqrt{a^2+b^2}$. R
 
 ```
 
+(pr-cv02-tolerance-objemu-desky)=
 ## Tolerance objemu desky
 
 Deska má rozměry $a=800\pm 1$, $b=250\pm 1$ a $h=18\pm 0{,}2$ milimetru. Odhadněte největší možnou chybu objemu $V=abh$. Která tolerance je rozhodující?
@@ -54,6 +57,7 @@ Objem je $3\,600\,000\,\mathrm{mm}^3$, relativní chyba je asi $1{,}6\,\%$. Rozh
 
 ```
 
+(pr-cv02-ohybani-lamely-procviceni)=
 ## Ohýbání lamely
 
 Lamela tloušťky $t$ ohnutá na poloměr $R$ má na povrchu deformaci $\varepsilon=\frac t{2R}$. Materiál snese deformaci $0{,}5\,\%$. Jakou nejsilnější lamelu můžeme ohnout na poloměr $600\,\mathrm{mm}$?
@@ -66,6 +70,7 @@ $t=2R\varepsilon=2\cdot 600\cdot 0{,}005=6\,\mathrm{mm}$.
 
 ```
 
+(pr-cv02-newtonova-metoda)=
 ## Newtonova metoda
 
 Potřebná tloušťka police v milimetrech splňuje rovnici $$h^3-30h-6000=0.$$ Začněte odhadem $h_0=18$ a proveďte dva kroky Newtonovy metody.
@@ -81,6 +86,7 @@ Další krok už třetí desetinné místo nezmění.
 
 ```
 
+(pr-cv02-iteracni-metoda)=
 ````{prf:algorithm} Iterační metoda
 :class: dropdown
 
@@ -137,6 +143,7 @@ $x_6$|$0.801715260030858$
 
 ````
 
+(pr-cv02-derivace-soucinu-a-podilu)=
 ## Výpočet derivace součinu a podílu
 
 Určete derivace následujících funkcí, kde $a,b,\mu\in\mathbb{R}$.
@@ -163,6 +170,7 @@ Určete derivace následujících funkcí, kde $a,b,\mu\in\mathbb{R}$.
 
 ```
 
+(pr-cv02-zakladni-linearni-aproximace)=
 ## Základní lineární aproximace
 
 Najděte lineární aproximace funkcí $\sin x$, $\cos x$ a ${(1+x)^n}$ v okolí nuly. Tím dokážete platnost následujících přibližných vzorců platných pro $x$ blízko nuly.
@@ -191,6 +199,7 @@ $f(x)\approx f(x_0)+f'(x_0)(x-x_0)$
 
 ```
 
+(pr-cv02-linearni-aproximace)=
 ## Lineární aproximace
 
 Veličina $y$ je funkce proměnné $x$. Najděte její lineární aproximaci v okolí zadaného bodu.
@@ -229,6 +238,7 @@ $f'(x)= \left(rx-r\frac 1K x^2\right)' = r-\frac{2r}K x$, $f'(0)=r-\frac{2r}{K} 
 
 ```
 
+(pr-cv02-kinetika-chemickych-reakci)=
 ````{prf:algorithm} Kinetika chemických reakcí pro malé koncentrace
 :class: dropdown
 
@@ -257,6 +267,7 @@ $$\frac {ax}{b+x}\approx 0+\frac ab (x-0)=\frac ab x.$$
 
 ````
 
+(pr-cv02-aproximace-kvalifikovanym-odhadem)=
 ````{prf:algorithm} Lineární aproximace kvalifikovaným odhadem
 :class: dropdown
 
@@ -322,6 +333,7 @@ $\left(1-\frac 0K\right)=1$. V okolí $x=0$ je první součinitel lineární a v
 
 ````
 
+(pr-cv02-tepelna-vodivost-medi)=
 ## Numerické derivování a závislost tepelné vodivosti mědi na teplotě
 
 \iffalse 

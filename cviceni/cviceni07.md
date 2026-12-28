@@ -6,6 +6,7 @@
 
 _Umění najít řešení diferenciální rovnice je sympatické a procvičíme je v několika úlohách. Není to však nic proti umění sestavit model (naučili jsme se již v prvním cvičení a připomeneme si v následující úloze), umění posoudit jednoznačnost řešení (většina modelů se řeší numericky a musíme být přesvědčeni o smysluplnosti takové činnosti) a stabilitu řešení (řešení, která nejsou stabilní, jsou sice v souladu s přírodními zákony, ale pravděpodobnost jejich spontánního výskytu je nulová). Jednoznačnost a zjednodušenou verzi stability řešení (stabilita konstantních řešení) jsme viděli na přednášce a připomeneme v dalších příkladech._
 
+(pr-cv07-sestaveni-rovnice-ze-slovniho-popisu)=
 ## Sestavení rovnice ze slovního popisu
 
 Zapište děje diferenciální rovnicí a doplňte počáteční podmínku. Konstanty úměrnosti volte kladné.
@@ -27,6 +28,7 @@ _Všechny úlohy zmiňují rychlost změny, tj. derivaci. V poslední z nich se 
 1. $\displaystyle\frac{\mathrm dV}{\mathrm dt}=-5-0{,}01V$, $V(0)=200$. Rychlosti obou úbytků se sčítají. Rovnice platí, dokud v nádrži nějaký lak je.
 ```
 
+(pr-cv07-rust-ryb-podle-bertalanffyho)=
 ````{prf:algorithm} Růst úměrný vzdálenosti od cílové hodnoty
 :class: dropdown
 
@@ -62,6 +64,7 @@ Je-li $L$ délka a $L_{\max}$ maximální délka, potom do maximální délky ch
 
 ````
 
+(pr-cv07-kontaminace-a-cisteni)=
 ````{prf:algorithm} Kontaminace a čištění
 :class: dropdown
 
@@ -91,6 +94,7 @@ $$\frac{\mathrm dy}{\mathrm dt}=-0.08y-30.$$
 
 ````
 
+(pr-cv07-suseni-reziva)=
 ## Sušení řeziva
 
 Řezivo s vlhkostí $40\,\%$ schne při rovnovážné vlhkosti $8\,\%$ podle rovnice
@@ -116,6 +120,7 @@ kde $t$ je čas ve dnech.
 1. Rozdíl od rovnováhy je $32e^{-0{,}1t}$. Na polovinu klesne, když $e^{-0{,}1t}=\frac12$, tedy za $t=10\ln 2\approx 6{,}9$ dne. Na počáteční vlhkosti tato doba nezávisí. Rozdíl měl klesnout z $32$ na $4$, tedy třikrát na polovinu, a skutečně $3\cdot 6{,}93\approx 20{,}8$.
 ```
 
+(pr-cv07-nabytek-bez-atestu)=
 ## Nábytek bez atestu
 
 Formaldehyd se z dřevěného výrobku v malé nevětrané místnosti uvolňuje jenom do dosažení určité rovnovážné koncentrace $c_r$. Rychlost, s jakou přibývá koncentrace formaldehydu ve vzduchu, je úměrná tomu, co do rovnovážné koncentrace chybí. Místnost jsme před chvílí důkladně vyvětrali.
@@ -139,6 +144,7 @@ Formaldehyd se z dřevěného výrobku v malé nevětrané místnosti uvolňuje 
 1. Jen nakrátko. Po vyvětrání se koncentrace znovu blíží ke stejné rovnovážné hodnotě a za čtyři hodiny je na její polovině. Pomůže trvalé větrání nebo odstranění zdroje.
 ```
 
+(pr-cv07-zname-rychlost-jako-funkci-casu)=
 ## Známe rychlost jako funkci času
 
 Nejjednodušší diferenciální rovnice mají na pravé straně jen čas. Stačí jednou integrovat.
@@ -159,6 +165,7 @@ Nejjednodušší diferenciální rovnice mají na pravé straně jen čas. Stač
    Za druhou hodinu je to o $2\,\mu\mathrm g$ méně. Model má smysl jen do páté hodiny, kdy rychlost klesne na nulu.
 ```
 
+(pr-cv07-reseni-rovnic-a-pocatecnich-uloh)=
 ## Řešení ODE a IVP 
 
 1. $\frac{\mathrm dy}{\mathrm dx}=xy^2$
@@ -197,6 +204,7 @@ Nejjednodušší diferenciální rovnice mají na pravé straně jen čas. Stač
 
 ```
 
+(pr-cv07-tloustka-ledu)=
 ````{prf:algorithm} Tloušťka ledu
 :class: dropdown
 
@@ -232,6 +240,7 @@ $$
 
 ````
 
+(pr-cv07-vypousteni-nadrze)=
 ````{prf:algorithm} Model vypouštění nádrže
 :class: dropdown
 
@@ -289,6 +298,7 @@ $$\frac {\mathrm dh}{\mathrm dt}=-kh^{-3/2}.$$
 
 ````
 
+(pr-cv07-jednoznacnost-v-modelu-vypousteni-nadrze)=
 ````{prf:algorithm} Jednoznačnost v modelu vypouštění nádrže
 :class: dropdown
 
@@ -350,6 +360,7 @@ Je-li $h(t_0)=0$, může to být proto, že voda v čase $t_0$ právě vytekla, 
 
 ````
 
+(pr-cv07-stavebniny-model-prodeje)=
 ## Stavebniny vedle čebínského nádraží: model
 
 \iffalse 
@@ -385,6 +396,7 @@ kde $R$ a $k=k_0k_1$ jsou konstanty.
 
 ```
 
+(pr-cv07-stavebniny-stabilita-reseni)=
 ## Stavebniny vedle čebínského nádraží: stabilita řešení
 
 \iffalse 
@@ -419,6 +431,7 @@ Protože $f$ je pro velké $V$ záporná, pro velkou hromadu objem ubývá (víc
 
 ```
 
+(pr-cv07-eulerova-metoda)=
 ## Eulerova metoda
 
 Vraťte se k sušení řeziva, $\frac{\mathrm du}{\mathrm dt}=-0{,}1(u-8)$, $u(0)=40$.

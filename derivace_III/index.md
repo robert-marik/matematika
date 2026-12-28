@@ -173,6 +173,7 @@ Většinu práce nedá derivování, ale překlad slovního zadání. Osvědčil
 1. **Derivujeme** a najdeme body s nulovou derivací.
 1. **Posoudíme výsledek.** Zkontrolujeme změnu znaménka, krajní body a to, jestli výsledek odpovídá zdravému rozumu.
 
+(pr-derivace-iii-krabice-z-archu)=
 ### Krabice z archu
 
 **Příklad.** Ze čtvercového archu lepenky o straně $60\,\mathrm{cm}$ vystřihneme v rozích stejné čtverce a okraje ohneme nahoru. Jak velké čtverce máme vystřihnout, aby měla otevřená krabice co největší objem?
@@ -189,6 +190,7 @@ Nejlepší krabice má dno $40\times 40\,\mathrm{cm}$, výšku $10\,\mathrm{cm}$
 Objem krabice v závislosti na velikosti výřezu. V maximu je tečna vodorovná.
 ```
 
+(pr-derivace-iii-box-s-nejmensi-spotrebou-materialu)=
 ### Nejmenší spotřeba materiálu
 
 **Příklad.** Otevřený box se čtvercovým dnem má mít objem $32$ litrů. Jaké rozměry zvolit, aby se na dno a čtyři stěny spotřebovalo co nejméně desky? Tloušťku desky zanedbejte.
@@ -201,6 +203,7 @@ Derivace je nulová pro $a^3=64$, tedy $a=4$. Pro menší $a$ je záporná a pro
 
 **Jak moc na optimu záleží?** Zvolíme-li dno o $10\,\%$ větší, $a=4{,}4$, vyjde spotřeba $48{,}5\,\mathrm{dm}^2$, jen o necelé procento víc. V okolí optima je derivace blízká nule, a funkce se proto skoro nemění. Pro návrháře je to dobrá zpráva. Od optima se může mírně odchýlit kvůli vzhledu, ergonomii nebo formátu desky a téměř nic ho to nestojí.
 
+(pr-derivace-iii-nosnik-maximalni-tuhosti-z-kulatiny)=
 ### Nosník maximální tuhosti
 
 <div class='obtekat'>
@@ -234,6 +237,7 @@ Nejtužší nosník má poměr výšky a šířky $\sqrt 3:1$, přibližně $1{,
 
 **Pozor na to, co optimalizujeme.** Nejvíc dřeva využije průřez čtvercový. Pevnost v ohybu je úměrná $bh^2$ a nejpevnější nosník má poměr stran $\sqrt 2:1$. Pro každé kritérium vychází jiný tvar. Výpočet neodpoví na otázku, které kritérium je správné. To musí rozhodnout návrhář.
 
+(pr-derivace-iii-kriticka-tloustka-izolace-trubky)=
 ````{prf:algorithm} Příklad: kritická tloušťka izolace trubky
 :class: dropdown
 
@@ -477,6 +481,7 @@ https://youtu.be/C4_3IbbLpiI
 Naučíme se, že některé vztahy mezi veličinami se dají určit z
 fyzikálních jednotek těchto veličin. Některé vlastnosti výrobku tak lze odhadnout bez podrobného výpočtu.
 
+(pr-derivace-iii-zmensene-modely-zidle-v-meritku)=
 ### Podobnost
 
 Zvětšíme-li všechny rozměry tělesa $k$-krát, zvětší se všechny jeho plochy $k^2$-krát a objemy $k^3$-krát. Platí to pro krychli i pro křeslo. To je princip
@@ -504,6 +509,7 @@ Rozšíření myšlenky podobnosti je rozměrová analýza. Fyzikální zákon n
 Vztah mezi $n$ veličinami, jejichž jednotky lze sestavit z $m$ nezávislých jednotek, je možno zapsat jako vztah mezi $n-m$ bezrozměrnými veličinami.
 ```
 
+(pr-derivace-iii-rozmerova-analyza-pruhybu-police)=
 **Příklad (průhyb police).** Průhyb $w$ (m) závisí na rozpětí $L$ (m), tloušťce $h$ (m), zatížení na jednotku plochy $p$ (Pa) a modulu pružnosti $E$ (Pa). Šířka roli nehraje, protože dvě stejné police vedle sebe se prohnou stejně jako jedna. Máme $n=5$ veličin a $m=2$ nezávislé jednotky, metr a pascal. Stačí tedy tři bezrozměrné veličiny, například
 $$\frac wL,\qquad \frac hL,\qquad \frac pE,$$
 a mezi nimi musí platit vztah $$\frac wL=F\left(\frac hL,\frac pE\right).$$
@@ -517,6 +523,7 @@ $$\frac wL=\frac{5}{32}\cdot\frac pE\left(\frac Lh\right)^3.$$
 
 Je-li však zatížením vlastní tíha desky, je $p=\rho gh$ a při zvětšení roste. Dvakrát větší police se vlastní tíhou prohne v poměru k rozpětí dvakrát víc, v milimetrech čtyřikrát víc.
 
+(pr-derivace-iii-rozmerova-analyza-dalsi-priklady)=
 ````{prf:algorithm} Rozměrová analýza: další příklady
 :class: dropdown
 
@@ -634,6 +641,7 @@ porovnání se třemi na sobě volně položenými.
 
 **Ke zkoušce** si odneste souvislost derivace s růstem a klesáním funkce a to, jakou hodnotu má derivace v místě, kde je veličina největší nebo nejmenší. Právě na to se písemky ptají. Celá optimalizační úloha ani rozměrová analýza se v písemkách z posledních let neobjevily. Jejich zvládnutí si ověříte na kontrolních otázkách a na cvičení.
 
+(pisemky-derivace-iii)=
 ### Otázky z písemek
 
 1. Funkce $\rho(T)$ udává hustotu vody v závislosti na teplotě $T$. Při teplotě $4\,{}^\circ\mathrm{C}$ má voda největší hustotu. Jakou hodnotu má v tomto bodě derivace $\frac{\mathrm d\rho}{\mathrm dT}$ a proč? Co je možné říci o znaménku této derivace pro teploty mezi $0\,{}^\circ\mathrm{C}$ a $4\,{}^\circ\mathrm{C}$ a co pro teploty nad $4\,{}^\circ\mathrm{C}$?

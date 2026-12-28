@@ -22,6 +22,7 @@ Všimněte si, že v numerickém modelu je prostým pohledem prakticky nerozliš
 
 Pokud máme v zásobě zkušenosti s modelováním diferenciálních rovnic, můžeme se pustit do odvážnějších aplikací, jako třeba následující modely.
 
+(pr-numerika-konkurence-dvou-populaci)=
 ### Konkurence dvou populací
 
 Dynamika rozvoje jedné populace může být ovlivněna přítomností druhé populace. Například pokud se dvě populace navzájem brzdí v růstu, je vhodným modelem soustava rovnic
@@ -35,6 +36,7 @@ V chování této soustavy je možno podle nastavení parametrů pozorovat všec
 
 [Model](https://homepages.bluffton.edu/~nesterd/apps/slopefields.html?flags=2&dxdt=3*x%20-%20x%5E2%20-%20x*y&dydt=2*y%20-%20y%5E2%20-%200.5%20*%20x%20*%20y&x=0,4,20&y=0,3,15&method=rk4&h=0.1&pts1=%5B0.3,0.28328571428571436%5D,%5B0.20714285714285716,0.6434928229665071%5D,%5B2.664285714285714,2.158851674641148%5D,%5B3.1714285714285713,0.7533014354066987%5D,%5B1.7785714285714285,0.2115789473684213%5D)
 
+(pr-numerika-dravec-a-korist)=
 ### Model dravce a kořisti
 
 Dynamika rozvoje interagujících populací dravce a kořisti může být vyjádřena Lotkovým Volterrovým modelem 
@@ -48,6 +50,7 @@ V chování této soustavy je možno pozorovat oscilace obou populací přesně 
 
 [Model](https://homepages.bluffton.edu/~nesterd/apps/slopefields.html?flags=2&dxdt=0.1*x%20-%200.025*x-0.01*x*y&dydt=-0.1*y+0.05*x*y&x=0,10,20&y=0,40,15&method=rk4&h=0.1&pts1=%5B0.7894736842105263,10.577142857142857%5D,%5B1.795774647887324,12.09377990430622%5D,%5B0.7394366197183099,22.830622009569378%5D)
 
+(pr-numerika-model-epidemie)=
 ### Model epidemie
 
 Populaci rozdělíme na tři skupiny.

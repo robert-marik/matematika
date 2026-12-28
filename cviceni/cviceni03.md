@@ -4,6 +4,7 @@
 > * Posoudíme, jak velkou odchylku od optima si můžeme dovolit.
 > * Přeneseme výsledek z modelu na skutečný výrobek.
 
+(pr-cv03-lokalni-extremy)=
 ## Lokální extrémy bez slovního zadání
 
 V úlohách z praxe často
@@ -73,6 +74,7 @@ Body nespojitosti nejsou a jeden nulový bod rozdělí reálnou osu na dva podin
 
 ```
 
+(pr-cv03-zasuvka-z-archu)=
 ## Zásuvka z archu
 
 Z archu o rozměrech $80\times 50\,\mathrm{cm}$ se v rozích vystřihnou čtverce o straně $x$ a okraje se ohnou nahoru. Vznikne otevřená zásuvka. Pro jaké $x$ má největší objem?
@@ -90,6 +92,7 @@ je nulová pro $x=10$ a $x=33{,}3$. Druhá hodnota nevyhovuje. Pro $x=10$ se der
 
 ```
 
+(pr-cv03-krabicka-z-papiru)=
 ````{prf:algorithm} Krabička z papíru
 :class: dropdown
 
@@ -136,6 +139,7 @@ $$
 
 ````
 
+(pr-cv03-box-bez-vika)=
 ## Box bez víka
 
 Otevřený box se čtvercovým dnem má mít objem $4$ litry. Jaké rozměry vyžadují nejméně materiálu?
@@ -150,6 +154,7 @@ Derivace je nulová pro $a^3=8000$, tedy $a=20\,\mathrm{cm}$ a $v=10\,\mathrm{cm
 
 ```
 
+(pr-cv03-plot-ze-tri-stran-pozemku)=
 ````{prf:algorithm} Plot ze tří stran pozemku
 :class: dropdown
 
@@ -234,6 +239,7 @@ a kratší strana je polovinou délky delší strany. Jako v předchozím příp
 
 ````
 
+(pr-cv03-velikost-vyrobni-davky)=
 ## Velikost výrobní dávky
 
 Dílna vyrobí za rok $1200$ stoliček v dávkách po $x$ kusech. Příprava jedné dávky stojí $1000$ korun, skladování stojí za rok průměrně $3x$ korun.
@@ -250,6 +256,7 @@ Dílna vyrobí za rok $1200$ stoliček v dávkách po $x$ kusech. Příprava jed
 
 ```
 
+(pr-cv03-optimalni-tram-z-kulatiny)=
 ## Optimální trám vyřezaný z kulatiny
 
 \iffalse 
@@ -300,6 +307,7 @@ $$b=\sqrt{1-h^2}=\sqrt{1-\frac 34}=\frac{1}{2}$$ a trám má v tomto případě 
 
 ```
 
+(pr-cv03-ryba-migrujici-proti-proudu)=
 ````{prf:algorithm} Ryba migrující proti proudu
 :class: dropdown
 
@@ -363,6 +371,7 @@ _Příklad typu, jaký jsme řešili u migrace ryb, se ale ve skutečnosti
 
 ````
 
+(pr-cv03-model-zidle-v-meritku)=
 ## Model židle v měřítku
 
 Model židle v měřítku $1:5$ ze stejného materiálu váží $40\,\mathrm g$ a na nalakování se spotřebuje $6\,\mathrm g$ laku. Určete hmotnost skutečné židle a spotřebu laku při stejné tloušťce vrstvy.
@@ -375,6 +384,7 @@ Hmotnost je úměrná objemu, tedy třetí mocnině měřítka: $40\cdot 5^3=500
 
 ```
 
+(pr-cv03-pruhyb-vlastni-vahou)=
 ## Průhyb vlastní vahou
 
 Průhyb desky podepřené na koncích a zatížené jen vlastní vahou závisí na měrné tíze $\gamma$ (v $\mathrm N/\mathrm m^3$), modulu pružnosti $E$ (v $\mathrm N/\mathrm m^2$), délce $L$ a tloušťce $h$. Z mechaniky víme, že je úměrný výrazu $\frac{\gamma L^4}{Eh^2}$.

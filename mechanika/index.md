@@ -60,6 +60,7 @@ $$\sigma=E\,\varepsilon.$$ (mk2)
 
 Konstanta $E$ se nazývá *modul pružnosti* (Youngův modul). Protože je deformace bezrozměrná, má $E$ jednotku napětí. Pro smrk ve směru vláken je $E\approx 10\,\mathrm{GPa}$, pro ocel $210\,\mathrm{GPa}$. Hookův zákon je typickým *konstitutivním zákonem*. Dává do souvislosti podnět (napětí) a odezvu materiálu (deformaci) a konstanta úměrnosti je materiálová charakteristika.
 
+(pr-mechanika-tazeny-prut)=
 **Příklad (tažený prut).** Dřevěný prut průřezu $20\times20\,\mathrm{mm}$ a délky $400\,\mathrm{mm}$ má modul pružnosti $E=12\,000\,\mathrm{MPa}$. Táhneme ho silou $1\,\mathrm{kN}$. Jaké je v něm napětí a o kolik se prodlouží?
 
 **Řešení.** Napětí je síla dělená plochou,
@@ -78,6 +79,7 @@ Prut nahradíme dvakrát delším ze stejného materiálu a se stejným průřez
 Napětí a deformace zůstanou stejné, protože nezávisí na délce. Prodloužení bude dvojnásobné. Proto se pevnost posuzuje podle napětí, ne podle posunutí.
 ```
 
+(pr-mechanika-smrkovy-sloupek)=
 ````{prf:algorithm} Příklad: smrkový sloupek
 :class: dropdown
 
@@ -112,6 +114,7 @@ K rovnici je potřeba přidat *okrajové podmínky*. Na konci, který je pevně 
 
 ````
 
+(pr-mechanika-kmen-stromu-pod-vlastni-tihou)=
 ````{prf:algorithm} Příklad: kmen stromu pod vlastní tíhou
 :class: dropdown
 
@@ -407,10 +410,12 @@ Tenzor napětí se při otočení souřadnic transformuje stejně jako tenzor de
 
 Protože je tenzor napětí symetrický, existují ve 3D tři navzájem kolmé *hlavní směry*, ve kterých je diagonální. Na řezech kolmých k hlavním směrům nepůsobí žádné smykové napětí a normálová napětí na nich, *hlavní napětí*, jsou vlastní čísla tenzoru napětí. Největší hlavní napětí je největší tah, který v daném bodě působí na jakýkoliv řez. Proto se v programech pro výpočet konstrukcí často zobrazují právě hlavní napětí a hlavní směry.
 
+(pr-mechanika-krouceny-kolik)=
 **Příklad (kroucený kolík).** Na povrchu krouceného kolíku působí čistý smyk $\tau=6\,\mathrm{MPa}$. Jaká jsou hlavní napětí?
 
 **Řešení.** Tenzor napětí je $\sigma=\begin{pmatrix}0&6\\6&0\end{pmatrix}$. Vlastní čísla splňují $\lambda^2-36=0$, tedy $\lambda=\pm 6\,\mathrm{MPa}$, a vlastní směry jsou $(1,1)$ a $(1,-1)$. Smyk v osách kolíku je tedy totéž co tah pod úhlem $45^\circ$ a stejně velký tlak kolmo na něj. Zkuste zkroutit křídu. Je křehká a slabá v tahu, a proto se zlomí po šroubovici skloněné o $45^\circ$.
 
+(pr-mechanika-proc-trubky-praskaji-podelne)=
 ````{prf:algorithm} Příklad: proč trubky praskají podélně
 :class: dropdown
 
@@ -670,6 +675,7 @@ Matice již nemá nuly. Protažení ve směru osy $x$ tedy vyvolá i smykové na
 
 ````
 
+(pr-mechanika-proc-drevo-praska-podel-vlaken)=
 ### Proč dřevo praská podél vláken
 
 Rozhoduje porovnání napětí s pevností a ta je u dřeva v různých směrech velmi rozdílná. Podél vláken snese řádově desítky megapascalů, v tahu napříč vlákny a ve smyku podél vláken jen jednotky megapascalů.
@@ -690,6 +696,7 @@ $$\sigma=\frac{M}{I}\,z.$$ (mk-ohyb)
 
 Napětí roste lineárně od střední vrstvy a největší je na povrchu, pro $z=\frac h2$.
 
+(pr-mechanika-vydrzi-police)=
 **Příklad (vydrží police?).** Police s rozpětím $L=800\,\mathrm{mm}$, šířkou $b=250\,\mathrm{mm}$ a tloušťkou $h=18\,\mathrm{mm}$ nese zatížení $q=0{,}3\,\mathrm N/\mathrm{mm}$. Určete největší napětí.
 
 **Řešení.** Ohybový moment je největší uprostřed,

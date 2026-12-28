@@ -40,6 +40,7 @@ Nechť $f$, $g$ jsou funkce a $c\in\mathbb R$ konstanta. Platí
 1. ${\left[\frac{f}{g}\right]}'=\frac{f'g-g'f}{g^2}$
 1. $\left[f(g(x))\right]'=\frac{\mathrm df}{\mathrm dg}\frac{\mathrm dg}{\mathrm dx}=f'(g(x))g'(x)$
 
+(pr-cv01-vypocet-derivace)=
 ## Výpočet derivace
 
 Určete derivace následujících funkcí, kde $a,b,\mu\in\mathbb{R}$.
@@ -70,6 +71,7 @@ Určete derivace následujících funkcí, kde $a,b,\mu\in\mathbb{R}$.
 
 ```
 
+(pr-cv01-derivace-podle-ruznych-promennych)=
 ````{prf:algorithm} Derivace podle různých proměnných
 :class: dropdown
 
@@ -115,6 +117,7 @@ _V tomto příkladě se učíme mimo jiné derivovat i podle jiné proměnné ne
 
 ````
 
+(pr-cv01-chladnuti-vylisku)=
 ## Chladnutí výlisku
 
 Výlisek po vyjmutí z lisu chladne podle funkce $$T=20+100e^{-0{,}05t},$$ kde $T$ je teplota ve stupních Celsia a $t$ čas v minutách.
@@ -135,6 +138,7 @@ _V tomto příkladě se setkáváme s klasickou interpretací derivace jako rych
 
 ```
 
+(pr-cv01-rust-ryby)=
 ````{prf:algorithm} Růst ryby
 :class: dropdown
 
@@ -173,6 +177,7 @@ Zadaná funkce vyjadřující závislost délky na čase je polynom. Použitím 
 
 ````
 
+(pr-cv01-deformace-sloupku-regalu)=
 ## Deformace sloupku regálu
 
 Body svislého sloupku délky $3\,\mathrm m$ se po zatížení posunou o $$u(x)=0{,}3x-0{,}05x^2,$$ kde $x$ je vzdálenost od uchyceného konce v metrech a $u$ je posunutí v milimetrech.
@@ -193,6 +198,7 @@ _Rychlost změny ale nemusí být jenom klasické chápání rychlosti jako záv
 
 ```
 
+(pr-cv01-bazalni-metabolismus)=
 ````{prf:algorithm} Bazální metabolismus
 :class: dropdown
 
@@ -221,6 +227,7 @@ Pro výpočet si stačí uvědomit, že funkce je konstantním násobkem mocninn
 
 ````
 
+(pr-cv01-vzdalenost-k-horizontu)=
 ````{prf:algorithm} Vzdálenost k horizontu
 :class: dropdown
 
@@ -250,6 +257,7 @@ $$\frac{\mathrm dH}{\mathrm dh}(5)=0.7983 \times \frac {1000\, \mathrm{m}}{\math
 
 ````
 
+(pr-cv01-mezni-naklady-na-zidli)=
 ## Mezní náklady na židli
 
 Náklady na výrobu $x$ židlí v korunách jsou $$C(x)=20\,000+800x-0{,}5x^2,\qquad 0\leq x\leq 300.$$
@@ -274,6 +282,7 @@ _Toto je jedna z nejrozšířenějších aplikací derivací mimo přírodní v�
 
 ```
 
+(pr-cv01-mezni-naklady-na-vyrobu-letadel)=
 ````{prf:algorithm} Mezní náklady na výrobu letadel
 :class: dropdown
 
@@ -309,6 +318,7 @@ $$C'(x)=\frac{2}{\sqrt{4x+4}}.$$ Ve druhém případě máme zlomek s konstantn�
 
 ````
 
+(pr-cv01-skvrna-od-moridla)=
 ## Skvrna od mořidla
 
 Rozlité mořidlo vytváří kruhovou skvrnu. V okamžiku, kdy je poloměr $5\,\mathrm{cm}$, roste poloměr rychlostí $0{,}2\,\mathrm{cm}$ za minutu. Jak rychle roste plocha skvrny?
@@ -327,6 +337,7 @@ Pro kontrolu, za minutu by plocha vzrostla o $\pi\cdot 5{,}2^2-\pi\cdot 5^2\appr
 
 ```
 
+(pr-cv01-pozar)=
 ````{prf:algorithm} Požár: rychlost, s jakou roste obsah kruhu
 :class: dropdown
 
@@ -366,6 +377,7 @@ $$\frac{\mathrm dS}{\mathrm dt} = 2\pi \times 50 \times 1.5 \approx 471 \,\mathr
 
 ````
 
+(pr-cv01-hromada-soli)=
 ````{prf:algorithm} Sůl nad zlato
 :class: dropdown
 
@@ -399,6 +411,7 @@ Hromada roste do výšky rychlostí 5.3 centimetru za minutu.
 
 ````
 
+(pr-cv01-rust-mesta)=
 ````{prf:algorithm} Růst města: rychlost, s jakou roste obsah kruhu
 :class: dropdown
 
@@ -448,6 +461,7 @@ a výsledek je stejný jako v předchozím postupu.
 
 ````
 
+(pr-cv01-zapis-suseni-pomoci-derivace)=
 ## Zápis děje pomocí derivace: sušení
 
 Vlhkost dílce $u$ v procentech klesá rychlostí úměrnou rozdílu mezi okamžitou vlhkostí a rovnovážnou vlhkostí $8\,\%$. Při vlhkosti $30\,\%$ klesá rychlostí $2{,}2\,\%$ za den.
@@ -468,6 +482,7 @@ _V tomto příkladu se učíme, že tam, kde se pracuje s rychlostmi změn, hraj
 
 ```
 
+(pr-cv01-chladnuti-mistnosti)=
 ````{prf:algorithm} Chladnutí místnosti: sestavení modelu
 :class: dropdown
 
@@ -508,6 +523,7 @@ kde $k$ je konstanta úměrnosti a $T_{\text{venku}}$ teplota venku.
 
 ````
 
+(pr-cv01-vyuzivani-prirodnich-zdroju)=
 ````{prf:algorithm} Logistická rovnice: využívání přírodních zdrojů
 :class: dropdown
 
@@ -543,6 +559,7 @@ Funkce $f_h(x)=rx\left(1-\frac xK\right)-h$ vznikne posunutím funkce $f(x)=rx\l
 
 ````
 
+(pr-cv01-populace-jelenu)=
 ````{prf:algorithm} Populace jelenů
 :class: dropdown
 
@@ -572,6 +589,7 @@ kde $t$ je čas v letech.
 
 ````
 
+(pr-cv01-chripkova-epidemie)=
 ````{prf:algorithm} Hrubý model chřipkové epidemie
 :class: dropdown
 
@@ -592,6 +610,7 @@ $$\frac{\mathrm dy}{\mathrm dt}=ky(M-y).$$
 
 ````
 
+(pr-cv01-ropna-skvrna)=
 ````{prf:algorithm} Ropná skvrna
 :class: dropdown
 
@@ -621,6 +640,7 @@ Konstanta úměrnosti $k$ vyjadřuje číselně rychlost růstu skvrny o jednotk
 
 ````
 
+(pr-cv01-model-uceni)=
 ````{prf:algorithm} Model učení
 :class: dropdown
 

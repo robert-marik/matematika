@@ -54,6 +54,7 @@ Vidíte dvojný integrál a potřebujete promyslet, co vyjadřuje? Představte s
 Pro $f=1$ dostaneme přímo obsah,
 $$S=\iint_\Omega\mathrm dx\,\mathrm dy.$$
 
+(pr-dvojny-integral-objem-jezera-a-prutok-v-rece)=
 ````{prf:algorithm} Hmotnost desky, objem jezera a průtok v řece
 :class: dropdown
 
@@ -188,6 +189,7 @@ $$
 
 Ve vnitřním integrálu považujeme druhou proměnnou za konstantu, stejně jako u parciální derivace. Na pořadí integrace u obdélníkové oblasti nezáleží a při jeho záměně se meze nemění.
 
+(pr-dvojny-integral-deska-s-promennou-hustotou)=
 **Příklad (deska s proměnnou hustotou).** Deska má rozměry $0{,}8\times 0{,}25$ metru. Její plošná hustota v kilogramech na metr čtvereční roste po délce podle vzorce $\sigma(x,y)=11+2x$. Určete hmotnost.
 
 **Řešení.**
@@ -308,6 +310,7 @@ snazší.
 
 ````
 
+(pr-dvojny-integral-objem-kopce-nebo-jezera-z-vrstevnic)=
 ````{prf:algorithm} Objem kopce nebo jezera pomocí vrstevnic
 :class: dropdown
 
@@ -363,6 +366,7 @@ tj. vlastně o lineární kombinaci bodů, kdy součet koeficientů je roven
 jedné, okamžitě vidíme, že těžiště složeného obrazce ze dvou částí je na úsečce mezi
 těžišti jednotlivých částí.
 
+(pr-dvojny-integral-teziste-t-prurezu)=
 **Příklad (T-průřez).** Průřez se skládá ze stojiny široké $20\,\mathrm{mm}$ a vysoké $100\,\mathrm{mm}$ a z pásnice široké $100\,\mathrm{mm}$ a vysoké $20\,\mathrm{mm}$, která leží na stojině. V jaké výšce je těžiště?
 
 **Řešení.** Výšku měříme od spodní hrany.

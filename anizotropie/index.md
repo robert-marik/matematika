@@ -98,6 +98,7 @@ $$\vec q=-K\nabla T$$ (anizotropie-fourier)
 
 Matice ortotropního materiálu je diagonální jen ve správně zvolených osách. Pokud osy výkresu nemíří podél vláken, vypadá matice jinak, i když je materiál stále stejný.
 
+(pr-anizotropie-tok-tepla-podel-a-napric-vlakny)=
 **Příklad (vlákna podél hrany).** Dřevo má podél vláken vodivost $0{,}30$ a napříč $0{,}15\,\mathrm{W}/(\mathrm{m\cdot K})$. Osa $x$ míří podél vláken, a proto
 $$K=\begin{pmatrix}0{,}30&0\\0&0{,}15\end{pmatrix}.$$
 Pokud teplota klesá ve směru $x$ nebo ve směru $y$, teče teplo stejným směrem. Klesá-li ale stejně rychle v obou směrech, je podnět $-\nabla T$ násobkem vektoru $(1,1)$ a odezva násobkem vektoru $(0{,}30;\,0{,}15)$. Teplo teče víc podél vláken.
@@ -157,6 +158,7 @@ $$R^{-1}=\begin{pmatrix}  C & S \\ -S & C\end{pmatrix}.$$
 
 ````
 
+(pr-anizotropie-tok-tepla-pri-sikmych-vlaknech)=
 ### Výpočet ve třech krocích
 
 **Příklad.** Teplota v dílci klesá ve směru osy $x$ o $1\,^\circ\mathrm C$ na každém centimetru, tj. o $100\,^\circ\mathrm C$ na metr. Jaký je tok tepla?
@@ -424,10 +426,12 @@ výše uvedené platí i pro tenzory.
 
 Známe-li matici jedné vrstvy, můžeme navrhnout celou desku. Mají-li vrstvy stejnou tloušťku a teplo teče v rovině desky, je matice desky průměrem matic jednotlivých vrstev.
 
+(pr-anizotropie-deska-z-vrstev-krizem)=
 **Příklad (vrstvy křížem).** Deska má stejný počet vrstev s vlákny ve směru $x$ a ve směru $y$.
 $$\frac 12\begin{pmatrix}0{,}30&0\\0&0{,}15\end{pmatrix}+\frac 12\begin{pmatrix}0{,}15&0\\0&0{,}30\end{pmatrix}=\begin{pmatrix}0{,}225&0\\0&0{,}225\end{pmatrix}$$
 Vyšel násobek jednotkové matice. Deska se v rovině chová pro vedení tepla izotropně, i když je složená z ortotropních vrstev.
 
+(pr-anizotropie-trivrstva-preklizka)=
 **Příklad (třívrstvá překližka).** Skutečné překližky mívají lichý počet vrstev, aby byly souměrné podle prostřední vrstvy a nekroutily se. Pro tři stejné vrstvy ve směrech $x$, $y$, $x$ vyjde diagonální matice s čísly
 $$\frac{0{,}30+0{,}15+0{,}30}3=0{,}25,\qquad \frac{0{,}15+0{,}30+0{,}15}3=0{,}20.$$
 Rozdíl mezi směry je mnohem menší než u masivu, ale úplně nezmizel.
@@ -456,6 +460,7 @@ Nebudou. Vrstvy s opačným sklonem mají mimo diagonálu opačná čísla $0{,}
 
 **Ke zkoušce** si odneste výpočet toku pro zadaný gradient a matici včetně směru a vysvětlení záporného znaménka, rozhodnutí, kdy stačí skalár a kdy je potřeba matice, způsob, jak získat diagonální tvar matice, a využití matice rotace. Rozdíl mezi izotropním a anizotropním materiálem se zkouší také u difuzní rovnice. Vztah $K'=RKR^T$ stačí umět vysvětlit po krocích.
 
+(pisemky-anizotropie)=
 ### Otázky z písemek
 
 1. Gradient teploty $\nabla T$ a součinitel tepelné vodivosti $\lambda$ jsou $$\nabla T=\begin{pmatrix}-1\\2\end{pmatrix}\quad\text{a}\quad\lambda=\begin{pmatrix}1&0{,}4\\0{,}4&2\end{pmatrix}.$$ Vypočtěte tok tepla $-\lambda\nabla T$ a rozhodněte, kterým směrem teplo teče. (Zda doprava, doleva nahoru, doprava a mírně dolů a podobně.)

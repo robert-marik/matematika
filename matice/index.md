@@ -319,6 +319,7 @@ Pomocí maticového součinu dokážeme reprezentovat libovolné zobrazení, kte
 
 ````
 
+(pr-matice-model-migrace-a-markovovy-retezce)=
 ````{prf:algorithm} Model migrace a Markovovy řetězce
 :class: dropdown
 
@@ -429,6 +430,7 @@ ale pozor: někdy se místo zde představeného zápisu používá zápis s
 
 ````
 
+(pr-matice-rust-populace-leslieho-matice)=
 ````{prf:algorithm} Růst populace pomocí Leslieho matice
 :class: dropdown
 
@@ -471,6 +473,7 @@ Další informace:
 
 ````
 
+(pr-matice-analyza-siti-a-toku)=
 ````{prf:algorithm} Analýza sítí a toků v sítích
 :class: dropdown
 
@@ -563,6 +566,7 @@ Co udělá s jednotkovým čtvercem matice $\begin{pmatrix}2&1\\0&1\end{pmatrix}
 Vodorovná strana $(1,0)$ přejde na $(2,0)$, svislá strana $(0,1)$ na $(1,1)$. Čtverec se zobrazí na rovnoběžník s vrcholy $(0,0)$, $(2,0)$, $(3,1)$ a $(1,1)$. Je dvakrát delší a zkosený doprava.
 ```
 
+(pr-matice-perspektiva)=
 ````{prf:algorithm} Zobrazení mezi různými dimenzemi, perspektiva
 :class: dropdown
 
@@ -643,6 +647,7 @@ $$\begin{pmatrix}1&0&a\\0&1&b\\0&0&1\end{pmatrix}\begin{pmatrix}x\\y\\1\end{pmat
 Ostatní transformace doplníme řádkem a sloupcem jednotkové matice. Otočení o $90^\circ$ a posunutí o $(2,0)$ mají matice
 $$R=\begin{pmatrix}0&-1&0\\1&0&0\\0&0&1\end{pmatrix},\qquad P=\begin{pmatrix}1&0&2\\0&1&0\\0&0&1\end{pmatrix}.$$
 
+(pr-matice-otoceni-a-posunuti-na-poradi-zalezi)=
 **Příklad (pořadí operací).** Kam se dostane bod $(1,0)$, když ho otočíme o $90^\circ$ a posuneme o $(2,0)$? A kam v opačném pořadí?
 
 **Řešení.** Nejprve otočení, potom posunutí:
@@ -655,6 +660,7 @@ V prvním případě skončí bod v $(2,1)$, ve druhém v $(0,3)$. Otáčíme to
 Stejný dílec po otočení o 90° a posunutí o dvě jednotky doprava. Vlevo nejprve otočení, vpravo nejprve posunutí. Bod $(1,0)$ je vyznačen kolečkem.
 ```
 
+(pr-matice-otoceni-kolem-zvoleneho-bodu)=
 **Příklad (otočení kolem zvoleného bodu).** Jak otočit dílec o $90^\circ$ kolem jeho rohu $S=(2,0)$, a ne kolem počátku?
 
 **Řešení.** Posuneme roh do počátku, otočíme a posuneme zpět. Matice píšeme odprava v pořadí, v jakém operace provádíme,
@@ -663,6 +669,7 @@ Kontrola: bod $(2,0)$ se zobrazí na $(0+2,\ 2-2)=(2,0)$. Roh tedy zůstal na m�
 
 V prostoru je postup stejný, jen body mají čtyři složky a matice jsou řádu $4\times4$. Čtvrtá složka navíc umožní i perspektivu, tedy zmenšování vzdálených předmětů.
 
+(pr-matice-bezierova-krivka)=
 ## Bézierova křivka
 
 Oblé hrany neukládá program jako tisíce bodů. Uloží jen několik *řídicích bodů* a křivku z nich dopočítá lineární kombinací. Křivky pojmenované po Pierru Bézierovi vznikly pro návrh automobilových karoserií. Dnes je najdete v CAD, v grafických programech i v písmech.
@@ -731,6 +738,7 @@ Stejné násobení maticí použijeme i mimo geometrii. V dalších přednášk�
 
 **Ke zkoušce** si odneste součin matic a součin matice s vektorem, zápis soustavy rovnic maticovým součinem, souvislost maticového součinu s fyzikálními zákony a matici rotace. Skládání transformací, homogenní souřadnice a Bézierovy křivky se v písemkách z posledních let neobjevily.
 
+(pisemky-matice)=
 ### Otázky z písemek
 
 1. Vysvětlete, jak se počítá součin matice a vektoru a jak se počítá součin dvou matic. Stačí popsat slovně nebo ukázat na vhodných příkladech.

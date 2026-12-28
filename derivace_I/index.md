@@ -95,6 +95,7 @@ Píšeme také $y\sim x$ nebo $y\propto x$, respektive $y\sim\frac 1x$ nebo $y\p
 
 U přímé úměrnosti znamená změna vstupu o jednotku vždy stejnou změnu výstupu. Pro obecnou funkci to neplatí, a právě proto potřebujeme derivaci.
 
+(pr-derivace-i-umernost-pohyb-koule-stromy-ve-vetru)=
 ````{prf:algorithm} Další příklady úměrnosti: pohyb, koule, stromy ve větru
 :class: dropdown
 
@@ -489,6 +490,7 @@ Neznámou v této rovnici je celá funkce $T(t)$. Takovým rovnicím se říká 
 
 Už teď také umíme ověřit, jestli daná funkce rovnici splňuje.
 
+(pr-derivace-i-chladnuti-dilce)=
 **Příklad (chladnutí dílce).** Dílec s teplotou $80\,^\circ\mathrm C$ chladne v dílně s teplotou $20\,^\circ\mathrm C$. Po pěti minutách má $50\,^\circ\mathrm C$. Teplotu popisuje funkce
 $$T(t)=20+60e^{-kt}.$$
 Určete konstantu $k$, ukažte, že funkce splňuje zákon ochlazování, a najděte rychlost chladnutí na začátku, po pěti a po deseti minutách.
@@ -561,6 +563,7 @@ funkce. Takové rovnice se naučíme řešit později.
 
 ````
 
+(pr-derivace-i-datovani-uhlikem)=
 ````{prf:algorithm} Uhlík $^{14}$C a datování organických nálezů
 :class: dropdown
 
@@ -604,6 +607,7 @@ Tedy obsah roste rychlostí 377 metrů čtverečních za hodinu.
 
 Při stejné rychlosti růstu poloměru tedy obsah velkého kruhu roste rychleji než obsah malého. Rychlost růstu obsahu je úměrná poloměru. Stejně postupujeme u jiných vztahů. Vzorec mezi dvěma veličinami derivujeme podle času jako složenou funkci a dosadíme známou hodnotu a známou rychlost.
 
+(pr-derivace-i-nabijeni-kondenzatoru)=
 ````{prf:algorithm} Rychlost nabíjení kondenzátoru
 :class: dropdown
 
@@ -635,6 +639,7 @@ prostoru. Často se derivace podle prostorové proměnné nazývá *gradient*,
 zejména pokud nepracujeme v jednorozměrném případě, ale pokud
 popisujeme děj probíhající v rovině nebo v prostoru.
 
+(pr-derivace-i-tok-tepla-drevenym-panelem)=
 ### Tok tepla
 
 Nerovnoměrnost rozložení teploty v tělese vede k vyrovnávání teplot
@@ -654,6 +659,7 @@ kde $\lambda$ je tepelná vodivost materiálu. Tento vztah se nazývá Fourierů
 $$\frac{\mathrm dT}{\mathrm dx}=\frac{0-20}{0{,}02}=-1000\,^\circ\mathrm C/\mathrm m,\qquad q=-0{,}15\cdot(-1000)=150\,\mathrm W/\mathrm m^2.$$
 U dvakrát silnějšího panelu by byl gradient poloviční, a tedy i tok poloviční. Změna o jeden stupeň Celsia a o jeden kelvin je stejná, proto jednotky souhlasí.
 
+(pr-derivace-i-sklon-koryta-reky)=
 ````{prf:algorithm} Koryto řeky (krajinářství)
 :class: dropdown
 
@@ -688,6 +694,7 @@ koryto obdélníkového tvaru.
 ````
 
 (derivace-strain)=
+(pr-derivace-i-deformace-prutu)=
 ### Deformace prutu při tahu a tlaku
 
 Uvažujme přímý prut (nohu stolu, sloupek regálu, kovovou vzpěru), jehož osa leží na ose $x$, a namáhejme jej ve směru osy tahem nebo tlakem. Bod, který byl před zatížením v místě $x$, se po zatížení posune do místa $x+u(x)$. Funkce $u(x)$ se nazývá *posunutí*.
@@ -779,6 +786,7 @@ přednášce o mechanice kontinua.
 
 **Ke zkoušce** si odneste definici derivace pomocí limity a význam jejích částí, interpretaci derivace včetně jednotky a znaménka, derivování podle vzorců v rozsahu příkladů z této přednášky, vztah mezi rychlostmi dvou souvisejících veličin a překlad věty o rychlosti na rovnici. Deformaci prutu písemky nezkoušejí, budeme ji ale potřebovat v dalších přednáškách.
 
+(pisemky-derivace-i)=
 ### Otázky z písemek
 
 1. Uvažujme funkci jedné proměnné $f(x)$. Napište definici derivace této funkce (pomocí limity). Vysvětlete, co v definici fyzikálně vyjadřuje rozdíl v čitateli zlomku, co vyjadřuje zlomek jako celek a co vyjadřuje derivace.

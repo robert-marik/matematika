@@ -7,6 +7,7 @@
 * Ukážeme si dvě metody, které se pro rekonstrukci obrazu používají: iterační metodu SIRT a filtrovanou zpětnou projekci (FBP). Tato případová studie navazuje na přednášky o integrálech, maticích a soustavách lineárních rovnic. Všechny kroky doprovodíme počítačovými simulacemi, na kterých je vidět, proč je daný krok potřeba a co se stane, když jej vynecháme.
 ```
 
+(pr-tomograf-akusticky-tomograf)=
 ## Dva skutečné stromy
 
 Než se pustíme do matematiky, podívejme se, k čemu má vést. Na obrázku jsou dvě lípy z Valdštejnovy aleje v Jičíně. Oba stromy byly změřeny akustickým tomografem s dvanácti čidly a po pokácení byl kmen v místě měření rozříznut, takže víme, co uvnitř skutečně bylo. Strom 14 má uprostřed velkou dutinu, strom 8 dlouhou trhlinu jdoucí středem kmene. Data i fotografie pořídil Vojtěch Semík v rámci bakalářské práce vedené Valentinem Cristinim. 

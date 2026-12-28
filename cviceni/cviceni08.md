@@ -4,6 +4,7 @@
 > * Naučíme se číst a psát matice transformací a skládat je ve správném pořadí.
 > * Vypočteme jednoduchou Bézierovu křivku.
 
+(pr-cv08-nasobeni-matic)=
 ## Násobení matic
 Vynásobte matice $A$ a $B$ pro obě pořadí násobení.
 $$A=  \begin{pmatrix}  1 & -2 & 3\\  0 & 1 & 0\\  1 & 2 & -2\end{pmatrix},\qquad B=  \begin{pmatrix}  2 & -2 & 2\\  -1 & 2 & -1\\  0 & 1 & 3\end{pmatrix}.$$
@@ -81,6 +82,7 @@ V případě součinů s diagonální maticí se diagonálními prvky násobí o
 
 ```
 
+(pr-cv08-co-dela-matice-s-dilcem)=
 ## Co dělá matice s dílcem
 
 Obdélníkový dílec má vrcholy $(0,0)$, $(4,0)$, $(4,2)$ a $(0,2)$. Určete, na jaký útvar ho zobrazí následující matice, a obrazy načrtněte.
@@ -100,6 +102,7 @@ Počátek zůstává na místě. Zbývající vrcholy vynásobíme maticí.
 |$D$|$(0,4)$|$(-2,4)$|$(-2,0)$|otočení o $90^\circ$ proti směru hodin|
 ```
 
+(pr-cv08-timmyho-transformace)=
 ## Timmyho transformace
 
 ```{figure} Timmy.png
@@ -136,6 +139,7 @@ $$
 
 ```
 
+(pr-cv08-matice-rotace)=
 ## Matice rotace
 
 Matice rotace o úhel $\theta$ v kladném smyslu je
@@ -168,6 +172,7 @@ $$\sin^2\theta + \cos^2\theta=1.$$
 
 ```
 
+(pr-cv08-matice-posunuti)=
 ## Matice posunutí
 
 Transformace pomocí násobení matic zachovává počátek a nemůže proto charakterizovat například posunutí roviny. Pokud chceme mít
@@ -198,6 +203,7 @@ $$ \begin{pmatrix}  1& 0& a\\  0 & 1 & b\\  0& 0& 1\end{pmatrix}  \begin{pmatrix
 
 ```
 
+(pr-cv08-prava-a-leva-bocnice)=
 ## Pravá a levá bočnice
 
 Levá bočnice skříňky má na výkresu vrcholy $(0,0)$, $(300,0)$, $(300,720)$, $(0,720)$ v milimetrech a otvor pro závěs se středem $(37,100)$. Pravou bočnici chceme získat zrcadlením podle svislé hrany $x=300$.
@@ -217,6 +223,7 @@ Levá bočnice skříňky má na výkresu vrcholy $(0,0)$, $(300,0)$, $(300,720)
 1. Ne. Vyšlo by $(300-x,\ y)$, tedy zrcadlení podle přímky $x=150$. Pravá bočnice by se překrývala s levou.
 ```
 
+(pr-cv08-matice-derivovani)=
 ````{prf:algorithm} Matice derivování
 :class: dropdown
 
@@ -258,6 +265,7 @@ $$  A^2=   \begin{pmatrix}  0 & 0 & 0 \\  0 & 0 & 0 \\  2 & 0 & 0\end{pmatrix}, 
 
 ````
 
+(pr-cv08-obraz-skrinky-na-papire)=
 ## Obraz skříňky na papíře
 
 Kabinetní promítání znázorní prostorové těleso v rovině tak, že šířku a výšku kreslí ve skutečné velikosti a hloubku šikmo pod úhlem $45^\circ$ a v poloviční délce. Šířku označíme $x$, hloubku $y$ a výšku $z$.
@@ -276,6 +284,7 @@ Kabinetní promítání znázorní prostorové těleso v rovině tak, že šíř
 1. Ne. Na stejné místo papíru se promítne mnoho různých bodů. Například body $(0{,}354;\,0;\,0{,}354)$ a $(0,1,0)$ mají stejný obraz. Při promítání se jeden rozměr ztrácí.
 ```
 
+(pr-cv08-matice-projekce)=
 ````{prf:algorithm} Matice projekce
 :class: dropdown
 
@@ -304,6 +313,7 @@ a tento výpočet potvrzuje, že neexistuje inverzní matice.
 
 ````
 
+(pr-cv08-zaoblena-hrana-jako-bezierova-krivka)=
 ## Zaoblená hrana jako Bézierova křivka
 
 Profil hrany stolové desky tvoří Bézierova křivka s řídicími body $P_0=(0,0)$, $P_1=(0,40)$, $P_2=(40,40)$ v milimetrech.

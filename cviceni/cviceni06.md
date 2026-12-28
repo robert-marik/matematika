@@ -4,6 +4,7 @@
 > * Porovnáme, jak různé rozložení stejného množství materiálu ovlivní průhyb.
 > * Zkusíme dvojný integrál přes oblast, která není obdélník.
 
+(pr-cv06-kvadraticky-moment-obdelnika)=
 ## Kvadratický moment obdélníka
 
 Vypočtěte integrál
@@ -33,6 +34,7 @@ $$
 
 ```
 
+(pr-cv06-deska-nalezato-a-nastojato)=
 ## Kvadratický moment desky naležato a nastojato
 
 Deska má průřez $300\times 20\,\mathrm{mm}$.
@@ -49,6 +51,7 @@ Deska má průřez $300\times 20\,\mathrm{mm}$.
 
 ```
 
+(pr-cv06-u-prurez)=
 ## U-průřez
 
 Zásuvkové čelo je vyztuženo profilem, jehož průřez tvoří vodorovný pás $80\times 10\,\mathrm{mm}$ a na jeho krajích dvě svislá žebra, každé široké $10\,\mathrm{mm}$ a vysoké $40\,\mathrm{mm}$. Žebra stojí na pásu a celková výška profilu je $50\,\mathrm{mm}$. Najděte těžiště a kvadratický moment vzhledem k vodorovné ose procházející těžištěm. Porovnejte výsledek se samotným pásem.
@@ -74,6 +77,7 @@ Samotný pás má $6\,667\,\mathrm{mm}^4$. Dvojnásobek materiálu tedy zvýšil
 
 ```
 
+(pr-cv06-kam-s-listou-pod-polici)=
 ## Kam s lištou pod policí
 
 Police má průřez $250\times 18\,\mathrm{mm}$, kvadratický moment $121\,500\,\mathrm{mm}^4$ a průhyb $5{,}3\,\mathrm{mm}$. Máme k dispozici lišty $18\times 40\,\mathrm{mm}$ ze stejného materiálu. Porovnejte dvě varianty.
@@ -98,6 +102,7 @@ Tuhost vzrostla $10{,}1$krát a průhyb je $0{,}52\,\mathrm{mm}$. Druhá lišta 
 
 ```
 
+(pr-cv06-kruh-a-trubka)=
 ## Kruh a trubka
 
 Kvadratický moment kruhu o poloměru $R$ vzhledem k ose procházející středem odvodíme z mezikruží.
@@ -118,6 +123,7 @@ $$I=\frac{\pi R^4}4.$$
 
 ```
 
+(pr-cv06-teziste-trojuhelniku)=
 ## Těžiště trojúhelníku
 
 Vypočtěte integrál
@@ -156,6 +162,7 @@ $$x_T=\frac{\frac 16}{\frac 12}=\frac 13$$
 
 ```
 
+(pr-cv06-velikost-a-pusobiste-sily-na-hraz-prehrady)=
 ````{prf:algorithm} Velikost a působiště tlakové síly na hráz přehrady
 :class: dropdown
 
@@ -181,6 +188,7 @@ Síla působí ve dvou třetinách hloubky, tedy níže než v těžišti hráze
 
 ````
 
+(pr-cv06-zamena-poradi-integrace)=
 ## Záměna pořadí integrace
 
 Oblast $\Omega$ je dána nerovnostmi $0\leq x\leq 2$, $0\leq y\leq x^2$. Vypočtěte $\iint_\Omega xy\,\mathrm dx\,\mathrm dy$ dvěma způsoby, jednou s vnitřním integrálem podle $y$, podruhé podle $x$.

@@ -27,6 +27,10 @@ parts:
     - file: mkp/index.md
     - file: tomograf/index.md
     - file: shrnuti/index.md
+  - caption: Příklady
+    numbered: False
+    chapters:
+    - file: priklady/index.md
   - caption: Opakování a symboly
     numbered: False
     chapters:

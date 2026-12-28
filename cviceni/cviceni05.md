@@ -4,6 +4,7 @@
 > * Procvičíme si integrál funkce $f(ax+b)$.
 > * Určíme práci síly, která se během pohybu mění.
 
+(pr-cv05-integral-s-linearni-vnitrni-slozkou)=
 ## Integrál s lineární vnitřní složkou
 
 Najděte následující integrály.
@@ -28,6 +29,7 @@ Najděte následující integrály.
 
 ```
 
+(pr-cv05-substitucni-metoda)=
 ````{prf:algorithm} Integrace substituční metodou
 :class: dropdown
 
@@ -82,6 +84,7 @@ Kontrola [zde](https://sagecell.sagemath.org/?z=eJwljMEKwjAQRO-F_sPcuolVUfAi9EvE
 
 ````
 
+(pr-cv05-stredni-hodnota-funkce)=
 ## Střední hodnota funkce
 
 Určete střední hodnotu funkce na zadaném intervalu.
@@ -104,6 +107,7 @@ V posledním příkladě určete hodnotu konstanty $a$ tak, aby střední hodnot
 
 ```
 
+(pr-cv05-vedeni-tepla-stenou-s-konstantni-vodivosti)=
 ````{prf:algorithm} Vedení tepla stěnou s konstantní vodivostí
 :class: dropdown
 
@@ -131,6 +135,7 @@ nezávisí na $x$.
 
 ````
 
+(pr-cv05-stena-s-vodivosti-zavislou-na-teplote)=
 ````{prf:algorithm} Vedení tepla stěnou s vodivostí závislou na teplotě
 :class: dropdown
 
@@ -169,6 +174,7 @@ $$Q=\frac{k (T_1)+k (T_2)}{2}\frac{T_1-T_2}{d}.$$
 
 ````
 
+(pr-cv05-prumerna-vlhkost-dilce)=
 ## Průměrná vlhkost dílce
 
 V dílci tloušťky $16\,\mathrm{mm}$ byly naměřeny tyto hodnoty vlhkosti. Jedna strana schla rychleji.
@@ -193,6 +199,7 @@ Prostý průměr je $\frac{50}5=10\,\%$.
 
 ```
 
+(pr-cv05-tepelna-vodivost-dana-tabulkou)=
 ````{prf:algorithm} Střední hodnota tepelné vodivosti dané tabulkou
 :class: dropdown
 
@@ -247,6 +254,7 @@ použít přímo lichoběžníkové pravidlo.
 
 ````
 
+(pr-cv05-hmotnost-tramu-s-promennou-vlhkosti)=
 ## Hmotnost trámu s proměnnou vlhkostí
 
 \iffalse
@@ -274,6 +282,7 @@ Hustota je lineární funkcí polohy. Její střední hodnota je proto průměre
 
 ```
 
+(pr-cv05-rust-populace-a-prezivani-jedincu)=
 ````{prf:algorithm} Růst populace a přežívání jedinců
 :class: dropdown
 
@@ -327,6 +336,7 @@ kde i tento integrál se dá vypočítat přímou integrací pomocí vzorce.
 
 ````
 
+(pr-cv05-rodicovske-stromy)=
 ````{prf:algorithm} Rodičovské stromy
 :class: dropdown
 
@@ -373,6 +383,7 @@ který můžeme vypočítat pomocí substituce $-r^2=t$.
 
 ````
 
+(pr-cv05-energie-z-tahove-zkousky-spoje)=
 ## Energie z tahové zkoušky spoje
 
 Při zkoušce kolíkového spoje byla měřena síla v závislosti na posunutí.
@@ -394,6 +405,7 @@ $$W\approx\frac{0{,}5}2\bigl(0+2\cdot 1{,}2+2\cdot 2{,}2+2\cdot 2{,}9+2\cdot 3{,
 
 ```
 
+(pr-cv05-prace-na-pruzine-v-ruznych-jednotkach)=
 ## Práce na pružině v různých jednotkách
 
 Síla působící na pružinu je úměrná

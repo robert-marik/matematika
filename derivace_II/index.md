@@ -47,6 +47,7 @@ $$w=\frac{5qL^4}{32Ebh^3}.$$ (police-pruhyb)
 
 Odkud vzorec pochází, uvidíme v přednáškách o integrálu. Zatím ho použijeme hotový. Nezapočítává *dotvarování*, tedy to, že průhyb desek na bázi dřeva při trvalém zatížení postupně roste.
 
+(pr-derivace-ii-pruhyb-police-z-tenci-desky)=
 **Příklad (tenčí deska).** Jak se změní průhyb police, bude-li deska o $0{,}3\,\mathrm{mm}$ tenčí?
 
 **Řešení.** Všechny veličiny kromě $h$ jsou konstantní. Po dosazení
@@ -70,6 +71,7 @@ což je na další práci mnohem příjemnější výraz než rozdíl dvou zlomk
 Skutečnost, že vzorec platí pouze pro malé $\Delta h$, nás nijak neomezuje. Většinou se tento aparát používá tam, kde se chyba limitním přechodem „stáhne na nulu“. Navíc ukazujeme koncept. *Důležité je si z příkladu odnést, že derivace umožní analyzovat, jak vypočítané veličiny reagují na změny ve vstupních datech. Výsledkem může být například maximální teoretická přesnost, se kterou je možné vypočítat výslednou veličinu při vstupních datech zatížených chybou nebo nějakým způsobem nejistých (zákon šíření chyb).*
 ```
 
+(pr-derivace-ii-rust-stromu-a-pruhyb-nosniku)=
 ````{prf:algorithm} Další příklady: průhyb nosníku a růst stromu
 :class: dropdown
 
@@ -183,6 +185,7 @@ Odvodíme třetí z nich. Pro $f(x)=(1+x)^n$ je $f'(x)=n(1+x)^{n-1}$, takže $f(
 
 manim:Linearni_aproximace|aOvVJzeWy3o|Lineární aproximace může pomoci zjednodušit komplikované funkční vztahy v případě, kdy vstupní data nejsou příliš variabilní.
 
+(pr-derivace-ii-gravitace-a-kineticka-energie)=
 ````{prf:algorithm} Lineární aproximace ve fyzikálních zákonech: gravitace a kinetická energie
 :class: dropdown
 
@@ -306,6 +309,7 @@ $$\frac{\partial f}{\partial x}=2xy,\qquad\frac{\partial f}{\partial y}=x^2+3.$$
 Změní-li se obě proměnné, vlivy se při malých změnách sečtou,
 $$\Delta f\approx\frac{\partial f}{\partial x}\Delta x+\frac{\partial f}{\partial y}\Delta y.$$
 
+(pr-derivace-ii-tolerance-hmotnosti-desky)=
 **Příklad (tolerance rozměrů).** Deska má délku $a=800\pm 1\,\mathrm{mm}$, šířku $b=250\pm 1\,\mathrm{mm}$, tloušťku $h=18\pm 0{,}3\,\mathrm{mm}$ a hustotu $\rho=650\,\mathrm{kg}/\mathrm m^3$. S jakou přesností známe její hmotnost?
 
 **Řešení.** Hmotnost je $m=\rho abh=650\cdot 0{,}8\cdot 0{,}25\cdot 0{,}018=2{,}34\,\mathrm{kg}$. Určíme vliv každého rozměru.
@@ -437,6 +441,7 @@ to je *zpětná poměrná diference*. Přesnější bývá jejich průměr, *cen
 $$\frac{\mathrm df}{\mathrm dx}\approx\frac{f(x+h)-f(x-h)}{2h}.$$
 Využívá informaci z obou stran bodu $x$, a proto dáváme centrální diferenci přednost všude, kde máme obě sousední hodnoty. Na kraji tabulky zbývá dopředná nebo zpětná diference.
 
+(pr-derivace-ii-derivace-teploty-ve-stene-z-mereni)=
 **Příklad (teplota ve stěně).** Napříč stěnou je naměřena teplota podle tabulky. Určete derivaci teploty podle polohy v bodě $x=15\,\mathrm{cm}$.
 
 |$x$ (cm)|0|5|10|15|20|25|30|
@@ -465,6 +470,7 @@ Je-li $f$ poloha v závislosti na čase, je první derivace rychlost a druhá zr
 Má-li křivka malý sklon, je její druhá derivace přibližně rovna převrácené hodnotě poloměru oblouku,
 $$\frac 1R\approx\left|\frac{\mathrm d^2y}{\mathrm dx^2}\right|.$$
 
+(pr-derivace-ii-ohybani-lamely)=
 **Příklad (ohýbání lamely).** Lamelu tloušťky $t$ ohýbáme přes formu do oblouku s poloměrem $R$. Vnitřní strana se zkracuje, vnější natahuje a vrstva uprostřed délku nemění. Jak velká je deformace na povrchu?
 
 **Řešení.** Oblouk se středovým úhlem $\varphi$ má uprostřed lamely délku $R\varphi$ a na vnějším povrchu délku $\left(R+\frac t2\right)\varphi$. Relativní prodloužení povrchu je
@@ -625,6 +631,7 @@ Po tomto výpočtu je prvních pět cifer aproximace $\ln 2$ správně. Tady vid
 
 ````
 
+(pr-derivace-ii-od-vazeb-mezi-atomy-k-materialovym-vlastnostem)=
 ````{prf:algorithm} Od vazeb mezi atomy k materiálovým vlastnostem
 :class: dropdown
 
@@ -755,6 +762,7 @@ Odsud plyne vzorec Newtonovy metody
 $$x_{n+1}=x_n-\frac{f(x_n)}{f'(x_n)}.$$
 Tento vzorec používáme opakovaně až do dosažení požadované přesnosti. Obvyklým testem pro ukončení výpočtu je porovnání dvou po sobě jdoucích iterací. Pokud se v rámci požadované přesnosti shodují, výpočet končí a známe přibližné řešení zadané rovnice.
 
+(pr-derivace-ii-jak-silna-ma-byt-police)=
 **Příklad (jak silná má být police).** Chceme, aby se police prohnula nejvýše o $4\,\mathrm{mm}$, což je $\frac{1}{200}$ rozpětí. Započítáme i vlastní tíhu desky s hustotou $650\,\mathrm{kg}/\mathrm m^3$.
 
 **Řešení.** Silnější deska je tužší, ale také těžší. Vlastní tíha přidá k zatížení asi $0{,}0016h$ newtonů na milimetr. Po dosazení do vzorce {eq}`police-pruhyb` a úpravě vyjde podmínka
@@ -850,6 +858,7 @@ Vidíme konvergenci a iterační vzorec jsme našli s minimálním úsilím. Ryc
 
 **Ke zkoušce** si odneste vzorec pro lineární aproximaci a jeho použití na zadanou funkci, podmínku, kdy se redukuje na přímou úměrnost, derivaci funkce zadané tabulkou a definici parciální derivace. U Newtonovy metody se ptáme, k čemu slouží, co je vstupem a výstupem a jak se vzorec odvodí z lineární aproximace.
 
+(pisemky-derivace-ii)=
 ### Otázky z písemek
 
 1. Napište vzorec pro lineární aproximaci funkce a ukažte jeho použití pro aproximaci funkce $y=x^3$ v okolí bodu $x=1$.

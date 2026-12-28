@@ -99,6 +99,7 @@ Mnoho dějů spějících k rovnováze probíhá rychlostí úměrnou vzdálenos
 
 Naopak růst úměrný množství je, na rozdíl od předešlého, prudký a stále se zrychluje. Tento růst je exponenciální ($y=e^{kx}$, kde $k>0$), pro malé hodnoty roste pomalu, ale později je velmi prudký. Exponenciální funkce roste nejrychleji ze všech základních elementárních funkcí. Například ani mocnina se sebevětším exponentem neroste tak rychle. Nepříliš známým ale nám blízkým zařízením ilustrujícím rychlost růstu exponenciální funkce je třecí brzda níže.
 
+(pr-shrnuti-pasova-brzda-a-spousteci-buben)=
 #### Capstan equation -- třecí pásová brzda, spouštěcí buben
 
 <div class='obtekat'>

@@ -7,6 +7,7 @@
 > * Najdeme průhyb police pro různé způsoby uložení.
 > * Výsledky si můžeme zkontrolovat na počítači pomocí [WolframAlpha](https://www.wolframalpha.com/) nebo Pythonu (možno automatizovat, spustit v cyklu nebo zakomponovat do rozsáhlejšího výpočtu).
 
+(pr-cv04-vypocet-integralu)=
 ## Výpočet integrálu
 
 Najděte následující integrály.
@@ -37,6 +38,7 @@ Součiny a podíly nejprve přepíšeme na součet mocnin.
 
 ```
 
+(pr-cv04-dalsi-integraly)=
 ````{prf:algorithm} Další integrály na procvičení
 :class: dropdown
 
@@ -84,6 +86,7 @@ Funkce s posunutou nebo vynásobenou vnitřní složkou, například $(x-1)^3$ n
 
 ````
 
+(pr-cv04-integral-s-parametrem)=
 ````{prf:algorithm} Určení parametru tak, aby integrál měl zadanou hodnotu
 :class: dropdown
 
@@ -106,6 +109,7 @@ $$\begin{aligned}
 
 ````
 
+(pr-cv04-ohrev-lepene-spary)=
 ## Ohřev lepené spáry
 
 Spára lepeného dílce má na začátku lisování teplotu $20\,^\circ\mathrm C$ a ohřívá se rychlostí $12e^{-0{,}2t}$ stupňů Celsia za minutu, kde $t$ je čas v minutách.
@@ -131,6 +135,7 @@ $$\begin{aligned}
 
 ```
 
+(pr-cv04-odsavani-pilin)=
 ## Odsávání pilin
 
 Do zásobníku odsávání přitékají piliny rychlostí $r(t)=3+0{,}2t$ kilogramů za hodinu, kde $t\in[0,8]$ je čas v hodinách od začátku směny. Rychlost roste, protože se zapínají další stroje.
@@ -150,6 +155,7 @@ $$t=-15+\sqrt{375}\approx 4{,}4\,\mathrm h.$$
 
 ```
 
+(pr-cv04-vytekani-oleje)=
 ````{prf:algorithm} Vytékání oleje
 :class: dropdown
 
@@ -182,6 +188,7 @@ $$
 
 ````
 
+(pr-cv04-populace-vcel)=
 ````{prf:algorithm} Populace včel
 :class: dropdown
 
@@ -212,6 +219,7 @@ První integrál značí přírůstek populace včel za patnáct jednotek času,
 
 ````
 
+(pr-cv04-napousteni-nadrze)=
 ````{prf:algorithm} Napouštění nádrže
 :class: dropdown
 
@@ -234,6 +242,7 @@ $$
 
 ````
 
+(pr-cv04-praskla-kanalizace)=
 ````{prf:algorithm} Prasklá kanalizace
 :class: dropdown
 
@@ -267,6 +276,7 @@ a koncentrace poklesne o $4000$ jednotek (bakterií na kubický centimetr).
 
 ````
 
+(pr-cv04-rychlost-uceni)=
 ````{prf:algorithm} Rychlost učení
 :class: dropdown
 
@@ -311,6 +321,7 @@ a po přeznačení proměnné máme stejný výsledek jako předešlým postupem
 
 ````
 
+(pr-cv04-police-s-tezsimi-knihami-uprostred)=
 ## Součet příspěvků: police s těžšími knihami uprostřed
 
 Zatížení police délky $L=800\,\mathrm{mm}$ je u krajů nulové a směrem ke středu roste podle vzorce
@@ -334,6 +345,7 @@ Už se čtyřmi částmi je odhad přesný na $3\,\%$.
 
 ```
 
+(pr-cv04-pruhyb-police-na-konzole)=
 ## Průhyb police na konzole
 
 Police je pevně zasazená do zdi a druhý konec je volný. Vyčnívá do vzdálenosti $L=300\,\mathrm{mm}$ a nese zatížení $q=0{,}3\,\mathrm N/\mathrm{mm}$. Ohybová tuhost je $EI=3{,}0375\cdot 10^8\,\mathrm N\,\mathrm{mm}^2$. Průhyb $y$ kladný směrem dolů splňuje rovnici
@@ -364,6 +376,7 @@ $$y(L)=\frac{qL^4}{8EI}=\frac{0{,}3\cdot 300^4}{8\cdot 3{,}0375\cdot 10^8}=1{,}0
 
 ```
 
+(pr-cv04-volne-polozena-a-vetknuta-police)=
 ## Volně položená a vetknutá police
 
 Police délky $L=800\,\mathrm{mm}$ má ohybovou tuhost $EI=3{,}0375\cdot 10^8\,\mathrm N\,\mathrm{mm}^2$ a nese zatížení $q=0{,}3\,\mathrm N/\mathrm{mm}$.

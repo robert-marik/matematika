@@ -31,4 +31,5 @@ Jak plyne z předešlých odstavců, předmět se malinko liší od obecně zam�
 - **Přednášky** jsou uzavřené a dají se studovat bez cvičení. Každá začíná otázkou z praxe a končí shrnutím a otázkami s odpověďmi. Pokud se téma objevuje u zkoušky, jsou to otázky ze starších písemek.
 - **Hlavní příklady** jsou z výroby nábytku a průmyslového designu. Nejčastěji se vrací police (průhyb, tolerance, průřez, simulace) a dřevěný dílec (teplo, vlhkost, vlákna).
 - **Rozbalovací bloky** označené jako volitelný obsah nejsou potřeba ke zkoušce, pokud není řečeno jinak. Jsou přímo u tématu, které rozvíjejí. Najdete v nich podrobnější teorii a příklady z krajinářství, lesnictví, arboristiky, hydrologie a dalších oborů.
+- **[Příklady z praxe](priklady/index.md)** jsou rozdělené podle oborů, od staveb a vody v krajině po design. Na stejné stránce je přehled všech příkladů z přednášek a cvičení s odkazy.
 - **Cvičení** jsou číslovaná stejně jako přednášky a procvičují jejich obsah. První společné cvičení je opakování ze střední školy.

@@ -144,6 +144,7 @@ $$\int 2x^4-e^{4x}+\frac 1x\,\mathrm dx=\frac 25 x^5 -\frac 14 e^{4x}+\ln |x|+C$
  Pokud se veličina $f(t)$ mění v čase rychlostí $r(t)$, platí $$f(t)=\int r(t)\,\mathrm dt,$$ přičemž pravá strana je dána jednoznačně až na aditivní konstantu. To koresponduje s pozorováním, že rychlost změn k jednoznačné identifikaci časového průběhu měnící se veličiny nestačí. Je potřeba mít zadán ještě výchozí stav.
 ```
 
+(pr-integraly-teplota-dilce-z-rychlosti-chladnuti)=
 **Příklad (chladnoucí dílec).** Dílec vyjmutý z lisu má teplotu $80\,^\circ\mathrm C$ a chladne rychlostí
 $$\frac{\mathrm dT}{\mathrm dt}=-6e^{-0{,}1t}\,^\circ\mathrm C/\mathrm{min},$$
 kde $t$ je čas v minutách. Jakou teplotu má v čase $t$?
@@ -166,8 +167,10 @@ Napětí na kondenzátoru při měření elektrického odporu RC členem se měn
 
 \fi
 
+(pr-integraly-vlhkost-dreva-elektrickou-metodou)=
 **Poznámka (vlhkost dřeva elektrickou metodou).** Podobný výpočet se využívá u měření elektrického odporu dřeva pro stanovení vlhkosti. Protože elektrický odpor dřeva je velký, není vhodné pro určení elektrického odporu použít Ohmův zákon a změřený proud a napětí. Jedna z možností je měření času nutného k nabití nebo vybití kondenzátoru přes odpor. V případě nabíjení proud exponenciálně klesá (zdůvodníme později v přednášce věnované diferenciálním rovnicím) a proto (díky elektrickým vlastnostem kondenzátoru) exponenciálně klesá i rychlost, s jakou roste napětí na kondenzátoru. Toto napětí je nutné pro výpočet odporu. Pokud známe rychlost, s jakou se napětí mění, určíme napětí integrováním a znalostí napětí na začátku nabíjení.
 
+(pr-integraly-tvar-nosneho-lana-zaveseneho-mostu)=
 ````{prf:algorithm} Tvar nosného lana zavěšeného mostu
 :class: dropdown
 
@@ -341,6 +344,7 @@ Za druhou hodinu bude změna teploty
 
 ````
 
+(pr-integraly-tok-tepla-valcovou-izolaci)=
 ````{prf:algorithm} Tok tepla válcovou izolací a proudění podzemní vody
 :class: dropdown
 
@@ -465,6 +469,7 @@ pro velmi obecné funkce. Výsledným produktem je *Riemannův určitý integrá
 $$\int_a^b f(x)\,\mathrm dx=\lim_{\Delta x\to 0}\sum f(x_i)\,\Delta x.$$
 Odtud pochází i zápis. Znak $\int$ je protažené písmeno S jako součet a $\mathrm dx$ připomíná velmi malé $\Delta x$. Geometricky jde pro kladnou funkci o obsah plochy mezi grafem a osou $x$. Kde je funkce záporná, jsou záporné i příspěvky, a integrál proto může vyjít záporný nebo nulový.
 
+(pr-integraly-nerovnomerne-zatizena-police)=
 **Příklad (nerovnoměrně zatížená police).** Police délky $800\,\mathrm{mm}$ nese knihy, které jsou vpravo větší. Zatížení na jednotku délky je $q(x)=0{,}1+0{,}0005x$ newtonů na milimetr, vlevo tedy $0{,}1$ a vpravo $0{,}5\,\mathrm N/\mathrm{mm}$. Jakou silou působí knihy celkem?
 
 **Řešení.** Polici rozdělíme na čtyři části dlouhé $200\,\mathrm{mm}$ a na každé počítáme se zatížením na jejím levém konci.
@@ -497,6 +502,7 @@ je, že v některých případech je vhodné postupovat naopak a určit
 neurčitý integrál pomocí integrálu určitého, což si ukážeme v
 následující přednášce.
 
+(pr-integraly-draha-pohybu-promennou-rychlosti)=
 ````{prf:algorithm} Dráha pohybu proměnnou rychlostí
 :class: dropdown
 
@@ -530,6 +536,7 @@ Při pohybu proměnnou rychlostí je dráha integrálem rychlosti. Zdroj: pixaba
 
 ````
 
+(pr-integraly-celkova-sila-vody-na-prehradu)=
 ````{prf:algorithm} Celková síla vody na přehradu
 :class: dropdown
 
@@ -586,6 +593,7 @@ označíme $H$.
 
 ````
 
+(pr-integraly-celkovy-tok-potrubim)=
 ````{prf:algorithm} Celkový tok potrubím
 :class: dropdown
 
@@ -636,6 +644,7 @@ trubice. Proto je $\frac {v_{max}}2$ nazývána střední profilová rychlost pr
 
 ````
 
+(pr-integraly-moment-setrvacnosti-tyce)=
 ````{prf:algorithm} Moment setrvačnosti tyče
 :class: dropdown
 
@@ -707,6 +716,7 @@ integrálem, ale závisí na poloze tyče vzhledem k ose otáčení.
 
 ````
 
+(pr-integraly-jak-se-prohne-police)=
 ## Jak se prohne police
 
 Vraťme se k polici z přednášky o lineární aproximaci. Má délku $L=800\,\mathrm{mm}$, leží na koncích na podpěrách a nese zatížení $q=0{,}3\,\mathrm N/\mathrm{mm}$. Cestu k průhybu rozdělíme na tři kroky.
@@ -798,6 +808,7 @@ a uprostřed vychází $\frac{qL^4}{384EI}\approx 1{,}05\,\mathrm{mm}$. To je p�
 
 **Ke zkoušce** si odneste výpočet neurčitého i určitého integrálu z mocnin a exponenciál (často s parametrem), výpočet změny veličiny ze zadané rychlosti a slovní interpretaci integrálu i s jednotkou. Odvození průhybu police nemusíte umět zpaměti, máte mu ale rozumět.
 
+(pisemky-integraly)=
 ### Otázky z písemek
 
 1. Vypočtěte integrál $\int \bigl(x^2-e^{2x}\bigr)\,\mathrm dx$.

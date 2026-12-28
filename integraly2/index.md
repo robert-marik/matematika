@@ -147,6 +147,7 @@ a na konci intervalu, $\mu=\frac{f(a)+f(b)}2$. V takovém případě nemusíme i
 
 Integrál má jednotku součinu $f$ a $x$ a při výpočtu střední hodnoty ho jednotkou $x$ zase vydělíme. Střední hodnota má proto stejnou jednotku jako funkce $f$. Je-li $f$ rychlost, s jakou se mění nějaká veličina, je integrál celková změna této veličiny a střední hodnota je průměrná rychlost změny, tedy celková změna dělená dobou, za kterou nastala.
 
+(pr-integraly2-vlhkost-dilce-ze-vzorce)=
 **Příklad (vlhkost ze vzorce).** Při sušení je dílec tloušťky $20\,\mathrm{mm}$ uvnitř vlhčí než na povrchu. Vlhkost v procentech v hloubce $x$ milimetrů popisuje funkce $u(x)=8+0{,}06\,x(20-x)$. Jaká je průměrná vlhkost?
 
 **Řešení.** Na obou površích je $u=8\,\%$, uprostřed $u(10)=14\,\%$. Průměr krajních hodnot je $8\,\%$ a zjevně neodpovídá skutečnosti. Integrál je
@@ -156,6 +157,7 @@ $$\mu=\frac{240}{20}=12\,\%.$$
 
 Tato hodnota rozhoduje o tom, kolik vody dílec celkem obsahuje. Tolik procent by měl, kdyby se vlhkost uvnitř vyrovnala.
 
+(pr-integraly2-stredni-hodnota-tepelne-vodivosti)=
 ````{prf:algorithm} Střední hodnota materiálové konstanty
 :class: dropdown
 
@@ -213,6 +215,7 @@ shrnut v několika následujících bodech.
   možné například použít funkční hodnotu v dolní mezi a tím dostaneme
   dolní odhad pro výsledný integrál.
 
+(pr-integraly2-vlhkost-dilce-z-mereni)=
 **Příklad (vlhkost z měření).** V jiném dílci tloušťky $20\,\mathrm{mm}$ jsme naměřili tyto hodnoty.
 
 |Hloubka (mm)|0|5|10|15|20|
@@ -303,6 +306,7 @@ Poslední dva integrály se liší jen znaménkem, které snadno unikne. Budeme 
 
 Pravidlo funguje jen pro lineární vnitřní složku. Integrál $\int e^{-x^2}\,\mathrm dx$ takto vypočítat nelze. Vrátíme se k němu v části o integrálu jako funkci meze.
 
+(pr-integraly2-prumerna-teplota-lepici-spary)=
 **Příklad (průměrná teplota při ohřevu).** Lepicí spára se v lisu ohřívá podle vzorce $T(t)=80-60e^{-t/5}$, kde $t$ je v minutách a teplota ve stupních Celsia. Jaká je její průměrná teplota během prvních deseti minut?
 
 **Řešení.** Vnitřní složka je $-\frac 15t$, integrál exponenciály tedy násobíme číslem $-5$.
@@ -499,6 +503,7 @@ Působí-li konstantní síla $F$ po dráze $s$, vykoná práci $W=Fs$. Síla se
 
 Práce je plocha pod grafem závislosti síly na dráze. Naměříme-li při zkoušce spoje sílu a posunutí, dostaneme lichoběžníkovým pravidlem energii, kterou spoj pohltil.
 
+(pr-integraly2-pruzina-ve-vysuvu)=
 **Příklad (pružina ve výsuvu).** Pružina má tuhost $k=2\,\mathrm N/\mathrm{mm}$. Jakou práci vykonáme, když ji stlačíme o $30\,\mathrm{mm}$? A jakou, je-li už z výroby předepnutá o $10\,\mathrm{mm}$ a stlačíme ji na celkových $30\,\mathrm{mm}$?
 
 **Řešení.** Síla je přímo úměrná stlačení, $F=kx$. Pro nepředepnutou pružinu
@@ -509,6 +514,7 @@ Předepnutou pružinu stlačujeme jen o dvě třetiny dráhy, ale vykonáme osm 
 
 Obecně je $W=\frac 12kx^2$. Stejná energie se v pružině uloží a při návratu se uvolní. Totéž platí pro každý pružně deformovaný výrobek, tedy i pro prohnutou polici nebo sedák židle.
 
+(pr-integraly2-tazeni-parezu)=
 ````{prf:algorithm} Práce z měřené síly: tažení pařezu
 :class: dropdown
 
@@ -528,6 +534,7 @@ Odhadneme celkovou vykonanou práci.
 
 ````
 
+(pr-integraly2-prace-pri-vytahovani-retezu)=
 ````{prf:algorithm} Práce při vytahování řetězu
 :class: dropdown
 
@@ -640,6 +647,7 @@ soustavou proplouvaly celý den.
 
 ````
 
+(pr-integraly2-prace-pri-cerpani-vody)=
 ````{prf:algorithm} Práce při čerpání vody
 :class: dropdown
 
@@ -698,6 +706,7 @@ konstantní a rovno obsahu dna.)
 
 **Ke zkoušce** si odneste definici střední hodnoty a její výpočet, její jednotku a zjednodušení pro lineární funkci, průměrnou rychlost změny za daný čas a myšlenku i použití lichoběžníkového pravidla. Pravidlo pro $f(ax+b)$ potřebujete při integrování exponenciál a později u diferenciálních rovnic.
 
+(pisemky-integraly2)=
 ### Otázky z písemek
 
 1. Voda se z nádrže odpařuje rychlostí $r(t)=3-0{,}5t$ litrů za den, kde $t$ je čas ve dnech. Napište definici střední hodnoty funkce na intervalu a určete průměrnou rychlost odpařování za první čtyři dny.

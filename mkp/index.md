@@ -134,6 +134,7 @@ Okrajové podmínky singularitu odstraní. Neznámé $u_0$ a $u_n$ jsou nulové,
 Struktura matice soustavy. Vlevo nosník s 10 prvky (třídiagonální matice), vpravo dvourozměrná stěna z kapitoly o rozšíření do 2D. Každý bod je nenulový prvek.
 ```
 
+(pr-mkp-pruhyb-nosniku-metodou-konecnych-prvku)=
 ## Výpočet průhybu nosníku
 
 Pro nosník řešíme úlohu {eq}`mkp3` dvakrát se stejnou maticí $K$.
@@ -218,6 +219,7 @@ $$K_{ij}=\iint\nabla\varphi_i\cdot\nabla\varphi_j\,\mathrm dx\,\mathrm dy.$$
 
 Jinak se nemění nic. Gradient lineární funkce je na trojúhelníku konstantní, integrály se proto opět počítají snadno, prvek přispívá maticí $3\times 3$ a $K_{ij}$ je nenulové jen pro vrcholy, které leží na společném trojúhelníku.
 
+(pr-mkp-stena-z-trojuhelnikovych-prvku)=
 ### Stěna z trojúhelníků
 
 Pružnost tělesa popisuje soustava rovnic pro posuny ve vodorovném a svislém směru (jejich odvození je v [přednášce o mechanice kontinua](../mechanika/index.md)), Galerkinova metoda se však použije úplně stejně. Ukážeme si to na konzole délky $2\,\mathrm m$ a průřezu $10\times 20\,\mathrm{cm}$, vetknuté na levém konci a zatížené na pravém konci silou $1\,\mathrm{kN}$. Budeme ji modelovat jako tenkou stěnu v rovině $xy$.

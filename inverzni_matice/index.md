@@ -46,6 +46,7 @@ matic, ke kterým inverzní matice existuje, pomocí determinantu matice.
 
 **Příklad (průmět).** Matice $B=\begin{pmatrix}1&0\\0&0\end{pmatrix}$ promítne každý bod výkresu na vodorovnou osu. Body $(3,1)$ a $(3,7)$ skončí ve stejném místě $(3,0)$. Z výsledku už nepoznáme, odkud bod přišel, a inverzní matice proto neexistuje.
 
+(pr-inverzni-matice-rubikova-kostka)=
 ````{prf:algorithm} Inverze součinu a Rubikova kostka
 :class: dropdown
 
@@ -352,6 +353,7 @@ a matice $\begin{pmatrix} 3 & -2\\ -1 & 4 \end{pmatrix}$ má vlastní vektor $(2
 
 manimp:PumpkinTransform|Popis transformace je jednodušší, pokud jsou osy současně i vlastními směry této transformace.
 
+(pr-inverzni-matice-markovovy-retezce-pagerank-populace)=
 ````{prf:algorithm} Vlastní vektory v dalších oborech: Markovovy řetězce, PageRank, populace
 :class: dropdown
 
@@ -571,6 +573,7 @@ V prvním sloupci matice $P$ je kosinus a sinus úhlu pootočení, osy jsou nato
 
 **Ke zkoušce** si odneste definici inverzní matice, podmínku její existence a její využití při řešení soustavy rovnic a při transformaci tenzorů, definici vlastního vektoru a vlastního čísla, ověření vlastního vektoru, výpočet vlastních čísel a směrů matice $2\times 2$ a vlastnosti diagonálních matic. Diagonalizaci stačí umět vysvětlit. Determinant $3\times 3$ a změna obsahu se v písemkách z posledních let neobjevily.
 
+(pisemky-inverzni-matice)=
 ### Otázky z písemek
 
 1. Napište definici inverzní matice a uveďte alespoň jedno její využití.

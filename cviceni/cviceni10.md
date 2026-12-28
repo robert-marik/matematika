@@ -3,6 +3,7 @@
 > * Naučíme se vypočítat tok v materiálu s vlákny a přepočítat vlastnosti materiálu mezi osami dílce a osami vláken.
 > * Ve všech úlohách je $R=\begin{pmatrix}\cos\theta&-\sin\theta\\\sin\theta&\cos\theta\end{pmatrix}$, kde $\theta$ je úhel vláken měřený od osy $x$ proti směru hodinových ručiček. Z os vláken do os dílce přecházíme vztahem $K'=RKR^T$, zpět vztahem $K=R^TK'R$.
 
+(pr-cv10-gradient-teploty-a-smer-toku)=
 ## Gradient teploty a směr toku
 
 Teplota v desce je $T(x,y)=40-0{,}1x^2-2y$, kde souřadnice jsou v centimetrech a teplota ve stupních Celsia.
@@ -20,6 +21,7 @@ Teplota v desce je $T(x,y)=40-0{,}1x^2-2y$, kde souřadnice jsou v centimetrech 
 1. V MDF teče teplo ve směru poklesu, pod úhlem $45^\circ$. Ve dřevě je tok násobkem vektoru $$\begin{pmatrix}0{,}30&0\\0&0{,}15\end{pmatrix}\begin{pmatrix}2\\2\end{pmatrix}=\begin{pmatrix}0{,}6\\0{,}3\end{pmatrix}.$$ S vlákny svírá úhel, pro který je $\operatorname{tg}\varphi=\frac{0{,}3}{0{,}6}$, tedy asi $27^\circ$. Teplo se stáčí k vláknům.
 ```
 
+(pr-cv10-matice-zachovavajici-vyznacne-smery)=
 ## Matice, zachovávající význačné směry
 
 Dřevo má tři výrazné
@@ -50,6 +52,7 @@ $$    \begin{pmatrix}    a & 0 & 0 \\ 0 & e & f \\ 0& f& i \end{pmatrix}  \begin
 a aby vzor a obraz měly stejný směr, musí být $f=0$. Nejobecnější symetrická matice, která zachovává směr všech tří základních bázových vektorů, je matice, která má mimo hlavní diagonálu nuly.
 ```
 
+(pr-cv10-sikmo-vyriznuty-dilec)=
 ## Šikmo vyříznutý dílec
 
 Dřevo má podél vláken vodivost $0{,}30$ a napříč $0{,}15\,\mathrm W/(\mathrm{m\cdot K})$. Dílec je vyříznutý tak, že vlákna svírají s osou $x$ úhel $45^\circ$.
@@ -69,6 +72,7 @@ Dřevo má podél vláken vodivost $0{,}30$ a napříč $0{,}15\,\mathrm W/(\mat
 1. Musí to být vlastní směr matice $K'$, tedy směr vláken $(1,1)$ nebo směr kolmý $(1,-1)$. Opravdu platí $K'\begin{pmatrix}1\\1\end{pmatrix}=0{,}30\begin{pmatrix}1\\1\end{pmatrix}$ a $K'\begin{pmatrix}1\\-1\end{pmatrix}=0{,}15\begin{pmatrix}1\\-1\end{pmatrix}$.
 ```
 
+(pr-cv10-hledani-smeru-vlaken-z-namerene-matice)=
 ## Hledání směru vláken z naměřené matice
 
 Deska je překrytá fólií a vlákna nejsou vidět. Měřením v osách desky jsme zjistili matici vodivosti
@@ -87,6 +91,7 @@ $$K'=\begin{pmatrix}0{,}26&0{,}06\\0{,}06&0{,}17\end{pmatrix}.$$
 1. Vektor $(2,1)$ má délku $\sqrt 5$, takže $\cos\theta=\frac 2{\sqrt 5}$ a $\sin\theta=\frac 1{\sqrt 5}$. Zpětná transformace je $$\begin{aligned}R^TK'R&=\frac 15\begin{pmatrix}2&1\\-1&2\end{pmatrix}\begin{pmatrix}0{,}26&0{,}06\\0{,}06&0{,}17\end{pmatrix}\begin{pmatrix}2&-1\\1&2\end{pmatrix}\\&=\frac 15\begin{pmatrix}2&1\\-1&2\end{pmatrix}\begin{pmatrix}0{,}58&-0{,}14\\0{,}29&0{,}28\end{pmatrix}=\begin{pmatrix}0{,}29&0\\0&0{,}14\end{pmatrix}.\end{aligned}$$
 ```
 
+(pr-cv10-navrh-preklizky)=
 ## Návrh překližky
 
 Dýhy stejné tloušťky mají podél vláken vodivost $0{,}30$ a napříč $0{,}15\,\mathrm W/(\mathrm{m\cdot K})$. Matice celé desky pro tok v její rovině je průměrem matic vrstev.
@@ -104,6 +109,7 @@ Dýhy stejné tloušťky mají podél vláken vodivost $0{,}30$ a napříč $0{,
 1. Tok má směr $(0{,}24;\,0{,}21)$ a svírá s osou $x$ úhel, pro který je $\operatorname{tg}\varphi=0{,}875$, tedy asi $41^\circ$. Od směru poklesu se odchýlil jen o $4^\circ$. U samotné dýhy by to bylo $18^\circ$.
 ```
 
+(pr-cv10-proc-se-sikmo-vyriznuta-deska-zkosi)=
 ## Proč se šikmo vyříznutá deska zkosí
 
 Zvýší-li se vlhkost bukového dílce o $4$ procentní body, zvětší se jeho rozměr podél vláken přibližně o $0{,}04\,\%$ a napříč o $1\,\%$. Přírůstky poloh bodů popisuje v osách vláken matice $B=\begin{pmatrix}0{,}0004&0\\0&0{,}01\end{pmatrix}$. Bod s polohou $\vec x$ se tedy posune do $\vec x+B\vec x$. Čísla jsou orientační.
@@ -123,6 +129,7 @@ Zvýší-li se vlhkost bukového dílce o $4$ procentní body, zvětší se jeho
 1. Úhlopříčky měly délku $500\sqrt 2\approx 707{,}1\,\mathrm{mm}$ a míří do směrů $(1,1)$ a $(-1,1)$, tedy podél vláken a napříč. První se prodlouží o $0{,}04\,\%$ na $707{,}4\,\mathrm{mm}$, druhá o $1\,\%$ na $714{,}2\,\mathrm{mm}$. Liší se asi o $7\,\mathrm{mm}$.
 ```
 
+(pr-cv10-sikmy-lepeny-spoj)=
 ## Šikmý lepený spoj
 
 Stejným způsobem se přepočítává i napětí, tedy síla připadající na jednotku plochy. Popisuje ho symetrická matice $\sigma$. Čísla na diagonále jsou normálová napětí (tah nebo tlak) ve směru os a číslo mimo diagonálu je smykové napětí. Podrobněji se napětí budeme věnovat v pozdější přednášce, zde stačí tento popis a pravidlo pro otočení os.

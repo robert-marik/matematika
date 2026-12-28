@@ -183,6 +183,7 @@ $$\begin{pmatrix}  2&0&0 \\  0&3&0 \\  0&0&12  \end{pmatrix}^{-1}=\begin{pmatrix
 
 ````
 
+(pr-soustavy-teplota-desky-ve-ctyrech-uzlech)=
 ## Teplota desky ve čtyřech uzlech
 
 https://youtu.be/xV46lYgdHSQ
@@ -425,6 +426,7 @@ $$K\vec u=\vec f,$$ (so-kuf)
 
 kde $K$ je matice tuhosti celého výrobku, $\vec u$ jsou posunutí uzlů a $\vec f$ síly v uzlech.
 
+(pr-soustavy-tazeny-prut-ze-dvou-prvku)=
 ### Nejmenší příklad: tažený prut
 
 **Příklad.** Prut průřezu $20\times20\,\mathrm{mm}$ a délky $400\,\mathrm{mm}$ s modulem $E=12\,000\,\mathrm{MPa}$ je vlevo upevněný a vpravo ho táhneme silou $1000\,\mathrm N$. Rozdělte ho na dva prvky a určete posunutí uzlů.
@@ -515,6 +517,7 @@ u[volne] = np.linalg.solve(K[np.ix_(volne, volne)], f[volne])
 
 ````
 
+(pr-soustavy-police-v-metode-konecnych-prvku)=
 ## Police v metodě konečných prvků
 
 Polici s rozpětím $800\,\mathrm{mm}$, šířkou $250\,\mathrm{mm}$ a tloušťkou $18\,\mathrm{mm}$, s modulem $E=2500\,\mathrm{MPa}$ a zatížením $0{,}3\,\mathrm N/\mathrm{mm}$ jsme rozdělili na trojúhelníky s lineárním posunutím. Poissonovo číslo jsme zvolili $0{,}3$. Podle vzorce je průhyb $5{,}27\,\mathrm{mm}$.
@@ -575,6 +578,7 @@ Než výsledku uvěříte, projděte pět otázek.
 
 Podrobnější odvození metody najdete v rozšiřující kapitole [Metoda konečných prvků](../mkp/index.md).
 
+(pr-soustavy-simulace-deformace-dreveneho-nosniku)=
 ````{prf:algorithm} Ukázka: deformace dřevěného nosníku
 :class: dropdown
 
@@ -676,6 +680,7 @@ Další využití soustav lineárních rovnic najdete v případových studiích
 
 **Ke zkoušce** si odneste zápis soustavy jedním maticovým součinem, řešení pomocí inverzní matice včetně podmínky, kdy inverzní matice existuje, a inverzní matici k diagonální matici. Pro práci se simulacemi se hodí umět dva kroky Jacobiho metody, význam pojmů prvek, uzel, síť a matice tuhosti, seznam vstupů simulace a způsoby, jak výsledek zkontrolovat.
 
+(pisemky-soustavy)=
 ### Otázky z písemek
 
 1. Zapište pomocí jednoho maticového součinu soustavu lineárních rovnic $$\begin{aligned}3x_1-x_2&=4\\x_1+2x_2&=-1\end{aligned}$$

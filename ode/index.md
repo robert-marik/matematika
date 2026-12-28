@@ -180,6 +180,7 @@ má řešení $y=e^x$, což nahlédneme
 
 https://youtu.be/UaSCLmV_g4o
 
+(pr-ode-tepelna-vymena)=
 ### Tepelná výměna
 
 \iffalse
@@ -226,6 +227,7 @@ Tepelná výměna probíhá intenzivněji při velkém rozdílu teplot, https://
 
 Ve druhé rovnici veličina roste, protože $c<c_r$. Po vytknutí minus jedničky má ale stejný tvar jako rovnice schnutí. Kdo umí vyřešit jednu z nich, umí vyřešit všechny.
 
+(pr-ode-datovani-uhlikem-jako-rovnice)=
 ````{prf:algorithm} Datování pomocí uhlíku
 :class: dropdown
 
@@ -283,10 +285,12 @@ Rychlost změny nemusí být úměrná jen rozdílu dvou hodnot. Tabulka ukazuje
 |roste rychlostí nepřímo úměrnou své velikosti|$\frac ky$|
 |klesá rychlostí úměrnou své druhé odmocnině|$-k\sqrt y$|
 
+(pr-ode-rust-ledu-na-hladine)=
 **Příklad (nepřímá úměrnost).** Tloušťka $h$ ledu na hladině roste ve stabilních podmínkách rychlostí nepřímo úměrnou této tloušťce, tedy
 $$\frac{\mathrm dh}{\mathrm dt}=\frac kh.$$
 Pravá strana je klesající funkcí proměnné $h$. Přímo z rovnice proto vidíme, že silný led přirůstá pomaleji než tenký.
 
+(pr-ode-rozpoustedlo-ve-vzduchu-lakovny)=
 **Příklad (dva děje současně).** V lakovně se z čerstvých dílců odpařuje rozpouštědlo konstantní rychlostí $a$. Větráním ho ubývá rychlostí úměrnou jeho množství $x$ ve vzduchu. Rychlost změny je dána jako rozdíl rychlosti, kterou rozpouštědlo přibývá, a rychlosti, kterou ubývá,
 
 $$\frac{\mathrm dx}{\mathrm dt}=a-kx.$$ (ode-vetrani)
@@ -298,14 +302,17 @@ Pokud by se k ději přidal další proces, přičteme nebo odečteme další č
 
 Oba členy mohou záviset na sledované veličině. Pokud například veličina $N$ přibývá rychlostí nepřímo úměrnou $N$ a ubývá rychlostí úměrnou $N$, platí $\frac{\mathrm dN}{\mathrm dt}=\frac aN-bN$.
 
+(pr-ode-vytekani-laku-z-nadrze)=
 **Příklad (zákon pro jinou veličinu).** Z válcové nádrže vytéká lak otvorem u dna rychlostí úměrnou druhé odmocnině výšky hladiny $h$. Zákon mluví o úbytku objemu $V$, nás ale zajímá výška. Objem je $V=Sh$, kde $S$ je obsah dna, a proto
 $$S\frac{\mathrm dh}{\mathrm dt}=\frac{\mathrm dV}{\mathrm dt}=-k_1\sqrt h,\qquad \frac{\mathrm dh}{\mathrm dt}=-k\sqrt h,\quad k=\frac{k_1}S.$$
 Obsah $S$ se dal zahrnout do konstanty úměrnosti jen proto, že nádrž má v každé výšce stejný průřez. U nádrže tvaru koule nebo trychtýře by rovnice vypadala jinak.
 
+(pr-ode-logisticky-rust)=
 **Příklad (omezený růst).** Nejčastějším modelem pro růst populací je *logistická rovnice*
 $$\frac{\mathrm dy}{\mathrm dt}=ry\left(1-\frac yK\right),$$
 kde $K$ je nosná kapacita prostředí. Podle ní je rychlost růstu úměrná současně velikosti populace a volnému procentu životního prostředí. Měříme-li velikost populace počtem jedinců a čas v letech, má $K$ jednotku počtu jedinců a $r$ jednotku $\text{rok}^{-1}$. Závorka je bez jednotky. Lov konstantní intenzity $h$ zmenší pravou stranu o $h$ jedinců za rok.
 
+(pr-ode-lov-populace)=
 ````{prf:algorithm} Vývoj populace a její ekologický lov
 :class: dropdown
 
@@ -346,6 +353,7 @@ Při intenzivním lovu může dojít ke zničení populace https://pixabay.com
 
 ````
 
+(pr-ode-ostrovni-biogeografie)=
 ````{prf:algorithm} Model ostrovní biogeografie
 :class: dropdown
 
@@ -374,6 +382,7 @@ Model má potom tvar $$\frac{\mathrm dN}{\mathrm dt}=\frac{k_1}{N}-k_2 N.$$ Anal
 
 ````
 
+(pr-ode-aktivace-kambia)=
 ````{prf:algorithm} Model aktivace kambia
 :class: dropdown
 
@@ -410,6 +419,7 @@ jako u jedné rovnice.
 
 ````
 
+(pr-ode-cisteni-jezer-leky-a-krev-pri-operaci)=
 ````{prf:algorithm} Čištění jezer, odbourávání léků a krev při operaci
 :class: dropdown
 
@@ -504,6 +514,7 @@ Při operaci ztrácí pacient krvinky rychlostí úměrnou koncentraci krvinek. 
 
 ````
 
+(pr-ode-elektricky-obvod-a-mereni-vlhkosti-dreva)=
 ````{prf:algorithm} Elektrický obvod a měření vlhkosti dřeva
 :class: dropdown
 
@@ -541,6 +552,7 @@ Ve skutečnosti žádná elektronická součástka nemá ideální vlastnosti a 
 
 ````
 
+(pr-ode-drahy-meteoritu)=
 ````{prf:algorithm} Dráhy meteoritů
 :class: dropdown
 
@@ -759,6 +771,7 @@ Dosadíme $x=0$ a $y=3$. Vychází $C=\ln 3$. Řešení je v okolí počátečn�
 $$\ln y=x^2+\ln 3,\qquad y=e^{x^2+\ln 3}=3e^{x^2}.$$
 Zkouška: $y'=3e^{x^2}\cdot 2x=2xy$ a $y(0)=3$. Obecné řešení je $y=Ce^{x^2}$.
 
+(pr-ode-rust-vodni-kapky)=
 ````{prf:algorithm} Jednoznačnost u separovaných proměnných a růst vodní kapky
 :class: dropdown
 
@@ -834,6 +847,7 @@ uvolněním tepla.
 
 ````
 
+(pr-ode-jak-dlouho-schne-dilec)=
 ### Jak dlouho schne dílec
 
 **Příklad.** Vyřešte rovnici {eq}`ode-suseni`, z údaje $u(5)=20$ určete $k$ a zjistěte, kdy vlhkost klesne na $12\,\%$.
@@ -922,6 +936,7 @@ Pro grafickou interpretaci je vhodné připomenout, že funkce s kladnou
 derivací jsou rostoucí a funkce se zápornou derivací klesající. Pokud
 má tedy pravá strana derivaci různou od nuly, poznáme stabilitu z monotonie pravé strany. Je-li pravá strana klesající, je pod rovnováhou kladná a tlačí řešení nahoru, nad rovnováhou je záporná a tlačí ho dolů.
 
+(pr-ode-stabilita-pri-suseni)=
 **Příklad (sušení).** Pro $f(u)=-k(u-10)$ je jediný stacionární bod $u=10$ a platí $f'(u)=-k<0$. Rovnováha je stabilní. Ať má dílec na začátku jakoukoli vlhkost, skončí u $10\,\%$. Konstanta $k$ ovlivní, jak rychle, ale nezmění, kde.
 
 ```{admonition} Otázka
@@ -966,6 +981,7 @@ manim:Logistic|NyLkjOTYzVQ|U logistické rovnice s lovem dochází v závislosti
 
 ````
 
+(pr-ode-teplotni-bilance-zeme)=
 ````{prf:algorithm} Teplotní bilance Země: rozdíl dvou funkcí na pravé straně
 :class: dropdown
 
@@ -1000,6 +1016,7 @@ $$x_{n+1}=x_n+h,\qquad y_{n+1}=y_n+h\,\varphi(x_n,y_n).$$
 
 Slovy: nová hodnota je stará hodnota plus rychlost krát krok. V obrázku směrového pole jdeme kousek po úsečce, na jejím konci se podíváme na nový směr a pokračujeme.
 
+(pr-ode-suseni-eulerovou-metodou)=
 **Příklad.** Vypočtěte vlhkost dílce po pěti dnech Eulerovou metodou s krokem jeden den. Použijte $k=0{,}1386\,\text{den}^{-1}$.
 
 **Řešení.** Krok výpočtu je $u_{n+1}=u_n-0{,}1386\,(u_n-10)$. Začínáme hodnotou $u_0=30$, takže
@@ -1141,6 +1158,7 @@ též A. Požgaj, Štruktúra a vlastnosti dreva str. 359.
 
 **Ke zkoušce** si odneste hlavně sestavení rovnice ze slovního popisu. V písemkách z posledních let k němu patří také význam a jednotka konstant, úprava rovnice při změně podmínek a nalezení stacionárních bodů a jejich stability. Řešení rovnice separací ani Eulerovu metodu tyto písemky nezkoušely. K porozumění tomu, co rovnice o ději říká, ale obojí patří.
 
+(pisemky-ode)=
 ### Otázky z písemek
 
 Modely formulujte tak, aby všechny konstanty byly kladné. Čas označujte $t$.

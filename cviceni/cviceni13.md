@@ -4,6 +4,7 @@
 > * Sestavíme malou úlohu metody konečných prvků.
 > * Zopakujeme semestr na úlohách z jednotlivých témat.
 
+(pr-cv13-soustava-rovnic-jako-nasobeni-matic)=
 ## Soustava rovnic jako násobení matic
 
 Zapište soustavu rovnic pomocí maticového násobení
@@ -31,6 +32,7 @@ $$
 $$
 ```
 
+(pr-cv13-soustava-dvou-rovnic)=
 ## Soustava dvou rovnic
 
 Soustavy dvou rovnic o dvou neznámých můžeme řešit dosazovací nebo sčítací metodou. Dosazovací metoda je jednodušší, ale sčítací metodu je snadné rozšířit na libovolný počet rovnic a libovolný počet neznámých. Zopakujeme si (ze střední školy) obě metody.
@@ -50,6 +52,7 @@ $$2x+y=40,\qquad 3x+4y=85.$$
 Truhlárna vyrobila $15$ stolků a $10$ lavic. Zkouška: $30+10=40$ a $45+40=85$.
 ```
 
+(pr-cv13-soustava-s-jedinym-resenim)=
 ## Soustava lineárních rovnic s jediným řešením
 
 Vyřešte soustavu rovnic.
@@ -89,6 +92,7 @@ Z druhé rovnice je $x_2=7-3x_3$. Dosazení do první dává $-14+6x_3-5x_3=-5$,
 Zkouška v poslední rovnici: $2\cdot25+3\cdot(-20)+9=-1$.
 ```
 
+(pr-cv13-teplota-v-tyci-jacobiho-metodou)=
 ## Teplota v tyči Jacobiho metodou
 
 Konce tyče mají teplotu $20\,^\circ\mathrm C$ a $80\,^\circ\mathrm C$. Uvnitř sledujeme tři stejně vzdálené body. V ustáleném stavu je teplota každého bodu průměrem teplot obou sousedů.
@@ -108,6 +112,7 @@ Konce tyče mají teplotu $20\,^\circ\mathrm C$ a $80\,^\circ\mathrm C$. Uvnitř
 
 ```
 
+(pr-cv13-osazeny-cep-ze-dvou-prvku)=
 ## Osazený čep ze dvou prvků
 
 Čep délky $400\,\mathrm{mm}$ má v levé polovině průřez $400\,\mathrm{mm}^2$, v pravé $200\,\mathrm{mm}^2$. Modul pružnosti je $12\,000\,\mathrm{MPa}$. Levý konec je upevněný, pravý táhneme silou $1000\,\mathrm N$. Každou polovinu považujte za jeden prvek.
@@ -129,6 +134,7 @@ Konce tyče mají teplotu $20\,^\circ\mathrm C$ a $80\,^\circ\mathrm C$. Uvnitř
 
 ```
 
+(pr-cv13-posouzeni-simulace)=
 ## Posouzení simulace
 
 Kolegyně počítala průhyb lavice na třech sítích a dostala $3{,}1\,\mathrm{mm}$, $4{,}4\,\mathrm{mm}$ a $4{,}6\,\mathrm{mm}$. Ruční odhad pro prostě podepřený nosník je $4{,}7\,\mathrm{mm}$, pro nosník na obou koncích vetknutý $0{,}9\,\mathrm{mm}$.
@@ -147,6 +153,7 @@ Kolegyně počítala průhyb lavice na třech sítích a dostala $3{,}1\,\mathrm
 
 ```
 
+(pr-cv13-opakovani-spolecne-ulohy)=
 ## Opakování: společné úlohy
 
 Tyto úlohy jsou pro průmyslový design i výrobu nábytku. Skutečné otázky z písemek najdete na konci jednotlivých přednášek.
@@ -171,6 +178,7 @@ Tyto úlohy jsou pro průmyslový design i výrobu nábytku. Skutečné otázky 
 
 ```
 
+(pr-cv13-opakovani-ulohy-pro-vyrobu-nabytku)=
 ## Opakování: úlohy pro výrobu nábytku
 
 1. Otevřený box se čtvercovým dnem má mít objem $108\,\mathrm{dm}^3$. Najděte rozměry, při kterých je spotřeba desky na dno a čtyři stěny nejmenší. Tloušťku desky zanedbejte.

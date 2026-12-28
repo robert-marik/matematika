@@ -6,6 +6,7 @@
 
 Učební materiály a podmínky pro ukončení předmětu jsou v [Moodle na MENDELU, předmět Matematika](https://moodle.mendelu.cz/course/view.php?id=968). Přihlašuje se přes Shibboleth pomocí údajů do UIS.
 
+(pr-cv00-hmotnost-police)=
 ## Hmotnost police
 
 Police z dřevotřískové desky má rozměry $800\times 250\times 18\,\mathrm{mm}$. Hustota desky je $650\,\mathrm{kg}/\mathrm{m}^3$.
@@ -22,6 +23,7 @@ Police z dřevotřískové desky má rozměry $800\times 250\times 18\,\mathrm{m
 
 ```
 
+(pr-cv00-prima-a-neprima-umernost)=
 ## Přímá a nepřímá úměrnost mocninám
 
 Průhyb police je přímo úměrný čtvrté mocnině rozpětí a nepřímo úměrný třetí mocnině tloušťky.
@@ -42,6 +44,7 @@ Konstantu $k$ jsme k porovnání nepotřebovali, v poměru se vykrátí.
 
 ```
 
+(pr-cv00-mocniny-a-odmocniny)=
 ## Mocniny a odmocniny
 
 Zapište pomocí jediné mocniny $x^n$, případně jako součet násobků mocnin.
@@ -66,6 +69,7 @@ Zapište pomocí jediné mocniny $x^n$, případně jako součet násobků mocni
 
 ```
 
+(pr-cv00-exponencialni-funkce-a-logaritmus)=
 ## Exponenciální funkce a logaritmus
 
 Dílec vyjmutý z lisu chladne podle funkce $$T=20+60e^{-kt},$$ kde $T$ je teplota ve stupních Celsia a $t$ čas v minutách. Po deseti minutách má dílec teplotu $50\,^\circ\mathrm{C}$.
@@ -84,6 +88,7 @@ Dílec vyjmutý z lisu chladne podle funkce $$T=20+60e^{-kt},$$ kde $T$ je teplo
 
 ```
 
+(pr-cv00-bakterie-escherichia-coli)=
 ````{prf:algorithm} Bakterie Escherichia coli
 :class: dropdown
 
@@ -131,6 +136,7 @@ což je více než hmotnost Země.
 
 ````
 
+(pr-cv00-rychlost-se-muze-menit)=
 ## Rychlost se může měnit
 
 \iffalse 
@@ -168,6 +174,7 @@ Obrázky je možné vygenerovat pomocí [Wolfram Alpha](https://www.wolframalpha
 
 ```
 
+(pr-cv00-lanovka-rychlost-zmeny-podle-polohy)=
 ````{prf:algorithm} Rychlost nemusí být jenom pro funkce času: lanovka
 :class: dropdown
 
@@ -198,6 +205,7 @@ $$\frac{131}{207}=0.63$$
 
 ````
 
+(pr-cv00-zatopeni-jeskyne)=
 ````{prf:algorithm} Rychlost může záviset na jiné rychlosti: jeskyně
 :class: dropdown
 

@@ -4,6 +4,7 @@
 > * Vlastní čísla umí numericky najít počítače, WolframAlpha, Python, Matlab, ... Ručně počítáme jen malé matice, abychom výsledkům rozuměli.
 > * Některé výpočty jsou v [zápisníku pro Python](https://gist.github.com/robert-marik/87a5c146c98a8dc0840633e96a417214).
 
+(pr-cv09-obsah-dilce-z-vykresu)=
 ## Obsah dílce z výkresu
 
 1. Trojúhelníková police do rohu má na výkresu vrcholy $(0,0)$, $(80,20)$ a $(30,60)$ v centimetrech. Vypočtěte její obsah pomocí determinantu.
@@ -19,6 +20,7 @@
 1. Determinant je $2\cdot 2-4\cdot 1=0$. Oba sloupce jsou násobkem vektoru $(2,1)$, takže se každý bod zobrazí na přímku s tímto směrem. Obsah je nulový a úpravu nelze vrátit zpět.
 ```
 
+(pr-cv09-vypocet-determinantu)=
 ## Výpočet determinantů
 
 Určete následující determinanty.
@@ -48,6 +50,7 @@ $$
 
 ```
 
+(pr-cv09-vraceni-transformace)=
 ## Vrácení transformace
 
 Dílec na výkresu jsme upravili maticí $A=\begin{pmatrix}2&1\\1&1\end{pmatrix}$.
@@ -65,6 +68,7 @@ Dílec na výkresu jsme upravili maticí $A=\begin{pmatrix}2&1\\1&1\end{pmatrix}
 1. Otočení má matici $R=\begin{pmatrix}0&-1\\1&0\end{pmatrix}$. Matice rotace je ortogonální, stačí ji tedy transponovat, $R^{-1}=R^T=\begin{pmatrix}0&1\\-1&0\end{pmatrix}$. Je to otočení o $90^\circ$ po směru hodinových ručiček.
 ```
 
+(pr-cv09-vektor-ktery-neni-vlastnim-smerem)=
 ## Vektor, který není vlastním směrem
 
 Ukažte, že vektor $\vec a=  \begin{pmatrix}    1\\2  \end{pmatrix}$
@@ -81,6 +85,7 @@ Výsledkem zobrazení vektoru pomocí matice je vektor, který není násobkem p
 
 ```
 
+(pr-cv09-vektor-ktery-je-vlastnim-smerem)=
 ## Vektor, který je vlastním směrem
 
 Ukažte, že vektor $\vec a=  \begin{pmatrix}    2\\3  \end{pmatrix}$  je vlastním směrem matice $$A=\begin{pmatrix}  6& 0 \\ 3 &4\end{pmatrix}$$  a určete příslušné vlastní číslo.
@@ -97,6 +102,7 @@ Protože je obraz násobkem vzoru, jedná se o vlastní vektor matice. Příslu�
 
 ```
 
+(pr-cv09-soustava-s-nulami-na-prave-strane)=
 ## Soustava s nulami na pravé straně
 
 Při hledání vlastních vektorů řešíme soustavy, které mají na pravé straně samé nuly. Najděte všechna řešení následujících soustav.
@@ -112,6 +118,7 @@ Při hledání vlastních vektorů řešíme soustavy, které mají na pravé st
 1. Determinant je $3\cdot 2-(-6)\cdot 1=12\neq 0$. Jediným řešením je $x=0$, $y=0$. Ověříme to i přímo. Z první rovnice je $x=2y$ a po dosazení do druhé $4y=0$.
 ```
 
+(pr-cv09-soustava-s-nekonecne-mnoha-resenimi)=
 ````{prf:algorithm} Soustava lineárních rovnic s nekonečně mnoha řešeními
 :class: dropdown
 
@@ -151,6 +158,7 @@ $$(x_1,x_2,x_3,x_4)=(0,t,-t,0),\qquad t\in\mathbb R.$$
 
 ````
 
+(pr-cv09-vlastni-cisla-a-vektory-matice-22)=
 ## Vlastní čísla a vektory matice $2\times 2$
 
 Najděte vlastní čísla matice $$A=\begin{pmatrix}  -2 & 2 \\ 2 &1\end{pmatrix}$$
@@ -181,6 +189,7 @@ $$x_1+2x_2=0$$ a druhá rovnice je jejím násobkem. Volbou $x_2=1$ dostáváme 
 
 ```
 
+(pr-cv09-transformace-na-diagonalni-tvar)=
 ## Transformace matice $2\times 2$ na diagonální tvar
 
 Uvažujme symetrickou matici
@@ -218,6 +227,7 @@ Podle očekávání vyšla diagonální matice s vlastními hodnotami v hlavní 
 
 ```
 
+(pr-cv09-pomer-delky-vzoru-a-obrazu-vektoru)=
 ````{prf:algorithm} Poměr délky vzoru a obrazu vektoru
 :class: dropdown
 
@@ -243,6 +253,7 @@ což je podle očekávání hodnota mezi menší a větší vlastní hodnotou, t
 
 ````
 
+(pr-cv09-vlastni-cisla-a-vektory-matice-33)=
 ````{prf:algorithm} Vlastní čísla a vektory matice 3×3
 :class: dropdown
 
