@@ -4,6 +4,8 @@
 * Seznámíme se s pojmem derivace funkce. Tento pojem umožňuje u měnící se veličiny určovat, jak rychle se tato veličina mění. Zatímco v případě rovnoměrné změny je problematika rychlosti triviální a řešitelná středoškolskými prostředky, v případě změny jejíž rychlost akceleruje nebo klesá je nutné zapojit zcela nový aparát, nazývaný infinitezimální počet. Derivace je jeho prvním představitelem. S dalším, integrálem, se setkáme později.
 * Ze střední školy je student zvyklý na to, že si má osvojit dovednosti, jak se to počítá. Pro nás je však už důležité si uvědomit, že vůbec nějak dokážeme zachytit rychlost změny. Že s tím dokážeme pracovat, že například dokážeme pomocí těchto pojmů naformulovat fyzikální zákony pracující s rychlostmi změn. A věřte či ne, takové jsou skoro všechny. V podstatě celá středoškolská fyzika je postavena na studiu veličin, měnících se konstantní rychlostí. S tím se dá modelovat mnoho dějů okolo nás, ale pro hlubší poznání světa je to žalostně málo. Derivace umožní pracovat s libovolnými rychlostmi změn. Nesoustřeďte se proto na počítání, soustřeďte se na význam a využití. Soustřeďte se na rozpoznání kontextu, ve kterém problematiku studujeme. 
 * Po přečtení přednášky byste měli mít v hlavě vybudovanou spojnici mezi derivací a rychlostí. Pokud se ve slovním popisu děje mluví o rychlosti, v matematickém modelu tato rychlost figuruje prostřednictvím derivace. 
+* Ve výrobě nábytku se s rychlostí změny setkáme například při chladnutí dílce vyjmutého z lisu, při sušení dřeva nebo při posuzování, kde je zatížená noha stolu nejvíc namáhána.
+* V designu derivace popisuje sklon tvaru. Umožní navrhnout oblou hranu nebo opěradlo tak, aby na sebe části navazovaly bez zlomu, a odhadnout, jak citlivě reaguje nastavitelný výrobek, například skládací stolek.
 ```
 
 https://youtu.be/yMcaw_J6MKE
@@ -561,6 +563,26 @@ popisujeme děj probíhající v rovině nebo v prostoru.
 \fi
 
 
+### Sklon tvaru a hladké napojení (design, nábytek)
+
+Nejnázornější veličinou závislou na poloze je výška. Obrys desky, opěradla nebo vázy nakreslený v souřadnicích je grafem funkce $y(x)$. Derivace $\frac{\mathrm dy}{\mathrm dx}$ potom udává *sklon* obrysu v daném místě, přesněji směrnici tečny. Kde je derivace nulová, je obrys vodorovný. Derivace $1$ znamená stoupání pod úhlem $45^\circ$, derivace $-1$ klesání pod stejným úhlem.
+
+Obrys obvykle skládáme z několika částí, například z úseček a oblouků. Aby na sebe dvě části navazovaly bez mezery, musí mít v místě spojení stejnou funkční hodnotu. To ale nestačí. Mají-li v tomto místě různé derivace, změní se tam sklon skokem a na výrobku je vidět a cítit hrana. *Části na sebe navazují bez zlomu, mají-li v místě spojení stejnou funkční hodnotu i stejnou derivaci.*
+
+**Příklad (oblá hrana desky).** Horní plocha desky je vodorovná, $y=0$ pro $x\leq 0$. Má plynule přejít do sražení, které klesá pod úhlem $45^\circ$. Přechod má tvar
+$$y=-\frac{x^2}{40},\qquad 0\leq x\leq 20,$$
+kde $x$ i $y$ jsou v milimetrech. Derivace funkce $x^2$ je $2x$ (vzorce pro derivování jsou níže), a proto je sklon přechodu
+$$\frac{\mathrm dy}{\mathrm dx}=-\frac{2x}{40}=-\frac{x}{20}.$$
+
+* Pro $x=0$ je výška i sklon nulový. Přechod navazuje na vodorovnou plochu bez zlomu.
+* Pro $x=20$ je $y=-10$ a sklon je $-1$. Sražení má také sklon $-1$. Začíná-li v bodě $(20,-10)$, tj. deset milimetrů pod horní plochou, navazuje bez zlomu.
+
+Kdybychom desku srazili pod úhlem $45^\circ$ rovnou, bez oblouku, sklon by skočil z nuly na minus jedničku.
+
+```{figure} napojeni.png
+Řez hranou desky. Vlevo mají obě části ve společném bodě stejnou výšku, ale různý sklon, a proto vznikne zlom. Vpravo se shoduje výška i sklon. Čárkovaně jsou tečny v místech napojení.
+```
+
 ### Vedení tepla (dřevařství, nábytek, dřevostavby)
 
 Nerovnoměrnost rozložení teploty v tělese vede k vyrovnávání teplot
@@ -731,12 +753,32 @@ Výpočet derivace a interpretace derivace
 
 Derivace umožňují mimo jiné převést statické vztahy mezi hodnotami veličin na vztahy dynamické mezi rychlostmi, s nimiž se tyto veličiny mění. 
 
+### Kruh s rostoucím poloměrem
+
 Uvažujme kruh o poloměru 30 metrů, jehož poloměr roste rychlostí dva metry za hodinu. Rychlost růstu poloměru je dána derivací $\frac{\mathrm dr}{\mathrm dt}$. Zajímá nás, jak rychle roste obsah kruhu s časem, tj. jaký je nárůst obsahu v metrech čtverečních za hodinu. Je zřejmé, že pokud je kruh malý, je rychlost jiná, než pokud je kruh velký. Přesný vztah mezi těmito rychlostmi je možné najít pomocí derivací. Vztah mezi obsahem a poloměrem je $$S=\pi r^2.$$ Derivace obsahu podle poloměru je $$\frac{\mathrm dS}{\mathrm dr}=2\pi r.$$ To znamená, že zvětšení poloměru o metr způsobí zvětšení obsahu o $$2\pi \times 30 = 188$$ metrů čtverečních.  Rychlost růstu obsahu v čase je dána derivací obsahu podle času, tedy $$\frac{\mathrm dS}{\mathrm dt}=\frac{\mathrm dS}{\mathrm dr} \times \frac{\mathrm dr}{\mathrm dt} = 2\pi r \frac{\mathrm dr}{\mathrm dt}.$$ Pro zadané hodnoty $r=30\,\mathrm {m}$ a $\frac{\mathrm dr}{\mathrm dt}=2 \,\mathrm{m}\,\mathrm{h}^{-1}$ dostáváme $$\frac{\mathrm dS}{\mathrm dt}=\frac{\mathrm dS}{\mathrm dr} \times \frac{\mathrm dr}{\mathrm dt} = 2\pi r \frac{\mathrm dr}{\mathrm dt}=2\pi \times 30\,\mathrm{m} \times 2 \,\mathrm{m}\,\mathrm{h}^{-1}\approx 377 \,\mathrm{m}^2\,\mathrm{h}^{-1}.$$
 Tedy obsah roste rychlostí 377 metrů čtverečních za hodinu.
 
+### Skládací stolek
 
-````{prf:algorithm} Rychlost nabíjení kondenzátoru
-:class: dropdown
+Stolek má zkřížené nohy délky $100\,\mathrm{cm}$. Výšku desky $h$ nastavujeme vzdáleností $b$, na kterou nohy dole rozevřeme. Nohy rozevíráme rychlostí $2\,\mathrm{cm}$ za sekundu. Určíme, jak rychle klesá deska při rozevření $60\,\mathrm{cm}$ a jak rychle při rozevření $95\,\mathrm{cm}$.
+
+```{figure} stolek.png
+Skládací stolek ve dvou polohách. Noha (modře), rozevření $b$ a výška $h$ tvoří pravoúhlý trojúhelník.
+```
+
+**Řešení.** Noha je přeponou pravoúhlého trojúhelníku s odvěsnami $b$ a $h$, a proto $$h=\sqrt{100^2-b^2}.$$ Derivujeme jako složenou funkci,
+$$\frac{\mathrm dh}{\mathrm db}=\frac{1}{2\sqrt{100^2-b^2}}\cdot(-2b)=-\frac bh,\qquad \frac{\mathrm dh}{\mathrm dt}=\frac{\mathrm dh}{\mathrm db}\times\frac{\mathrm db}{\mathrm dt}=-\frac bh\,\frac{\mathrm db}{\mathrm dt}.$$
+
+|$b$ (cm)|$h$ (cm)|$\displaystyle\frac{\mathrm dh}{\mathrm db}$|$\displaystyle\frac{\mathrm dh}{\mathrm dt}$ (cm/s)|
+|---:|---:|---:|---:|
+|60|80|−0,75|−1,5|
+|95|31,2|−3,0|−6,1|
+
+Záporné znaménko znamená, že deska klesá. Nohy rozevíráme pořád stejně rychle, ale nízko postavená deska klesá čtyřikrát rychleji. Derivace $\frac{\mathrm dh}{\mathrm db}$ říká, o kolik centimetrů se přibližně změní výška, posuneme-li nohu o centimetr. V nízkých polohách je tedy nastavení výšky hrubé a otvory pro aretaci tam musí být blíž u sebe.
+
+
+
+### Rychlost nabíjení kondenzátoru
 
 \iffalse
 
@@ -754,7 +796,6 @@ Elektrický odpor dřeva a mnoha dalších stavebních materiálů souvisí s vl
 $$\frac{\mathrm dU}{\mathrm dt}=\frac 1C \frac{\mathrm dQ}{\mathrm dt}.$$
 Veličina $\frac{\mathrm dQ}{\mathrm dt}$ je nabíjecí proud. Ten dokážeme určit analýzou elektrického obvodu, jak si ukážeme v přednášce o diferenciálních rovnicích. Tím budeme znát derivaci $\frac{\mathrm dU}{\mathrm dt}$ a najít napětí jako funkci času z derivace se naučíme v přednášce o integrálech. Důležitým prvním krokem při analýze uvažovaného elektrického zapojení je však souvislost časové změny napětí a časové změny náboje, tj. derivace dvou souvisejících veličin.
 
-````
 
 ```{prf:proof} Příklady práce s rychlostmi.
 
