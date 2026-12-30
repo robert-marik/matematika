@@ -1,8 +1,12 @@
 # Build book by sphinx. Jupyterbook does not (probably) work well with double dollas 
-directory=../_build/html
+# Preklada se do pomocneho adresare, do _build/html se kopiruji az hotove stranky.
+# Jinak by v nahledu (make serve) byly behem prekladu videt neupravene stranky.
+target=../_build/html
+directory=../_build/html_tmp
+rm -rf $directory
 
 # touch ../intro.md
-sphinx-build -Ea ../ $directory -b html
+sphinx-build -Ea ../ $directory -b html || exit 1
 
 # # Loop over lectures do open ipynb files in Colab rather than md files.
 # echo "Fixing Colab links from md to ipynb."
@@ -60,3 +64,6 @@ sed -i 's/<p><img alt="\(.*\)" src="\(.*\)" \/><\/p>/<p><img src="\2" \/><figcap
 cp custom.css $directory/_static/styles/
 cp custom.css $directory/_static/
 cp custom.js $directory/_static/
+
+mkdir -p $target
+cp -r $directory/. $target/ && rm -rf $directory

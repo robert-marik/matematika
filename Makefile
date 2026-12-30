@@ -1,12 +1,14 @@
 # Preklad a publikace ucebniho textu Matematika
 SCRIPTS = scripts
 BUILD   = _build
+TAG2026 = matematika-2026
 
-.PHONY: all install html pdf upload serve clean help
+.PHONY: all install html html2026 pdf upload serve clean help
 
 help:
 	@echo "make install - instalace balicku do aktivniho conda/mamba prostredi"
 	@echo "make html    - preklad webu do $(BUILD)/html"
+	@echo "make html2026 - preklad webu ve stavu tagu $(TAG2026) do $(BUILD)/html2026"
 	@echo "make pdf     - preklad PDF (scripts/Matematika.pdf)"
 	@echo "make all     - html + pdf"
 	@echo "make upload  - html a publikace na GitHub Pages (gh-pages)"
@@ -21,6 +23,15 @@ install:
 
 html:
 	cd $(SCRIPTS) && bash build.sh
+
+# Stav s tagem se naklonuje do docasneho adresare, pracovni kopie se nemeni.
+html2026:
+	rm -rf $(BUILD)/html2026
+	mkdir -p $(BUILD)
+	tmp=$$(mktemp -d) && trap 'rm -rf "$$tmp"' EXIT && \
+	git -c advice.detachedHead=false clone -q --branch $(TAG2026) . "$$tmp/matematika" && \
+	(cd "$$tmp/matematika/$(SCRIPTS)" && bash build.sh) && \
+	cp -r "$$tmp/matematika/$(BUILD)/html" $(BUILD)/html2026
 
 pdf:
 	cd $(SCRIPTS) && bash build_latex.sh
