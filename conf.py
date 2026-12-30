@@ -76,6 +76,9 @@ html_theme_options = {
     #'announcement': oznameni,
     #"collapse_navigation": True,
     "navigation_with_keys": False,
+    # Bez tohoto pydata-sphinx-theme 0.20 prida do (skryte) horni listy hledani a s nim druhou
+    # sadu tlacitek pro panely. Skripty se navazou na ni a viditelna tlacitka nefunguji.
+    "navbar_persistent": [],
 }
 html_title = 'Matematika'
 html_sidebars = {
