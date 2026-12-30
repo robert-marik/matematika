@@ -711,6 +711,41 @@ https://youtu.be/-k_roagRII0
 * Viz cvičení v prvním týdnu.
 * Derivace je možno počítat i na počítači. Je možné počítat numericky (hodnota derivace z funkčních hodnot funkce, naučíme se později) nebo analyticky (k funkčnímu předpisu funkce nalezen funkční předpis pro její derivaci s použitím pravidel pro derivování, jak to dělá člověk). Pro analytický výpočet je nutné mít k dispozici program ze skupiny CAS (Computer algebra system). Nejjednodušší je [WolframAlpha](https://www.wolframalpha.com/input?i=find+derivative+of+x%5E4%2B4x%5E3-4x%5E2-24x), který má webové rozhraní, nebo [pythonovská knihovna Sympy](https://gist.github.com/robert-marik/cf41fe54729faf7c36c82bfbc3adfe67), kterou můžete snadno začlenit do rozsáhlejšího výpočtu nebo projektu.
 
+````{prf:remark} Vzorce pro výpočet derivace
+
+Derivace základních elementárních funkcí:
+
+```{table}
+:class: vzorce
+
+|Funkce $f(x)$|Derivace $f'(x)$|
+|:---|:---|
+|$c$ (konstanta)|$0$|
+|$x^n$|$nx^{n-1}$|
+|$e^x$|$e^x$|
+|$\ln x$|$\displaystyle \frac 1x$|
+|$\sin x$|$\cos x$|
+|$\cos x$|$-\sin x$|
+```
+
+Derivace matematických operací s funkcemi:
+
+```{table}
+:class: vzorce vzorce-siroka
+
+|Operace|Pravidlo|
+|:---|:---|
+|násobek konstantou|$(cu)'=cu'$|
+|součet a rozdíl|$(u\pm v)'=u'\pm v'$|
+|součin|$(uv)'=u'v+uv'$|
+|podíl|$\displaystyle\left(\frac uv\right)'=\frac{u'v-uv'}{v^2}$|
+|složená funkce|$\bigl(u(v(x))\bigr)'=u'(v(x))\,v'(x)$|
+```
+
+Zde $c$ a $n$ jsou konstanty, $u$ a $v$ jsou funkce proměnné $x$. Vzorce platí všude, kde jsou výrazy na obou stranách definované a funkce $u$ a $v$ mají derivaci.
+
+````
+
 \iffalse
 
 ### Testové otázky s výpočtem derivace
@@ -771,10 +806,16 @@ $$\frac{\mathrm dh}{\mathrm db}=\frac{1}{2\sqrt{100^2-b^2}}\cdot(-2b)=-\frac bh,
 
 |$b$ (cm)|$h$ (cm)|$\displaystyle\frac{\mathrm dh}{\mathrm db}$|$\displaystyle\frac{\mathrm dh}{\mathrm dt}$ (cm/s)|
 |---:|---:|---:|---:|
-|60|80|−0,75|−1,5|
-|95|31,2|−3,0|−6,1|
+|$60$|$80$|$-0{,}75$|$-1{,}5$|
+|$95$|$31{,}2$|$-3{,}0$|$-6{,}1$|
 
 Záporné znaménko znamená, že deska klesá. Nohy rozevíráme pořád stejně rychle, ale nízko postavená deska klesá čtyřikrát rychleji. Derivace $\frac{\mathrm dh}{\mathrm db}$ říká, o kolik centimetrů se přibližně změní výška, posuneme-li nohu o centimetr. V nízkých polohách je tedy nastavení výšky hrubé a otvory pro aretaci tam musí být blíž u sebe.
+
+**Alternativní výpočet derivace.** Odmocnině se můžeme vyhnout. Vyjdeme přímo z Pythagorovy věty ve tvaru $$h^2=100^2-b^2$$ a obě strany derivujeme podle $b$. Výška $h$ závisí na $b$, proto $h^2$ derivujeme jako složenou funkci: derivace druhé mocniny je $2h$ a násobíme ji derivací vnitřní složky $\frac{\mathrm dh}{\mathrm db}$. Na pravé straně je derivace konstanty $100^2$ nulová. Dostáváme
+$$2h\,\frac{\mathrm dh}{\mathrm db}=-2b$$
+a po vydělení výrazem $2h$
+$$\frac{\mathrm dh}{\mathrm db}=-\frac bh,$$
+což je stejný výsledek jako v předchozím postupu. Tento postup je v něčem jednodušší, protože se vyhneme odmocnině, ale platíme za to nutností derivovat složenou funkci. 
 
 
 
@@ -810,170 +851,6 @@ Veličina $\frac{\mathrm dQ}{\mathrm dt}$ je nabíjecí proud. Ten dokážeme ur
 
 ```
 
-## Funkce více proměnných
-
-https://youtu.be/ewpboJPe-Dc
-
-Funkce má na vstupu více proměnných, na výstupu reálné číslo. Některé pojmy ztrácejí ve světě funkcí více proměnných smysl, například monotonie nebo inverzní funkce. Proměnné značíme pomocí jejich fyzikálního označení. Bez fyzikálního kontextu zpravidla používáme funkce dvou, tří, nebo $n$ proměnných v následujícím tvaru.
-
-* $f:\mathbb R^2\to\mathbb R$, $f(x,y)$ Geometricky můžeme chápat jako výšku přiřazenou bodu v rovině a výsledkem je [plocha ve 3D](https://sagecell.sagemath.org/?z=eJxNzc0OwiAQBOA7Ce-wN34CPbTxyM34HqhUm4AQQN19e1tTEy-Tb-YyL1-lIKE4m2tO0CgVGkrMvS-PGyyp5Nph69OVM87as87-EqYjuH2VB42adMAiLWo9WlpDGZBo7Gi-op8w-nOITqAwQLtpdbvntzv52IL6uxi2WaoP-CUxIw==&lang=python&interacts=eJyLjgUAARUAuQ==), nebo barvu přiřazenou bodu v rovině a výsledkem je [obarvená rovina](https://sagecell.sagemath.org/?z=eJw1iksKhDAQBfeCd-hdEmw3jtvcwrUSRZmBHlvaD-nbG_wsHlUFL6KChyOINRHVuDybbBLnY6FtVcY0bT95NvC88S7dQrxZuD-AkFjWWF-qtyJMPyLfyD4iUOhHWp8YmFj6IG_-w-LNdz2MOwFGSShb&lang=sage&interacts=eJyLjgUAARUAuQ==).
-* $f:\mathbb R^3\to\mathbb R$, $f(x,y,z)$ Geometricky můžeme chápat jako barvu přiřazenou bodu v prostoru a výsledkem je obarvený prostor.
-* $f:\mathbb R^n\to\mathbb R$, $f(x_1,x_2,\dots,x_n)$ Geometrická představa zde není možná, chápeme čistě abstraktně. 
-
-\iffalse
-
-### Myšlenka na zavedení derivace funkce více proměnných
-
-<div class='obtekat'>
-
-```{figure} termowood.jpg
-Teplotní modifikace dřeva ve VCJR v Útěchově. Jak rychle uvnitř roste teplota? Jak dlouho musíme tepelně opracovávat, aby se teplota dostatečně zvýšila v celém objemu? Zdroj: J. Dömény.
-```
-
-</div>
-
-Derivace je vhodná ke studiu fyzikálních procesů na makroskopické
-úrovni těles. Pro vyjadřování procesů jako jsou rychlost změny teploty
-tělesa nebo množství tekutiny v daném objemu jsou vhodné (obyčejné)
-derivace.
-
-Například při studiu tepelného
-pole v materiálech rozlišujeme (pomocí takzvaného Biotova čísla) na
-jednu stranu případy, kdy vedení tepla není podstatné a těleso lze
-uvažovat jako celek mající ve všech částech stejnou teplotu, a na
-druhou stranu případy, kdy je nutné pracovat s prostorovým rozložením
-tepla v tělese. Druhá varianta typicky nastává například u úloh na
-tepelnou modifikaci dřeva, kdy teplo prostupuje do vzorku a musíme být
-schopni modelovat tento proces. Teplota se mění s časem i s
-polohou. Skutečně, v jeden okamžik mohou mít různé body různou teplotu
-a proto teplota závisí na poloze. Podobně, v daném místě se teplota
-může zvyšovat i snižovat a proto teplota závisí i na čase.  Při modelování
-takového procesu již musíme znát teplotu nejen jako funkci času, ale i
-jako funkci prostorových souřadnic.  Musíme tedy být schopni pracovat
-modelem, kdy teplota, nebo obecně nějaká stavová veličina, závisí na
-více faktorech. To si vynucuje práci s funkcemi více proměnných a
-studium toho, jak se mění vzhledem k jednotlivým proměnným. To je
-přesně úkol pro diferenciální počet funkcí více proměnných a
-*parciální derivace*.
-
-Výsledkem tohoto přístupu je formulace zákonů v diferenciálním
-tvaru. Tento tvar říká, co se děje v konkrétním místě a dává lepší
-náhled na fyzikální podstatu. Tento přístup používáme, pokud není
-možný makroskopický pohled na těleso jako na jeden celek.
-
-\fi
-
-## Parciální derivace
-
-Změna funkce více proměnných může být způsobena změnou libovolné
-nezávislé proměnné. Pokud sledujeme například ve stěně měnící se
-teplotní profil, zajímá nás, jak se teplota v jednotlivých místech
-stěny mění v čase a jak se teplota mění v řezu stěnou. Zdá se býti
-rozumné oddělit obě změny a studovat každou samostatně. Buď v daném
-bodě fixovat polohu a sledovat časový vývoj v tomto bodě, nebo v daném
-čase udělat něco jako teplotní snímek a srovnávat teplotu ve vybraném
-bodě s okolními teplotami ve stejném čase. To vede k následujícímu
-přístupu, kdy u funkce více proměnných sledujeme reakci na změnu jedné
-jediné veličiny.
-
-Následující definice výše uvedenou myšlenku odděleného sledování změny funkce (závislé veličiny) jako reakce na změnu jedné jediné vstupní informace (jedné nezávislé veličiny) uvádí v život. Definice je stejná jako u derivace funkce jedné proměnné, změna je pouze v tom, že je přítomna i další proměnná.
-
-```{prf:definition} Parciální derivace
-:nonumber:
- Buď $f\colon \mathbb R^2\to\mathbb R$ funkce dvou proměnných,  $x$ a $y$, tj. $f(x,y)$. Výraz
-$$\frac{\partial f}{\partial x}:=\lim_{h\to 0}\frac{f(x+h,y)-f(x,y)}h$$ se nazývá *parciální derivace funkce $f$ podle $x$*. Podobně,
-$$\frac{\partial f}{\partial y}:=\lim_{h\to 0}\frac{f(x,y+h)-f(x,y)}h$$ je *parciální derivace funkce $f$ podle $y$*.
-```
-
-
-Podobně můžeme definovat parciální derivaci pro funkce libovolného
-konečného počtu proměnných. V těchto parciálních derivacích vlastně
-sledujeme, jak reaguje veličina $f$ na změny jenom v jedné
-proměnné. Proměnná, přes kterou se nederivuje, má vlastně roli
-parametru, nijak se nemění.
-
-## Rovnice vedení tepla  v 1D
-
-https://youtu.be/22F5frFRI60
-
-Studujme vedení tepla v jednorozměrné tyči. Teplota je funkcí dvou
-proměnných, polohy a času. Tedy $T=T(t,x).$ Parciální derivace $\frac{\partial T}{\partial t}$ udává jak rychle (například ve stupních Celsia za hodinu) roste v daném místě teplota. V různých částech tyče může být tato veličina jiná a vždy se vztahuje k danému bodu. Přirozeně se mění i v čase, například  v prostředí s konstantní teplotou postupně systém dospěje do stavu se stacionárním rozložením teploty, kdy teplota v žádném místě ani neroste ani neklesá a parciální derivace podle času je nulová. Derivace $\frac{\partial T}{\partial x}$ udává jak prudce (například ve stupních Celsia na centimetr) roste teplota ve směru osy $x$. 
-
-```{prf:remark} Poznámka
-:nonumber:
-Potřebujeme fyzikální zákony řídící vedení tepla.  Bez nich matematika
-model vedení tepla nemá jak naformulovat. Tyto zákony je potřeba matematice dodat "zvenku", z aplikované vědy. Tou je v tomto případě fyzika, jindy může být biologie nebo geologie. Jakmile jsou potřebné zákony a případně materiálové vztahy k dispozici, stává se problém čistě matematickým a fyzika přijde ke slovu při závěrečné interpretaci. Použijeme následující fyzikální fakta. 
-
-* Rozdílem teplot je způsoben tok tepla. Velikost toku tepla je úměrná
-teplotnímu rozdílu a teplo teče z místa s větší teplotou do místa s menší teplotou.
-* Teplota se zvyšuje dodáním tepla. Změna teploty je úměrná dodanému teplu.
-```
-
-manim:Heat|1tbe5YUvoqg|Rovnice vedení tepla. Animace jak se chová teplo při jednorozměrném transportu a odvození rovnice vedení tepla.
-
-\iffalse
-
-<div class='obtekat'>
-
-```{figure} domek.png
-Jednorozměrná je například úloha, kde tok v jednom směru je dominantní a toky jiným směrem zanedbatelné. Například okno nebo stěna domu. Zdroj: Cengel, Ghajar: Heat and Mass Transfer.
-```
-
-```{figure} octave.png
-Ukázka možného výstupu z rovnice vedení tepla. Vodorovně je poloha v tyči, svisle čas, barva označuje teplotu. Dole je počáteční stav, nulová teplota podél celé tyče. Po ohřátí pravého konce na 100 stupňů a udržování levého konce na nulové teplotě se postupně nastolí rovnováha s lineárním teplotním profilem (teplota rovnoměrně roste doprava). Časový průběh toho, jak se od pravého konce postupně ohřívají jednotlivé části tyče, získáme řešením rovnice vedení tepla. Teplotní profily pro jednotlivé časy získáme na vodorovných řezech v obrázku. Vývoj teploty v pevně sledovaných bodech získáme na svislých řezech.
-```
-
-</div>
-
-\fi
-
-V dalším už nastupuje matematický popis a ve vhodných chvílích vždy
-použijeme výše uvedené fyzikální zákony. Mluvíme o teple, ale jako
-mechanický model si můžeme představit proudění tekutiny (pro
-jednoduchou představu) nebo proudění vlhkosti (pro odvození rovnice
-difuze namísto rovnice vedení tepla). Budeme uvažovat libovolné místo materiálu a budeme matematicky vyjadřovat děje, které přispívají ke změně teploty.
-
-* Rychlost s jakou v daném místě roste teplota (v čase) je $$\frac{\partial T}{\partial t}$$ a měříme ji například ve stupních Celsia za minutu. Tato rychlost je úměrná rychlosti s jakou do daného místa dodáváme teplo. Proto v dalším budeme hledat rychlost dodávání tepla do daného místa a poté se sem vrátíme a dáme tuto rychlost do souvislosti s rychlostí růstu teploty.
-  * Je-li například parciální derivace $\frac{\partial T}{\partial t}$ rovna $2^{\circ}\mathrm{C}/\mathrm{min}$, znamená to, že v daném místě roste teplota v čase rychlostí dva stupně Celsia za minutu. 
-  * Pokud je parciální derivace záporná a rovna například hodnotě $-2^{\circ}\mathrm{C}/\mathrm{min}$, znamená to, že teplota v tomto místě klesá rychlostí dva stupně Celsia za minutu.
-* Rychlost s jakou v daném místě roste teplota jako funkce polohy je $\frac{\partial T}{\partial x}$ a měříme ji například ve stupních Celsia na centimetr. 
-  * Je-li například parciální derivace $\frac{\partial T}{\partial x}$ rovna $2^{\circ}\mathrm{C}/\mathrm{cm}$, znamená to, že v daném místě roste teplota ve směru osy $x$ tak, že na každém centimetru naroste o dva stupně Celsia. 
-  * Pokud je parciální derivace záporná a rovna například hodnotě $-2^{\circ}\mathrm{C}/\mathrm{cm}$, znamená to, že ve směru osy $x$ teplota klesá a na každém centimetru klesne o dva stupně Celsia.
-* Pro přepočet nerovnoměrného rozložení teploty na tok tepla nás zajímá nikoliv jak teplota v prostoru roste, ale jak klesá. Proto musíme vzít derivaci podle prostorové proměnné záporně, abychom dostali pokles teploty. Tento pokles vynásobíme konstantou, která převede spád teploty na tok tepla. Tuto konstantu označíme $k$ (nazývá se součinitel tepelné vodivosti a dodá nám ji fyzika, přesněji Fourierův zákon) a tok tepla $q$ ve směru osy $x$ je $$q=-k\frac{\partial T}{\partial x}.$$ To je veličina, která udává, kolik joulů tepla proteče průřezem za jednotku času. 
-  * Je-li $q$ rovno $7\,\mathrm{J}/\mathrm{min}$ znamená to, že průřezem proteče ve směru osy $x$ sedm joulů za minutu. 
-  * Je-li $q$ záporné a rovno $-7\,\mathrm{J}/\mathrm{min}$, znamená to, že sedm joulů za minutu proteče v daném místě proti směru osy $x$.
-* Pokud do daného místa přitéká teplo stejnou rychlostí jako odtéká, teplota se nemění a dané místo se ani neohřívá ani neochlazuje. Intenzita ochlazování je dána bilancí mezi přítokem a odtokem. Můžeme si to představit tak, že z tepla které do daného bodu přiteče, se část "oddělí" a přispěje k navýšení teploty a zbytek teče dál. Pro zjištění, kolik tepla se z toku "oddělí" a způsobí v daném místě navýšení teploty potřebujeme vědět, jak rychle v daném místě tok klesá jako funkce proměnné $x$. Nárůst určíme derivací podle $x$ a pokles z nárůstu uděláme změnou znaménka. Pokles toku tepla je tedy $$-\frac{\partial q}{\partial x}= -\frac{\partial }{\partial x}\left(-k\frac{\partial T}{\partial x}\right)= \frac{\partial }{\partial x}\left(k\frac{\partial T}{\partial x}\right).
-$$ 
-  * Například pokles $-\frac{\partial q}{\partial x}=2\,\mathrm{J}/(\mathrm{min}\,\mathrm{cm})$ toku $q=10\,\mathrm{J}/\mathrm{min}$ znamená, že o centimetr dál ve směru osy $x$ proteče průřezem směrem doprava už nikoliv deset, ale pouze osm joulů za minutu. 
-  * Stejný pokles u toku $q=-10\,\mathrm{J}/\mathrm{min}$ znamená, že v daném místě proteče směrem doleva deset joulů za minutu, ale o centimetr více vpravo je o $2$ méně, tj. $-10-2=-12$ a směrem doleva teče dvanáct joulů za minutu. 
-  * V obou případech intenzita toku klesá podél tohoto toku. Tok slábne.
-* Pokles toku vypočtený v předchozím bodě je úměrný rychlosti růstu teploty. Příslušné konstanty úměrnosti dodá fyzika a platí
-$$\frac{\partial}{\partial x}\left(k\frac{\partial T}{\partial x}\right)=\rho c\frac{\partial T}{\partial t},$$
-kde $c$ je měrná tepelná kapacita a $\rho$ je hustota. (V tomto případě je hustota vztažena ne k jednotce objemu, jak jsme zvyklí, ale k jednotce délky. Jedná se tedy o lineární hustotu, tj. v gramech na centimetr. Měrná tepelná kapacita je jako obvykle vztažena k jednotce hmotnosti.) 
-  * Například pokles $-\frac{\partial q}{\partial x}=2\,\mathrm{J}/(\mathrm{min}\,\mathrm{cm})$ toku $q=10\,\mathrm{J}/\mathrm{min}$ znamená, že o centimetr dál ve směru osy $x$ proteče průřezem směrem doprava už nikoliv deset, ale pouze osm joulů za minutu. Tedy každou minutu se v jednom centimetru délky od toku "odpojí" energie o velikosti dva jouly a ta se "uloží" do materiálu. Navenek se to projeví ohřevem, přičemž hrají roli fyzikální vlastnosti materiálu.
-* Rovnice odvozená v předchozím kroku se nazývá **rovnice vedení tepla** a dokáže modelovat například prostup tepla stěnou domu. Tato rovnice zachycuje matematicky to, jak funguje vedení tepla. 
-
-**Shrnutí.** V odvození vidíme, že rovnice vedení tepla je vlastně
-bilance toku tepla. Hodnota o kolik se v daném místě snižuje tok tepla
-udává, kolik tepla se v daném místě spotřebovalo. Tato spotřeba tepla
-se projeví zvýšením teploty v daném bodě.
-
-|Část rovnice vedení tepla|Slovní interpretace|
-|:---|:---|
-|$\color{red}\displaystyle\frac{\partial T}{\partial t}$|Rychlost s jakou roste v daném místě teplota jako funkce času.|
-|$\displaystyle\frac{\partial T}{\partial x}$|Rychlost s jakou roste v daném okamžiku teplota podél tyče.|
-|$\displaystyle-\frac{\partial T}{\partial x}$|Rychlost s jakou klesá v daném okamžiku teplota podél tyče. Záporně  vzatá rychlost růstu.|
-|$\displaystyle-k\frac{\partial T}{\partial x}$|Tok tepla. Podle Fourierova zákona je úměrný rychlosti s jakou klesá teplota.|
-|$\displaystyle\frac{\partial}{\partial x}\left(-k\frac{\partial T}{\partial x}\right)$|Rychlost s jakou roste tok tepla podél tyče.|
-|$\displaystyle-\frac{\partial}{\partial x}\left(-k\frac{\partial T}{\partial x}\right)$|Rychlost s jakou klesá tok tepla podél tyče. Toto teplo zůstává v daném místě tyče a projeví se nárůstem teploty v tomto místě.|
-|$\color{red}\displaystyle\frac{\partial}{\partial x}\left(k\frac{\partial T}{\partial x}\right)$|Upravený výraz z předchozího řádku. Rychlost s jakou klesá tok tepla podél tyče.|
-|Rovnice vedení tepla|Červené výrazy jsou si úměrné.|
-
-```{prf:remark}
-:nonumber:
-Vyřešit rovnici vedení tepla je bohužel možné jenom v poměrně speciálních případech, které jsou z praktického hlediska málo významné. Existuje však řada numerických metod jak tuto rovnici vyřešit přibližnými metodami. Tato rovnice je potom "schována" například v softwarech umožňujících vizualizovat tepelné namáhání v okolí kritických prvků staveb, jako jsou okna. Všimněte si univerzálnosti této rovnice. Stejná rovnice, jakou můžeme použít pro posouzení teplotního komfortu ve stavbě, dokáže modelovat například vliv stromu na tepelnou pohodu v městském prostředí nebo prostup tepla do dřeva při jeho tepelné modifikaci.
-```
-
 ## Shrnutí, hlavní myšlenky
 
 \iffalse
@@ -992,4 +869,3 @@ A jaká je hlavní message? Zdroj: pixabay.com
 * Jakmile ve slovním popisu procesu slyšíme slovo rychlost, znamená to, že při matematickém modelování hraje pravděpodobně důležitou roli derivace. Okamžitá rychlost je derivace. Jenom v krásných případech probíhajících konstantní rychlostí můžeme tuto rychlost počítat pomocí podílu, jak to známe u rychlosti pohybu. 
 * Naučili jsme se nebo se naučíme pomocí vzorců derivovat běžné funkce.
 * Derivace umožní předpovědět, co se stane s veličinou, která závisí na jiné veličině a tato jiná veličina se mění známou rychlostí. Ze vztahu, který dává do souvislosti hodnoty dvou veličin, můžeme určit pomocí derivací vztah, dávající do souvislosti rychlosti změn těchto veličin.
-* V případě nutnosti umíme rozšířit derivace i do světa funkcí více proměnných. Děláme to tak, že sledujeme rychlost změny způsobenou vždy změnou jenom jedné veličiny. Proto příslušné derivace nazýváme parciální. (Parciální znamená v tomto smyslu částečný.)

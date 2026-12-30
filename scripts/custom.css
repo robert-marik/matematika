@@ -131,3 +131,14 @@ div.algorithm p.admonition-title {background-color: lightyellow;}
 
 .bd-footer-content__inner {width:100%;}
 .utterances {max-width: 100%;}
+
+/* Tabulky vzorcu pro derivovani a integrovani, dve vedle sebe, na uzkem displeji pod sebou. */
+.pst-scrollable-table-container:has(table.vzorce) {display:inline-block; width:49%; vertical-align:top; margin-bottom:0.8em;}
+.pst-scrollable-table-container:has(table.vzorce-siroka) {width:100%;}
+table.vzorce {width:100%; margin:0; border-collapse:collapse; background-color:var(--pst-color-background);}
+table.vzorce th {background-color:#006131; color:white; padding:0.4em 0.8em;}
+table.vzorce td {padding:0.45em 0.8em; vertical-align:middle; border-bottom:1px solid var(--pst-color-border);}
+table.vzorce p {margin:0;}
+@media (max-width: 700px) {
+  .pst-scrollable-table-container:has(table.vzorce) {width:100%;}
+}

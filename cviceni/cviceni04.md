@@ -1,6 +1,7 @@
-# Lokální extrémy
+# Lokální extrémy, rovnice vedení tepla
 
 > * Naučíme se hledat lokální extrémy funkce
+> * Procvičíme si význam jednotlivých veličin v rovnici vedení tepla a odhadneme, jak doba prohřátí závisí na tloušťce materiálu.
 
 ## Lokální extrémy bez slovního zadání
 
@@ -305,6 +306,97 @@ _Příklad typu, jaký jsme řešili u migrace ryb, se ale ve skutečnosti
 * _Někdy je potřeba při konfrontaci s jinými pozorováními hypotézu
   poopravit, zpřesnit nebo bohužel zamítnout. To však je přirozené při
   poznávání světa._
+
+## Veličiny z rovnice vedení tepla
+
+V případech, kdy je nutno uvažovat vedení tepla (vysoké Biotovo číslo), postupujeme podle rovnice vedení tepla, kterou jsme na přednášce odvodili pro jednorozměrný případ ve tvaru
+$$\varrho c \frac{\partial T}{\partial t}=\frac{\partial}{\partial x}\Bigl(\lambda\frac{\partial T}{\partial x}\Bigr).$$  Typickým případem vedení tepla v jedné dimenzi je vedení tepla ve stěně. 
+
+Uvažujme jednorozměrnou úlohu s vedením tepla. Osa $x$ směřuje doprava, teplota v bodě $x$ a čase $t$ je $T(x,t)$ ve stupních Celsia. Tok tepla v čase $t$ a v bodě $x$ je $q(x,t)$ v joulech za sekundu. Kladný tok je ve směru osy $x$.
+Podle Fourierova zákona je $$q=-\lambda \frac{\partial T}{\partial x}.$$
+
+Budeme uvažovat jednorozměrný objekt, tyč nebo stěnu. Počáteční teplota je $0\,^{\circ}\mathrm{C}$, pravý konec udržujeme na této teplotě, levý konec ohříváme na $20\,^{\circ}\mathrm{C}$ a udržujeme na této teplotě. Ve zbytku tyče (stěny) se postupně nastolí rovnováha vlivem vedení tepla.
+
+Vyjádřete následující veličiny a určete jejich znaménko.
+
+1.  Rychlost, s jakou v daném místě a čase roste teplota jako funkce času.
+1.  Rychlost, s jakou v daném místě a čase roste teplota jako funkce polohy, tj. jak rychle  roste teplota směrem doprava.
+1.  Rychlost, s jakou klesá teplota jako funkce polohy, tj. směrem doprava.
+1.  Rychlost, se kterou roste (směrem doprava) tok tepla jako funkce polohy.
+1.  Rychlost, se kterou klesá (směrem doprava) tok tepla jako funkce polohy.
+
+_Tato úloha je jednoduchá a vlastně není na počítání, ale jenom na ujasnění si toho, co derivace vyjadřují a kdy jsou kladné a kdy záporné. To je nutné znát při zadávání modelů do numerických simulací. Výpočet za člověka udělají počítače, ale slovní interpretaci ani kontrolu, že je model relevantní a nemá popletená znaménka, za člověka nikdo neudělá. Používáme postup všeobecně přijímaný ve fyzikálních modelech. To však někdy nekoresponduje s výpočetními nástroji. Například ANSYS, nejpoužívanější program na výpočet modelů typu rovnice vedení tepla, používá pro zadání okrajových podmínek nikoliv tok ven z tělesa, ale tok dovnitř tělesa. Tedy pro fyzika a výpočtáře mají tyto podmínky opačné znaménko. Proto je potřeba vědět, co se počítá, jak se systém chová, jak se to projeví na jeho vlastnostech a potom zkontrolovat, jestli to tak vychází i ve výpočetním modelu, jestli nepočítáme něco nesmyslného._
+
+```{prf:example} Řešení
+:class: dropdown
+:nonumber:
+
+Shrneme si, co je možné očekávat během průběhu děje. U studené tyče ohřejeme levý konec a teplotu udržujeme, pravý konec udržujeme na nízké teplotě. Tyč se postupně ohřeje a pořád, během dosahování rovnováhy i po nastolení rovnováhy, bude blíž k teplému konci teplota vyšší. Směrem doprava tedy teplota bude klesat a tím směrem také poteče teplo. Po dosažení rovnováhy bude toto teplo stejné, jako energie, kterou musíme na ohřívaném konci dodávat a na ochlazovaném konci odebírat. Než však nastane rovnováha, musí se všechny části tyče prohřát na cílovou teplotu. To znamená, že při předávání tepla směrem k chladnějšímu konci musí část tepla zůstat v daném místě jako vnitřní energie a projeví se zvýšením teploty. Do dosažení rovnovážného stavu tyč vede teplo, ale každá část tyče předává dál jenom část tepla, protože další část použije na zvýšení své teploty. Proto platí, že čím více jsme napravo, tím méně tam teče tepla. 
+
+1. Rychlost, s jakou v daném místě a čase roste teplota jako funkce času, je $\frac {\partial T}{\partial t}$ a tato derivace je v každém bodě kladná, protože tyč se ohřívá. Po čase se asi ustálí rovnováha a derivace bude nulová, teplota se přestane měnit. Měříme ve stupních Celsia za sekundu.
+  $\left[\frac {\partial T}{\partial t}\right]={}^\circ\mathrm{C}\,\mathrm{s}^{-1}$
+1. Rychlost, s jakou v daném místě a čase roste teplota jako funkce polohy, tj. jak rychle roste teplota směrem doprava, je $\frac {\partial T}{\partial x}$ a tato derivace je záporná, protože vlevo je horký konec a teplota směrem doprava klesá. Měříme ve stupních Celsia na metr.
+    $\left[\frac {\partial T}{\partial x}\right]={}^\circ\mathrm{C}\,\mathrm{m}^{-1}$
+1. Rychlost, s jakou klesá teplota jako funkce polohy, tj. směrem doprava, je $-\frac {\partial T}{\partial x}$ a tato veličina je kladná, protože vlevo je horký konec a teplota směrem doprava opravdu klesá. Měříme ve stupních Celsia na metr.
+        $\left[-\frac {\partial T}{\partial x}\right]={}^\circ\mathrm{C}\,\mathrm{m}^{-1}$
+1. Rychlost, se kterou roste (směrem doprava) tok tepla jako funkce polohy, je $\frac {\partial q}{\partial x}$. Teplo teče doprava a přitom se spotřebovává, protože se ohřívá tyč. Proto tok klesá a parciální derivace je záporná.
+  Měříme v joulech za sekundu na metr.
+          $\left[\frac {\partial q}{\partial x}\right]=\mathrm{J}\,\mathrm{s}^{-1}\,\mathrm{m}^{-1}$
+1. Rychlost, se kterou klesá (směrem doprava) tok tepla jako funkce polohy, je $-\frac {\partial q}{\partial x}$ a tato veličina je kladná, což plyne z předchozího bodu a z toho, že jsme změnili znaménko. Tato veličina udává, kolik tepla za jednotku času ubude v toku na metrovém úseku tyče. Ze zákona zachování energie se toto teplo nemůže "ztratit", ale použije se na zvýšení teploty, což je právě obsahem rovnice vedení tepla. Měříme v joulech za sekundu na metr.
+            $\left[-\frac {\partial q}{\partial x}\right]=\mathrm{J}\,\mathrm{s}^{-1}\,\mathrm{m}^{-1}$ 
+
+```
+
+## Doba prohřátí desky
+
+Střed desky tloušťky $20\,\mathrm{mm}$ se v lisu prohřeje na požadovanou teplotu za $10$ minut. Desku ohříváme z obou stran a teplota povrchu je stále stejná.
+
+1. Jak dlouho se bude prohřívat deska ze stejného materiálu tloušťky $40\,\mathrm{mm}$ a jak dlouho deska tloušťky $30\,\mathrm{mm}$?
+1. Jak silná deska se prohřeje za $5$ minut?
+1. Proč není správné použít přímou úměrnost?
+
+```{prf:example} Řešení
+:class: dropdown
+:nonumber:
+
+Z přednášky víme, že doba prohřátí je úměrná druhé mocnině tloušťky, tj. $t=CL^2$, kde $C$ je konstanta.
+
+1. Pro dvojnásobnou tloušťku je doba $2^2$-krát delší, tj. $4\cdot 10=40$ minut. Pro tloušťku $30\,\mathrm{mm}$ je to $\left(\frac{30}{20}\right)^2\cdot 10=22{,}5$ minuty.
+1. Doba je poloviční, a proto se druhá mocnina tloušťky zmenší na polovinu. Tloušťka je $\frac{20}{\sqrt 2}\approx 14\,\mathrm{mm}$.
+1. Silnější deska obsahuje více materiálu, který je nutné ohřát, a navíc má teplo do středu delší cestu a teče pomaleji. Oba vlivy se násobí. Přímá úměrnost by pro desku tloušťky $40\,\mathrm{mm}$ dala jenom $20$ minut a střed by nebyl prohřátý.
+
+```
+
+## Okrajové podmínky pro rovnici vedení tepla (volitelný obsah)
+
+  K modelu stěny pomocí rovnice vedení tepla je ještě nutné přidat podmínky související s počátečním stavem (počáteční podmínky) a s chováním na okrajích (okrajové podmínky).
+
+  Nechť stěna je na intervalu $x\in[0,L]$, $x=0$ je vnitřní okraj a $x=L$ je vnější okraj. Výraz $-k\frac{\partial T}{\partial x}$ udává tok tepla ve směru osy $x$. Tok ve směru osy $x$ má kladné znaménko. Naformulujte okrajové podmínky v následujících scénářích.
+
+1.  Zvenku dokonale izolovaná stěna. Na hranici $x=L$ nedochází k toku tepla.
+1.  Vnitřní část stěny je udržovaná na konstantní teplotě $T=23^\circ \mathrm C$.
+1.  Stěna je zvenku osvětlená a zahřívaná Sluncem. Na vnější hranici je konstantní tok tepla směrem do stěny.
+1.  Stěna je zvenku ochlazována prouděním vzduchu. Tok tepla mezi stěnou a okolím je úměrný rozdílu teplot stěny a okolí.
+1.  Stěna je zevnitř ohřívána prouděním vzduchu od radiátorů. Tok tepla mezi stěnou a okolím je úměrný rozdílu teplot stěny a okolí.
+
+_Zpracováno podle Cengel: Mass and heat transfer._
+
+```{prf:example} Řešení
+:class: dropdown
+:nonumber:
+
+Je-li podmínka na teplotu, figuruje v matematické formulaci $T$ vypočtená v bodě $x=0$ nebo $x=L$ podle toho, jedná-li se o vnitřní nebo vnější část stěny. 
+$T$ je funkce polohy, tj. $T=T(x).$ Je-li podmínka na tok, figuruje v matematické formulaci tok ve tvaru $-k\frac{\partial T}{\partial x}$, opět vypočtená v jednom z krajních bodů.
+
+1.  Nulový tok pro $x=L$ znamená $-k\frac{\partial T}{\partial x}(L)=0$, což je ekvivalentní $\frac{\partial T}{\partial x}(L)=0.$
+1.  Teplota 23 stupňů pro $x=0$ znamená $T(0)=23$
+1.  $-k\frac{\partial T}{\partial x}(L)=-Q$, kde $Q$ je teplo za jednotku času dodané ze Slunce. Jedná se o výkon Slunce dopadající na stěnu vynásobený koeficientem absorpce, protože část tepelného výkonu se odráží. Záporné znaménko je proto, že teplo teče do stěny, tj. proti směru osy $x$.
+1.  $-k\frac{\partial T}{\partial x}(L)=h(T(L)-T_{\text{okolí}})$, kde $h$ je koeficient přestupu tepla.
+1.  $-k\frac{\partial T}{\partial x}(0)=h(T_{\text{místnost}}-T(0))$, kde $h$ je koeficient přestupu tepla.
+
+Všimněte si, že poslední dvě podmínky se liší znaménkem u $T$. To proto, že v jednom případě je kladný směr toku tepla do materiálu a jednou z materiálu. Pokud chceme mít popis jednotný, nebo nezávislý na zvolené souřadné soustavě, formulujeme podmínky pro tok tepla ven z materiálu. Tento tok získáme tak, že tok tepla vynásobíme skalárně s jednotkovým vektorem směřujícím ven z materiálu kolmo na jeho povrch. V tomto případě by pro tok ze stěny do místnosti bylo $k\frac{\partial T}{\partial x}(0)=h(T(0)-T_{\text{místnost}})$. Tento tok by byl záporný, protože ve skutečnosti teplo uniká z místnosti stěnou ven.
+
+```
 
 <!-- 
 %

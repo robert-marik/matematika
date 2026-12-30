@@ -78,6 +78,8 @@ Matematicky je možno chování modelu studovat i bez explicitní formulace dife
 
 ## Nondimenzionalizace a bezrozměrné veličiny
 
+Jednodušší verzi následujícího postupu jsme viděli v přednášce Derivace III, kde jsme bezrozměrnou veličinou nahradili pouze polohu a čas. Nyní přidáme i teplotu.
+
 Rovnice vedení tepla v jedné dimenzi (prostup tepla stěnou, vedení
 tepla tyčí) má tvar (viz přednáška o vektorových polích) $$\rho c \frac{\partial T}{\partial
 t}=\frac{\partial }{\partial x} \left(D\frac{\partial  T}{\partial x}\right),$$ kde $T(x,t)$ je teplota v

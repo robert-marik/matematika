@@ -15,7 +15,7 @@ Uvažujme vodorovný nosník délky $L$ zatížený svislým spojitým zatížen
 
 $$\bigl(EI\,w''(x)\bigr)''=q(x).$$ (mkp1)
 
-Součin $EI$ se nazývá *ohybová tuhost*. Modul pružnosti $E$ popisuje materiál, moment setrvačnosti průřezu $I$ jeho tvar, pro obdélník šířky $b$ a výšky $h$ je $I=\frac{bh^3}{12}$. Moment setrvačnosti roste se třetí mocninou výšky, a proto se trámy kladou na výšku (viz též příklad o nosníku maximální tuhosti v přednášce o lokálních extrémech). Výraz
+Součin $EI$ se nazývá *ohybová tuhost*. Modul pružnosti $E$ popisuje materiál, moment setrvačnosti průřezu $I$ jeho tvar, pro obdélník šířky $b$ a výšky $h$ je $I=\frac{bh^3}{12}$. Moment setrvačnosti roste se třetí mocninou výšky, a proto se trámy kladou na výšku (viz též příklad o nosníku maximální tuhosti ve druhé přednášce o derivacích). Výraz
 
 $$M(x)=-EI\,w''(x)$$
 

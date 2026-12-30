@@ -1,4 +1,4 @@
-# Derivace a další užitečné nástroje
+# Parita, parciální derivace a rovnice vedení tepla
 
 https://youtu.be/va5-0hR4tdQ
 
@@ -95,314 +95,204 @@ Třetí obrázek znázorňuje smykové napětí v rovině $xz$, tj. v rovině bo
 
 Pro zajímavost: u dřeva jako nelineárního anizotropního materiálu je nutné před výpočtem rozhodnout, na kolik elementů se během výpočtu těleso rozdělí a při výpočtu postupně zvyšovat zatížení, sledovat poměry v každém kousku tělesa a rozhodovat, kdy se dostaneme mimo platnost Hookova zákona pro deformaci a přepneme v daném místě na nelineární chování. Proto výpočet trvá cca 20 minut nebo 40 minut (podle velikosti elementů, na které se těleso rozdělí). Oproti tomu výpočet například s ocelí trvá řádově vteřiny, protože úloha je lineární, izotropní, dá se vypočítat hned konečný stav a je možné během výpočtu zmenšovat velikost elementů jenom v místech, kde to je nutné. U dřeva výpočet jedné čtvrtiny modelu výrazně pomůže, závislost doby výpočtu na složitosti dokonce není lineární. Výpočet čtvrtinového modelu trvá výrazně kratší dobu než je čtvrtina doby pro výpočet celého modelu.
 
-## Lokální extrémy
+## Funkce více proměnných
 
-https://youtu.be/E1XxOQDtto0
+https://youtu.be/ewpboJPe-Dc
 
-### Motivace: Jak najít minimum potenciálu?
+Funkce má na vstupu více proměnných, na výstupu reálné číslo. Některé pojmy ztrácejí ve světě funkcí více proměnných smysl, například monotonie nebo inverzní funkce. Proměnné značíme pomocí jejich fyzikálního označení. Bez fyzikálního kontextu zpravidla používáme funkce dvou, tří, nebo $n$ proměnných v následujícím tvaru.
+
+* $f:\mathbb R^2\to\mathbb R$, $f(x,y)$ Geometricky můžeme chápat jako výšku přiřazenou bodu v rovině a výsledkem je [plocha ve 3D](https://sagecell.sagemath.org/?z=eJxNzc0OwiAQBOA7Ce-wN34CPbTxyM34HqhUm4AQQN19e1tTEy-Tb-YyL1-lIKE4m2tO0CgVGkrMvS-PGyyp5Nph69OVM87as87-EqYjuH2VB42adMAiLWo9WlpDGZBo7Gi-op8w-nOITqAwQLtpdbvntzv52IL6uxi2WaoP-CUxIw==&lang=python&interacts=eJyLjgUAARUAuQ==), nebo barvu přiřazenou bodu v rovině a výsledkem je [obarvená rovina](https://sagecell.sagemath.org/?z=eJw1iksKhDAQBfeCd-hdEmw3jtvcwrUSRZmBHlvaD-nbG_wsHlUFL6KChyOINRHVuDybbBLnY6FtVcY0bT95NvC88S7dQrxZuD-AkFjWWF-qtyJMPyLfyD4iUOhHWp8YmFj6IG_-w-LNdz2MOwFGSShb&lang=sage&interacts=eJyLjgUAARUAuQ==).
+* $f:\mathbb R^3\to\mathbb R$, $f(x,y,z)$ Geometricky můžeme chápat jako barvu přiřazenou bodu v prostoru a výsledkem je obarvený prostor.
+* $f:\mathbb R^n\to\mathbb R$, $f(x_1,x_2,\dots,x_n)$ Geometrická představa zde není možná, chápeme čistě abstraktně. 
+
+\iffalse
+
+### Myšlenka na zavedení derivace funkce více proměnných
+
+<div class='obtekat'>
+
+```{figure} termowood.jpg
+Teplotní modifikace dřeva ve VCJR v Útěchově. Jak rychle uvnitř roste teplota? Jak dlouho musíme tepelně opracovávat, aby se teplota dostatečně zvýšila v celém objemu? Zdroj: J. Dömény.
+```
+
+</div>
+
+Derivace je vhodná ke studiu fyzikálních procesů na makroskopické
+úrovni těles. Pro vyjadřování procesů jako jsou rychlost změny teploty
+tělesa nebo množství tekutiny v daném objemu jsou vhodné (obyčejné)
+derivace.
+
+Například při studiu tepelného
+pole v materiálech rozlišujeme (pomocí takzvaného Biotova čísla) na
+jednu stranu případy, kdy vedení tepla není podstatné a těleso lze
+uvažovat jako celek mající ve všech částech stejnou teplotu, a na
+druhou stranu případy, kdy je nutné pracovat s prostorovým rozložením
+tepla v tělese. Druhá varianta typicky nastává například u úloh na
+tepelnou modifikaci dřeva, kdy teplo prostupuje do vzorku a musíme být
+schopni modelovat tento proces. Teplota se mění s časem i s
+polohou. Skutečně, v jeden okamžik mohou mít různé body různou teplotu
+a proto teplota závisí na poloze. Podobně, v daném místě se teplota
+může zvyšovat i snižovat a proto teplota závisí i na čase.  Při modelování
+takového procesu již musíme znát teplotu nejen jako funkci času, ale i
+jako funkci prostorových souřadnic.  Musíme tedy být schopni pracovat
+modelem, kdy teplota, nebo obecně nějaká stavová veličina, závisí na
+více faktorech. To si vynucuje práci s funkcemi více proměnných a
+studium toho, jak se mění vzhledem k jednotlivým proměnným. To je
+přesně úkol pro diferenciální počet funkcí více proměnných a
+*parciální derivace*.
+
+Výsledkem tohoto přístupu je formulace zákonů v diferenciálním
+tvaru. Tento tvar říká, co se děje v konkrétním místě a dává lepší
+náhled na fyzikální podstatu. Tento přístup používáme, pokud není
+možný makroskopický pohled na těleso jako na jeden celek.
+
+\fi
+
+## Parciální derivace
+
+Změna funkce více proměnných může být způsobena změnou libovolné
+nezávislé proměnné. Pokud sledujeme například ve stěně měnící se
+teplotní profil, zajímá nás, jak se teplota v jednotlivých místech
+stěny mění v čase a jak se teplota mění v řezu stěnou. Zdá se býti
+rozumné oddělit obě změny a studovat každou samostatně. Buď v daném
+bodě fixovat polohu a sledovat časový vývoj v tomto bodě, nebo v daném
+čase udělat něco jako teplotní snímek a srovnávat teplotu ve vybraném
+bodě s okolními teplotami ve stejném čase. To vede k následujícímu
+přístupu, kdy u funkce více proměnných sledujeme reakci na změnu jedné
+jediné veličiny.
+
+Následující definice výše uvedenou myšlenku odděleného sledování změny funkce (závislé veličiny) jako reakce na změnu jedné jediné vstupní informace (jedné nezávislé veličiny) uvádí v život. Definice je stejná jako u derivace funkce jedné proměnné, změna je pouze v tom, že je přítomna i další proměnná.
+
+```{prf:definition} Parciální derivace
+:nonumber:
+ Buď $f\colon \mathbb R^2\to\mathbb R$ funkce dvou proměnných,  $x$ a $y$, tj. $f(x,y)$. Výraz
+$$\frac{\partial f}{\partial x}:=\lim_{h\to 0}\frac{f(x+h,y)-f(x,y)}h$$ se nazývá *parciální derivace funkce $f$ podle $x$*. Podobně,
+$$\frac{\partial f}{\partial y}:=\lim_{h\to 0}\frac{f(x,y+h)-f(x,y)}h$$ je *parciální derivace funkce $f$ podle $y$*.
+```
+
+
+Podobně můžeme definovat parciální derivaci pro funkce libovolného
+konečného počtu proměnných. V těchto parciálních derivacích vlastně
+sledujeme, jak reaguje veličina $f$ na změny jenom v jedné
+proměnné. Proměnná, přes kterou se nederivuje, má vlastně roli
+parametru, nijak se nemění.
+
+Podobně je možné pracovat s parciálními derivacemi parciálních derivací. Například $$\frac{\partial ^2 f}{\partial x^2}:=\frac{\partial }{\partial x}\left(\frac{\partial f}{\partial x}\right)$$
+$$\frac{\partial ^2 f}{\partial y^2}:=\frac{\partial }{\partial y}\left(\frac{\partial f}{\partial y}\right)$$
+nebo 
+$$\frac{\partial ^2 f}{\partial x\partial y}:=\frac{\partial }{\partial y}\left(\frac{\partial f}{\partial x}\right).$$
+
+## Rovnice vedení tepla  v 1D
+
+https://youtu.be/22F5frFRI60
+
+Studujme vedení tepla v jednorozměrné tyči. Teplota je funkcí dvou
+proměnných, polohy a času. Tedy $T=T(t,x).$ Parciální derivace $\frac{\partial T}{\partial t}$ udává jak rychle (například ve stupních Celsia za hodinu) roste v daném místě teplota. V různých částech tyče může být tato veličina jiná a vždy se vztahuje k danému bodu. Přirozeně se mění i v čase, například  v prostředí s konstantní teplotou postupně systém dospěje do stavu se stacionárním rozložením teploty, kdy teplota v žádném místě ani neroste ani neklesá a parciální derivace podle času je nulová. Derivace $\frac{\partial T}{\partial x}$ udává jak prudce (například ve stupních Celsia na centimetr) roste teplota ve směru osy $x$. 
+
+```{prf:remark} Poznámka
+:nonumber:
+Potřebujeme fyzikální zákony řídící vedení tepla.  Bez nich matematika
+model vedení tepla nemá jak naformulovat. Tyto zákony je potřeba matematice dodat "zvenku", z aplikované vědy. Tou je v tomto případě fyzika, jindy může být biologie nebo geologie. Jakmile jsou potřebné zákony a případně materiálové vztahy k dispozici, stává se problém čistě matematickým a fyzika přijde ke slovu při závěrečné interpretaci. Použijeme následující fyzikální fakta. 
+
+* Rozdílem teplot je způsoben tok tepla. Velikost toku tepla je úměrná
+teplotnímu rozdílu a teplo teče z místa s větší teplotou do místa s menší teplotou.
+* Teplota se zvyšuje dodáním tepla. Změna teploty je úměrná dodanému teplu.
+```
+
+### Odvození rovnice vedení tepla
+
+manim:Heat|1tbe5YUvoqg|Rovnice vedení tepla. Animace jak se chová teplo při jednorozměrném transportu a odvození rovnice vedení tepla.
 
 \iffalse
 
 <div class='obtekat'>
 
-```{figure} taylor.png
-Znalost minima potenciální energie je často zásadní pro nalezení stabilní konfigurace systému. Od molekul po soustavy těles. Musíme mít univerzální postup, jak tato minima hledat.
+```{figure} domek.png
+Jednorozměrná je například úloha, kde tok v jednom směru je dominantní a toky jiným směrem zanedbatelné. Například okno nebo stěna domu. Zdroj: Cengel, Ghajar: Heat and Mass Transfer.
+```
+
+```{figure} octave.png
+Ukázka možného výstupu z rovnice vedení tepla. Vodorovně je poloha v tyči, svisle čas, barva označuje teplotu. Dole je počáteční stav, nulová teplota podél celé tyče. Po ohřátí pravého konce na 100 stupňů a udržování levého konce na nulové teplotě se postupně nastolí rovnováha s lineárním teplotním profilem (teplota rovnoměrně roste doprava). Časový průběh toho, jak se od pravého konce postupně ohřívají jednotlivé části tyče, získáme řešením rovnice vedení tepla. Teplotní profily pro jednotlivé časy získáme na vodorovných řezech v obrázku. Vývoj teploty v pevně sledovaných bodech získáme na svislých řezech.
 ```
 
 </div>
 
 \fi
 
-V příkladě s aproximací potenciálu pomocí Taylorova polynomu se nám
-povedlo potenciál aproximovat pomocí kvadratické funkce v okolí
-vrcholu paraboly. To je častá úloha, protože systémy s potenciální
-energií se často nacházejí ve stavu blízkém minimu této
-energie. Otázka je, jak toto minimum najít. Budeme řešit poněkud
-obecnější úlohu, jak hledat nejenom minimální hodnotu, ale i maximální
-hodnotu. Zaměříme se na minima a maxima, která jsou lokální (s funkcí pracujeme
-pouze na určitém intervalu, třeba i krátkém). 
+V dalším už nastupuje matematický popis a ve vhodných chvílích vždy
+použijeme výše uvedené fyzikální zákony. Mluvíme o teple, ale jako
+mechanický model si můžeme představit proudění tekutiny (pro
+jednoduchou představu) nebo proudění vlhkosti (pro odvození rovnice
+difuze namísto rovnice vedení tepla). Budeme uvažovat libovolné místo materiálu a budeme matematicky vyjadřovat děje, které přispívají ke změně teploty.
 
-### Lokální extrémy spojitých funkcí
+* Rychlost s jakou v daném místě roste teplota (v čase) je $$\frac{\partial T}{\partial t}$$ a měříme ji například ve stupních Celsia za minutu. Tato rychlost je úměrná rychlosti s jakou do daného místa dodáváme teplo. Proto v dalším budeme hledat rychlost dodávání tepla do daného místa a poté se sem vrátíme a dáme tuto rychlost do souvislosti s rychlostí růstu teploty.
+  * Je-li například parciální derivace $\frac{\partial T}{\partial t}$ rovna $2^{\circ}\mathrm{C}/\mathrm{min}$, znamená to, že v daném místě roste teplota v čase rychlostí dva stupně Celsia za minutu. 
+  * Pokud je parciální derivace záporná a rovna například hodnotě $-2^{\circ}\mathrm{C}/\mathrm{min}$, znamená to, že teplota v tomto místě klesá rychlostí dva stupně Celsia za minutu.
+* Rychlost s jakou v daném místě roste teplota jako funkce polohy je $\frac{\partial T}{\partial x}$ a měříme ji například ve stupních Celsia na centimetr. 
+  * Je-li například parciální derivace $\frac{\partial T}{\partial x}$ rovna $2^{\circ}\mathrm{C}/\mathrm{cm}$, znamená to, že v daném místě roste teplota ve směru osy $x$ tak, že na každém centimetru naroste o dva stupně Celsia. 
+  * Pokud je parciální derivace záporná a rovna například hodnotě $-2^{\circ}\mathrm{C}/\mathrm{cm}$, znamená to, že ve směru osy $x$ teplota klesá a na každém centimetru klesne o dva stupně Celsia.
+* Pro přepočet nerovnoměrného rozložení teploty na tok tepla nás zajímá nikoliv jak teplota v prostoru roste, ale jak klesá. Proto musíme vzít derivaci podle prostorové proměnné záporně, abychom dostali pokles teploty. Tento pokles vynásobíme konstantou, která převede spád teploty na tok tepla. Tuto konstantu označíme $k$ (nazývá se součinitel tepelné vodivosti a dodá nám ji fyzika, přesněji Fourierův zákon) a tok tepla $q$ ve směru osy $x$ je $$q=-k\frac{\partial T}{\partial x}.$$ To je veličina, která udává, kolik joulů tepla proteče průřezem za jednotku času. 
+  * Je-li $q$ rovno $7\,\mathrm{J}/\mathrm{min}$ znamená to, že průřezem proteče ve směru osy $x$ sedm joulů za minutu. 
+  * Je-li $q$ záporné a rovno $-7\,\mathrm{J}/\mathrm{min}$, znamená to, že sedm joulů za minutu proteče v daném místě proti směru osy $x$.
+* Pokud do daného místa přitéká teplo stejnou rychlostí jako odtéká, teplota se nemění a dané místo se ani neohřívá ani neochlazuje. Intenzita ochlazování je dána bilancí mezi přítokem a odtokem. Můžeme si to představit tak, že z tepla které do daného bodu přiteče, se část "oddělí" a přispěje k navýšení teploty a zbytek teče dál. Pro zjištění, kolik tepla se z toku "oddělí" a způsobí v daném místě navýšení teploty potřebujeme vědět, jak rychle v daném místě tok klesá jako funkce proměnné $x$. Nárůst určíme derivací podle $x$ a pokles z nárůstu uděláme změnou znaménka. Pokles toku tepla je tedy $$-\frac{\partial q}{\partial x}= -\frac{\partial }{\partial x}\left(-k\frac{\partial T}{\partial x}\right)= \frac{\partial }{\partial x}\left(k\frac{\partial T}{\partial x}\right).
+$$ 
+  * Například pokles $-\frac{\partial q}{\partial x}=2\,\mathrm{J}/(\mathrm{min}\,\mathrm{cm})$ toku $q=10\,\mathrm{J}/\mathrm{min}$ znamená, že o centimetr dál ve směru osy $x$ proteče průřezem směrem doprava už nikoliv deset, ale pouze osm joulů za minutu. 
+  * Stejný pokles u toku $q=-10\,\mathrm{J}/\mathrm{min}$ znamená, že v daném místě proteče směrem doleva deset joulů za minutu, ale o centimetr více vpravo je o $2$ méně, tj. $-10-2=-12$ a směrem doleva teče dvanáct joulů za minutu. 
+  * V obou případech intenzita toku klesá podél tohoto toku. Tok slábne.
+* Pokles toku vypočtený v předchozím bodě je úměrný rychlosti růstu teploty. Příslušné konstanty úměrnosti dodá fyzika a platí
+$$\frac{\partial}{\partial x}\left(k\frac{\partial T}{\partial x}\right)=\rho c\frac{\partial T}{\partial t},$$
+kde $c$ je měrná tepelná kapacita a $\rho$ je hustota. (V tomto případě je hustota vztažena ne k jednotce objemu, jak jsme zvyklí, ale k jednotce délky. Jedná se tedy o lineární hustotu, tj. v gramech na centimetr. Měrná tepelná kapacita je jako obvykle vztažena k jednotce hmotnosti.) 
+  * Například pokles $-\frac{\partial q}{\partial x}=2\,\mathrm{J}/(\mathrm{min}\,\mathrm{cm})$ toku $q=10\,\mathrm{J}/\mathrm{min}$ znamená, že o centimetr dál ve směru osy $x$ proteče průřezem směrem doprava už nikoliv deset, ale pouze osm joulů za minutu. Tedy každou minutu se v jednom centimetru délky od toku "odpojí" energie o velikosti dva jouly a ta se "uloží" do materiálu. Navenek se to projeví ohřevem, přičemž hrají roli fyzikální vlastnosti materiálu.
+* Rovnice odvozená v předchozím kroku se nazývá **rovnice vedení tepla** a dokáže modelovat například prostup tepla stěnou domu. Tato rovnice zachycuje matematicky to, jak funguje vedení tepla. 
 
-Následující definice si všímají bodů které mají tu vlastnost, že v okolí není možné najít body buď s vyšší funkční hodnotou (potom se jedná o lokální maximum, nikde v okolí mi funkce neukáže více) nebo s nižší funkční hodnotou (analogicky, lokální minimum).
+**Shrnutí.** V odvození vidíme, že rovnice vedení tepla je vlastně
+bilance toku tepla. Hodnota o kolik se v daném místě snižuje tok tepla
+udává, kolik tepla se v daném místě spotřebovalo. Tato spotřeba tepla
+se projeví zvýšením teploty v daném bodě.
 
-```{prf:definition} Lokální extrémy
+|Část rovnice vedení tepla|Slovní interpretace|
+|:---|:---|
+|$\color{red}\displaystyle\frac{\partial T}{\partial t}$|Rychlost s jakou roste v daném místě teplota jako funkce času.|
+|$\displaystyle\frac{\partial T}{\partial x}$|Rychlost s jakou roste v daném okamžiku teplota podél tyče.|
+|$\displaystyle-\frac{\partial T}{\partial x}$|Rychlost s jakou klesá v daném okamžiku teplota podél tyče. Záporně  vzatá rychlost růstu.|
+|$\displaystyle-k\frac{\partial T}{\partial x}$|Tok tepla. Podle Fourierova zákona je úměrný rychlosti s jakou klesá teplota.|
+|$\displaystyle\frac{\partial}{\partial x}\left(-k\frac{\partial T}{\partial x}\right)$|Rychlost s jakou roste tok tepla podél tyče.|
+|$\displaystyle-\frac{\partial}{\partial x}\left(-k\frac{\partial T}{\partial x}\right)$|Rychlost s jakou klesá tok tepla podél tyče. Toto teplo zůstává v daném místě tyče a projeví se nárůstem teploty v tomto místě.|
+|$\color{red}\displaystyle\frac{\partial}{\partial x}\left(k\frac{\partial T}{\partial x}\right)$|Upravený výraz z předchozího řádku. Rychlost s jakou klesá tok tepla podél tyče.|
+|Rovnice vedení tepla|Červené výrazy jsou si úměrné.|
+
+```{prf:remark}
 :nonumber:
-Nechť $f\colon \mathbb R\to\mathbb R$.
-
-* Řekneme, že $f$ má v bodě $x_0$ *lokální maximum*, pokud platí $$f(x)\leq f(x_0)$$ pro všechna $x$ z nějakého okolí bodu $x_0$.
-* Řekneme, že $f$ má v bodě $x_0$ *lokální minimum*, pokud platí $$f(x)\geq f(x_0)$$ pro všechna $x$ z nějakého okolí bodu $x_0$.
-* Řekneme, že $f$ má v bodě $x_0$ *lokální extrém*, pokud v tomto bodě má buď lokální maximum nebo lokální minimum.
+Vyřešit rovnici vedení tepla je bohužel možné jenom v poměrně speciálních případech, které jsou z praktického hlediska málo významné. Existuje však řada numerických metod jak tuto rovnici vyřešit přibližnými metodami. Tato rovnice je potom "schována" například v softwarech umožňujících vizualizovat tepelné namáhání v okolí kritických prvků staveb, jako jsou okna. Všimněte si univerzálnosti této rovnice. Stejná rovnice, jakou můžeme použít pro posouzení teplotního komfortu ve stavbě, dokáže modelovat například vliv stromu na tepelnou pohodu v městském prostředí nebo prostup tepla do dřeva při jeho tepelné modifikaci.
 ```
 
+### Jak dlouho se deska prohřívá
 
-Přímo z definice lokálních extrémů a rostoucí a klesající funkce plyne, že funkce nemůže mít lokální extrém v bodě, kde je rostoucí nebo kde je klesající. Tuto skutečnost vyjadřuje pomocí derivací následující věta.
+Rovnici vedení tepla umíme použít i bez řešení. Odhadneme, jak doba prohřátí závisí na tloušťce desky.
 
-```{prf:theorem} Fermatova věta o lokálním extrému, nutná podmínka pro lokální extrém
-:nonumber:
-Má-li funkce $f$ v bodě $x_0$ lokální extrém, potom je derivace funkce $f$ v bodě $x_0$ nulová, nebo neexistuje. 
-```
+Uvažujme desku tloušťky $L$ z homogenního materiálu s konstantní tepelnou vodivostí $k$. Konstantu můžeme vytknout před derivaci a po vydělení $\rho c$ má rovnice tvar
+$$\frac{\partial T}{\partial t}=\alpha\frac{\partial^2T}{\partial x^2},\qquad \alpha=\frac{k}{\rho c}.$$
+Veličina $\alpha$ se nazývá *součinitel teplotní vodivosti* a má jednotku $\mathrm m^2/\mathrm s$. 
 
-Předchozí věta představuje *nutnou podmínku* pro lokální extrém. V bodě kde není splněna (tj. pokud je derivace v tomto bodě kladná nebo záporná) extrém nemůže nastat. Tím je eliminováno obrovské množství bodů z definičního oboru funkce. V prakticky využitelných případech nám po této eliminaci často zůstane jenom jediný bod, podobně jako v následující úloze. 
+Polohu budeme měřit v násobcích tloušťky, $X=\frac xL$. Povrchy každé desky, tenké i silné, jsou potom v bodech $X=0$ a $X=1$ a střed v bodě $X=\frac12$. Podle pravidla pro derivaci složené funkce je
+$$\frac{\partial T}{\partial x}=\frac1L\frac{\partial T}{\partial X},\qquad \frac{\partial^2T}{\partial x^2}=\frac1{L^2}\frac{\partial^2T}{\partial X^2}.$$
+Po dosazení a vynásobení $\frac{L^2}{\alpha}$ dostáváme
+$$\frac{L^2}{\alpha}\frac{\partial T}{\partial t}=\frac{\partial^2T}{\partial X^2}.$$
+Zbylé konstanty odstraníme volbou jednotky času. Zavedeme $\tau=\frac{\alpha t}{L^2}$ a rovnice má tvar
+$$\frac{\partial T}{\partial \tau}=\frac{\partial^2T}{\partial X^2}.$$
+Veličiny $X$ a $\tau$ nemají fyzikální jednotku. Postup se nazývá *nondimenzionalizace*, $\tau$ je *bezrozměrný čas* neboli *Fourierovo číslo*. Zobecnění tohoto postupu uvidíme v následující části o Buckinghamově $\Pi$-teorému.
 
-### Příklad: Nosník maximální tuhosti
+V nové rovnici není ani tloušťka, ani materiál. Mají-li dvě desky stejnou počáteční teplotu a stejnou teplotu povrchů, mají ve stejném bezrozměrném čase stejné rozložení teploty. Skutečný čas je
+$$t=\tau\,\frac{L^2}{\alpha},$$
+doba prohřátí tedy roste s *druhou mocninou* tloušťky.
 
-\iffalse
+**Příklad (dvojnásobná tloušťka).** Deska tloušťky $2L$ ze stejného materiálu potřebuje čas
+$$\tau\,\frac{(2L)^2}{\alpha}=4\,\tau\,\frac{L^2}{\alpha}.$$
+**Dvojnásobně široká deska se uvnitř prohřívá čtyřikrát pomaleji.** Názorně: teplo má do středu dvakrát delší cestu a při stejném rozdílu teplot je spád teploty poloviční, takže teče dvakrát pomaleji. Navíc musí ohřát dvakrát více materiálu.
 
-<div class='obtekat'>
+**Příklad (dřevo).** Pro dřevo s $k=0{,}12\,\mathrm{W/(m\,K)}$, $\rho=450\,\mathrm{kg/m^3}$ a $c=1600\,\mathrm{J/(kg\,K)}$ je $\alpha\approx1{,}7\cdot10^{-7}\,\mathrm{m^2/s}$. Z řešení rovnice plyne, že teplota uprostřed urazí $90\,\%$ cesty k teplotě povrchu při $\tau\approx0{,}26$. U desky tloušťky $20\,\mathrm{mm}$ je to asi $10$ minut, u desky tloušťky $40\,\mathrm{mm}$ asi $41$ minut.
 
-```{figure} vyrezavani_tramu.jpg
-Ukázka zpracování kulatiny na trám ve VCJR v Útěchově. Zdroj: J. Dömény.
-```
-
-```{figure} hewing.jpg
-Ukázka zpracování kulatiny na trám sekerou. Zdroj: https://www.bladeforums.com
-```
-
-```{figure} nosnik.png
-K problému vyřezání co nejtužšího nosníku. Budeme předpokládat krásný kmen, dokonalý válec bez vad, které by nás limitovaly při plánování, jak má výsledný trám vypadat.
-```
-
-</div>
-
-\fi
-
-**Příklad.** Z kulatiny o průměru $d$ chceme získat nosník
-obdélníkového průřezu, který se při zatížení co nejméně prohýbá. Z
-fyzikálních úvah víme, že musí být maximální součin $wh^3$, kde $w$
-je šířka a $h$ výška nosníku.
-
-*Trik 1: Budeme měřit jednotky v násobcích průměru.* Proto je
-$d=1$. Můžeme tedy bez újmy na obecnosti předpokládat, že kulatina má
-jednotkový průměr.
-
-Z Pythagorovy věty (nakreslete si průřez, tj. obdélník vepsaný do
-kružnice) plyne $w=\sqrt{1-h^2}$ a snažíme se tedy řešit úlohu
-$$wh^3=h^3 \sqrt{1-h^2}\to \mathrm{MAX},$$
-která má fyzikální smysl na intervalu $(0,1)$.
-
-*Trik 2: Protože uvažujeme jenom 
-kladné délky, je funkce kladná a bude maximální tam, kde bude
-maximální její druhá mocnina.* Je tedy možné studovat ekvivalentní
-úlohu
-$$(wh^3)^2=h^6(1-h^2)=h^6-h^8\to \mathrm{MAX}$$
-na intervalu $(0,1)$. Výhoda je zřejmá: místo součinu dvou
-funkcí, z nichž jedna je navíc složená, studujeme dvoučlenný
-polynom. Pro funkci $$f(h)=h^6-h^8$$ dostáváme
-$$ \frac{\mathrm df}{\mathrm dh}=6h^5-8h^7=2h^5(3-4h^2).$$
-Tato derivace je nulová pro 
-$$h^2=\frac 34$$
-tj. $$h=\frac{\sqrt 3}2.$$ Pro tuto výšku bude mít nosník maximální
-hodnotu tuhosti. Šířka nosníku bude
-$$w=\sqrt{1-h^2}=\sqrt{1-\frac 34}=\sqrt{\frac 14}=\frac 12.$$
-Poměr výšky a šířky u nosníku maximální tuhosti tedy bude $\sqrt{3}:1$
-a šířka bude rovna polovině průměru.
-
-\iffalse
-
-* [Online výpočet.](https://gist.github.com/robert-marik/17c21c17330d7e30b0ffc4ec74eae0e0) 
-
-\fi
-
-## Postačující podmínka pro lokální extrém
-
-https://youtu.be/W7Kf-waoHQE
-
-Pokud řešíme úlohu s praktickým zadáním, je z povahy úlohy často
-zřejmé, že lokální extrém požadovaného typu existuje a často to bývá
-jediný bod, kde je derivace nulová. V takovém případě pro identifikaci
-lokálního extrému stačí nutná podmínka. Pokud bodů vyhovujících nutné
-podmínce máme více, nebo pokud je situace méně zřetelná, můžeme
-existenci lokálního extrému posoudit pomocí následující věty. Ta
-představuje *dostatečnou (postačující) podmínku* pro lokální
-extrém. Stačí aby tato podmínka byla splněna a můžeme s jistotou
-usoudit, že v bodě je extrém a jaký.
-
-```{prf:theorem} Postačující podmínka pro lokální extrémy
-:nonumber:
- Je-li $f$ spojitá v bodě $x_0$ a mění-li se v bodě $x_0$ funkce $f$ z rostoucí na klesající, má funkce $f$ v bodě $x_0$ lokální maximum. Analogicky, lokální minimum nastává při změně z klesající na rostoucí.
-```
-
-
-Podle této věty jsou intervaly monotonie zásadní informací pro
-nalezení lokálních extrémů. Vzhledem k souvislosti monotonie s
-derivací je tedy nutné se věnovat nalezení intervalů, kde má funkce
-kladnou derivaci a intervalů, kde má funkce zápornou derivaci.
-
-### Bolzanova věta
-
-<div class='obtekat'>
-
-```{figure} bolzano.png
-Bolzanova věta je jedna z těch, které člověka nepřekvapí. Pokud se má funkce spojitě přehoupnout z jedné strany osy na druhou, musí tuto osu někde protnout.
-```
-
-</div>
-
-Pro nalezení intervalů, kde je výraz závislý na jedné proměnné kladný
-a kde záporný je vynikajícím nástrojem Bolzanova věta představená v
-následujících odstavcích. Hodí se například pro nalezení intervalů,
-kde má funkce kladnou a kde zápornou derivaci, což využijeme při
-nalezení intervalů, kde je funkce rostoucí a kde klesající.
-
-Bolzanova věta je poměrně názorné tvrzení. Hlavním přínosem pražského
-matematika Bernarda Bolzana bylo, že si uvědomil, že toto tvrzení není
-snadným důsledkem definice spojitosti a že přes názornost tohoto
-tvrzení je nutno podat jeho přesný důkaz, který rozhodně není
-jednoduchý. Jiná, zdánlivě nevinná tvrzení, však pravdivá být
-nemusí. Zde se nabízí souvislost se spojitostí funkce a nakreslitelností jedním tahem. Bolzano například našel funkci, která je spojitá, ale její
-graf je tak komplikovaný, že se nedá nakreslit.
-
-Podmínka $f(a)f(b)<0$ v následující větě znamená, že funkční hodnoty
-funkce $f$ v bodech $a$ a $b$ se liší znaménkem.
-
-```{prf:theorem} Bolzanova věta
-:nonumber:
- Nechť $f$ je spojitá funkce na intervalu $[a,b]$ a $f(a)f(b)<0$. Potom existuje $c$ na intervalu $(a,b)$ takové, že platí $f(c)=0.$
-```
-
-
-**Důsledek.**
-
-* Na intervalu, kde je funkce spojitá a různá od nuly, se zachovává
-znaménko funkce, tj. funkce je zde buď pořád kladná nebo pořád
-záporná. Mezi oběma variantami se můžeme rozhodnout testováním
-znaménka funkce v jednom libovolném bodě intervalu.
-* Na intervalu, kde má funkce spojitou a od nuly různou derivaci, se
-zachovává monotonie funkce, tj. funkce je zde buď pořád rostoucí nebo
-pořád klesající. Mezi oběma variantami se můžeme rozhodnout testováním
-monotonie (tj. znaménka derivace) v jednom libovolném bodě intervalu.
-
-**Poznámka.** Lokální extrém nastává tam, kde je funkce spojitá a kde
-se mění monotonie. Nenastává tam, kde se monotonie spojité funkce
-nemění. Přirozeně nenastává ani tam, kde funkce není definována.
-
-**Příklad.** Najděte lokální extrém funkce $y=\frac x{x^2+1}$. Derivace je $y'=\frac{(1+x)(1-x)}{(x^2+1)^2}$. 
-
-**Příklad.** Najděte lokální extrém funkce $y=\frac{x^3}{x+2}$. Derivace je $y'=\frac{2(x+3)x^2}{(x+2)^2}$.
-
-
-````{prf:algorithm} Příklad: kritická tloušťka izolace trubky
-:class: dropdown
-
-```{rubric} Příklad: kritická tloušťka izolace trubky
-:heading-level: 3
-```
-
-\iffalse
-
-<div class='obtekat'>
-
-```{figure} kotelna_trubky.jpg
-Na rozdíl od tepelné izolace rovné stěny, u trubek neplatí za každé situace že více izolace vede k menším ztrátám. Zdroj: pixabay.com
-```
-
-```{figure} izolovane_draty.jpg
-Elektrikáři vidí problém tepla poněkud jinak, než topenáři. Potřebují se tepla naopak zbavovat. Zdroj: pixabay.com
-```
-
-</div>
-
-\fi
-
-Následující příklad je poněkud překvapivý. Představme si, že
-potřebujeme obalit horkou trubku izolací, abychom snížili tepelné
-ztráty. Izolace se zahřeje od trubky a vyzařuje teplo do
-okolí. Vyzářené teplo je úměrné rozdílu teploty povrchu izolace a
-teploty vnějšího okolí a také plošnému obsahu povrchu izolace (větší
-plocha více vyzáří). Roli hraje i kvalita povrchu, to je skryto v
-příslušné konstantě úměrnosti. S daným materiálem potřebujeme tedy u
-izolace dosáhnout toho, aby její teplota a povrch byly co
-nejmenší. Teplotu snížíme, pokud uděláme izolaci silnější, to ovšem
-zvýší její povrch. A z většího povrchu se vyzáří více tepla. Přidávání
-izolace by tedy mohlo být kontraproduktivní. Zdá se to být proti
-logice, ale logika nás někdy může zavést na scestí a stojí za to jev
-prozkoumat.
-
-Nejprve ukážeme, že přidávání izolace opravdu může zvýšit tepelné
-ztráty, ale potom se uklidníme tím, že v praktickém životě, například
-při izolování topenářských trubek, tento problém nemáme. Potřebujeme
-dva vzorce, které dodá fyzika, poté již budeme pracovat čistě
-matematicky.
-
-Teplo $Q$, které projde za jednotku času při ustáleném vedení tepla povrchem trubky délky $L$ o vnitřním poloměru $r$, vnějším poloměru $R$ je dáno vztahem 
-
-$$\frac Q{2\pi Lk} \ln \frac{R}{r}=T_1-T_2,$$(3.1) 
-
-kde $T_1$ je teplota uvnitř, $T_2$ teplota na vnějším okraji a $k$ je tepelná vodivost materiálu. Tento vzorec odvodíme později v přednášce o integrálu. 
-
-Teplo $Q$, které za jednotku času předá plocha trubky o poloměru $R$ a teplotě $T_2$ do okolí o teplotě $T_\infty$ (přestup tepla prouděním), vztažené na jednotku povrchu trubky, je přímo úměrné rozdílu teplot, tj. platí $$\frac{Q}{2\pi  R L}=h (T_2-T_\infty).$$ Odsud
-
-$$\frac Q{h 2\pi RL}= T_2-T_\infty.$$ (3.2)
-
-Sečtením {eq}`3.1` a {eq}`3.2` dostaneme 
-$$ \frac{Q}{2\pi L}\left(\frac 1k \ln \frac{R}{r}+\frac 1{h R}\right) = T_1-T_\infty.$$
-Tento vzorec popisuje tepelné ztráty při izolaci trubky o vnitřním poloměru $r$ a teplotě $T_1$ izolací o vnějším poloměru $R$ ve vnější teplotě $T_\infty$. Parametry izolace jsou tepelná vodivost $k$ a součinitel přestupu tepla $h$. Budeme sledovat, jak se chová veličina $Q$ (tepelné ztráty) jako funkce proměnné $R$. 
-$$Q(R)=2\pi L\frac {T_1-T_\infty}{\frac 1k \ln \frac{R}{r}+\frac 1{h R}}$$
-Pokud chceme minimalizovat tepelné ztráty $Q$, musíme maximalizovat jmenovatel
-$$f(R)=\frac 1k \ln \frac{R}{r}+\frac 1{h R}=\frac 1k \ln R -\frac 1k \ln r+\frac 1{h} R^{-1}.$$
-Ostatní veličiny jsou totiž konstantní. 
-Platí 
-$$\frac {\mathrm d f}{\mathrm dR}=\frac 1k \frac 1R+\frac 1h (-1)R^{-2} =\frac {Rh-k}{khR^2}.$$
-Derivace je nulová pro $$R=\frac kh$$ a v okolí tohoto bodu mění
-znaménko ze záporného na kladné. Proto má funkce $f(R)$ v tomto bodě
-minimum. To odpovídá maximu funkce $Q$. Hodnota $R=\frac kh$ tedy
-odpovídá maximu funkce tepelných ztrát $Q$. Pro menší poloměr izolace
-přidávání další izolace paradoxně zvyšuje tepelné ztráty. Nazývá se *kritický poloměr izolace*.
-
-[Online graf funkce](https://sagecell.sagemath.org/?z=eJw1jkuOgzAQRPdI3KGlLGIzngDZc4JkM4h91CGOaOzYlmMswemnmc-upH6vqg8w6KCt07CliGmFEAlo89ZndAQpLnezwozGw3NxZtSQnZ7fNHkIDL10XH5wHPWpLA5wyWgpYaLMdmBbTwoccqux-ICkg_UJYdbAqnYIma9vfx9pnCD67UF2gb3ol1z_P0DwxlvijbIYbq0abuSeae1a1ZRFVFcObVkYNXXnPWSM4tgfZVl8iV525ypQda0Em59_pqxFW5vKOtHXUX60tZiqXrKwz4rdUqJXzYnrGqnWF7mukd96J18r&lang=sage&interacts=eJyLjgUAARUAuQ==)
-
-
-Při použití běžných materiálů pro izolaci vodovodních a topenářských
-trubek je kritický poloměr tak malý, že při praktické realizaci s
-ním nemusíme pracovat a materiál se chová dle očekávání, tj. více
-izolace znamená menší ztráty.
-
-Inženýr, který má navrhnout izolaci elektrického vodiče ovšem vidí
-problém trochu jinak. Potřebuje naopak tepelné ztráty maximalizovat
-aby se vodič zbavoval tepla vytvořeného průchodem elektrického
-proudu. Proto by izolace neměla překročit kritický poloměr.
-
-````
-
-## Odbočka: triky pro práci s funkcemi 1
-
-1. Vhodnou volbou jednotek dokážeme eliminovat některé
-parametry. Přesněji, vhodnou volbou jednotek dokážeme některým
-parametrům dát konkrétní numerickou hodnotu. Vyšetřovaná funkce je
-potom často jednodušší. Viděli jsme v příkladě s vytesáním nosníku maximální tuhosti z kulatiny. 
-1. Je-li $g$ rostoucí, potom z definice rostoucí funkce plynou ekvivalence
-$$
-\begin{gathered}
-  f(x)\leq f(x_0) \iff   g(f(x))\leq g(f(x_0)),\\
-    f(x)\geq f(x_0) \iff   g(f(x))\geq g(f(x_0))
-\end{gathered}
-$$
-a proto funkce $f(x)$ a $g(f(x))$ mají lokální extrémy ve stejných
-bodech. Toho je možné využít, pokud vidíme, že při vhodné volbě funkce
-$g$ by byla funkce $g(f(x))$ vhodnější pro hledání lokálních
-extrémů. Viděli jsme v příkladě s vytesáním nosníku maximální tuhosti z kulatiny. 
-1. Podobně jako v předchozím bodě je možné uvažovat i klesající funkce
-$g$. Ale protože klesající funkce obrací směr nerovností, mění se
-lokální maximum na lokální minimum a naopak. 
-$$
-\begin{gathered}
-  f(x)\leq f(x_0) \iff   g(f(x))\geq g(f(x_0)),\\
-    f(x)\geq f(x_0) \iff   g(f(x))\leq g(f(x_0))
-\end{gathered}
-$$
-Viděli jsme v příkladě s
-tepelnými ztrátami tepelně izolovaných trubek. Zde jsme využili toho,
-že zúžení funkce $\frac 1x$ na kladná čísla je klesající.
-
-<!--
-
-Dva útvary jsou podobné, jestli jeden vznikne z druhého zvětšením všech délek na jejich $k$-násobek. Pro $k$-krát zvětšený útvar platí, že všechny jeho rozměry jsou $k$-krát větší, všechny jeho plochy jsou $k^2$-krát větší a všechny jeho objemy jsou $k^3$-krát větší. Podobné útvary jsou vždy definovány jedním parametrem, například u kruhu a koule stačí zadat poloměr. U krychle stačí zadat délku jedné strany nebo délku stěnové uhlopříčky nebo délku tělesové uhlopříčky. U válce, který má stejnou výšku jako průměr podstavy stačí zadat výšku nebo poloměr podstavy. U kužele s vrcholovým úhlem $45^\circ$ stačí zadat výšku nebo poloměr podstavy a je tím dán celý kužel. U takových těles platí pro jakýkoliv povrch (povrch koule, povrch kužele, povrch pláště kužele, povrch válce, povrch válcové plochy, ...)
-$$S=k_1r^2$$ a pro jakýkoliv objem
-$$V=k_2r^3,$$ kde $k_1$ a $k_2$ jsou konstanty a $r$ vhodný délkový parametr.  Tyto konstanty mají dokonce pěknou interpretaci - odpovídají obsahu nebo objemu pro $r=1$ a ve většině případů je známe, protože například pro kouli nebo kužel máme přesný vzorec založený na poloměru.
-Díky tomuto je dokonce možné snadno najít vztahy mezi objemem a povrchem $$V=k_3 S^{3/2}$$ a $$S=k_4 V^{2/3}.$$ Tyto vztahy je snadné si pamatovat, stačí se řídit tím, že mocnina musí být taková, aby vycházely správné jednotky. Metodami středoškolské matematiky dokonce dokážeme dokonce konstanty $k_1$ až $k_4$ najít pro jednotlivá tělesa jako je koule apod. Často nás však přesná hodnota konstanty nezajímá a jde nám jenom o charakter funkční závislosti, o přímou úměrnost mezi vhodnými mocninami. Vztahy stejného typu platí například i pro kužel s konstantním úhlem u vrcholu. To je možné využít při skladování sypkého materiálu (písek nasypaný na hromadu zaujme tvar kužele, úhel u vrcholu je daný vlastnostmi písku) nebo vyprazdňování nádrže ve tvaru trychtýře. Podobnost nacházíme i v živé přírodě, výrazná je například u ryb, kdy velká ryba je často tvarově blízká zvětšené malé rybě (viz S. Vogel, Comparative biomechanics, kap. 3). Formálně je podobné úvahy možno zobecnit pomocí [Buckinghamova Pi-teorému](http://geo.mff.cuni.cz/seismosoft/Pi-teorem.pdf).
-
--->
+**Poznámka (kdy odhad platí).** Předpokládáme stejný materiál s konstantními vlastnostmi, ohřev z obou stran a předepsanou teplotu povrchu. Pokud teplo na povrch přechází ze vzduchu pomalu, je závislost na tloušťce slabší. Někdy se v definici $\tau$ používá polovina tloušťky (viz poznámka o sudosti na začátku přednášky). Změní se tím hodnota $\tau$, závěr o čtyřnásobném čase ne.
 
 ## Buckinghamův $\Pi$-teorém
 
@@ -422,6 +312,8 @@ Nejslavnější aplikace rozměrové analýzy a Buckinghamova $\Pi$-teorému je 
 
 Naučíme se, že některé vztahy mezi veličinami se dají určit z
 fyzikálních jednotek těchto veličin.
+
+U prohřívání desky jsme sloučili čas, tloušťku a materiálovou konstantu do jediné bezrozměrné veličiny $\tau=\frac{\alpha t}{L^2}$. Vycházeli jsme přitom z rovnice vedení tepla. Buckinghamův $\Pi$-teorém tento postup zobecňuje: počet bezrozměrných veličin určíme jenom z fyzikálních jednotek, i když rovnici popisující děj neznáme.
 
 Existují tělesa, která jsou závislá jenom na jednom délkovém parametru
 a pokud tento délkový parametr zvětšíme $k$-krát, povrchy a obsahy na
@@ -460,6 +352,8 @@ konstanta) jenom z fyzikálních jednotek, bez hlubší znalosti
 fyzikálního pozadí. Stačí identifikovat relevantní parametry.
 
 **Příklad (vztah mezi rychlostí, dráhou a dobou u pohybu konstantní rychlostí).** U pohybu konstantní rychlostí jsou relevantní parametry rychlost $v$ v kilometrech za hodinu, doba $t$ v hodinách a dráha $s$ v kilometrech. To jsou tři veličiny vyjádřené pomocí dvou základních jednotek. Existuje tedy jediná bezrozměrná veličina, pomocí které je možno zapsat souvislost mezi parametry pohybu. Tu je možno sestavit jediným možným způsobem (až na případné mocniny) a to ve tvaru $$\pi_1=\frac{vt}{s}.$$ Podle Buckinghamova teorému tato veličina musí být konstantní, tj. musí platit $\frac{vt}{s}=k$ pro nějakou konstantu $k$. Prozkoumáním modelového případu, kdy rychlost, dráha i čas jsou jednotkové, vidíme, že konstanta musí být rovna jedné a proto platí $$\frac{vt}{s}=1.$$ Odsud již snadno nalezneme $v=\frac{s}{t}$ a další variace vzorce pro rovnoměrný pohyb tak jak je známe ze základní školy.
+
+**Příklad (doba prohřátí desky).** Vraťme se k době $t$, za kterou teplota uprostřed desky urazí $90\,\%$ cesty k teplotě povrchu. Relevantní parametry jsou doba $t$ v sekundách, tloušťka $L$ v metrech a součinitel teplotní vodivosti $\alpha$ v metrech čtverečních za sekundu. To jsou tři veličiny a dvě základní jednotky. Existuje tedy opět jediná bezrozměrná veličina, $$\pi_1=\frac{\alpha t}{L^2},$$ a ta musí být konstantní. Odsud $$t=k\frac{L^2}{\alpha}$$ pro nějakou konstantu $k$. Dostali jsme stejný závěr jako z rovnice vedení tepla: doba prohřátí roste s druhou mocninou tloušťky. Samotnou hodnotu $k\approx 0{,}26$ rozměrová analýza neprozradí, k tomu je nutné rovnici vyřešit.
 
 **Příklad (vztah mezi objemem a povrchem koule).** Pro nalezení
 přepočtu mezi objemem koule $V$ (v metrech krychlových) a povrchem
@@ -558,7 +452,7 @@ vektorem. Nazývá se *nabla* nebo *Hamiltonův operátor*.
 
 ```{prf:remark} Fyzikální význam gradientu
 :nonumber:
- Gradient skalární veličiny $f$ je vektorová veličina, která vyjadřuje směr a intenzitu maximálního růstu veličiny $f$. Přesněji, výsledkem gradientu je vektor ve směru maximálního růstu veličiny $f$. Délka tohoto vektoru je nárůst veličiny $f$ na intervalu jednotkové délky. Pro rovnoměrně rozloženou veličinu  v prostoru (konstantní) je gradient nulový. Proto je možné gradient chápat jako míru nerovnoměrného rozložení veličiny v prostoru. Řada fyzikálních dějů probíhá tak, že tato nerovnoměrnost vyvolá proudění, které se snaží tuto nerovnoměrnost vyrovnat, například vedení tepla nebo difuze. V praxi nás proto většinou zajímá směr maximálního poklesu, tj. $-\nabla f$.
+ Gradient skalární veličiny $f$ je vektorová veličina, která vyjadřuje směr a intenzitu maximálního růstu veličiny $f$. Přesněji, výsledkem gradientu je vektor ve směru maximálního růstu veličiny $f$. Délka tohoto vektoru je nárůst veličiny $f$ na intervalu jednotkové délky. Pro rovnoměrně rozloženou veličinu  v prostoru (konstantní) je gradient nulový. Proto je možné gradient chápat jako míru nerovnoměrného rozložení veličiny v prostoru. Řada fyzikálních dějů probíhá tak, že tato nerovnoměrnost vyvolá proudění, které se snaží tuto nerovnoměrnost vyrovnat, například vedení tepla nebo difuze. V praxi nás proto většinou zajímá směr maximálního poklesu, tj. záporně vzatý gradient, $-\nabla f$.
 ```
 
 ````{prf:algorithm} Lineární aproximace rovinné transformace
@@ -641,6 +535,7 @@ A jaká je hlavní message? Zdroj: pixabay.com
 
 \fi
 
-* Derivace dokáže detekovat růst a klesání funkce a díky tomu dokážeme také detekovat body, kde se růst zastaví a změní na klesání nebo naopak. Tyto body nás přirozeně zajímají, protože v těchto bodech je studovaná veličina maximální nebo minimální a to má dopad při minimalizaci nákladů, maximalizaci pevnosti či zisku a jiných úlohách z praktického života.
+* V případě nutnosti umíme rozšířit derivace i do světa funkcí více proměnných. Děláme to tak, že sledujeme rychlost změny způsobenou vždy změnou jenom jedné veličiny. Proto příslušné derivace nazýváme parciální. (Parciální znamená v tomto smyslu částečný.)
+* Rovnice vedení tepla je bilance: teplo, které se z toku ztratí, zvýší v daném místě teplotu. I bez řešení z ní vhodnou volbou jednotek zjistíme, že doba prohřátí roste s druhou mocninou tloušťky. Dvojnásobně široká deska se prohřívá čtyřikrát pomaleji.
 * Silným nástrojem dokáží být i jednodušší postupy, jako například rozměrová analýza reprezentovaná Buckinghamovým $\Pi$ teorémem.
 

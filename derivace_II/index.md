@@ -1,4 +1,4 @@
-# Derivace a lineární aproximace
+# Derivace, lineární aproximace, optimalizace
 
 
 \iffalse
@@ -280,7 +280,7 @@ bodem $[x_0,f(x_0)]$, která má směrnici $f'(x_0)$. Proto se o derivaci
 
 Díky souvislosti derivace s tečnou je derivace jedinečným nástrojem při popisu vlastností křivek. Příslušná oblast se nazývá diferenciální geometrie a je to jakási oblast mezi geometrií a diferenciálním počtem.
 
-## Aproximace vyššího řádu
+## Derivace vyššího řádu
 
 https://youtu.be/PyZcNSio8J0
 
@@ -345,10 +345,50 @@ na nulu, funkce tedy bude konstantní a všechny další derivace budou
 nulové. 
 * Polynomy mají všechny derivace od jistého řádu rovny nule.
 
-Podobně je možné pracovat s parciálními derivacemi parciálních derivací. Například $$\frac{\partial ^2 f}{\partial x^2}:=\frac{\partial }{\partial x}\left(\frac{\partial f}{\partial x}\right)$$
-$$\frac{\partial ^2 f}{\partial y^2}:=\frac{\partial }{\partial y}\left(\frac{\partial f}{\partial y}\right)$$
-nebo 
-$$\frac{\partial ^2 f}{\partial x\partial y}:=\frac{\partial }{\partial y}\left(\frac{\partial f}{\partial x}\right).$$
+(derivace-krivost)=
+### Poloměr křivosti
+
+První derivace udává sklon křivky. Druhá derivace udává, jak rychle se sklon mění, a tedy jak moc je křivka zakřivená. Přímka má všude stejný sklon, její druhá derivace je nulová a zakřivená není.
+
+Míru zakřivení si nejlépe představíme pomocí kružnice. Malá kružnice je zakřivená hodně, velká málo. Tečna je přímka, která má s křivkou v daném bodě společnou funkční hodnotu a první derivaci. Podobně můžeme ke křivce přiložit kružnici, která má v daném bodě stejnou funkční hodnotu, první derivaci *i druhou derivaci*. Tato kružnice se nazývá *oskulační kružnice* a křivku v okolí bodu vystihuje lépe než tečna.
+
+```{prf:definition} Křivost a poloměr křivosti
+:nonumber:
+Nechť funkce $y(x)$ má v bodě $x$ druhou derivaci různou od nuly. Poloměr $R$ oskulační kružnice se nazývá *poloměr křivosti* grafu funkce v tomto bodě. Převrácená hodnota $\frac 1R$ se nazývá *křivost* a platí
+$$\frac 1R=\frac{\lvert y''\rvert}{\left(1+(y')^2\right)^{3/2}}.$$
+```
+
+* V místě, kde je tečna vodorovná, je $y'=0$ a vzorec má jednoduchý tvar $$\frac 1R=\lvert y''\rvert.$$ Stejný vztah platí přibližně všude, kde je sklon malý.
+* Jmenovatel opravuje vliv sklonu. Křivost je vlastností křivky a nesmí se změnit, když křivku pootočíme.
+* Poloměr křivosti má jednotku délky. Čím je menší, tím je křivka ohnutější.
+
+**Zkouška na kružnici.** Spodní část kružnice o poloměru $r$, která se dotýká osy $x$ v počátku, je grafem funkce $y=r-\sqrt{r^2-x^2}$. Derivujeme,
+$$y'=\frac{x}{\sqrt{r^2-x^2}},\qquad y''=\frac{r^2}{\left(r^2-x^2\right)^{3/2}}.$$
+V počátku je $y'=0$ a $y''=\frac{r^2}{r^3}=\frac 1r$. Poloměr křivosti je tedy $R=r$, jak má být.
+
+**Příklad (ohýbané opěradlo židle).** Opěradlo má při pohledu shora tvar paraboly
+$$y=\frac{x^2}{1000},\qquad -200\leq x\leq 200,$$
+kde $x$ i $y$ jsou v milimetrech. Je tedy široké $400\,\mathrm{mm}$ a hluboké $40\,\mathrm{mm}$. Chceme ho vyrobit ohnutím rovné desky. Kde je ohnuté nejvíce a jak silnou desku můžeme použít?
+
+```{figure} krivost.png
+Vlevo tvar opěradla (hnědě) a oskulační kružnice uprostřed a na kraji. Vpravo ohnutá lamela. Délka střední vrstvy (čárkovaně) se nemění, vnější povrch se protáhne a vnitřní zkrátí.
+```
+
+*Poloměr křivosti.* Derivace jsou $y'=\frac{x}{500}$ a $y''=\frac 1{500}$.
+
+* Uprostřed je $y'=0$, a proto $$R=500\,\mathrm{mm}.$$
+* Na kraji, pro $x=200$, je $y'=0{,}4$ a $$R=500\cdot\left(1+0{,}4^2\right)^{3/2}\approx 625\,\mathrm{mm}.$$
+
+Nejmenší poloměr křivosti a tedy největší ohnutí je uprostřed. Tam hrozí prasknutí nejdříve.
+
+*Protažení povrchu.* Ohneme desku tloušťky $h$ tak, že její střední vrstva má poloměr křivosti $R$. Úsek, který odpovídá středovému úhlu $\varphi$, má ve střední vrstvě délku $R\varphi$ a na vnějším povrchu délku $\left(R+\frac h2\right)\varphi$. Délka střední vrstvy se ohnutím nezmění, vnější povrch se tedy poměrně prodlouží o
+$$\varepsilon=\frac{\left(R+\frac h2\right)\varphi-R\varphi}{R\varphi}=\frac{h}{2R}.$$
+
+*Tloušťka.* Předpokládejme, že použité dřevo bezpečně snese poměrné prodloužení $\varepsilon=0{,}5\,\%$. Potom může mít deska tloušťku nejvýše
+$$h=2R\varepsilon=2\cdot 500\cdot 0{,}005=5\,\mathrm{mm}.$$
+Opěradlo silné $20\,\mathrm{mm}$ by se na povrchu muselo prodloužit o $2\,\%$, tedy čtyřikrát více, a prasklo by. Proto se ohýbaný nábytek *lameluje*. Deset lamel tloušťky $2\,\mathrm{mm}$ se natře lepidlem a společně ohne ve formě. Dokud lepidlo neztuhne, lamely po sobě kloužou, každá se ohýbá samostatně a prodlouží se jen o $0{,}2\,\%$. Po vytvrzení drží tvar jako jeden celek.
+
+**Poznámka (plynulost tvaru v designu).** V [první přednášce](../derivace_I/index.md) jsme zaoblili hranu desky obloukem $y=-\frac{x^2}{40}$, který na vodorovnou plochu navazuje bez zlomu. Křivost se ale v místě napojení změní skokem z nuly na $\frac 1{20}\,\mathrm{mm}^{-1}$, což odpovídá poloměru křivosti $20\,\mathrm{mm}$. Hmatem skok nejspíš nepoznáme, na lesklém povrchu se však v tomto místě zlomí odraz okolí. U náročných tvarů proto návrháři požadují, aby se v místě napojení shodovala i křivost.
 
 ````{prf:algorithm} Druhá derivace a deformace nosníků
 :class: dropdown
@@ -380,7 +420,10 @@ deformacích vyjadřuje křivost nosníku. Z fyzikálních úvah a ze vztahu
 mezi křivostí a momentem $M(x)$ síly, která nosník deformuje, je možné
 odvodit rovnici $$M(x)=EI\frac{\mathrm d^2v}{\mathrm dx^2},$$ kde
 konstanta $E$ souvisí s materiálem (Youngův modul pružnosti) a $I$ s
-průřezem nosníku (kvadratický moment průřezu). Podobně, pro nosník
+průřezem nosníku (kvadratický moment průřezu). Výchylku $v$ měříme
+kladně směrem nahoru. Při měření směrem dolů by v rovnici bylo
+znaménko minus, jak uvidíme u [police](integraly-police) v přednášce o
+integrálu. Podobně, pro nosník
 namáhaný v ose (například svislá vzpěra) silou $F$ platí vztah
 $$EI\frac{\mathrm d^2v}{\mathrm dx^2}+Fv=0.$$ Aplikace jsou, jak bylo uvedeno, při dimenzování nosníků (angl. beam buckling). Odvození výše uvedených rovnic není komplikované, ale vyžaduje dodatečné fyzikální znalosti a proto zde neuvádíme.
 
@@ -708,6 +751,391 @@ Vidíme konvergenci a iterační vzorec jsme našli s minimálním úsilím. Ryc
 
 ````
 
+## Lokální extrémy
+
+https://youtu.be/E1XxOQDtto0
+
+### Motivace: Jak najít minimum potenciálu?
+
+\iffalse
+
+<div class='obtekat'>
+
+```{figure} taylor.png
+Znalost minima potenciální energie je často zásadní pro nalezení stabilní konfigurace systému. Od molekul po soustavy těles. Musíme mít univerzální postup, jak tato minima hledat.
+```
+
+</div>
+
+\fi
+
+V příkladě s aproximací potenciálu pomocí Taylorova polynomu se nám
+povedlo potenciál aproximovat pomocí kvadratické funkce v okolí
+vrcholu paraboly. To je častá úloha, protože systémy s potenciální
+energií se často nacházejí ve stavu blízkém minimu této
+energie. Otázka je, jak toto minimum najít. Budeme řešit poněkud
+obecnější úlohu, jak hledat nejenom minimální hodnotu, ale i maximální
+hodnotu. Zaměříme se na minima a maxima, která jsou lokální (s funkcí pracujeme
+pouze na určitém intervalu, třeba i krátkém). 
+
+### Lokální extrémy spojitých funkcí
+
+Následující definice si všímají bodů které mají tu vlastnost, že v okolí není možné najít body buď s vyšší funkční hodnotou (potom se jedná o lokální maximum, nikde v okolí mi funkce neukáže více) nebo s nižší funkční hodnotou (analogicky, lokální minimum).
+
+```{prf:definition} Lokální extrémy
+:nonumber:
+Nechť $f\colon \mathbb R\to\mathbb R$.
+
+* Řekneme, že $f$ má v bodě $x_0$ *lokální maximum*, pokud platí $$f(x)\leq f(x_0)$$ pro všechna $x$ z nějakého okolí bodu $x_0$.
+* Řekneme, že $f$ má v bodě $x_0$ *lokální minimum*, pokud platí $$f(x)\geq f(x_0)$$ pro všechna $x$ z nějakého okolí bodu $x_0$.
+* Řekneme, že $f$ má v bodě $x_0$ *lokální extrém*, pokud v tomto bodě má buď lokální maximum nebo lokální minimum.
+```
+
+
+Přímo z definice lokálních extrémů a rostoucí a klesající funkce plyne, že funkce nemůže mít lokální extrém v bodě, kde je rostoucí nebo kde je klesající. Tuto skutečnost vyjadřuje pomocí derivací následující věta.
+
+```{prf:theorem} Fermatova věta o lokálním extrému, nutná podmínka pro lokální extrém
+:nonumber:
+Má-li funkce $f$ v bodě $x_0$ lokální extrém, potom je derivace funkce $f$ v bodě $x_0$ nulová, nebo neexistuje. 
+```
+
+Předchozí věta představuje *nutnou podmínku* pro lokální extrém. V bodě kde není splněna (tj. pokud je derivace v tomto bodě kladná nebo záporná) extrém nemůže nastat. Tím je eliminováno obrovské množství bodů z definičního oboru funkce. V prakticky využitelných případech nám po této eliminaci často zůstane jenom jediný bod, podobně jako v následující úloze. 
+
+### Příklad: Nosník maximální tuhosti
+
+\iffalse
+
+<div class='obtekat'>
+
+```{figure} vyrezavani_tramu.jpg
+Ukázka zpracování kulatiny na trám ve VCJR v Útěchově. Zdroj: J. Dömény.
+```
+
+```{figure} hewing.jpg
+Ukázka zpracování kulatiny na trám sekerou. Zdroj: https://www.bladeforums.com
+```
+
+```{figure} nosnik.png
+K problému vyřezání co nejtužšího nosníku. Budeme předpokládat krásný kmen, dokonalý válec bez vad, které by nás limitovaly při plánování, jak má výsledný trám vypadat.
+```
+
+</div>
+
+\fi
+
+**Příklad.** Z kulatiny o průměru $d$ chceme získat nosník
+obdélníkového průřezu, který se při zatížení co nejméně prohýbá. Z
+fyzikálních úvah víme, že musí být maximální součin $wh^3$, kde $w$
+je šířka a $h$ výška nosníku.
+
+*Trik 1: Budeme měřit jednotky v násobcích průměru.* Proto je
+$d=1$. Můžeme tedy bez újmy na obecnosti předpokládat, že kulatina má
+jednotkový průměr.
+
+Z Pythagorovy věty (nakreslete si průřez, tj. obdélník vepsaný do
+kružnice) plyne $w=\sqrt{1-h^2}$ a snažíme se tedy řešit úlohu
+$$wh^3=h^3 \sqrt{1-h^2}\to \mathrm{MAX},$$
+která má fyzikální smysl na intervalu $(0,1)$.
+
+*Trik 2: Protože uvažujeme jenom 
+kladné délky, je funkce kladná a bude maximální tam, kde bude
+maximální její druhá mocnina.* Je tedy možné studovat ekvivalentní
+úlohu
+$$(wh^3)^2=h^6(1-h^2)=h^6-h^8\to \mathrm{MAX}$$
+na intervalu $(0,1)$. Výhoda je zřejmá: místo součinu dvou
+funkcí, z nichž jedna je navíc složená, studujeme dvoučlenný
+polynom. Pro funkci $$f(h)=h^6-h^8$$ dostáváme
+$$ \frac{\mathrm df}{\mathrm dh}=6h^5-8h^7=2h^5(3-4h^2).$$
+Tato derivace je nulová pro 
+$$h^2=\frac 34$$
+tj. $$h=\frac{\sqrt 3}2.$$ Pro tuto výšku bude mít nosník maximální
+hodnotu tuhosti. Šířka nosníku bude
+$$w=\sqrt{1-h^2}=\sqrt{1-\frac 34}=\sqrt{\frac 14}=\frac 12.$$
+Poměr výšky a šířky u nosníku maximální tuhosti tedy bude $\sqrt{3}:1$
+a šířka bude rovna polovině průměru.
+
+\iffalse
+
+* [Online výpočet.](https://gist.github.com/robert-marik/17c21c17330d7e30b0ffc4ec74eae0e0) 
+
+\fi
+
+## Postačující podmínka pro lokální extrém
+
+https://youtu.be/W7Kf-waoHQE
+
+Pokud řešíme úlohu s praktickým zadáním, je z povahy úlohy často
+zřejmé, že lokální extrém požadovaného typu existuje a často to bývá
+jediný bod, kde je derivace nulová. V takovém případě pro identifikaci
+lokálního extrému stačí nutná podmínka. Pokud bodů vyhovujících nutné
+podmínce máme více, nebo pokud je situace méně zřetelná, můžeme
+existenci lokálního extrému posoudit pomocí následující věty. Ta
+představuje *dostatečnou (postačující) podmínku* pro lokální
+extrém. Stačí aby tato podmínka byla splněna a můžeme s jistotou
+usoudit, že v bodě je extrém a jaký.
+
+```{prf:theorem} Postačující podmínka pro lokální extrémy
+:nonumber:
+ Je-li $f$ spojitá v bodě $x_0$ a mění-li se v bodě $x_0$ funkce $f$ z rostoucí na klesající, má funkce $f$ v bodě $x_0$ lokální maximum. Analogicky, lokální minimum nastává při změně z klesající na rostoucí.
+```
+
+
+Podle této věty jsou intervaly monotonie zásadní informací pro
+nalezení lokálních extrémů. Vzhledem k souvislosti monotonie s
+derivací je tedy nutné se věnovat nalezení intervalů, kde má funkce
+kladnou derivaci a intervalů, kde má funkce zápornou derivaci.
+
+### Bolzanova věta
+
+<div class='obtekat'>
+
+```{figure} bolzano.png
+Bolzanova věta je jedna z těch, které člověka nepřekvapí. Pokud se má funkce spojitě přehoupnout z jedné strany osy na druhou, musí tuto osu někde protnout.
+```
+
+</div>
+
+Pro nalezení intervalů, kde je výraz závislý na jedné proměnné kladný
+a kde záporný je vynikajícím nástrojem Bolzanova věta představená v
+následujících odstavcích. Hodí se například pro nalezení intervalů,
+kde má funkce kladnou a kde zápornou derivaci, což využijeme při
+nalezení intervalů, kde je funkce rostoucí a kde klesající.
+
+Bolzanova věta je poměrně názorné tvrzení. Hlavním přínosem pražského
+matematika Bernarda Bolzana bylo, že si uvědomil, že toto tvrzení není
+snadným důsledkem definice spojitosti a že přes názornost tohoto
+tvrzení je nutno podat jeho přesný důkaz, který rozhodně není
+jednoduchý. Jiná, zdánlivě nevinná tvrzení, však pravdivá být
+nemusí. Zde se nabízí souvislost se spojitostí funkce a nakreslitelností jedním tahem. Bolzano například našel funkci, která je spojitá, ale její
+graf je tak komplikovaný, že se nedá nakreslit.
+
+Podmínka $f(a)f(b)<0$ v následující větě znamená, že funkční hodnoty
+funkce $f$ v bodech $a$ a $b$ se liší znaménkem.
+
+```{prf:theorem} Bolzanova věta
+:nonumber:
+ Nechť $f$ je spojitá funkce na intervalu $[a,b]$ a $f(a)f(b)<0$. Potom existuje $c$ na intervalu $(a,b)$ takové, že platí $f(c)=0.$
+```
+
+
+**Důsledek.**
+
+* Na intervalu, kde je funkce spojitá a různá od nuly, se zachovává
+znaménko funkce, tj. funkce je zde buď pořád kladná nebo pořád
+záporná. Mezi oběma variantami se můžeme rozhodnout testováním
+znaménka funkce v jednom libovolném bodě intervalu.
+* Na intervalu, kde má funkce spojitou a od nuly různou derivaci, se
+zachovává monotonie funkce, tj. funkce je zde buď pořád rostoucí nebo
+pořád klesající. Mezi oběma variantami se můžeme rozhodnout testováním
+monotonie (tj. znaménka derivace) v jednom libovolném bodě intervalu.
+
+**Poznámka.** Lokální extrém nastává tam, kde je funkce spojitá a kde
+se mění monotonie. Nenastává tam, kde se monotonie spojité funkce
+nemění. Přirozeně nenastává ani tam, kde funkce není definována.
+
+**Příklad.** Najděte lokální extrém funkce $y=\frac x{x^2+1}$. Derivace je $y'=\frac{(1+x)(1-x)}{(x^2+1)^2}$. 
+
+**Příklad.** Najděte lokální extrém funkce $y=\frac{x^3}{x+2}$. Derivace je $y'=\frac{2(x+3)x^2}{(x+2)^2}$.
+
+
+## Od zadání k optimu
+
+Většinu práce nedá derivování, ale překlad slovního zadání. Osvědčil se tento postup.
+
+1. **Co optimalizujeme?** Pojmenujeme veličinu, která má být největší nebo nejmenší, a zapíšeme ji vzorcem.
+1. **Co můžeme měnit?** Určíme proměnné návrhu.
+1. **Co je dáno?** Omezení, například objem nebo rozměr archu, použijeme k vyloučení proměnných, dokud nezbude jediná.
+1. **Jaké hodnoty mají smysl?** Určíme interval, na kterém proměnnou uvažujeme.
+1. **Derivujeme** a najdeme body s nulovou derivací.
+1. **Posoudíme výsledek.** Zkontrolujeme změnu znaménka, krajní body a to, jestli výsledek odpovídá zdravému rozumu.
+
+(pr-derivace-ii-krabice-z-archu)=
+### Krabice z archu
+
+**Příklad.** Ze čtvercového archu lepenky o straně $60\,\mathrm{cm}$ vystřihneme v rozích stejné čtverce a okraje ohneme nahoru. Jak velké čtverce máme vystřihnout, aby měla otevřená krabice co největší objem?
+
+```{figure} krabice_arch.png
+Arch s vyznačenými výřezy (šrafovaně) a ohyby (čárkovaně) a složená krabice. Dno i výška závisí na velikosti výřezu $x$.
+```
+
+**Řešení.** Optimalizujeme objem a měníme stranu $x$ vystřiženého čtverce v centimetrech. Dno má stranu $60-2x$ a výška krabice je $x$, takže
+$$V(x)=x(60-2x)^2.$$
+Smysl mají hodnoty mezi $0$ a $30$. Derivujeme jako součin, druhý činitel je složená funkce.
+$$\frac{\mathrm dV}{\mathrm dx}=(60-2x)^2+x\cdot 2(60-2x)\cdot(-2)=(60-2x)(60-6x)$$
+Derivace je nulová pro $x=30$ a $x=10$. Pro $x=30$ nezbude žádné dno a objem je nulový. Zůstává $x=10$. Vlevo od něj je například $V'(5)=50\cdot 30>0$, vpravo $V'(20)=20\cdot(-60)<0$, jde tedy o maximum.
+
+Nejlepší krabice má dno $40\times 40\,\mathrm{cm}$, výšku $10\,\mathrm{cm}$ a objem $16\,000\,\mathrm{cm}^3$, tedy $16$ litrů.
+
+```{figure} krabice.png
+Objem krabice v závislosti na velikosti výřezu. V maximu je tečna vodorovná.
+```
+
+(pr-derivace-ii-box-s-nejmensi-spotrebou-materialu)=
+### Nejmenší spotřeba materiálu
+
+**Příklad.** Otevřený box se čtvercovým dnem má mít objem $32$ litrů. Jaké rozměry zvolit, aby se na dno a čtyři stěny spotřebovalo co nejméně desky? Tloušťku desky zanedbejte.
+
+```{figure} box_tvary.png
+Tři boxy se stejným objemem. Úzký box má velké stěny, nízký box má velké dno.
+```
+
+**Řešení.** Počítáme v decimetrech, protože litr je krychlový decimetr. Stranu dna označíme $a$ a výšku $v$. Spotřeba je
+$$S=a^2+4av.$$
+Proměnné jsou dvě, ale máme omezení $a^2v=32$, tedy $v=\frac{32}{a^2}$. Po dosazení zůstane jediná proměnná.
+$$S(a)=a^2+\frac{128}{a},\qquad \frac{\mathrm dS}{\mathrm da}=2a-\frac{128}{a^2}$$
+Derivace je nulová pro $a^3=64$, tedy $a=4$. Pro menší $a$ je záporná a pro větší kladná, jde tedy o minimum. Box má dno $40\times 40\,\mathrm{cm}$, výšku $20\,\mathrm{cm}$ a spotřebu $48\,\mathrm{dm}^2$.
+
+```{figure} box.png
+Spotřeba desky v závislosti na straně dna je součtem plochy dna a plochy stěn. V okolí minima je graf plochý.
+```
+
+```{prf:remark} Jak moc na optimu záleží? 
+:nonumber:
+
+Zvolíme-li dno o $10\,\%$ větší, $a=4{,}4$, vyjde spotřeba $48{,}5\,\mathrm{dm}^2$, jen o necelé procento víc. V okolí optima je derivace blízká nule, a funkce se proto skoro nemění. **Pro návrháře je to dobrá zpráva. Od optima se může mírně odchýlit kvůli vzhledu, ergonomii nebo formátu desky a téměř nic ho to nestojí.**
+```
+
+
+### Když je optimum na kraji
+
+Nulová derivace není jediná možnost. Chceme-li co nejlehčí polici, hmotnost s tloušťkou stále roste a nikde nemá nulovou derivaci. Nejlehčí je tedy nejtenčí deska, která ještě splní podmínku na průhyb. V praxi se to stává často. Optimum leží na hranici dané normou, pevností nebo tím, co se vyrábí. Proto vždy kontrolujeme i krajní hodnoty intervalu.
+
+```{figure} optimum_na_kraji.png
+Hmotnost police s tloušťkou stále roste, ale příliš tenká deska se moc prohýbá. Nejlehčí vyhovující police leží na kraji přípustného intervalu.
+```
+
+```{admonition} Otázka
+:class: tip
+Výrobce chce minimalizovat cenu boxu. Dno je z dvakrát dražšího materiálu než stěny. Bude optimální box vyšší, nebo nižší než v našem příkladu?
+```
+
+```{admonition} Odpověď
+:class: dropdown
+Vyšší a užší, protože se vyplatí šetřit na dně. Cena je úměrná výrazu $2a^2+\frac{128}{a}$. Derivace $4a-\frac{128}{a^2}$ je nulová pro $a^3=32$, tedy $a\approx 3{,}17\,\mathrm{dm}$ a $v\approx 3{,}17\,\mathrm{dm}$. Box vyjde krychlový.
+```
+
+````{prf:algorithm} Příklad: kritická tloušťka izolace trubky
+:class: dropdown
+
+```{rubric} Příklad: kritická tloušťka izolace trubky
+:heading-level: 3
+```
+
+\iffalse
+
+<div class='obtekat'>
+
+```{figure} kotelna_trubky.jpg
+Na rozdíl od tepelné izolace rovné stěny, u trubek neplatí za každé situace že více izolace vede k menším ztrátám. Zdroj: pixabay.com
+```
+
+```{figure} izolovane_draty.jpg
+Elektrikáři vidí problém tepla poněkud jinak, než topenáři. Potřebují se tepla naopak zbavovat. Zdroj: pixabay.com
+```
+
+</div>
+
+\fi
+
+Následující příklad je poněkud překvapivý. Představme si, že
+potřebujeme obalit horkou trubku izolací, abychom snížili tepelné
+ztráty. Izolace se zahřeje od trubky a vyzařuje teplo do
+okolí. Vyzářené teplo je úměrné rozdílu teploty povrchu izolace a
+teploty vnějšího okolí a také plošnému obsahu povrchu izolace (větší
+plocha více vyzáří). Roli hraje i kvalita povrchu, to je skryto v
+příslušné konstantě úměrnosti. S daným materiálem potřebujeme tedy u
+izolace dosáhnout toho, aby její teplota a povrch byly co
+nejmenší. Teplotu snížíme, pokud uděláme izolaci silnější, to ovšem
+zvýší její povrch. A z většího povrchu se vyzáří více tepla. Přidávání
+izolace by tedy mohlo být kontraproduktivní. Zdá se to být proti
+logice, ale logika nás někdy může zavést na scestí a stojí za to jev
+prozkoumat.
+
+Nejprve ukážeme, že přidávání izolace opravdu může zvýšit tepelné
+ztráty, ale potom se uklidníme tím, že v praktickém životě, například
+při izolování topenářských trubek, tento problém nemáme. Potřebujeme
+dva vzorce, které dodá fyzika, poté již budeme pracovat čistě
+matematicky.
+
+Teplo $Q$, které projde za jednotku času při ustáleném vedení tepla povrchem trubky délky $L$ o vnitřním poloměru $r$, vnějším poloměru $R$ je dáno vztahem 
+
+$$\frac Q{2\pi Lk} \ln \frac{R}{r}=T_1-T_2,$$(2.3) 
+
+kde $T_1$ je teplota uvnitř, $T_2$ teplota na vnějším okraji a $k$ je tepelná vodivost materiálu. Tento vzorec odvodíme později v přednášce o integrálu. 
+
+Teplo $Q$, které za jednotku času předá plocha trubky o poloměru $R$ a teplotě $T_2$ do okolí o teplotě $T_\infty$ (přestup tepla prouděním), vztažené na jednotku povrchu trubky, je přímo úměrné rozdílu teplot, tj. platí $$\frac{Q}{2\pi  R L}=h (T_2-T_\infty).$$ Odsud
+
+$$\frac Q{h 2\pi RL}= T_2-T_\infty.$$ (2.4)
+
+Sečtením {eq}`2.3` a {eq}`2.4` dostaneme 
+$$ \frac{Q}{2\pi L}\left(\frac 1k \ln \frac{R}{r}+\frac 1{h R}\right) = T_1-T_\infty.$$
+Tento vzorec popisuje tepelné ztráty při izolaci trubky o vnitřním poloměru $r$ a teplotě $T_1$ izolací o vnějším poloměru $R$ ve vnější teplotě $T_\infty$. Parametry izolace jsou tepelná vodivost $k$ a součinitel přestupu tepla $h$. Budeme sledovat, jak se chová veličina $Q$ (tepelné ztráty) jako funkce proměnné $R$. 
+$$Q(R)=2\pi L\frac {T_1-T_\infty}{\frac 1k \ln \frac{R}{r}+\frac 1{h R}}$$
+Pokud chceme minimalizovat tepelné ztráty $Q$, musíme maximalizovat jmenovatel
+$$f(R)=\frac 1k \ln \frac{R}{r}+\frac 1{h R}=\frac 1k \ln R -\frac 1k \ln r+\frac 1{h} R^{-1}.$$
+Ostatní veličiny jsou totiž konstantní. 
+Platí 
+$$\frac {\mathrm d f}{\mathrm dR}=\frac 1k \frac 1R+\frac 1h (-1)R^{-2} =\frac {Rh-k}{khR^2}.$$
+Derivace je nulová pro $$R=\frac kh$$ a v okolí tohoto bodu mění
+znaménko ze záporného na kladné. Proto má funkce $f(R)$ v tomto bodě
+minimum. To odpovídá maximu funkce $Q$. Hodnota $R=\frac kh$ tedy
+odpovídá maximu funkce tepelných ztrát $Q$. Pro menší poloměr izolace
+přidávání další izolace paradoxně zvyšuje tepelné ztráty. Nazývá se *kritický poloměr izolace*.
+
+[Online graf funkce](https://sagecell.sagemath.org/?z=eJw1jkuOgzAQRPdI3KGlLGIzngDZc4JkM4h91CGOaOzYlmMswemnmc-upH6vqg8w6KCt07CliGmFEAlo89ZndAQpLnezwozGw3NxZtSQnZ7fNHkIDL10XH5wHPWpLA5wyWgpYaLMdmBbTwoccqux-ICkg_UJYdbAqnYIma9vfx9pnCD67UF2gb3ol1z_P0DwxlvijbIYbq0abuSeae1a1ZRFVFcObVkYNXXnPWSM4tgfZVl8iV525ypQda0Em59_pqxFW5vKOtHXUX60tZiqXrKwz4rdUqJXzYnrGqnWF7mukd96J18r&lang=sage&interacts=eJyLjgUAARUAuQ==)
+
+
+Při použití běžných materiálů pro izolaci vodovodních a topenářských
+trubek je kritický poloměr tak malý, že při praktické realizaci s
+ním nemusíme pracovat a materiál se chová dle očekávání, tj. více
+izolace znamená menší ztráty.
+
+Inženýr, který má navrhnout izolaci elektrického vodiče ovšem vidí
+problém trochu jinak. Potřebuje naopak tepelné ztráty maximalizovat
+aby se vodič zbavoval tepla vytvořeného průchodem elektrického
+proudu. Proto by izolace neměla překročit kritický poloměr.
+
+````
+
+## Odbočka: triky pro práci s funkcemi
+
+1. Vhodnou volbou jednotek dokážeme eliminovat některé
+parametry. Přesněji, vhodnou volbou jednotek dokážeme některým
+parametrům dát konkrétní numerickou hodnotu. Vyšetřovaná funkce je
+potom často jednodušší. Viděli jsme v příkladě s vytesáním nosníku maximální tuhosti z kulatiny. 
+1. Je-li $g$ rostoucí, potom z definice rostoucí funkce plynou ekvivalence
+$$
+\begin{gathered}
+  f(x)\leq f(x_0) \iff   g(f(x))\leq g(f(x_0)),\\
+    f(x)\geq f(x_0) \iff   g(f(x))\geq g(f(x_0))
+\end{gathered}
+$$
+a proto funkce $f(x)$ a $g(f(x))$ mají lokální extrémy ve stejných
+bodech. Toho je možné využít, pokud vidíme, že při vhodné volbě funkce
+$g$ by byla funkce $g(f(x))$ vhodnější pro hledání lokálních
+extrémů. Viděli jsme v příkladě s vytesáním nosníku maximální tuhosti z kulatiny. 
+1. Podobně jako v předchozím bodě je možné uvažovat i klesající funkce
+$g$. Ale protože klesající funkce obrací směr nerovností, mění se
+lokální maximum na lokální minimum a naopak. 
+$$
+\begin{gathered}
+  f(x)\leq f(x_0) \iff   g(f(x))\geq g(f(x_0)),\\
+    f(x)\geq f(x_0) \iff   g(f(x))\leq g(f(x_0))
+\end{gathered}
+$$
+Viděli jsme v příkladě s
+tepelnými ztrátami tepelně izolovaných trubek. Zde jsme využili toho,
+že zúžení funkce $\frac 1x$ na kladná čísla je klesající.
+
+<!--
+
+Dva útvary jsou podobné, jestli jeden vznikne z druhého zvětšením všech délek na jejich $k$-násobek. Pro $k$-krát zvětšený útvar platí, že všechny jeho rozměry jsou $k$-krát větší, všechny jeho plochy jsou $k^2$-krát větší a všechny jeho objemy jsou $k^3$-krát větší. Podobné útvary jsou vždy definovány jedním parametrem, například u kruhu a koule stačí zadat poloměr. U krychle stačí zadat délku jedné strany nebo délku stěnové uhlopříčky nebo délku tělesové uhlopříčky. U válce, který má stejnou výšku jako průměr podstavy stačí zadat výšku nebo poloměr podstavy. U kužele s vrcholovým úhlem $45^\circ$ stačí zadat výšku nebo poloměr podstavy a je tím dán celý kužel. U takových těles platí pro jakýkoliv povrch (povrch koule, povrch kužele, povrch pláště kužele, povrch válce, povrch válcové plochy, ...)
+$$S=k_1r^2$$ a pro jakýkoliv objem
+$$V=k_2r^3,$$ kde $k_1$ a $k_2$ jsou konstanty a $r$ vhodný délkový parametr.  Tyto konstanty mají dokonce pěknou interpretaci - odpovídají obsahu nebo objemu pro $r=1$ a ve většině případů je známe, protože například pro kouli nebo kužel máme přesný vzorec založený na poloměru.
+Díky tomuto je dokonce možné snadno najít vztahy mezi objemem a povrchem $$V=k_3 S^{3/2}$$ a $$S=k_4 V^{2/3}.$$ Tyto vztahy je snadné si pamatovat, stačí se řídit tím, že mocnina musí být taková, aby vycházely správné jednotky. Metodami středoškolské matematiky dokonce dokážeme dokonce konstanty $k_1$ až $k_4$ najít pro jednotlivá tělesa jako je koule apod. Často nás však přesná hodnota konstanty nezajímá a jde nám jenom o charakter funkční závislosti, o přímou úměrnost mezi vhodnými mocninami. Vztahy stejného typu platí například i pro kužel s konstantním úhlem u vrcholu. To je možné využít při skladování sypkého materiálu (písek nasypaný na hromadu zaujme tvar kužele, úhel u vrcholu je daný vlastnostmi písku) nebo vyprazdňování nádrže ve tvaru trychtýře. Podobnost nacházíme i v živé přírodě, výrazná je například u ryb, kdy velká ryba je často tvarově blízká zvětšené malé rybě (viz S. Vogel, Comparative biomechanics, kap. 3). Formálně je podobné úvahy možno zobecnit pomocí [Buckinghamova Pi-teorému](http://geo.mff.cuni.cz/seismosoft/Pi-teorem.pdf).
+
+-->
+
 ## Shrnutí, hlavní myšlenky
 
 \iffalse
@@ -725,4 +1153,5 @@ A jaká je hlavní message? Zdroj: pixabay.com
 * Derivace udává trend ve změnách veličin a díky tomu umožňuje za určitých okolností nahrazovat komplikované funkční vztahy pomocí vztahů lineárních. Toto nazýváme lineární aproximace a je to jedna ze zásadních metod, jak si inženýři zjednodušují úlohy, které by byly jinak neřešitelné.
 * Derivace dokáže detekovat růst a klesání funkce a díky tomu dokážeme také detekovat body, kde se růst zastaví a změní na klesání nebo naopak. Tyto body nás přirozeně zajímají, protože v těchto bodech je studovaná veličina maximální nebo minimální a to má dopad při minimalizaci nákladů, maximalizaci pevnosti či zisku a jiných úlohách z praktického života.
 * Pokud trend (rychlost změny, derivace) nestačí k podchycení zásadních vlastností veličiny (nastává v lokálním extrému nebo v případě, že potřebujeme lepší aproximaci, než je aproximace lineární), máme k dispozici nástroje i v tomto případě: derivace vyšších řádů a Taylorův polynom.
+* Druhá derivace souvisí se zakřivením. Poloměr křivosti $R$ je poloměr kružnice, která křivku v okolí daného bodu nejlépe vystihuje, a v místech s vodorovnou tečnou platí $\frac 1R=\lvert y''\rvert$. Deska tloušťky $h$ se při ohnutí na poloměr $R$ na povrchu poměrně prodlouží o $\frac h{2R}$, a proto se ohýbaný nábytek lepí z tenkých lamel.
 

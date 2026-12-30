@@ -1,4 +1,4 @@
-# Integrál, integrál a integrál
+# Integrál, od změny k celé veličině
 
 https://youtu.be/w2qTl73CsnI
 
@@ -19,6 +19,16 @@ jako změnu funkce vypočtenou ze zadané rychlosti změny (**Newtonův určitý
 integrál**) a třetí jako náhradu součtu pro případ, kdy potřebujeme
 sčítat nekonečně mnoho příspěvků, z nichž každý má v podstatě nulovou
 hodnotu (**Riemannův určitý integrál**).
+
+**Motivace: O kolik se prohne police s knihami?** Při návrhu nábytku
+potřebujeme průhyb police znát dříve, než ji vyrobíme. Přímo ho
+neznáme. Ze zatížení ale umíme určit, jak moc je police v každém místě
+zakřivená, a zakřivení je druhá derivace průhybu. Známe tedy druhou
+derivaci a hledáme původní funkci. K tomu slouží integrál. Použijeme
+ho dvakrát po sobě a [na konci přednášky](integraly-police) vypočteme,
+že se police dlouhá $80\,\mathrm{cm}$ s $24\,\mathrm{kg}$ knih prohne
+uprostřed přibližně o $5\,\mathrm{mm}$. Stejně se počítá průhyb
+nosníků ve stavbách.
 
 Intervalem $I$ budeme rozumět otevřený interval.
 
@@ -141,27 +151,38 @@ $$     F(x)=G(x)+c $$ na $I$.
 **Příklad.** Funkce $x^2$ má primitivní funkce například $\frac 13 x^3$, nebo $\frac 13 x^3+7$,  nebo $\frac 13 x^3+\pi$, protože derivace všech těchto tří funkcí je $x^2$. Platí $$\int x^2 \,\mathrm dx=\frac 13 x^3+c,\qquad c\in\mathbb R.$$
 
 
-```{prf:remark} Vzorce pro výpočet integrálu
+````{prf:remark} Vzorce pro výpočet integrálu
 
 Následující vzorce jsou zpravidla vzorce pro derivování napsané naopak (integrál derivace je roven původní funkci, až na aditivní konstantu).
 
-<div style='column-count: 2;'>
+```{table}
+:class: vzorce
 
-1. $\displaystyle\int c\,\mathrm dx=cx+C$
-1. $\displaystyle\int  x^n\,\mathrm dx= \frac{x^{n+1}}{n+1}+C$, $n\neq -1$
-1. $\displaystyle\int  \frac 1x\,\mathrm dx=\ln |x|+C$
-1. $\displaystyle\int  e^x\,\mathrm dx=e^x+C$
-1. $\displaystyle\int  \sin x\,\mathrm dx=-\cos x+C$
-1. $\displaystyle\int  \cos x\,\mathrm dx=\sin x+C$
-1. $\displaystyle\int  \frac 1{\cos^2 x}\,\mathrm dx=\mathop{\mathrm{tg}} x+C$
-1. $\displaystyle\int  \frac 1{\sin^2 x}\,\mathrm dx=-\mathop{\mathrm{cotg}} x+C$
-1. $\displaystyle\int  \frac 1{A^2+x^2}\,\mathrm dx=\frac 1A \mathrm{\mathrm {arctg}} \frac xA+C$
-1. $\displaystyle\int  \frac1{\sqrt{A^2-x^2}}\,\mathrm dx=\arcsin\frac xA+C$
-1. $\displaystyle\int  f(ax+b)\,\mathrm dx=\frac 1a F(ax+b)+C$, kde $F(x)=\int f(x)\,\mathrm dx$
-
-</div>
-
+|Funkce $f(x)$|Integrál $\int f(x)\,\mathrm dx$|
+|:---|:---|
+|$c$ (konstanta)|$cx+C$|
+|$x^n$, $n\neq -1$|$\displaystyle \frac{x^{n+1}}{n+1}+C$|
+|$\displaystyle \frac 1x$|$\ln \lvert x\rvert+C$|
+|$e^x$|$e^x+C$|
+|$\sin x$|$-\cos x+C$|
+|$\cos x$|$\sin x+C$|
 ```
+
+```{table}
+:class: vzorce
+
+|Funkce $f(x)$|Integrál $\int f(x)\,\mathrm dx$|
+|:---|:---|
+|$\displaystyle \frac 1{\cos^2 x}$|$\mathop{\mathrm{tg}} x+C$|
+|$\displaystyle \frac 1{\sin^2 x}$|$-\mathop{\mathrm{cotg}} x+C$|
+|$\displaystyle \frac 1{A^2+x^2}$|$\displaystyle \frac 1A \mathop{\mathrm{arctg}} \frac xA+C$|
+|$\displaystyle \frac 1{\sqrt{A^2-x^2}}$|$\displaystyle \arcsin\frac xA+C$|
+|$f(ax+b)$|$\displaystyle \frac 1a F(ax+b)+C$|
+```
+
+Zde $c$, $n$, $A>0$, $a\neq 0$ a $b$ jsou konstanty, $C$ je integrační konstanta a v posledním vzorci je $F(x)=\int f(x)\,\mathrm dx$.
+
+````
 
 ```{prf:theorem} Linearita neurčitého integrálu
 :nonumber:
@@ -212,8 +233,7 @@ Napětí na kondenzátoru při měření elektrického odporu RC členem se měn
 
 *Uvažujme těleso, jehož teplota klesá známou rychlostí. Derivace teploty podle času je $\frac{\mathrm dT}{\mathrm dt}=-0.1 e^{-0.01
 t} \,{}^\circ \mathrm C/\mathrm{min}.$ Cílem je najít teplotu jako
-funkci času. Dodatečná informace je, že počáteční teplota je $28
-^\circ \mathrm{C}$.*
+funkci času. Dodatečná informace je, že počáteční teplota je $28 ^\circ \mathrm{C}$.* Takto chládne většina objektů, například čerstvě uvařená káva nebo nábytkový dílec vyjmutý z lisu. 
 
 Použijeme skutečnost, že integrál konstantního násobku je konstantní násobek integrálu a vzorec $$\int e^{ax}\,\mathrm{d}x=\frac 1a e^{ax}+c.$$
 Teplota jako
@@ -370,7 +390,7 @@ Nákres pro nalezení vzorce pro tok tepla válcovou izolací.
 
 \fi
 
-*Mějme ustálené proudění tepelnou izolací mezi dvěma soustřednými válcovými plochami. Délka izolace je $L$, vnitřní a vnější poloměr jsou $r$ a $R$. Teploty uvnitř a vně jsou $T_1$ a $T_2$. Izolací prostupuje teplo rychlostí $Q$, tj. každou myšlenou válcovou plochou o poloměru $x$ projde za jednotku času teplo $Q$. Cílem je najít vztah dávající uvedené veličiny do souvislosti. Odvodíme vztah, který jsme použili v přednášce o lokálních extrémech a slíbili dokázat později.*
+*Mějme ustálené proudění tepelnou izolací mezi dvěma soustřednými válcovými plochami. Délka izolace je $L$, vnitřní a vnější poloměr jsou $r$ a $R$. Teploty uvnitř a vně jsou $T_1$ a $T_2$. Izolací prostupuje teplo rychlostí $Q$, tj. každou myšlenou válcovou plochou o poloměru $x$ projde za jednotku času teplo $Q$. Cílem je najít vztah dávající uvedené veličiny do souvislosti. Odvodíme vztah, který jsme použili ve druhé přednášce o derivacích a slíbili dokázat později.*
 
 Z Fourierova zákona plyne, že teplo, které projde jednotkovou plochou
 za jednotku času, je úměrné záporně vzatému gradientu
@@ -387,7 +407,7 @@ Protože platí
 $$\int _r^R \frac 1x \,\mathrm dx= [\ln x]_r^R = \ln R-\ln r = \ln \frac Rr,$$
 dostáváme po dosazení a vynásobení minus jedničkou vztah
 $$-\Delta T=T_1-T_2=\frac{Q}{2k\pi L}\ln \frac Rr,$$
-který jsme použili v přednášce o lokálních extrémech a slíbili dokázat
+který jsme použili ve druhé přednášce o derivacích a slíbili dokázat
 později.
 
 Stejný princip funguje pro libovolné ustálené proudění radiálním směrem při konstantní materiálové charakteristice. Stejný přístup je možné použít pro proudění podzemní vody popsané Darcyho zákonem (namísto Fourierova zákona) pro zvodeň namísto izolace (zvodeň je prostor kde se nachází a teče podzemní voda, tj. něco jako podzemní rybník nebo řeka zasypaná pískem nasáklým vodou) a piezometrickou výšku $h$ namísto teploty (piezometrická výška udává, jak vysoko vystoupá voda ve zkušebním vrtu). Pokud máme zvodeň s napjatou hladinou (voda je pod tlakem sevřena mezi dvěma nepropustnými vrstvami), je vodivost konstantní. Rovnice popisující tuto situaci má tvar $$h-h_0=\frac{Q}{2\pi T}\ln \frac r{r_0}$$ a nazývá se [Thiemova rovnice](https://en.wikipedia.org/wiki/Aquifer_test#Steady-state_Thiem_solution).
@@ -545,7 +565,7 @@ Při pohybu proměnnou rychlostí je dráha integrálem rychlosti. Zdroj: pixaba
 
 ````
 
-````{prf:algorithm} Nasčítání příspěvků k celkové síle na přehradu
+````{prf:algorithm} Nasčítání příspěvků k celkové síle na přehradu (krajinářství)
 :class: dropdown
 
 \iffalse
@@ -599,7 +619,7 @@ označíme $H$.
 
 ````
 
-````{prf:algorithm} Nasčítání příspěvků k celkovému toku potrubím
+````{prf:algorithm} Nasčítání příspěvků k celkovému toku potrubím (krajinářství)
 :class: dropdown
 
 \iffalse
@@ -647,7 +667,7 @@ trubice. Proto je $\frac {v_{max}}2$ nazývána střední profilová rychlost pr
 
 ````
 
-````{prf:algorithm} Nasčítání příspěvků k celkovému momentu setrvačnosti tyče
+````{prf:algorithm} Nasčítání příspěvků k celkovému momentu setrvačnosti tyče (dřevostavby)
 :class: dropdown
 
 \iffalse
@@ -716,6 +736,97 @@ integrálem, ale závisí na poloze tyče vzhledem k ose otáčení.
 
 ````
 
+(integraly-police)=
+## Jak se prohne police
+
+Integrál použijeme k výpočtu, který potřebuje každý návrhář nábytku. Police délky $L=800\,\mathrm{mm}$ leží na koncích na podpěrách a po celé délce nese rovnoměrné zatížení $q=0{,}3\,\mathrm N/\mathrm{mm}$, celkem tedy $240\,\mathrm N$, což je asi $24\,\mathrm{kg}$ knih. O kolik milimetrů se uprostřed prohne? Vyjdeme z hotové rovnice, kterou dodá mechanika, a dvakrát ji zintegrujeme.
+
+### Krok 1: rovnice ohybu
+
+Zatížení polici v každém místě ohýbá. Tento účinek vyjadřuje *ohybový moment* $M(x)$. Pro rovnoměrně zatíženou polici položenou na koncích je
+$$M(x)=\frac q2\,x(L-x).$$
+Na podpěrách je nulový a uprostřed je největší, proto se přetížená police láme uprostřed.
+
+Čím větší je moment, tím více je police zakřivená, a čím tužší je deska, tím je zakřivení menší. Zakřivení měříme převrácenou hodnotou [poloměru křivosti](derivace-krivost) a u málo skloněné křivky ho udává druhá derivace. Označíme-li $y(x)$ průhyb police v místě $x$ kladný směrem dolů, platí
+
+$$EI\,\frac{\mathrm d^2y}{\mathrm dx^2}=-M(x).$$ (integraly-ohyb)
+
+Součin $EI$ je *ohybová tuhost*. Modul pružnosti $E$ popisuje materiál a *kvadratický moment průřezu* $I$ popisuje tvar průřezu. Odkud se $I$ bere, vysvětlíme v přednášce o [dvojném integrálu](../dvojny_integral/index.md). Dnes ho vezmeme jako zadané číslo. Pro naši polici z dřevotřísky šířky $250\,\mathrm{mm}$ a tloušťky $18\,\mathrm{mm}$ je (připomeňme, že $1\,\mathrm{MPa}=1\,\mathrm N/\mathrm{mm}^2$)
+$$E=2500\,\mathrm{MPa},\qquad I=121\,500\,\mathrm{mm}^4,\qquad EI=3{,}0375\cdot 10^8\,\mathrm N\,\mathrm{mm}^2.$$
+Uprostřed police je $M=\frac{qL^2}8=24\,000\,\mathrm N\,\mathrm{mm}$ a poloměr křivosti je $R=\frac{EI}{M}=\frac{3{,}0375\cdot 10^8}{24\,000}\,\mathrm{mm}\approx 12{,}7\,\mathrm m$, police je tedy ohnutá jen velmi málo.
+
+Znaménko minus v rovnici souvisí s volbou směru. Průhyb nejprve roste a od středu zase klesá, sklon se tedy zleva doprava zmenšuje a druhá derivace je záporná. Při opačné volbě směru, kdy průhyb měříme kladně nahoru, má rovnice tvar bez znaménka minus, který jsme viděli ve druhé přednášce o derivacích.
+
+```{figure} police_moment.png
+Police zatížená knihami (nahoře), ohybový moment (uprostřed) a průhyb (dole). Průhyb je kladný směrem dolů, svislá osa je proto otočená.
+```
+
+````{prf:algorithm} Odkud se bere ohybový moment
+:class: dropdown
+
+Kdo zkoušel povolit zarezlý šroub, ví, že nezáleží jen na síle, ale i na délce klíče. Otáčivý účinek síly vyjadřuje *moment síly*,
+$$\text{moment}=\text{síla}\times\text{rameno},$$
+kde rameno je kolmá vzdálenost síly od místa, kolem kterého se otáčí. Jednotkou je newton krát metr, u nábytku častěji newton krát milimetr. Síla $100\,\mathrm N$ na klíči dlouhém $0{,}2\,\mathrm m$ má moment $20\,\mathrm N\,\mathrm m$.
+
+Podobně působí síly na polici. Myšlenkově ji v místě $x$ rozřízneme a podíváme se na síly, které působí na její levou část.
+
+* Podpěra tlačí nahoru. Celé zatížení je $qL$ a každá podpěra nese polovinu, tedy $\frac{qL}2$. Rameno vzhledem k řezu je $x$.
+* Knihy na levé části tlačí dolů silou $qx$. Jejich působiště je uprostřed této části, rameno je tedy $\frac x2$.
+
+Oba účinky působí proti sobě a rozdíl je *ohybový moment* v místě $x$,
+$$M(x)=\frac{qL}2\cdot x-qx\cdot\frac x2=\frac q2\,x(L-x).$$
+Tímto momentem se snaží vnější síly polici v řezu ohnout a materiál v řezu mu musí odolat.
+
+Na podpěrách, pro $x=0$ a $x=L$, je moment nulový. Největší je uprostřed, kde má hodnotu
+$$M\left(\frac L2\right)=\frac{qL^2}{8}=\frac{0{,}3\cdot 800^2}{8}=24\,000\,\mathrm N\,\mathrm{mm}=24\,\mathrm N\,\mathrm m.$$
+Proto se přetížená police láme uprostřed.
+
+````
+
+### Krok 2: dvakrát integrujeme
+
+Známe druhou derivaci, hledáme funkci. Dosadíme moment,
+$$EI\,y''=-\frac q2\bigl(Lx-x^2\bigr),$$
+a integrujeme. Při každé integraci přibude jedna konstanta.
+$$\begin{aligned}
+EI\,y'&=-\frac q2\left(\frac{Lx^2}{2}-\frac{x^3}{3}\right)+C_1\\
+EI\,y&=-\frac q2\left(\frac{Lx^3}{6}-\frac{x^4}{12}\right)+C_1x+C_2
+\end{aligned}$$
+
+Konstanty určíme z toho, jak je police uložená. Na podpěrách se nemůže prohnout, proto $y(0)=0$ a $y(L)=0$. Takovým podmínkám říkáme *okrajové podmínky*.
+
+* Z podmínky $y(0)=0$ plyne $C_2=0$.
+* Z podmínky $y(L)=0$ plyne $\displaystyle C_1L=\frac q2\left(\frac{L^4}{6}-\frac{L^4}{12}\right)=\frac{qL^4}{24}$, a tedy $\displaystyle C_1=\frac{qL^3}{24}$.
+
+Po dosazení a úpravě má prohnutá police tvar
+
+$$y(x)=\frac{q}{24EI}\bigl(x^4-2Lx^3+L^3x\bigr).$$ (integraly-pruhyb)
+
+Největší průhyb je uprostřed. Pro $x=\frac L2$ je závorka rovna $\frac{L^4}{16}-\frac{L^4}{4}+\frac{L^4}{2}=\frac{5L^4}{16}$ a dostáváme
+$$w=\frac{5qL^4}{384EI}=\frac{5\cdot 0{,}3\cdot 800^4}{384\cdot 3{,}0375\cdot 10^8}\approx 5{,}3\,\mathrm{mm}.$$
+
+To je vzorec pro největší průhyb rovnoměrně zatížené police. Pochází z jediné rovnice o zakřivení, dvou integrací a dvou podmínek na okrajích. Počítáme průhyb krátce po zatížení. Desky na bázi dřeva se pod trvalým zatížením prohýbají dál a po letech může být průhyb výrazně větší.
+
+```{prf:remark} Rovnice ohybu ze zatížení
+:nonumber:
+Druhá derivace momentu $M(x)=\frac q2(Lx-x^2)$ je $-q$. Když tedy rovnici {eq}`integraly-ohyb` dvakrát zderivujeme, dostaneme
+$$EI\,\frac{\mathrm d^4y}{\mathrm dx^4}=q.$$
+Tato rovnice nevyžaduje předem znát moment. Integruje se čtyřikrát, a proto potřebuje čtyři okrajové podmínky. Pro volně položenou polici to jsou $y=0$ a $y''=0$ na obou koncích, protože na podpěře je nulový průhyb i ohybový moment.
+```
+
+```{admonition} Otázka
+:class: tip
+Konce police pevně zasadíme do boků skříně tak, že se nemohou ani natočit. Říkáme, že je police *vetknutá*. Jak se změní okrajové podmínky? Bude průhyb větší, nebo menší?
+```
+
+```{admonition} Odpověď
+:class: dropdown
+Na koncích bude nulový průhyb a také nulový sklon, tedy $y=0$ a $y'=0$. Podmínka $y''=0$ už neplatí, protože uložení na desku působí momentem. Rovnice $EIy^{(4)}=q$ má s těmito podmínkami řešení
+$$y=\frac{q}{24EI}\,x^2(L-x)^2$$
+
+Uprostřed vychází $\frac{qL^4}{384EI}\approx 1{,}05\,\mathrm{mm}$. To je pětkrát méně než u volně položené police. Skutečné spoje jsou někde mezi oběma případy.
+```
+
 ## Shrnutí, hlavní myšlenky
 
 \iffalse
@@ -734,4 +845,6 @@ A jaká je hlavní message? Zdroj: pixabay.com
 * Při zadané rychlosti změny není možné bez zadání výchozího stavu určit hodnotu veličiny, která se mění. Je možné vypočítat jenom změnu této veličiny za určitý časový úsek (Newtonův určitý integrál) anebo je řešení dáno až na počáteční stav vyjádřený integrační konstantou v neurčitém integrálu.
 * Někdy potřebujeme veličinu, která nás zajímá, najít posčítáním nekonečně mnoha příspěvků. Toto je v situaci, kdy se "za běhu" mění parametry úlohy, například se během pohybu mění rychlost pohybu. V tomto případě používáme Riemannův určitý integrál, který je definovaný jinak než Newtonův, ale v prakticky zajímavých úlohách se počítá stejně.
 * Další aplikací procesu opačného k derivování je úloha, kdy jsou vlastnosti křivky popsány pomocí derivace a hledáme rovnici pro tuto křivku. Příkladem jsou úlohy ve stavitelství a studiu materiálu (ohybová čára nosníku).
+* Důležitou aplikací je průhyb police. Zatížení určuje ohybový moment, ohybový moment určuje zakřivení, tj. druhou derivaci průhybu, a dvojí integrací dostaneme průhyb. Dvě integrační konstanty určíme z okrajových podmínek, tj. z toho, jak je police uložená.
+* Největší průhyb volně položené a rovnoměrně zatížené police je $w=\frac{5qL^4}{384EI}$. Roste se čtvrtou mocninou délky, police dvakrát delší se tedy při stejném zatížení na jednotku délky prohne šestnáctkrát více.
 
