@@ -112,6 +112,12 @@ figcaption {font-size: 60%;}
 
 .bd-main .bd-content .bd-article-container {max-width: 100%;}
 
+/* Skryvani praveho panelu na sirokem displeji, viz custom.js. Na uzkem ho otevira sablona. */
+@media (min-width: 1200px) {
+  button.sidebar-toggle.secondary-toggle {display:inline-block;}
+  .bd-sidebar-secondary.pravy-panel-skryty {display:none;}
+}
+
 .extra_footer img {display: inline-block;}
 
 .Ylink{

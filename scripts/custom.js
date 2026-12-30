@@ -7,3 +7,15 @@ function otevrit(co)
 /* document.onload = function(){
 	document.querySelector(".bd-toc").classList.remove("show");
     }; */
+
+// Tlacitko praveho panelu: na sirokem displeji panel skryje nebo ukaze.
+// Na uzsim displeji se nic nemeni, panel otevre sablona jako okno.
+document.addEventListener("click", function(e){
+    if (!e.target.closest(".secondary-toggle")) return;
+    if (!window.matchMedia("(min-width: 1200px)").matches) return;
+    const panel = document.querySelector("#pst-secondary-sidebar");
+    if (!panel) return;
+    e.preventDefault();
+    e.stopPropagation();
+    panel.classList.toggle("pravy-panel-skryty");
+}, true);
