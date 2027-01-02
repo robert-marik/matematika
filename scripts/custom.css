@@ -142,3 +142,8 @@ table.vzorce p {margin:0;}
 @media (max-width: 700px) {
   .pst-scrollable-table-container:has(table.vzorce) {width:100%;}
 }
+
+/* Sbalitelne kapitoly, viz custom.js */
+.sbalit-tlacitko {font-size: 0.9rem; font-weight: normal; margin-left: 0.8em; padding: 2px 10px; vertical-align: middle;
+  color: inherit; background: none; border: 1px solid currentColor; border-radius: 4px; cursor: pointer;}
+@media print {.sbalit-tlacitko {display: none;}}
